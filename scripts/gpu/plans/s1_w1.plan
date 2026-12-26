@@ -1,0 +1,8 @@
+# S1 minimum skill-optimization pilot (D-097; APPROVED by the user: one gpu-node-1 window, hard limit 60 min of shared 7B
+# downtime). Inference only (no training). One server: the pinned Qwen2.5-1.5B base (served as n7sft) + the original SFT
+# LoRA (sftconv), exactly the aliases of the stored UTRB-v1 rows. Watchdog 57 min (forced restore of the shared service);
+# the serve job's own limit is 3,240 s. The workstation runs the jobs (scripts/gpu/plans/s1_w1_jobs.txt): base on the
+# optimization set O, the registered tool selection, the Kimi K3.1 library generation (Bedrock, in the background),
+# UTRB-v1 joint + forced for 4 libraries x 2 models, then V (joint) while the window clock allows (< 45 min).
+# requires: scripts/gpu/serve_lora.sh ckpt/pt/sft/selected/adapter_model.safetensors
+s1_serve|3240|bash scripts/gpu/serve_lora.sh n7sft base sftconv=ckpt/pt/sft/selected

@@ -1,0 +1,105 @@
+{
+ "price_usd_per_mtok": {
+  "input": 3.3,
+  "output": 16.5,
+  "cache_read": 0.33,
+  "cache_write": 4.125
+ },
+ "price_source": "Kimi K3 list price (AWS Price List API, us-east-1) as a proxy for K3.1; estimate, not billing",
+ "runs": [
+  {
+   "started_utc": "2026-12-26T23:53:31Z",
+   "cap_usd": 1.0,
+   "calls": 12,
+   "failed_calls": 0,
+   "attempts": 12,
+   "input_tokens": 84,
+   "output_tokens": 13898,
+   "cache_read": 0,
+   "cache_write": 6342,
+   "cost_usd": 0.255755,
+   "by_kind": {
+    "L3": {
+     "calls": 3,
+     "input_tokens": 21,
+     "output_tokens": 2786,
+     "cost_usd": 0.05492
+    },
+    "L1": {
+     "calls": 3,
+     "input_tokens": 21,
+     "output_tokens": 4461,
+     "cost_usd": 0.07886
+    },
+    "L2": {
+     "calls": 3,
+     "input_tokens": 21,
+     "output_tokens": 3437,
+     "cost_usd": 0.061866
+    },
+    "judge": {
+     "calls": 3,
+     "input_tokens": 21,
+     "output_tokens": 3214,
+     "cost_usd": 0.060109
+    }
+   },
+   "label": "smoke",
+   "total_spent_all_runs_usd": 0.255755,
+   "finished_utc": "2026-12-26T23:53:55Z",
+   "wall_s": 23.5,
+   "tools": 3,
+   "budget_stopped": false
+  },
+  {
+   "started_utc": "2026-12-26T23:54:46Z",
+   "cap_usd": 1.0,
+   "calls": 15,
+   "failed_calls": 0,
+   "attempts": 15,
+   "input_tokens": 105,
+   "output_tokens": 17512,
+   "cache_read": 2153,
+   "cache_write": 5496,
+   "cost_usd": 0.312674,
+   "by_kind": {
+    "L3": {
+     "calls": 3,
+     "input_tokens": 21,
+     "output_tokens": 2943,
+     "cost_usd": 0.049339
+    },
+    "L2": {
+     "calls": 4,
+     "input_tokens": 28,
+     "output_tokens": 3976,
+     "cost_usd": 0.072229
+    },
+    "L1": {
+     "calls": 3,
+     "input_tokens": 21,
+     "output_tokens": 3931,
+     "cost_usd": 0.070116
+    },
+    "judge": {
+     "calls": 3,
+     "input_tokens": 21,
+     "output_tokens": 4980,
+     "cost_usd": 0.089227
+    },
+    "judge_confirm": {
+     "calls": 2,
+     "input_tokens": 14,
+     "output_tokens": 1682,
+     "cost_usd": 0.031763
+    }
+   },
+   "label": "smoke2",
+   "total_spent_all_runs_usd": 0.568429,
+   "finished_utc": "2026-12-26T23:55:17Z",
+   "wall_s": 30.3,
+   "tools": 3,
+   "budget_stopped": false
+  }
+ ]
+}

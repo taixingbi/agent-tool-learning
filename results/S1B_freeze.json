@@ -1,0 +1,164 @@
+{
+ "decision": "D-097",
+ "frozen_utc": "2026-12-26T23:56:25Z",
+ "status": "frozen before the window and before any skill text; confirm3 sealed (not evaluated in S1)",
+ "files": {
+  "paper1-post-training/skills/s1_common.py": "e52cb6c5e1aaeea0c34ff20340fd5618228062a856a32af62ec9f213001d298b",
+  "paper1-post-training/skills/s1a_build.py": "79d412fcb907f059157aecc63b2d7662b65ea3679bbbbeb5b5bb787a7e04c51a",
+  "paper1-post-training/skills/s1a_embed.py": "aa5208a3b0c5d8077e3858af5794db4aa2892f85c0b496f2815d6cc3d1debc0e",
+  "paper1-post-training/skills/s1c_select.py": "805404424d23c8f0ee4f0eb3c363eb4e185ebdbe9b4a1956a29b3b5e2dae3b25",
+  "paper1-post-training/skills/s1c_kimi.py": "4563097e4625958b088212f9e7530135b36070621aece161095eebb8f04f5aec",
+  "paper1-post-training/skills/s1d_render.py": "16ef5821e13a6988020795f74d3c85f59114fd51c6117d8caf90568d7a8608a9",
+  "paper1-post-training/skills/s1_analyze.py": "4cb33e85de386afea7f6f19e1adb8416152d60c8aca9da04fe08977f9d55fb6d",
+  "paper1-post-training/skills/s1b_power.py": "08f50b1a5cf04a5670ff64a9470025c7e6103ffeb7f8540eefb454258bd019cc",
+  "paper1-post-training/eval/pt_eval.py": "b7c77b798cbd6f4f2d64bce629ef5f118af10ac35a4b0820f0f3f8ba634c9e0a",
+  "paper1-tool-routing/routing/conditions.py": "f2da967fde5d1dd2d18be1229b16ab042a4e7c6554faa28e06223c0b42f73f15",
+  "paper1-tool-routing/routing/core.py": "be61016b5dac72709f7dc025717dc6e86342a4b8789ae3ec8586b68d924eb44f",
+  "scripts/gpu/plans/s1_w1.plan": "1a14fd9e0f9a4406d1e366e0aead23f7529ba22cc2b9e601e7071da3a5ac5ed5",
+  "scripts/gpu/plans/s1_w1_jobs.txt": "cd29734b00411a24cb0272a4f2c6a159ffdd1ada49ad10eed5ca14fdb843b98d",
+  "scripts/s1_window_jobs.sh": "671c4b7fb3c0b3736a2f6c68b60577cc5d39b2528b077e67840e7e34ccc7543c",
+  "data/manifests/derived/pt_s1.json": "844f59c955a6b2c8093bc30df22f87835e702ba0535dd03060d78f1e3caf3041",
+  "paper1-post-training/benchmark/manifests/utrb_v1.json": "7578d9aa0124d396449769ba4c1015fe9175fb5063581afc6ec5cfa79149d3e2",
+  "data/processed/pt/s1/s1_opt.jsonl": "a52c814a3e6af5db939c1d00b6cb9bb7a346922ffac71fc13f871a90f56f9e82",
+  "data/processed/pt/s1/s1_val.jsonl": "d6f37579d571c1af973b17f63e6169f3e5b0e4f333dbfd5817bb7b1fd79d85b5",
+  "data/processed/pt/s1/sealed/confirm3.jsonl": "68c084d0a8545c1caaaab6719b9412a4c96c6e3ec3d4e9a48495f0edd2e41046",
+  "data/processed/pt/s1/items/utrb_L0.jsonl": "80fd972e496c1a2da332adb7a804d1b22623388c99ee9d4c88883f6f534ddafd",
+  "data/processed/pt/s1/items/val_L0.jsonl": "3301ded80621d76b05c6599326d909242b4ec9711a873543d7a5d1a25370b247",
+  "data/processed/pt/n2/eval.jsonl": "fcd48820fa6096d0d32220b2823889c399b220957a99aabeaf4642db16b58637"
+ },
+ "checkpoints": {
+  "qwen15_base": {
+   "checkpoint": "base",
+   "sha256": null,
+   "served_alias": "n7sft"
+  },
+  "sft_orig": {
+   "checkpoint": "ckpt/pt/sft/selected",
+   "sha256": "11ff784a2bc15a9320d8d63540dc9d2ff9889ff2f377c094cd57a8bbe4898c89",
+   "served_alias": "sftconv"
+  }
+ },
+ "base_model": "Qwen/Qwen2.5-1.5B-Instruct @ 989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+ "cells": {
+  "E0": [
+   "base",
+   "L0"
+  ],
+  "E1": [
+   "base",
+   "L1"
+  ],
+  "E2": [
+   "base",
+   "L2"
+  ],
+  "E3": [
+   "base",
+   "L3"
+  ],
+  "E4": [
+   "sft",
+   "L0"
+  ],
+  "E5": [
+   "sft",
+   "L1"
+  ],
+  "E6": [
+   "sft",
+   "L2"
+  ],
+  "E7": [
+   "sft",
+   "L3"
+  ]
+ },
+ "served_aliases": {
+  "base": "n7sft",
+  "sft": "sftconv"
+ },
+ "primary_contrast": "C4_PRIMARY_error_vs_orig_base (E3 - E0, joint, all 2,840 UTRB-v1 items)",
+ "contrasts_holm": [
+  "C1_struct_vs_orig_base",
+  "C2_generic_vs_orig_base",
+  "C3_error_vs_generic_base",
+  "C4_PRIMARY_error_vs_orig_base",
+  "C5_error_vs_orig_sft",
+  "C6_base_opt_vs_sft_orig"
+ ],
+ "descriptive_contrasts": [
+  "D1_struct_vs_orig_sft",
+  "D2_generic_vs_orig_sft",
+  "D3_error_vs_generic_sft",
+  "D4_error_vs_struct_base",
+  "D5_sft_vs_base_orig"
+ ],
+ "criteria": {
+  "min_effect_pp": 3.0,
+  "regression_tolerance_pp": 2.0
+ },
+ "bootstrap": {
+  "resamples": 4000,
+  "seed": 93001,
+  "cluster": "request (pid)"
+ },
+ "power": {
+  "decision": "D-097",
+  "benchmark": "UTRB-v1 (2,840 items, 568 requests)",
+  "method": ".venv/bin/python paper1-post-training/skills/s1b_power.py   -> results/S1B_power.json",
+  "pairs": {
+   "base_vs_grpo_from_base": {
+    "diff_pp": -3.63,
+    "ci95_pp": [
+     -4.96,
+     -2.39
+    ],
+    "request_sd_pp": 15.31,
+    "se_pp": 0.64,
+    "mde80_pp": 1.8,
+    "share_requests_changed": 0.296,
+    "requests": 568
+   },
+   "sft_s42_vs_s43": {
+    "diff_pp": 0.11,
+    "ci95_pp": [
+     -0.88,
+     1.13
+    ],
+    "request_sd_pp": 12.08,
+    "se_pp": 0.51,
+    "mde80_pp": 1.42,
+    "share_requests_changed": 0.176,
+    "requests": 568
+   },
+   "sft_s42_vs_s44": {
+    "diff_pp": -0.88,
+    "ci95_pp": [
+     -1.87,
+     0.07
+    ],
+    "request_sd_pp": 11.88,
+    "se_pp": 0.5,
+    "mde80_pp": 1.4,
+    "share_requests_changed": 0.185,
+    "requests": 568
+   },
+   "base_vs_sft_s42": {
+    "diff_pp": -13.49,
+    "ci95_pp": [
+     -15.56,
+     -11.44
+    ],
+    "request_sd_pp": 25.18,
+    "se_pp": 1.06,
+    "mde80_pp": 2.96,
+    "share_requests_changed": 0.53,
+    "requests": 568
+   }
+  },
+  "mde80_pp_range_close_pairs": [
+   1.4,
+   1.8
+  ]
+ }
+}

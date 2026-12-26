@@ -1,0 +1,13 @@
+# model|command (workstation): S1 pilot (D-097; approved). Order is registered in reports/S1B_preregistered_pilot.md.
+n7sft|bash scripts/s1_window_jobs.sh t0
+n7sft|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/s1 --cond R_name --items data/processed/pt/s1/s1_opt.jsonl --models n7sft --tag s1opt
+n7sft|.venv/bin/python paper1-post-training/skills/s1c_select.py && bash scripts/s1_window_jobs.sh kimi_start
+n7sft|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/s1 --cond R_name --items data/processed/pt/s1/items/utrb_L0.jsonl --models n7sft,sftconv --tag s1L0 --forced
+n7sft|bash scripts/s1_window_jobs.sh guard 40 || exit 0; .venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/s1 --cond R_name --items data/processed/pt/s1/items/val_L0.jsonl --models n7sft,sftconv --tag s1L0v
+n7sft|bash scripts/s1_window_jobs.sh kimi_wait 24 && .venv/bin/python paper1-post-training/skills/s1d_render.py --libs L1,L2,L3
+n7sft|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/s1 --cond R_name --items data/processed/pt/s1/items/utrb_L3.jsonl --models n7sft,sftconv --tag s1L3 --forced
+n7sft|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/s1 --cond R_name --items data/processed/pt/s1/items/utrb_L2.jsonl --models n7sft,sftconv --tag s1L2 --forced
+n7sft|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/s1 --cond R_name --items data/processed/pt/s1/items/utrb_L1.jsonl --models n7sft,sftconv --tag s1L1 --forced
+n7sft|bash scripts/s1_window_jobs.sh guard 45 || exit 0; .venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/s1 --cond R_name --items data/processed/pt/s1/items/val_L3.jsonl --models n7sft,sftconv --tag s1L3v
+n7sft|bash scripts/s1_window_jobs.sh guard 47 || exit 0; .venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/s1 --cond R_name --items data/processed/pt/s1/items/val_L2.jsonl --models n7sft,sftconv --tag s1L2v
+n7sft|bash scripts/s1_window_jobs.sh guard 49 || exit 0; .venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/s1 --cond R_name --items data/processed/pt/s1/items/val_L1.jsonl --models n7sft,sftconv --tag s1L1v

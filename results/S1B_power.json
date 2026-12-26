@@ -1,0 +1,59 @@
+{
+ "decision": "D-097",
+ "benchmark": "UTRB-v1 (2,840 items, 568 requests)",
+ "method": ".venv/bin/python paper1-post-training/skills/s1b_power.py   -> results/S1B_power.json",
+ "pairs": {
+  "base_vs_grpo_from_base": {
+   "diff_pp": -3.63,
+   "ci95_pp": [
+    -4.96,
+    -2.39
+   ],
+   "request_sd_pp": 15.31,
+   "se_pp": 0.64,
+   "mde80_pp": 1.8,
+   "share_requests_changed": 0.296,
+   "requests": 568
+  },
+  "sft_s42_vs_s43": {
+   "diff_pp": 0.11,
+   "ci95_pp": [
+    -0.88,
+    1.13
+   ],
+   "request_sd_pp": 12.08,
+   "se_pp": 0.51,
+   "mde80_pp": 1.42,
+   "share_requests_changed": 0.176,
+   "requests": 568
+  },
+  "sft_s42_vs_s44": {
+   "diff_pp": -0.88,
+   "ci95_pp": [
+    -1.87,
+    0.07
+   ],
+   "request_sd_pp": 11.88,
+   "se_pp": 0.5,
+   "mde80_pp": 1.4,
+   "share_requests_changed": 0.185,
+   "requests": 568
+  },
+  "base_vs_sft_s42": {
+   "diff_pp": -13.49,
+   "ci95_pp": [
+    -15.56,
+    -11.44
+   ],
+   "request_sd_pp": 25.18,
+   "se_pp": 1.06,
+   "mde80_pp": 2.96,
+   "share_requests_changed": 0.53,
+   "requests": 568
+  }
+ },
+ "mde80_pp_range_close_pairs": [
+  1.4,
+  1.8
+ ]
+}

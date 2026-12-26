@@ -1,0 +1,27 @@
+{
+ "decision": "D-097",
+ "libraries": {
+  "L0": {
+   "n_modified_tools": 0,
+   "file_sha256": null,
+   "utrb": {
+    "file": "data/processed/pt/s1/items/utrb_L0.jsonl",
+    "sha256": "80fd972e496c1a2da332adb7a804d1b22623388c99ee9d4c88883f6f534ddafd",
+    "items": 2840,
+    "items_with_modified_candidate": 0,
+    "items_with_modified_gold": 0,
+    "modified_candidates_per_item_mean": 0,
+    "prompt_tokens_mean": 879.0,
+    "prompt_tokens_total": 2496288
+   },
+   "val": {
+    "file": "data/processed/pt/s1/items/val_L0.jsonl",
+    "sha256": "3301ded80621d76b05c6599326d909242b4ec9711a873543d7a5d1a25370b247",
+    "items": 2416,
+    "items_with_modified_candidate": 0,
+    "items_with_modified_gold": 0,
+    "modified_candidates_per_item_mean": 0
+   }
+  }
+ }
+}
