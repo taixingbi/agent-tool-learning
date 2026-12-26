@@ -71,6 +71,9 @@ def main() -> int:
     # N9 (D-092): the N9 diag split is the pilot's registered test; it is collected (sealed) only inside an approved window
     if "/pt/n9/diag" in str(Path(a.items).resolve()) and os.environ.get("PT_N9_DIAG_COLLECT") != "1":
         raise SystemExit("refusing to evaluate the sealed N9 diag split; it is collected only inside the approved N9 window (PT_N9_DIAG_COLLECT=1)")
+    # S1-A (D-097): confirm3 (skill-optimization confirmation) is sealed; evaluated only after a separate approval
+    if "/pt/s1/sealed/" in str(Path(a.items).resolve()) and os.environ.get("PT_S1_CONFIRM3_APPROVED") != "1":
+        raise SystemExit("refusing to evaluate the sealed confirm3 set (data/processed/pt/s1/sealed); set PT_S1_CONFIRM3_APPROVED=1 only after approval")
     items = [json.loads(l) for l in open(a.items)][: a.limit]
     if a.only_label:
         items = [ex for ex in items if ex["label"] == a.only_label]
@@ -130,7 +133,7 @@ def main() -> int:
         with cf.ThreadPoolExecutor(a.workers) as pool:
             rows = list(pool.map(lambda ex: one(model, ex), items))
         wall = time.perf_counter() - t0
-        for sc in ("dev", "test", "confirm", "eval", "n9_dev", "n9_diag", "confirm2"):   # "eval" = N2 (D-085); n9_diag (D-092); confirm2 (D-095), sealed
+        for sc in ("dev", "test", "confirm", "eval", "n9_dev", "n9_diag", "confirm2", "s1_opt", "s1_val"):   # "eval" = N2 (D-085); n9_diag (D-092); confirm2 (D-095), sealed; s1_opt / s1_val (D-097)
             rs = [r for r in rows if r["split"] == sc]
             if not rs:
                 continue

@@ -1,0 +1,107 @@
+{
+ "decision": "D-097",
+ "confirm3_requests": 440,
+ "confirm3_items": 2200,
+ "checks": [
+  "pid",
+  "exact_normalised",
+  "template",
+  "trigram_j50",
+  "tfidf_80",
+  "bge_m3_cos_ge_0.90"
+ ],
+ "by_group": {
+  "current_checkpoint_training_sft_orig": {
+   "files": 1,
+   "requests": 8000,
+   "confirm3_requests_hit": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 0,
+    "tfidf_80": 0,
+    "bge_m3_cos_ge_0.90": 0
+   }
+  },
+  "other_paper1_era_files": {
+   "files": 45,
+   "requests": 107477,
+   "confirm3_requests_hit": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 0,
+    "tfidf_80": 0,
+    "bge_m3_cos_ge_0.90": 0
+   }
+  },
+  "optimization_O": {
+   "requests": 1346,
+   "confirm3_requests_hit": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 0,
+    "tfidf_80": 0,
+    "bge_m3_cos_ge_0.90": 0
+   },
+   "note": null
+  },
+  "validation_V": {
+   "requests": 544,
+   "confirm3_requests_hit": {
+    "pid": 0,
+    "exact_normalised": 0,
+    "template": 0,
+    "trigram_j50": 0,
+    "tfidf_80": 0,
+    "bge_m3_cos_ge_0.90": 0
+   },
+   "note": null
+  }
+ },
+ "archived_exposure_flags": {
+  "nocall:archived_phase1_bfcl_evaluation_exposure": 203,
+  "nocall:archived_phase2_sft_row": 6,
+  "nocall:archived_text_overlap_any": 17,
+  "nocall:requests": 220,
+  "nocall:semantic_0p85_0p90_to_paper1_request": 13,
+  "tool:archived_phase1_bfcl_evaluation_exposure": 0,
+  "tool:archived_phase2_sft_row": 219,
+  "tool:archived_text_overlap_any": 220,
+  "tool:requests": 220,
+  "tool:semantic_0p85_0p90_to_paper1_request": 47
+ },
+ "tool_level": {
+  "confirm3_tool_requests": 220,
+  "distinct_golds": 190,
+  "gold_is_an_O_gold": 133,
+  "gold_is_a_pt_train_sft_gold": 191,
+  "gold_is_a_utrb_v1_gold": 48
+ },
+ "labels": {
+  "by_label_items": {
+   "tool": 1100,
+   "no_call": 1100
+  },
+  "by_k_items": {
+   "5": 440,
+   "10": 440,
+   "20": 440,
+   "50": 440,
+   "100": 440
+  },
+  "nocall_kind_requests": {
+   "env_no_tool": 17,
+   "dataset_irrelevant": 203
+  },
+  "flag_ambiguous_items": 62,
+  "fine_grained_tool_items": 235,
+  "labels_rule_based_no_human_annotation": true
+ },
+ "sha256": {
+  "confirm3": "68c084d0a8545c1caaaab6719b9412a4c96c6e3ec3d4e9a48495f0edd2e41046",
+  "s1_opt": "a52c814a3e6af5db939c1d00b6cb9bb7a346922ffac71fc13f871a90f56f9e82",
+  "s1_val": "d6f37579d571c1af973b17f63e6169f3e5b0e4f333dbfd5817bb7b1fd79d85b5"
+ }
+}

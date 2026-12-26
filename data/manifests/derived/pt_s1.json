@@ -1,0 +1,264 @@
+{
+ "decision": "D-097",
+ "seed": 97001,
+ "status": "SEALED (built before any skill text; evaluation needs separate approval)",
+ "files": {
+  "s1_opt": {
+   "file": "data/processed/pt/s1/s1_opt.jsonl",
+   "sha256": "a52c814a3e6af5db939c1d00b6cb9bb7a346922ffac71fc13f871a90f56f9e82",
+   "requests": 1346,
+   "items": 5834,
+   "by_track_requests": {
+    "seen_tool": 1097,
+    "alias_tool": 17,
+    "unseen_tool": 7,
+    "unseen_family": 1,
+    "nocall_n2train": 224
+   }
+  },
+  "s1_val": {
+   "file": "data/processed/pt/s1/s1_val.jsonl",
+   "sha256": "d6f37579d571c1af973b17f63e6169f3e5b0e4f333dbfd5817bb7b1fd79d85b5",
+   "requests": 544,
+   "items": 2416,
+   "by_track_requests": {
+    "seen_tool": 463,
+    "unseen_family": 1,
+    "unseen_tool": 2,
+    "alias_tool": 2,
+    "nocall_n2train": 76
+   }
+  },
+  "confirm3": {
+   "file": "data/processed/pt/s1/sealed/confirm3.jsonl",
+   "sha256": "68c084d0a8545c1caaaab6719b9412a4c96c6e3ec3d4e9a48495f0edd2e41046",
+   "requests": 440,
+   "items": 2200,
+   "by_track_requests": {
+    "nocall": 220,
+    "seen_tool": 220,
+    "unseen_tool": 0,
+    "unseen_family": 0
+   }
+  }
+ },
+ "k": [
+  5,
+  10,
+  20,
+  50,
+  100
+ ],
+ "filters": {
+  "near_dup_jaccard": 0.5,
+  "tfidf_max": 0.8,
+  "semantic_bge_m3_reject": 0.9,
+  "semantic_flag": 0.85,
+  "max_requests_per_gold_confirm3": 2
+ },
+ "prior_paper1_files": {
+  "data/processed/paper1/bench/confirm.jsonl": 5600,
+  "data/processed/paper1/bench/dev.jsonl": 2400,
+  "data/processed/paper1/bench/train.jsonl": 8400,
+  "data/processed/paper1/bench_e/confirm.jsonl": 2908,
+  "data/processed/paper1/bench_e/dev.jsonl": 1437,
+  "data/processed/paper1/bench_e/llm/latency.jsonl": 240,
+  "data/processed/paper1/bench_e/llm/main.jsonl": 3145,
+  "data/processed/paper1/bench_e/llm/regress.jsonl": 600,
+  "data/processed/paper1/bench_e/llm/ret_bm25.jsonl": 8644,
+  "data/processed/paper1/bench_e/llm/ret_emb.jsonl": 8644,
+  "data/processed/paper1/bench_e/llm/rot.jsonl": 6240,
+  "data/processed/paper1/bench_e/llm/scale.jsonl": 1500,
+  "data/processed/paper1/bench_e/xdomain_confirm.jsonl": 200,
+  "data/processed/paper1/bench_e/xdomain_dev.jsonl": 100,
+  "data/processed/pt/annotation_packet.jsonl": 1060,
+  "data/processed/pt/confirm.jsonl": 1688,
+  "data/processed/pt/dev.jsonl": 837,
+  "data/processed/pt/f_latency.jsonl": 200,
+  "data/processed/pt/f_perturb.jsonl": 5064,
+  "data/processed/pt/f_scale.jsonl": 1500,
+  "data/processed/pt/f_scale_position.jsonl": 840,
+  "data/processed/pt/latency100.jsonl": 100,
+  "data/processed/pt/n2/dev.jsonl": 960,
+  "data/processed/pt/n2/eval.jsonl": 3000,
+  "data/processed/pt/n2/final_confirm_hard.jsonl": 300,
+  "data/processed/pt/n2/final_scale_k50_100.jsonl": 600,
+  "data/processed/pt/n2/grpo_pool_hn.jsonl": 1200,
+  "data/processed/pt/n2/train_ctrl.jsonl": 4000,
+  "data/processed/pt/n2/train_hn.jsonl": 4000,
+  "data/processed/pt/n2/train_hn_cur.jsonl": 4000,
+  "data/processed/pt/n8/confirm2.jsonl": 3050,
+  "data/processed/pt/n9/dev.jsonl": 900,
+  "data/processed/pt/n9/diag.jsonl": 5940,
+  "data/processed/pt/n9/train.jsonl": 4000,
+  "data/processed/pt/test.jsonl": 2400,
+  "data/processed/pt/test_kscale.jsonl": 6400,
+  "data/processed/pt/test_position.jsonl": 2200,
+  "data/processed/pt/train_grpo.jsonl": 3000,
+  "data/processed/pt/train_sft.jsonl": 8000,
+  "data/processed/pt/utrb/human_validation_packet.jsonl": 180
+ },
+ "n_prior_paper1_texts": 115477,
+ "n_prior_pids": 31674,
+ "archived_files": {
+  "data/processed/p2/glaive_notool.train.jsonl": 5819,
+  "data/processed/p2/when2call.train.jsonl": 13098,
+  "data/processed/p2/xlam.train.jsonl": 54834,
+  "data/processed/p2/xlam_irrelevance.train.jsonl": 4836,
+  "data/processed/p2/glaive_notool.val.jsonl": 200,
+  "data/processed/p2/when2call.val.jsonl": 200,
+  "data/processed/p2/xlam.val.jsonl": 400,
+  "data/processed/p2/xlam_irrelevance.val.jsonl": 200,
+  "data/processed/p3/tasks_full.jsonl": 1074,
+  "data/processed/p3/tasks_pilot.jsonl": 80,
+  "data/processed/p3/general_prompts.jsonl": 700,
+  "data/processed/p3/bfcl_mt_entries.jsonl": 800,
+  "data/processed/p4/demo_pool.jsonl": 218,
+  "data/processed/p4/grpo_pool.jsonl": 960,
+  "data/processed/p4e/confirm_tasks.jsonl": 402,
+  "data/processed/p4f/bfcl_mt_confirm_entries.jsonl": 400,
+  "data/processed/p4f/bfcl_mt_dev_entries.jsonl": 400,
+  "data/processed/p4f/confirm_tasks.jsonl": 402,
+  "data/processed/p4f/gsm_tools_tasks.jsonl": 350,
+  "data/processed/p4g/confirm_tasks.jsonl": 288,
+  "data/processed/p4g/dev_tasks.jsonl": 192,
+  "data/processed/p4h/confirm_tasks.jsonl": 256,
+  "data/processed/p4h/dev_tasks.jsonl": 192,
+  "data/processed/p4h/general_fresh_prompts.jsonl": 550,
+  "data/processed/p4h/gsm_tools_fresh_tasks.jsonl": 200
+ },
+ "n_archived_texts": 87051,
+ "build_stats": {
+  "eligible_p2": 2720,
+  "eligible_train": 37687,
+  "train_reject_pid_used": 22212,
+  "train_reject_paper2_reserved": 4238,
+  "eligible_eval": 12590,
+  "eval_reject_pid_used": 7632,
+  "train_reject_exact_normalised": 6480,
+  "eval_reject_paper2_reserved": 1064,
+  "eval_reject_template": 640,
+  "train_reject_template": 1405,
+  "train_reject_trigram_j50": 690,
+  "eval_reject_trigram_j50": 538,
+  "eval_reject_exact_normalised": 1892,
+  "eval_reject_tfidf_80": 19,
+  "train_reject_tfidf_80": 63,
+  "train_reject_template_within_new": 151,
+  "eval_reject_template_within_new": 46,
+  "skip_nocall_removed_tool_unknown": 76,
+  "train_reject_semantic_prior_c3_nocall": 15,
+  "eval_reject_semantic_prior_c3_nocall": 7,
+  "train_reject_semantic_within_new_c3_nocall": 2,
+  "eval_reject_semantic_prior_c3_tool": 109,
+  "skip_c3_gold_not_in_registry": 33,
+  "skip_c3_gold_cap": 55,
+  "train_reject_semantic_prior_ov_tool": 468,
+  "skip_ov_gold_not_in_registry": 102,
+  "train_reject_semantic_within_new_ov_tool": 18,
+  "reject_ov_semantic_near_confirm3": 4,
+  "reject_ov_lexical_near_confirm3": 1,
+  "skip_ov_nocall_duplicate_text": 1
+ },
+ "confirm3_collected_before_balance": {
+  "seen_tool": 507,
+  "unseen_tool": 0,
+  "unseen_family": 0,
+  "nocall": 220
+ },
+ "confirm3_balanced_requests": 220,
+ "confirm3_tool_requests_unused_after_balance": 287,
+ "reserved_nocall_pids": 220,
+ "confirm3_strata_requests": [
+  {
+   "track": "seen_tool",
+   "source": "xlam60k",
+   "nocall_kind": null,
+   "request_region": "eval",
+   "n": 220
+  },
+  {
+   "track": "nocall",
+   "source": "bfcl_live_irrelevance",
+   "nocall_kind": "dataset_irrelevant",
+   "request_region": "train",
+   "n": 176
+  },
+  {
+   "track": "nocall",
+   "source": "bfcl_live_irrelevance",
+   "nocall_kind": "dataset_irrelevant",
+   "request_region": "eval",
+   "n": 26
+  },
+  {
+   "track": "nocall",
+   "source": "env_p3",
+   "nocall_kind": "env_no_tool",
+   "request_region": "train",
+   "n": 13
+  },
+  {
+   "track": "nocall",
+   "source": "env_p4g",
+   "nocall_kind": "env_no_tool",
+   "request_region": "train",
+   "n": 2
+  },
+  {
+   "track": "nocall",
+   "source": "env_p3",
+   "nocall_kind": "env_no_tool",
+   "request_region": "eval",
+   "n": 1
+  },
+  {
+   "track": "nocall",
+   "source": "bfcl_irrelevance",
+   "nocall_kind": "dataset_irrelevant",
+   "request_region": "train",
+   "n": 1
+  },
+  {
+   "track": "nocall",
+   "source": "env_p4h_orders",
+   "nocall_kind": "env_no_tool",
+   "request_region": "train",
+   "n": 1
+  }
+ ],
+ "confirm3_flags_requests": {
+  "flag_ambiguous_any_k": 14,
+  "archived_sft_row": 225,
+  "archived_text_overlap": 237,
+  "archived_eval_exposure_phase1_bfcl": 203,
+  "semantic_flag_0p85_0p90": 60
+ },
+ "max_cos_prior_quantiles_confirm3": [
+  0.7713,
+  0.8634,
+  0.8923,
+  0.8982
+ ],
+ "disjointness": {
+  "confirm3|s1_opt": {
+   "pid_overlap": 0,
+   "text_overlap": 0
+  },
+  "confirm3|s1_val": {
+   "pid_overlap": 0,
+   "text_overlap": 0
+  },
+  "s1_opt|s1_val": {
+   "pid_overlap": 0,
+   "text_overlap": 0
+  }
+ },
+ "registry_tools": 6444,
+ "trained_names": 2955,
+ "licenses_confirm3": {
+  "CC BY 4.0": 220,
+  "project-generated (repository licence)": 17,
+  "Apache 2.0": 203
+ }
+}

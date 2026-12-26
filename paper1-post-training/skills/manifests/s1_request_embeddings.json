@@ -1,0 +1,15 @@
+{
+ "decision": "D-097",
+ "model": "BAAI/bge-m3",
+ "cache_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+ "pooling": "CLS, L2-normalised",
+ "max_length": 512,
+ "device": "cpu float32 -> stored float16",
+ "texts": 34432,
+ "newly_embedded": 32902,
+ "reused_from_utrb_caches": 1530,
+ "seconds": 590.5,
+ "file": "data/processed/pt/s1/_request_embeddings.npz (gitignored)",
+ "sha256": "474bf8efcc392c997fd22d6f67efcf46efde210b39aaf62d63e868eabd9f31f9",
+ "torch": "2.16.0"
+}
