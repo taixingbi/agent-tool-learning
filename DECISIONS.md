@@ -1847,3 +1847,18 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 
 *Accepted (pending review).*
 
+
+**D-100 · 2026-12-27 · S3 model capability (approved, inference only): outcome B — the S2 prompts do not improve Qwen2.5-7B, but harm it significantly less than 1.5B base.**
+- **Scope:** the six frozen S2 prompts (P0, P1, P2, P3, P4 = P1, P4-flat) on the shared Qwen2.5-7B-Instruct service, UTRB-v1, 2,840 identical items, joint + forced, compared with the reused, seal-verified S2 1.5B base / SFT cells ([S3_model_capability_preregistration.md](reports/S3_model_capability_preregistration.md), frozen and pushed as `fed7873` before any 7B output).
+  - Identical model inputs (tokenizer and chat-template hashes identical). V2g (development) cells for matched-call-rate thresholds; a concurrency-1 latency probe.
+  - Primary C1 = P4 − P0 on 7B; Holm over 9 incl. three model × prompt interactions; MME +3 pp; registered outcome mapping A / B / C.
+- **Execution:** 8:33–10:04 AM ET, 1 h 32 min; ≤ 8 requests in flight; 0 skipped rows; no other client traffic during the run; the service was not restarted (health 200 throughout). No downtime, no Bedrock ($0), no training, no new optimization, no tool-description change. Serving noise ≤ 0.04 pp (P4 vs P1: 4 / 2,840 predictions differ; P0 vs 2026-12-26: 1).
+- **Results (screening):**
+  - **C1 P4 − P0 (7B) = +0.21 pp [−0.81, +1.16]** (all 7B arms −0.56 to +0.88, n.s.); a +3 pp gain is excluded.
+  - **Interaction I1 = +2.89 pp [+1.06, +4.68] (Holm 0.018):** the 7B loses almost no tool discrimination (forced choice −0.62 vs −5.99 at 1.5B). I2 (P2) +1.73, I3 (vs SFT) +1.62 (n.s. after Holm).
+  - The NO_CALL gain (+4.8 pp) is again call propensity: P0 re-thresholded to P4's call rate scores the same (+0.21 [−0.74, +1.16]); AUROC +0.017 [+0.006, +0.027] without operational gain. Correct-tool tolerance fails (CI lower −2.49).
+  - Modular vs flat −0.46 n.s. Prompts add ≈ 25 % prompt tokens; latency and throughput unchanged under prefix caching.
+  - Lever sizes on identical items: prompts −2.7 to +0.9 pp; 7B vs 1.5B base +12.0; 1.5B SFT +13.6 (level with the 7B); 1.5B hard-negative SFT / GRPO +21–22.
+- **Decision:** registered **outcome B** (robust, not improved). Static agent-side prompt optimization stops; no 7B-specific pilot or frontier comparison is recommended. Paper 1 is completed as a controlled study (S1–S3 plus post-training). Paper 2 direction kept, experiments paused; Paper 3 prospective. confirm3 stays sealed ([S3_research_decision.md](reports/S3_research_decision.md)).
+
+*Accepted (pending review).*

@@ -63,4 +63,5 @@
 | S1 cost and decision | D-097 | [S1_cost_and_efficiency](../reports/S1_cost_and_efficiency.md), [S1_research_decision](../reports/S1_research_decision.md) | **NO-GO** for expanding skill optimization |
 | S2 agent-side routing prompt / skill: literature, definition, gaps, pilot design, interference plan, Paper 2 direction | D-098 | [S2_research_decision](../reports/S2_research_decision.md) (index of all seven S2 reports) | done (CPU only); **pilot awaiting approval** |
 | S2 one-window pilot: agent-side prompts P0–P4 / P4-flat × base / SFT on UTRB-v1 | D-099 | [S2R_pilot_results](../reports/S2R_pilot_results.md), [S2R_research_decision](../reports/S2R_research_decision.md) | done; **NO-GO** |
+| S3 model capability: the six frozen S2 prompts on the shared Qwen2.5-7B (inference only) vs the S2 1.5B cells | D-100 | [S3_cross_model_prompt_transfer](../reports/S3_cross_model_prompt_transfer.md), [S3_research_decision](../reports/S3_research_decision.md) | done; **outcome B** (no gain; less harm than 1.5B) |
 
