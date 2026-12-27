@@ -117,4 +117,5 @@ All of these are empirical, not mechanism novelty:
 ## 8. Commits
 
 - `f67aef5` — S2 renderer, catalogue hashes, tests.
-- The reports and docs commit (D-098) follows this file, so its hash is not recorded here.
+- `3f674d7` — the seven S2 reports and the doc updates (D-098).
+- Both are pushed to `origin/main`.
