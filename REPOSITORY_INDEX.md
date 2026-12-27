@@ -2,7 +2,7 @@
 
 | Research unit | Status | Index | Code | Reports | Results | Decisions |
 |---|---|---|---|---|---|---|
-| **Paper 1 (working, D-096 / D-097) — Skill optimization vs model post-training** | **S1 done (tool descriptions: NO-GO); S2 one-window pilot done (agent-side prompts: NO-GO); S3 done (7B transfer: outcome B); S4 done (7B-specific optimization: NO-GO)** | [reports/S4_research_decision.md](reports/S4_research_decision.md) | `paper1-post-training/skills/` | `reports/S0_*.md`, `reports/S1*.md` | `results/S0_pool_audit.json`, `results/S1*.json`, `results/S2*.json`, `results/S3*.json`, `results/S4*.json` | D-096 to D-101 |
+| **Paper 1 (working, D-096 / D-097) — Skill optimization vs model post-training** | **S1 done (tool descriptions: NO-GO); S2 one-window pilot done (agent-side prompts: NO-GO); S3 done (7B transfer: outcome B); S4 done (7B-specific optimization: NO-GO); manuscript v1.0 drafted (D-102), not submission-ready** | [manuscript v1.0](paper1-post-training/manuscript/v1.0_2026-12-27/README.md) | `paper1-post-training/skills/` | `reports/S0_*.md`, `reports/S1*.md` | `results/S0_pool_audit.json`, `results/S1*.json`, `results/S2*.json`, `results/S3*.json`, `results/S4*.json` | D-096 to D-102 |
 | **Paper 2 (working, D-096) — Continual skill learning** | literature only | [reports/S0_paper2_continual_skill_learning.md](reports/S0_paper2_continual_skill_learning.md) | — | `reports/S0_paper2_continual_skill_learning.md` | — | D-096 |
 | Paper 1 post-training study (SFT, GRPO; the post-training half of the skill comparison) | complete (D-095) | [paper1-post-training/README.md](paper1-post-training/README.md) | `paper1-post-training/` (imports `paper1-tool-routing/routing/` read-only; reuses `src/training/sft_train.py`, `src/training/grpo/loss.py`) | `reports/PT_*.md` | `results/PT_*.json`; per-run outputs in `results/pt_runs/` (gitignored) | D-072 onward |
 | Baseline — Tool Routing Baseline | complete | [baseline/README.md](baseline/README.md) | `paper1-tool-routing/` | `reports/P1*_*.md`, `reports/PAPER1_*.md`, [BASELINE_final_summary.md](reports/BASELINE_final_summary.md) | `results/P1_*.json`, `results/P1E_*.json` | D-065, D-066, D-068 to D-071 |
@@ -134,3 +134,14 @@
 | Prompts | `paper1-post-training/skills/prompts/s4/` (Q1, Q2, Q3 = P0, QC) |
 | Results | `results/S4_freeze.json`, `S4_prompts_freeze.json`, `S4A_failure_analysis.json`, `S4_optimization_log.json`, `S4_analysis.json`, `S4_unified.json`; development and sealed predictions, run log, service monitor and latency probe in `results/pt_runs/s4/` (gitignored) |
 | Tests | `tests/test_s4.py` |
+
+## Paper 1 manuscript v1.0 (D-102; CPU only)
+
+| Item | Path |
+|---|---|
+| Manuscript (Typst source, PDF) | `paper1-post-training/manuscript/v1.0_2026-12-27/main.typ`, `sections/`, `main.pdf` |
+| Bibliography and citation audit | `references.bib` (77 verified entries), `citation_audit.md`, `citation_keys_by_topic.md` |
+| Figures and data | `figures/fig1–fig9.{svg,pdf}`; `data/figure_data.json`, `data/s4_loop_exact.json`, `data/number_audit.json` |
+| Audits and assessments | `claim_evidence_matrix.md`, `statistical_consistency_audit.md`, `submission_readiness.md`, `remaining_experiments_proposal.md` |
+| Scripts | `scripts/make_figure_data.py` (project venv), `scripts/make_figures.py`, `scripts/audit_numbers.py`; toolchain `requirements-manuscript.txt` |
+

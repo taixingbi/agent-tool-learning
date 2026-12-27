@@ -1885,3 +1885,23 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Decision:** registered **NO-GO**. Agent-side static prompt optimization stops. Paper 1 is completed as a controlled study (S1–S4 plus post-training). Paper 2 direction kept, experiments paused; Paper 3 prospective ([S4_research_decision.md](reports/S4_research_decision.md)).
 
 *Accepted (pending review).*
+
+**D-102 · 2026-12-27 · Paper 1 manuscript preparation and evidence consolidation (approved, CPU only): manuscript v1.0 drafted; not yet submission-ready.**
+- **Scope:** a complete manuscript integrating the Baseline, the post-training study and S1–S4, built from existing artifacts only. No GPU contact, inference, training, Bedrock / paid call, prompt optimization, confirm3 evaluation or human annotation. Earlier drafts v0.1–v0.4 unchanged.
+- **Deliverables:** [paper1-post-training/manuscript/v1.0_2026-12-27/](paper1-post-training/manuscript/v1.0_2026-12-27/README.md):
+  - Typst source and PDF (17 sections, 9 figures, 8 tables);
+  - `references.bib`, 77 entries verified against primary sources, with 24 discrepancies in the internal literature reports corrected in the citation audit;
+  - a novelty assessment: contributions framed as controlled evidence / replication-extension, with concurrent overlapping work cited;
+  - claim-to-evidence matrix, statistical consistency audit, submission-readiness assessment, remaining-experiment proposal.
+- **Numerical audit:** 58 machine-checked numbers, 0 mismatches after correction. Flagged rather than silently resolved:
+  - the GRPO seed SD on the Paper-1 confirm split is ± 0.5, not ± 0.6 as in six earlier reports;
+  - four S4 gate-table values were double-rounded in `S4_prompt_optimization_history.md`; exact values recomputed from rows, no decision changed.
+- **Framing:** input-side optimization mostly moved the call threshold; post-training changed discrimination (SFT) or the call score (hard negatives); abstention conclusions depend on NO_CALL construction. No claim that prompt optimization is generally ineffective, or that small post-trained models generally beat larger or frontier models.
+- **Status:** experiments complete; manuscript drafted; **not yet submission-ready**.
+  - **Essential before a main-venue submission:** E1, a confirm3 evaluation of the frozen input-side arms; E2, one established prompt optimizer (GEPA or MIPROv2).
+  - **Recommended:** E3, targeted human annotation.
+  - **Optional:** E4–E6.
+  - None executed; each needs explicit approval.
+- **Roadmap preserved:** Baseline (preparatory), Paper 1 (static optimization vs post-training), Paper 2 (continual agent-owned prompt / skill learning, failure detection, diagnosis and recovery, including semantic and execution failures, incorrect routing, downstream failures, safe recovery, regression prevention and rollback), Paper 3 (prospective continual model-parameter learning). N9 paused.
+
+*Accepted (pending review).*

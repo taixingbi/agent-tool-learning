@@ -1,0 +1,13 @@
+#import "../lib.typ": *
+#block(inset: (x: 1.6em))[
+  #text(weight: "bold")[Abstract.]
+  An agent that calls third-party tools must make a routing decision before anything else: given a request and a catalogue of candidate tools, call exactly one tool or none. An agent developer controls three levers for improving that decision without changing the tools themselves: rewriting the tool descriptions the model reads, optimizing the agent's own system prompt, or post-training the model. We compare all three on identical items, using Qwen2.5-1.5B-Instruct and Qwen2.5-7B-Instruct as routers.
+  The post-training arms are supervised fine-tuning (SFT), GRPO, their combination, and hard-negative variants. The input-side arms are error-driven and generic rewrites, a gated iterative editor, and a model-specific self-optimizer, with generic-rewrite and calibrated-threshold controls.
+  Across four preregistered screening studies on a development-era benchmark (2,840 items, 568 requests, 5–100 candidates), 26 description or prompt variants never improved joint routing accuracy with a confidence interval excluding zero. Agent-prompt variants lowered accuracy on the 1.5B checkpoints (primary contrast −2.7 pp [−4.3, −1.0]). They were harmless but ineffective on the 7B (+0.2 pp [−0.8, +1.2]), and a 7B self-optimizer accepted none of nine gated edits.
+  We separate _call propensity_ (whether to call) from _tool discrimination_ (which tool, under forced choice). Separating them shows that the prompts' gains in correct abstention are reproduced by thresholding the unmodified model's own call score at the same call rate.
+  Post-training behaves differently. SFT improved a 1.5B router by +16.4 pp [+14.4, +18.4] on a sealed confirmation set. No later recipe improved forced-choice discrimination beyond SFT. It beat GRPO at matched training compute (+3.1 pp [+2.2, +4.1]) because GRPO's binary reward saturates.
+  Hard-negative training raised accuracy by +7.7 pp on the development benchmark, almost entirely through abstention on that benchmark's NO_CALL construction. Its calibrated contrast against SFT reversed on the independent confirmation set (−5.0 pp [−7.0, −3.0]).
+  On that set the post-trained 1.5B showed no detectable difference from the 7B or from a frontier model on joint accuracy, at a fraction of the estimated serving cost. The frontier model kept a large tool-discrimination advantage.
+  We conclude that, in this setting, static input-side optimization mostly moves the call threshold, model post-training changes discrimination, and conclusions about abstention depend strongly on how NO_CALL items are constructed.
+]
+#v(0.6em)
