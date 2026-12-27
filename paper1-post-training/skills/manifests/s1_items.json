@@ -1,27 +1,114 @@
 {
  "decision": "D-097",
  "libraries": {
-  "L0": {
-   "n_modified_tools": 0,
-   "file_sha256": null,
+  "L1": {
+   "n_modified_tools": 194,
+   "file_sha256": "88601e5469398a853a82ccb184cc7c78fafeab98f03075f964a2708366335a1d",
+   "leakage_5gram_counts": {
+    "texts_with_utrb_5gram": 2,
+    "texts_with_confirm3_5gram": 1,
+    "texts_with_opt_5gram": 3
+   },
+   "entry_status": {
+    "modified": 194,
+    "unchanged_L3_failed": 3,
+    "unchanged_L1_rule_failed": 2,
+    "reverted_judge": 1
+   },
+   "chars_modified_mean": 312.7,
+   "chars_orig_mean_of_modified": 87.5,
    "utrb": {
-    "file": "data/processed/pt/s1/items/utrb_L0.jsonl",
-    "sha256": "80fd972e496c1a2da332adb7a804d1b22623388c99ee9d4c88883f6f534ddafd",
+    "file": "data/processed/pt/s1/items/utrb_L1.jsonl",
+    "sha256": "915424ec11091b3f53b8a8d3123fde248a0f2aa89a0bd5102caa9e68573b3f66",
     "items": 2840,
-    "items_with_modified_candidate": 0,
-    "items_with_modified_gold": 0,
-    "modified_candidates_per_item_mean": 0,
-    "prompt_tokens_mean": 879.0,
-    "prompt_tokens_total": 2496288
+    "items_with_modified_candidate": 1687,
+    "items_with_modified_gold": 260,
+    "modified_candidates_per_item_mean": 1.577,
+    "prompt_tokens_mean": 959.7,
+    "prompt_tokens_total": 2725682
    },
    "val": {
-    "file": "data/processed/pt/s1/items/val_L0.jsonl",
-    "sha256": "3301ded80621d76b05c6599326d909242b4ec9711a873543d7a5d1a25370b247",
+    "file": "data/processed/pt/s1/items/val_L1.jsonl",
+    "sha256": "b9240786232eaa4af10ff33d6cd805066458594fad2116955fa20263b08b0a3e",
     "items": 2416,
-    "items_with_modified_candidate": 0,
-    "items_with_modified_gold": 0,
-    "modified_candidates_per_item_mean": 0
+    "items_with_modified_candidate": 2098,
+    "items_with_modified_gold": 330,
+    "modified_candidates_per_item_mean": 5.86
+   }
+  },
+  "L2": {
+   "n_modified_tools": 197,
+   "file_sha256": "49f5033d1345584ebd344da82ccddcb903992c80df6b53f436a303a2bb887f46",
+   "leakage_5gram_counts": {
+    "texts_with_utrb_5gram": 5,
+    "texts_with_confirm3_5gram": 3,
+    "texts_with_opt_5gram": 4
+   },
+   "entry_status": {
+    "modified": 197,
+    "unchanged_L3_failed": 3
+   },
+   "chars_modified_mean": 302.1,
+   "chars_orig_mean_of_modified": 87.5,
+   "utrb": {
+    "file": "data/processed/pt/s1/items/utrb_L2.jsonl",
+    "sha256": "99149ec380b019b718f6cfcc144e5d31689668b82652dffa509ba1679bfc24c6",
+    "items": 2840,
+    "items_with_modified_candidate": 1712,
+    "items_with_modified_gold": 275,
+    "modified_candidates_per_item_mean": 1.624,
+    "prompt_tokens_mean": 951.6,
+    "prompt_tokens_total": 2702404
+   },
+   "val": {
+    "file": "data/processed/pt/s1/items/val_L2.jsonl",
+    "sha256": "db921db3f9df976d3f1571b70dbaad0a73772306885b11f4d276ad92273a1bca",
+    "items": 2416,
+    "items_with_modified_candidate": 2108,
+    "items_with_modified_gold": 330,
+    "modified_candidates_per_item_mean": 6.057
+   }
+  },
+  "L3": {
+   "n_modified_tools": 169,
+   "file_sha256": "4b02d44829576c685803a5861ee7f4304c66f1e12e251f5ad3ceac607621ceca",
+   "leakage_5gram_counts": {
+    "texts_with_utrb_5gram": 0,
+    "texts_with_confirm3_5gram": 0,
+    "texts_with_opt_5gram": 2
+   },
+   "entry_status": {
+    "modified": 169,
+    "reverted_judge": 28,
+    "unchanged_L3_failed": 3
+   },
+   "chars_modified_mean": 304.5,
+   "chars_orig_mean_of_modified": 87.2,
+   "utrb": {
+    "file": "data/processed/pt/s1/items/utrb_L3.jsonl",
+    "sha256": "f5d807e1c6a5832f736a869224a5b1a8c596cdcf269106b1edd3946c56926a52",
+    "items": 2840,
+    "items_with_modified_candidate": 1601,
+    "items_with_modified_gold": 230,
+    "modified_candidates_per_item_mean": 1.355,
+    "prompt_tokens_mean": 938.5,
+    "prompt_tokens_total": 2665436
+   },
+   "val": {
+    "file": "data/processed/pt/s1/items/val_L3.jsonl",
+    "sha256": "ec118acc666c3eda996e309ecd4b72f7c3a0af145f206c5942ae9239f443a400",
+    "items": 2416,
+    "items_with_modified_candidate": 2035,
+    "items_with_modified_gold": 320,
+    "modified_candidates_per_item_mean": 4.797
    }
   }
+ },
+ "modified_tool_sets": {
+  "union": 197,
+  "intersection": 168,
+  "only_in_L1": 0,
+  "only_in_L2": 2,
+  "only_in_L3": 0
  }
 }

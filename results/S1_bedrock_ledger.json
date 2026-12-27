@@ -100,6 +100,56 @@
    "wall_s": 30.3,
    "tools": 3,
    "budget_stopped": false
+  },
+  {
+   "started_utc": "2026-12-27T00:01:14Z",
+   "cap_usd": 28.0,
+   "calls": 891,
+   "failed_calls": 22,
+   "attempts": 2009,
+   "input_tokens": 6083,
+   "output_tokens": 927230,
+   "cache_read": 0,
+   "cache_write": 421452,
+   "cost_usd": 17.057838,
+   "by_kind": {
+    "L3": {
+     "calls": 214,
+     "input_tokens": 1428,
+     "output_tokens": 145328,
+     "cost_usd": 2.958583
+    },
+    "L1": {
+     "calls": 203,
+     "input_tokens": 1379,
+     "output_tokens": 305813,
+     "cost_usd": 5.367946
+    },
+    "L2": {
+     "calls": 202,
+     "input_tokens": 1407,
+     "output_tokens": 247429,
+     "cost_usd": 4.404962
+    },
+    "judge": {
+     "calls": 197,
+     "input_tokens": 1365,
+     "output_tokens": 190491,
+     "cost_usd": 3.577473
+    },
+    "judge_confirm": {
+     "calls": 75,
+     "input_tokens": 504,
+     "output_tokens": 38169,
+     "cost_usd": 0.748874
+    }
+   },
+   "label": "generation",
+   "total_spent_all_runs_usd": 17.626267,
+   "finished_utc": "2026-12-27T00:10:16Z",
+   "wall_s": 541.7,
+   "tools": 200,
+   "budget_stopped": false
   }
  ]
 }

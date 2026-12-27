@@ -1,0 +1,3748 @@
+{
+ "library": "L3",
+ "decision": "D-097",
+ "definition": "single error-driven rewrite from optimization-set (O) errors of the frozen base model",
+ "optimizer": "us.moonshotai.kimi-k3.1",
+ "generator_sha256": "4563097e4625958b088212f9e7530135b36070621aece161095eebb8f04f5aec",
+ "jobs_sha256": "c510484c5e76367ebcd22c287364e7dfbc251a0c9b26b4ee9944d1c37e770e6a",
+ "smoke": false,
+ "n_modified": 169,
+ "entries": [
+  {
+   "name": "searchentries",
+   "description_orig": "Search for entries with various filters in the query.",
+   "chars_orig": 53,
+   "status": "modified",
+   "description": "Searches linguistic entries with query filters for language, part of speech, grammatical gender and number, and monosemy or polysemy. Supports analyzer-based or exact matching, optional matching in headword inflections, paginated results, and random sampling; use for lexical entry lookup rather than general web or catalog searches.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 333
+  },
+  {
+   "name": "youtube_search",
+   "description_orig": "Searches for YouTube videos based on a keyword and various optional parameters.",
+   "chars_orig": 79,
+   "status": "modified",
+   "description": "Searches YouTube videos by keyword query, with optional country and language codes (defaults 'us', 'en') and recency ordering via order_by: 'last_hour', 'today', 'this_week', 'this_month' (default), or 'this_year'. Use for YouTube video results, not search-term suggestions, general web searches, social posts, or audio track retrieval.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 336
+  },
+  {
+   "name": "searchstation",
+   "description_orig": "Search for radio stations based on a provided keyword.",
+   "chars_orig": 54,
+   "status": "modified",
+   "description": "Search for radio stations using a keyword that can be a radio station name or a country name. Optionally set the results page, items per page (default 10), and ascending (ASC) or descending (DESC) order. Use only for radio-station searches, not for movies, TV shows, news, blogs, pageants, or apps.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 298
+  },
+  {
+   "name": "verify_an_email",
+   "description_orig": "Verifies a single email address using the Blaze Verify API. If a verification request takes longer than the specified timeout, retries are allowed for up to 5 minutes. The verification result is returned once available.",
+   "chars_orig": 219,
+   "status": "modified",
+   "description": "Verifies a single email address using the Blaze Verify API and returns the result once available. Optional accept-all and SMTP checks can increase response time; the response timeout is 2-30 seconds, with retries allowed for up to 5 minutes if verification takes longer. Use for one address, not batch/list validation or disposable-email checks.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": false,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 345
+  },
+  {
+   "name": "get_car_specs",
+   "description_orig": "Fetches detailed specifications for a car based on the given trim ID.",
+   "chars_orig": 69,
+   "status": "reverted_judge",
+   "description": "Fetches detailed specifications for a car based on the given trim ID.",
+   "rejected_text": "Fetches detailed specifications for a car based on the given trim ID. Requires the integer parameter trimid. Use when a car trim ID is available; not for motorcycle specifications by make/model or article/group, airplane details, VIN decoding, license-plate vehicle lookups, or market-value estimation.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": false,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass_first": false
+   },
+   "chars_new": 69
+  },
+  {
+   "name": "v1_stars",
+   "description_orig": "Fetches a list of stars matching specified parameters with a maximum of 30 results per request. To access more than 30 results, use the offset parameter to paginate through multiple API calls.",
+   "chars_orig": 192,
+   "status": "reverted_judge",
+   "description": "Fetches a list of stars matching specified parameters with a maximum of 30 results per request. To access more than 30 results, use the offset parameter to paginate through multiple API calls.",
+   "rejected_text": "Fetches a list of astronomical stars matching optional filters for star name, constellation identifier, minimum or maximum absolute and apparent magnitude, and distance from Earth in light years. Returns at most 30 results per request; use offset to paginate. Use for star lookups, not dog breeds, exercises, or financial indicators.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": false,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass_first": false
+   },
+   "chars_new": 192
+  },
+  {
+   "name": "get_product_s_reviews",
+   "description_orig": "Fetches reviews for a specified product using the Amazon Data Scraper API.",
+   "chars_orig": 74,
+   "status": "modified",
+   "description": "Fetches reviews for a specified product through the Amazon Data Scraper API, with productid identifying the product whose reviews are needed. Use it to retrieve product reviews, not to find offers or prices, look up barcodes, search for products, or obtain filtering options for hotel reviews.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 293
+  },
+  {
+   "name": "structural_analysis",
+   "description_orig": "Performs structural analysis on a building based on its ID, floor numbers, and analysis mode.",
+   "chars_orig": 93,
+   "status": "modified",
+   "description": "Performs structural analysis on a building identified by its unique building_id and the supplied list of floor_numbers. Use for static or dynamic analysis of buildings or selected floors, including requests that omit the word structural; analysis_mode is static or dynamic and defaults to static. Not for fraud or transaction analysis or game hero data.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 353
+  },
+  {
+   "name": "getvideodetails",
+   "description_orig": "Retrieve video details from YouTube using a specified video ID.",
+   "chars_orig": 63,
+   "status": "modified",
+   "description": "Retrieves video details from YouTube for the video ID provided in is_id. Choose this for an ID-based YouTube details lookup; do not use it for captions, audio-only or video-only files, stream URLs, download links, URL-based lookups on other platforms, or video downloads.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 271
+  },
+  {
+   "name": "getpastevents",
+   "description_orig": "Fetches past election events from the specified page.",
+   "chars_orig": 53,
+   "status": "modified",
+   "description": "Fetches past election events from the specified page, with page set to the desired page number. Use for paginated retrieval of past election events only; not for sports archives, news articles or publication statistics, movie or TV searches, recipes, or game content.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 267
+  },
+  {
+   "name": "top_music",
+   "description_orig": "Fetch the top music tracks from the API.",
+   "chars_orig": 40,
+   "status": "modified",
+   "description": "Fetch the top music tracks from the API, with optional result count, country and language codes, pagination cursor, and API-call proxy. Use for general top-track retrieval, not music or artist searches and not date-specific, daily, or weekly chart lookups.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 256
+  },
+  {
+   "name": "is_valid_email",
+   "description_orig": "Checks if an email address is valid.",
+   "chars_orig": 36,
+   "status": "modified",
+   "description": "Checks whether an email address is valid. The input is one email string; for requests about several addresses, the same validity check applies to each address. Use for email-address validity rather than phone-number validation. Its stated check is validity, not confirmation that an address is deliverable or working.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 317
+  },
+  {
+   "name": "validate_email_address",
+   "description_orig": "Validate if an email address is deliverable and working using the Toolbench RapidAPI service.",
+   "chars_orig": 93,
+   "status": "modified",
+   "description": "Check whether one email address is deliverable and working using the Toolbench RapidAPI service. The input is the email address to validate. Choose this for deliverability and working-status checks, not for a general check of whether an email address is valid.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 260
+  },
+  {
+   "name": "products_search",
+   "description_orig": "Search for products by keywords with various filtering and sorting options.",
+   "chars_orig": 75,
+   "status": "modified",
+   "description": "Search for products by keywords with sorting and optional category ID, comma-separated attribute filters, minimum and maximum price, country, currency, language, and page/limit pagination. Use for discovering and filtering matching products, not for placing orders or retrieving details of an already identified product.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 320
+  },
+  {
+   "name": "search",
+   "description_orig": "Searches for a movie or TV show based on the given title.",
+   "chars_orig": 57,
+   "status": "modified",
+   "description": "Searches for a movie or TV show by title, with an optional page number for the search results (default 1; maximum 10 pages returned). Use for title-based movie or TV lookups, not preference-based movie recommendations, radio station keyword searches, or news retrieval.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 269
+  },
+  {
+   "name": "independent_samples_t_test",
+   "description_orig": "Conducts a two-sample independent t-test and returns the t-statistic, p-value, and conclusion.",
+   "chars_orig": 94,
+   "status": "modified",
+   "description": "Performs a two-sample independent t-test on two lists of numeric observations, with an optional significance level alpha (default 0.05). Returns the t-statistic, p-value, and conclusion about whether the sample means differ significantly. Use for two independent numeric samples, not for a chi-square test of independence on a contingency table.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 345
+  },
+  {
+   "name": "get_range",
+   "description_orig": "Helper function to format the range string.",
+   "chars_orig": 43,
+   "status": "modified",
+   "description": "Helper function that formats a range string from an integer start and an integer end. Use it when asked to generate, create, or return a formatted range string for explicit bounds; it formats the supplied range rather than calculating statistics, analyzing data, or listing the numbers in a sequence.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 300
+  },
+  {
+   "name": "find_kth_smallest_number",
+   "description_orig": "Finds the kth smallest number in a list.",
+   "chars_orig": 40,
+   "status": "modified",
+   "description": "Finds the kth smallest number in a provided list of integers, with k as a 1-based position, so k=1 selects the smallest. Use when both a list and a rank are given; not for an unranked minimum, including one in a rotated array, nor for least common multiples, incrementing an integer, or retrieving details by number.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": false,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 316
+  },
+  {
+   "name": "latest_information_for_symbol",
+   "description_orig": "Fetch the latest ticker information for a given symbol from the Bybit API.",
+   "chars_orig": 74,
+   "status": "modified",
+   "description": "Fetch the latest ticker information for a given market symbol from the Bybit API; the symbol parameter defaults to BTCUSD. Use this for Bybit ticker lookups by symbol, not for general news, company information or financials, cryptocurrency details using another lookup key, or market quotes from other services.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 311
+  },
+  {
+   "name": "get_quotes_by_character_name",
+   "description_orig": "Fetch quotes from the Anime Quotes API for a given character name.",
+   "chars_orig": 66,
+   "status": "modified",
+   "description": "Fetch quotes from the Anime Quotes API for a specified character name, with an optional page number for pagination (default 1). Use for anime quote retrieval by character name, not for quote-ID lookups, poem title searches, or latest financial instrument quotes.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 262
+  },
+  {
+   "name": "trending_feed_video_posts_v2",
+   "description_orig": "Fetch trending video posts from a social media feed using the V2 endpoint.",
+   "chars_orig": 74,
+   "status": "modified",
+   "description": "Fetches trending video posts from a social media feed using the V2 endpoint. Optional limit sets the maximum records returned, defaulting to 12 and capped at 12. Optional max_cursor takes the pagination value from the previous response to fetch the next batch of videos. Not for general post retrieval, popularity-based feeds, non-video trending items, or generating fake posts.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 378
+  },
+  {
+   "name": "products_search_by_barcode",
+   "description_orig": "Searches for product details using a given barcode GTIN code.",
+   "chars_orig": 61,
+   "status": "modified",
+   "description": "Searches for product details using one or more scanned GTIN barcode codes in gtincodes. Optional country sets where the search runs (default us); lang sets result language (default en). Use for GTIN-based product-detail lookups, not free-text offer searches, ASIN/domain lookups, or price-only barcode requests.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 311
+  },
+  {
+   "name": "youtube_video_details",
+   "description_orig": "Fetches detailed information about a YouTube video using the provided video ID or URL.",
+   "chars_orig": 86,
+   "status": "reverted_judge",
+   "description": "Fetches detailed information about a YouTube video using the provided video ID or URL.",
+   "rejected_text": "Fetches detailed information about a YouTube video using its video ID or URL. Use when only that known video's details are needed, not for topic searches, captions or audio/video/stream download bundles, download-link retrieval, or movie and TV lookups by IMDb ID.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": false,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass_first": false
+   },
+   "chars_new": 86
+  },
+  {
+   "name": "makes",
+   "description_orig": "Fetches car makes from the RapidAPI service filtered by various query parameters such as limit, direction, sort, page, make, and year.",
+   "chars_orig": 134,
+   "status": "modified",
+   "description": "Fetches car makes from the RapidAPI service, with optional filtering by make name and year and optional result limit, page number, sort attribute, and ascending or descending order. Use for car make records themselves, not vehicle or motorcycle models, interior color details, or vehicle brands filtered by vehicle type.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 320
+  },
+  {
+   "name": "products_search",
+   "description_orig": "Search for products by a specified keyword and optional filters, with support for pagination and sorting.",
+   "chars_orig": 105,
+   "status": "modified",
+   "description": "Search for products matching a keyword, with optional filters, pagination, configurable items per page, and sorting. Use for product discovery and browsing search results; not for general web information, song lyrics, or offers for a specific product.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 251
+  },
+  {
+   "name": "chat_gpt_detector",
+   "description_orig": "Detects whether the given text was generated by an AI model using the provided RapidAPI key.",
+   "chars_orig": 92,
+   "status": "modified",
+   "description": "Detects whether the given text was generated by an AI model, using the provided RapidAPI key. Use when supplied writing must be checked for AI generation or AI authorship; this analyzes the text and does not retrieve product reviews or other external content.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 259
+  },
+  {
+   "name": "news_list",
+   "description_orig": "Fetches a list of news articles based on the specified category.",
+   "chars_orig": 64,
+   "status": "modified",
+   "description": "Fetches a list of news articles by is_id category (default: markets): markets, technology, view, pursuits, politics, green, citylab, businessweek, fixed-income, hyperdrive, cryptocurrencies, wealth, latest, personalFinance, quickTake, world, industries, stocks, currencies, brexit. Not for movie-news search, market-trend lookups, or new cryptocurrency coin listings.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 367
+  },
+  {
+   "name": "time_zone_api",
+   "description_orig": "Fetches up-to-date time zone and local time information as JSON based on a given query parameter.",
+   "chars_orig": 97,
+   "status": "modified",
+   "description": "Fetches up-to-date time zone and local time information as JSON from the q query string. Use for general query-based time zone or current local-time lookups, especially when a city-only or named-timezone tool does not fit; not for prayer schedules, date-only requests, or IP geolocation by itself.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": false,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 297
+  },
+  {
+   "name": "main_endpoint",
+   "description_orig": "Fetches product information from the Amazon Pricing and Product Info API using the given ASIN and domain.",
+   "chars_orig": 105,
+   "status": "modified",
+   "description": "Fetches product information from the Amazon Pricing and Product Info API using a product's ASIN and a specified Amazon domain. Choose this for ASIN-based Amazon product and pricing details; it does not browse deals, search by barcode, list products by type, or retrieve marketplace listings, vehicle models, or stock prices.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 324
+  },
+  {
+   "name": "euclidean_distance",
+   "description_orig": "Computes the Euclidean distance between two points in a 2D plane.",
+   "chars_orig": 65,
+   "status": "modified",
+   "description": "Computes the Euclidean (straight-line) distance between two points in a 2D plane, with each point supplied as an (x, y) coordinate tuple. Use for a single pair of coordinates, including identical points; not for route distances across multiple locations or standard deviation of a list of numbers.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 297
+  },
+  {
+   "name": "get_all_details",
+   "description_orig": "Fetches all details of a YouTube video, stream, or shorts including captions, audio-only files, video-only files, and stream URL if available.",
+   "chars_orig": 142,
+   "status": "modified",
+   "description": "Fetches all details of a YouTube video, stream, or Shorts by its unique ID, including captions, audio-only files, video-only files, and the stream URL when available. Use for a comprehensive lookup of an identified item, especially when captions or media files are needed, rather than for basic video details, YouTube searches, or channel listings.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 348
+  },
+  {
+   "name": "get_plus_one",
+   "description_orig": "This function takes an integer `number` and uses the RapidAPI service to get the number incremented by one.",
+   "chars_orig": 107,
+   "status": "modified",
+   "description": "Takes an integer number and uses the RapidAPI service to get that integer incremented by one. Use for requests for the next integer or the number immediately after a given integer; not for finding the kth-smallest or highest number in a list.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 242
+  },
+  {
+   "name": "categories",
+   "description_orig": "Fetch a list of all categories available in a specified country.",
+   "chars_orig": 64,
+   "status": "reverted_judge",
+   "description": "Fetch a list of all categories available in a specified country.",
+   "rejected_text": "Fetches a list of all categories available in a specified country, using a country code (default 'us') and an optional language code for localization (default 'en'). Use for country-level category discovery, not for classifying job titles or retrieving tournaments, leagues, or other items within a category.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": false,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass_first": false
+   },
+   "chars_new": 64
+  },
+  {
+   "name": "get_weather",
+   "description_orig": "Fetch weather information including current, hourly, and daily data for a specific location.",
+   "chars_orig": 92,
+   "status": "reverted_judge",
+   "description": "Fetch weather information including current, hourly, and daily data for a specific location.",
+   "rejected_text": "Fetch current, hourly, and daily weather information for a specific location identified by latitude and longitude. Supports Fahrenheit, Celsius, or default Kelvin temperature units and API version selection. Use for general coordinate-based weather data, not a dedicated five-day forecast, ocean conditions, or stock-symbol data.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": false,
+    "judge_available": true,
+    "confirm_verdict": null,
+    "pass_first": false
+   },
+   "chars_new": 92
+  },
+  {
+   "name": "basic_search",
+   "description_orig": "Performs a basic search for movie news articles using the `/news/basic/search` endpoint.",
+   "chars_orig": 88,
+   "status": "modified",
+   "description": "Searches movie news articles by a query term using the /news/basic/search endpoint, with optional limit and offset parameters to control and paginate results. Choose this for keyword-based movie news searches, not for browsing general news articles by category or retrieving article details by GUID.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 299
+  },
+  {
+   "name": "image_search",
+   "description_orig": "Searches images and returns a list of images and related searches based on the given keyword.",
+   "chars_orig": 93,
+   "status": "reverted_judge",
+   "description": "Searches images and returns a list of images and related searches based on the given keyword.",
+   "rejected_text": "Searches for images by keyword and returns a list of images and related searches, with an optional color filter. Use for general keyword-based image discovery, not for retrieving an image by a specific stage ID or for specialized category or star searches.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": false,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass_first": false
+   },
+   "chars_new": 93
+  },
+  {
+   "name": "get_date_and_time_by_city",
+   "description_orig": "Get the current date and time for a specified city.",
+   "chars_orig": 51,
+   "status": "modified",
+   "description": "Get the current date and time for a single specified city, using its city name in the city parameter. Use for one city-name-based date/time lookup, not for multiple cities or locations, IATA codes, geographic coordinates, general time zone or JSON queries, or stock symbol and market data requests.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 298
+  },
+  {
+   "name": "search",
+   "description_orig": "Search for product offers using various filtering parameters such as rating, condition, shipping speed, price, and more. Supports both free-form queries and GTIN/EAN identifiers with infinite pagination.",
+   "chars_orig": 203,
+   "status": "modified",
+   "description": "Search for product offers using a free-form query or GTIN/EAN identifier, with infinite pagination. Filter by price range, minimum rating, condition, shipping speed, free shipping, and free returns, and set result country and language. Use for offer discovery and multi-filter product searches, not general entry searches or deal feeds.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 336
+  },
+  {
+   "name": "get_airports",
+   "description_orig": "Retrieves data of airports based on various filtering parameters and sorting options from an external API. It returns data from over 28,000 airports in the database.",
+   "chars_orig": 165,
+   "status": "modified",
+   "description": "Retrieves filtered airport data from an external API covering more than 28,000 airports, with filters for city, country, IATA or ICAO code, FAA location identifier and elevation, plus result limits and sorting. Use for airport searches or lists, not comprehensive details for a specified airport, airport statistics or direct routes.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 333
+  },
+  {
+   "name": "generate_a_qr_code_image",
+   "description_orig": "Generate a QR Code image using the Qrickit API.",
+   "chars_orig": 47,
+   "status": "modified",
+   "description": "Generate a QR Code image using the Qrickit API from data such as a URL, text, vCard, or iCal. Optionally set the image size, foreground and background colors, and header or footer text, with Japanese footer character support. Use this to create the image itself, not merely a QR code URL, a URL-only QR design, or a general barcode download.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 341
+  },
+  {
+   "name": "searchcnit",
+   "description_orig": "Fetches information related to a French vehicle identification number (CNIT) using the specified license plate and function.",
+   "chars_orig": 124,
+   "status": "modified",
+   "description": "Fetches information related to a French vehicle identification number (CNIT) using a specified license plate and API function; the function defaults to a French plate ktype lookup. Use for French CNIT and plate-based vehicle identification, not for general plate-code location lookups, other registration APIs, or unrelated product or artist details.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 350
+  },
+  {
+   "name": "get_quotes_by_specific_author",
+   "description_orig": "Fetch quotes from a specified author using the World of Quotes API.",
+   "chars_orig": 67,
+   "status": "modified",
+   "description": "Fetches quotes from a specified author using the World of Quotes API. Accepts the author's name, an optional per-request quote limit (maximum 20, default 20), and an optional page number for pagination (default 3). Use for author-based quote retrieval, not for author information, individual quote-ID lookups, or financial market quotes.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 337
+  },
+  {
+   "name": "listoforders",
+   "description_orig": "Fetches a list of orders from the marketplace API based on the given parameters.",
+   "chars_orig": 80,
+   "status": "modified",
+   "description": "Fetches a list of orders from the marketplace API based on the supplied parameters, including an optional order-status filter and API authentication fields. Use for retrieving a list of orders, not for fetching details of an individual order by ID.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 248
+  },
+  {
+   "name": "calculate_standard_deviation",
+   "description_orig": "Calculates the standard deviation of a list of numbers.",
+   "chars_orig": 55,
+   "status": "modified",
+   "description": "Calculates the standard deviation of a list of numbers. Use when standard deviation is requested for numeric values, whether integers or floats and whatever quantity or unit they represent; the input is the list of numbers. Not for finding the median or another statistic.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 272
+  },
+  {
+   "name": "youtube_keyword_search",
+   "description_orig": "Performs a YouTube keyword search using the provided search query and optional parameters such as country code and language code. It sends a GET request to the YouTube keyword search API and returns the response in JSON format if possible, otherwise returns the raw response text.",
+   "chars_orig": 280,
+   "status": "modified",
+   "description": "Performs a YouTube keyword search for query q, with optional country code gl (Alpha-2) and language code hl (ISO 639-1). Sends a GET request to the YouTube keyword search API and returns JSON if possible, otherwise raw response text. Use for keyword searches, not video searches, search suggestions, music/audio lookup, or product offers.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": false,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 338
+  },
+  {
+   "name": "match_team_statistics",
+   "description_orig": "Fetches and returns team statistics for a given football match.",
+   "chars_orig": 63,
+   "status": "modified",
+   "description": "Fetches and returns team statistics for a given football match using matchid, the match's unique integer identifier. Choose this for football team statistics, not for pre-match form, live match details or current winning status, or general match details for other sports.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 271
+  },
+  {
+   "name": "std_deviation",
+   "description_orig": "Calculates the standard deviation of a list of numbers.",
+   "chars_orig": 55,
+   "status": "modified",
+   "description": "Calculates the standard deviation of a list of numbers provided in numbers. Choose this tool only when the requested result is the standard deviation computed from that list. It does not calculate confidence intervals for a sample mean, greatest common divisors, or distances between points, and an already stated standard deviation is not the list input.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 355
+  },
+  {
+   "name": "india_songs",
+   "description_orig": "Fetch the India Songs chart information for a given date and range from the Billboard API.",
+   "chars_orig": 90,
+   "status": "reverted_judge",
+   "description": "Fetch the India Songs chart information for a given date and range from the Billboard API.",
+   "rejected_text": "Fetches India Songs chart information from the Billboard API for a given date in YYYY-MM-DD format and a specified range of chart positions. Use for the Billboard India Songs chart, not for Independent Albums charts or Spotify top-track listings.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": false,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass_first": false
+   },
+   "chars_new": 90
+  },
+  {
+   "name": "get_deals",
+   "description_orig": "Fetch Amazon deals with optional filters for country, language, and category.",
+   "chars_orig": 77,
+   "status": "modified",
+   "description": "Fetches Amazon deal listings, optionally filtered by category ID, country code, and language code; if no category ID is provided, deals from all categories are returned. Use for browsing deals by these criteria, not for retrieving details or offers for a specific product or searching product offers with other filters.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 319
+  },
+  {
+   "name": "get_zip_code_detail",
+   "description_orig": "Retrieve detailed profile and demographic data for a provided ZIP code.",
+   "chars_orig": 71,
+   "status": "modified",
+   "description": "Retrieve detailed profile and demographic data for a provided ZIP code using the zip parameter. Use when the ZIP code is already known and detailed information or demographics for that area are needed; not for finding ZIP codes by county, getting plant hardiness zones, or retrieving a user's profile picture.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 309
+  },
+  {
+   "name": "get_geocoding",
+   "description_orig": "Fetch complete, readable place information in the preferred language based on provided latitude and longitude.",
+   "chars_orig": 110,
+   "status": "modified",
+   "description": "Fetch complete, readable place information from latitude and longitude in decimal degrees (WGS84), with a preferred content language and selectable geocoding API version. Use when coordinates are already available and full place details are needed, not for easting/northing conversion, postcode-to-coordinate lookup, or a city-name-only result.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 344
+  },
+  {
+   "name": "list_of_all_countries",
+   "description_orig": "Fetches a list of all countries with available climate data from the specified API.",
+   "chars_orig": 83,
+   "status": "modified",
+   "description": "Fetches a list of all countries with available climate data from the specified API. Use it when the requested output is the country list itself, not cities, economic resources, coordinate-based climate classifications, or weather stations. The optional lang parameter controls the language of country names and defaults to en.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 326
+  },
+  {
+   "name": "get_individual_quotes_by_quote_id",
+   "description_orig": "Fetches individual quotes based on the given quote ID.",
+   "chars_orig": 54,
+   "status": "modified",
+   "description": "Fetches individual quotes based on the given quote ID. Use for ID-based quote retrieval, with the integer quote ID supplied through is_id, rather than retrieval by character name or author. This tool fetches quotes and does not provide movie recommendations.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 258
+  },
+  {
+   "name": "webcams_list_limit_limit_offset",
+   "description_orig": "Fetches a list of webcams with optional parameters for result slicing and localization.",
+   "chars_orig": 87,
+   "status": "modified",
+   "description": "Fetches a general list of webcams without category or property selection, with optional language localization, result slicing using a limit of up to 50 and an offset for the first item, and selectable response content fields. Use for broad listings and pagination, not category- or property-based webcam searches.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 313
+  },
+  {
+   "name": "mean_confidence_interval",
+   "description_orig": "Calculates the confidence interval for a sample mean.",
+   "chars_orig": 53,
+   "status": "modified",
+   "description": "Calculates the confidence interval for a sample mean using the sample mean, sample standard deviation, and sample size, with an optional confidence level (default 0.95). Use it to find interval bounds for the mean from these summary statistics, not to calculate a standard deviation from a list of numbers.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 306
+  },
+  {
+   "name": "web_search",
+   "description_orig": "Performs a web search using the specified query and optional parameters.",
+   "chars_orig": 72,
+   "status": "modified",
+   "description": "Performs a general web search using the specified query and returns up to the requested result limit. Best for broad information lookups across the web, rather than searches restricted to videos, products, or filtered entries. Optionally includes related keywords in the results, which may increase latency.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 307
+  },
+  {
+   "name": "emailvalidation",
+   "description_orig": "Validates whether the given email address is disposable or not by using the Toolbench RapidAPI service.",
+   "chars_orig": 103,
+   "status": "modified",
+   "description": "Checks whether a given email address is disposable or not using the Toolbench RapidAPI service. Choose this when the requested result is disposable-email status, rather than email syntax or format validation, general email verification, or product or service availability. Takes the email address to validate as input.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 318
+  },
+  {
+   "name": "title_title_abs",
+   "description_orig": "Retrieves all poems with a specific title using the Thundercomb Poetry DB API.",
+   "chars_orig": 78,
+   "status": "modified",
+   "description": "Retrieves all poems with a specific title using the Thundercomb Poetry DB API. The input is the exact poem title, so use it for poem title lookups, including when a corrected title is provided. It is not for book information by book ID, movie details by IMDb ID, or quotes by character name.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 291
+  },
+  {
+   "name": "billboard_global_200",
+   "description_orig": "Fetch Billboard Global 200 chart information for a specific date.",
+   "chars_orig": 65,
+   "status": "modified",
+   "description": "Fetches Billboard Global 200 chart information for a specific date. Use for date-specific questions about that chart, including top-ranked songs or an artist's chart entry, rather than generic top-music results, other Billboard charts, or athlete rankings. The optional date is in YYYY-MM-DD format and defaults to 2020-09-19.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 326
+  },
+  {
+   "name": "text_sentiment_analysis",
+   "description_orig": "Analyzes the sentiment of the provided text using the Text Sentiment Analysis API.",
+   "chars_orig": 82,
+   "status": "modified",
+   "description": "Analyzes the sentiment of the provided text using the Text Sentiment Analysis API. Takes a text string and is intended for requests whose goal is to determine that text's sentiment, rather than general document-content analysis, language translation, text-similarity comparison, or social-media engagement analysis.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 315
+  },
+  {
+   "name": "product_offers",
+   "description_orig": "Fetches a list of offers for a specific product on Amazon based on the given ASIN.",
+   "chars_orig": 82,
+   "status": "modified",
+   "description": "Fetches Amazon offers for a specific product ASIN or up to 10 comma-separated ASINs. Optional country selection sets the marketplace, language, and currency; results can be limited and filtered by delivery option or product condition. Use for offers on known ASINs, not product reviews, keyword searches, or general deals.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 322
+  },
+  {
+   "name": "linear_regression_prediction",
+   "description_orig": "Predicts the y-value for a given x-value using linear regression.",
+   "chars_orig": 65,
+   "status": "modified",
+   "description": "Predicts the y-value for target_x using linear regression on data points whose x- and y-coordinates are supplied as x_values and y_values. Use when paired numeric observations and a target x-value are provided and an estimated y-value is needed; not for calculating loan repayment schedules.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 291
+  },
+  {
+   "name": "search",
+   "description_orig": "Search for news articles in a continuously updated database using specified search parameters.",
+   "chars_orig": 94,
+   "status": "modified",
+   "description": "Search a continuously updated database for news articles matching search terms. Filter by language or require an image; optionally limit or exclude source hosts (PREMIUM - PRO+ plans only), and set result count and offset. Use for article retrieval, not for listing available news sources, finding radio stations, or searching general entries.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 343
+  },
+  {
+   "name": "search",
+   "description_orig": "Search the Icons8 repository for icons based on various parameters.",
+   "chars_orig": 67,
+   "status": "modified",
+   "description": "Searches the Icons8 repository for icons matching a search term, with optional hexadecimal color, pixel size, maximum result count, and offset for skipping results. Use for icon searches, not general entry searches, nearest gas station lookups, or product details by barcode.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 275
+  },
+  {
+   "name": "address_autocomplete",
+   "description_orig": "Fetches address autocomplete predictions based on a given keyword and optional parameters such as geodetic system, coordinate unit, and API key.",
+   "chars_orig": 144,
+   "status": "modified",
+   "description": "Fetches address autocomplete predictions for a given address keyword of 2 to 50 characters. Optional parameters set the geodetic system (wgs84 or tokyo) and the latitude/longitude unit in the output (degree or millisec). Use for address completion, not general-query autocomplete or suggestions unrelated to addresses.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 318
+  },
+  {
+   "name": "generate_random_string",
+   "description_orig": "Generates a random string of specified length and character types.",
+   "chars_orig": 66,
+   "status": "modified",
+   "description": "Generates a random string of the specified length, with optional inclusion of digits, lowercase letters, and uppercase letters (each true by default) and special characters (false by default). Choose for a random character string using these controls, not for generating word lists or fetching factual information.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 314
+  },
+  {
+   "name": "companies",
+   "description_orig": "Fetch a specified quantity of companies for a given locale from the RapidAPI endpoint.",
+   "chars_orig": 86,
+   "status": "modified",
+   "description": "Fetches a specified quantity of companies for a given locale from the RapidAPI endpoint, with configurable locale and quantity (defaults: en_US and 100). Use for locale-and-quantity company retrieval, not for search-based company discovery, logo retrieval, or SIC-code lookups.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 277
+  },
+  {
+   "name": "predict_evolution_rate",
+   "description_orig": "Predict the evolutionary rate for a specific species for a given timeframe.",
+   "chars_orig": 75,
+   "status": "reverted_judge",
+   "description": "Predict the evolutionary rate for a specific species for a given timeframe.",
+   "rejected_text": "Predict the evolutionary rate of a species over a specified number of years. The prediction model can be Darwin or Lamarck, defaulting to Darwin. Use for species evolution-rate forecasts, including requests naming a model; not for astrology or zodiac-sign compatibility.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": false,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass_first": false
+   },
+   "chars_new": 75
+  },
+  {
+   "name": "potential_energy",
+   "description_orig": "Calculates the electrostatic potential energy given the charge and voltage.",
+   "chars_orig": 75,
+   "status": "modified",
+   "description": "Calculates the electrostatic potential energy of an electric charge using two floating-point inputs: the charge and the electric potential difference (voltage). Use when both quantities are provided and potential energy is requested, including comparisons requiring separate calculations. It does not determine charge, voltage, or other electrical quantities.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 359
+  },
+  {
+   "name": "find_by_address",
+   "description_orig": "Fetch addresses from the \"Find By Address\" API using the provided search term.",
+   "chars_orig": 78,
+   "status": "reverted_judge",
+   "description": "Fetch addresses from the \"Find By Address\" API using the provided search term.",
+   "rejected_text": "Fetch addresses from the Find By Address API using the provided search term. Use for general address searches from street, postcode, or other address text; for a direct UK postcode lookup, the postcode-specific tool is the better fit. Not for finding nearby gas stations or retrieving and sorting exchanges.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": false,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass_first": false
+   },
+   "chars_new": 78
+  },
+  {
+   "name": "v1_urllookup",
+   "description_orig": "Queries the API Ninjas URL Lookup endpoint to retrieve information about a given URL.",
+   "chars_orig": 85,
+   "status": "modified",
+   "description": "Queries the API Ninjas URL Lookup endpoint to retrieve information about a given URL. The url parameter accepts a valid URL with a scheme or in schemeless form. Use for looking up the URL itself, rather than analyzing website content, fetching DNS records for a domain, or performing a dedicated WHOIS domain-information lookup.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 328
+  },
+  {
+   "name": "draw_cards",
+   "description_orig": "Shuffles a standard deck of 52 cards and draws a specified number of cards from the top.",
+   "chars_orig": 88,
+   "status": "modified",
+   "description": "Shuffles a standard deck of 52 cards and draws the requested number from the top. Use for playing-card draws; the optional integer num_draw controls the count and defaults to 1. Not for fake credit card details, currency conversion, star lookups, or determining whether someone can attend meetings.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 298
+  },
+  {
+   "name": "models_by_make_id_year_category",
+   "description_orig": "Retrieves motorcycle models based on year, category, and make ID.",
+   "chars_orig": 65,
+   "status": "modified",
+   "description": "Retrieves motorcycle models filtered by category, year, and make, where make is an integer make ID and year is an integer. Use for motorcycle model lookups based on these criteria, especially when a numeric make ID is supplied; not for general motorcycle information or for car and other vehicle model searches.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 311
+  },
+  {
+   "name": "earnings_estimate",
+   "description_orig": "Fetches the earnings estimate for a given stock ticker using the specified RapidAPI key.",
+   "chars_orig": 88,
+   "status": "modified",
+   "description": "Fetches the earnings estimate for a given stock ticker using the specified RapidAPI key. Choose this for a ticker-based earnings estimate, not historical or quarterly earnings over a date range, annual average dividend rates, or movie box-office results.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 254
+  },
+  {
+   "name": "get_date_and_time_by_timezone",
+   "description_orig": "Gets the current date and time for a specified timezone using the Location and Time API.",
+   "chars_orig": 88,
+   "status": "modified",
+   "description": "Gets the current date and time for a specified timezone using the Location and Time API. Its sole input is a timezone string, defaulting to America/Los_Angeles. Use it for direct timezone-based date and time retrieval, not for resolving cities, coordinates, or airport codes, answering general time-zone queries, or fetching city information.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 342
+  },
+  {
+   "name": "pitstop_summary",
+   "description_orig": "Retrieves the pitstop summary for a specific race given the year and location.",
+   "chars_orig": 78,
+   "status": "reverted_judge",
+   "description": "Retrieves the pitstop summary for a specific race given the year and location.",
+   "rejected_text": "Retrieves the pitstop summary for a specific race using the race year and location. Use for pitstop summaries or pitstop analysis, including requests covering multiple races; not for general race details, sentiment analysis, file searches, or marketplace orders.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": false,
+     "request_specific": false
+    },
+    "pass": false,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": false,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 78
+  },
+  {
+   "name": "flatten_list",
+   "description_orig": "Flattens a nested list into a single-level list.",
+   "chars_orig": 48,
+   "status": "modified",
+   "description": "Flattens a nested list into a single-level list. Use when sublists and individual elements must be combined into one flat list, including lists with repeated values; the goal is not to divide the input into chunks. Accepts nested_list, the nested list to be flattened.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 268
+  },
+  {
+   "name": "independent_albums",
+   "description_orig": "Retrieves the Independent Albums chart for a specified week from the Billboard API.",
+   "chars_orig": 83,
+   "status": "modified",
+   "description": "Retrieves the weekly Independent Albums chart from the Billboard API for a specified week. Use for Independent Albums rankings, not regional song charts or all-time song rankings. The optional week date uses YYYY-MM-DD; if omitted, the previous week is used, and a non-Saturday date is adjusted to the preceding Saturday.",
+   "judge": {
+    "label": "C",
+    "verdict": null,
+    "pass": true,
+    "judge_available": false,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 321
+  },
+  {
+   "name": "get_all_models_by_brand_and_family",
+   "description_orig": "Fetches all watch models by given brand and family from the Watch Database API.",
+   "chars_orig": 79,
+   "status": "modified",
+   "description": "Fetches all watch models for a given watch brand and family from the Watch Database API, using the brandname and family parameters. Use for watch model catalog lookups, not vehicle models, animal breed sorting, or financial time series.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 236
+  },
+  {
+   "name": "vin_decoder",
+   "description_orig": "Decodes a given VIN (Vehicle Identification Number) for a vehicle manufactured in Europe to retrieve information such as car model, maker, year, engine, and other relevant details.",
+   "chars_orig": 180,
+   "status": "modified",
+   "description": "Decodes a supplied VIN (Vehicle Identification Number) for a vehicle manufactured in Europe and retrieves details such as model, maker, year, engine, and other relevant information. Use when a VIN is provided to identify a vehicle or obtain its details; not for trim-ID lookups, requests based only on model and year, or fetching vehicle images.",
+   "judge": {
+    "label": "A",
+    "verdict": null,
+    "pass": true,
+    "judge_available": false,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 345
+  },
+  {
+   "name": "minmax",
+   "description_orig": "Retrieve the lowest and highest values over a specified period (MINMAX) for a given financial instrument.",
+   "chars_orig": 105,
+   "status": "modified",
+   "description": "Retrieve MINMAX: the lowest and highest values over a configurable time period for an equity, index, ETF, forex, or cryptocurrency symbol. Returns time-series points at a selected interval using open, high, low, or close data, with configurable output size and JSON or CSV format. Use for period-based extrema, not raw price lists or quarterly histories.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 354
+  },
+  {
+   "name": "retrieving_a_collection",
+   "description_orig": "Retrieve detailed information about a specific collection on OpenSea, including real-time statistics such as floor price.",
+   "chars_orig": 121,
+   "status": "modified",
+   "description": "Retrieve detailed information about a specific OpenSea collection using its collection_slug, the collection's unique OpenSea identifier, including real-time statistics such as floor price. Use for collection-level details and statistics; not for retrieving event or auction lists, active loan offers, or information about a person.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 331
+  },
+  {
+   "name": "search_for_any_category_or_star",
+   "description_orig": "Search for images using a category keyword or pornstar name via the RapidAPI service.",
+   "chars_orig": 85,
+   "status": "modified",
+   "description": "Search for images through the RapidAPI service using a single search string containing a category keyword or pornstar name. Choose this for image requests explicitly targeting a category or a named pornstar; use general image search for broader keyword lookups that return images and related searches.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": false,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 301
+  },
+  {
+   "name": "get_5_year_historical_quarterly_prices",
+   "description_orig": "Fetches the 5-year historical quarterly stock prices for a given ticker.",
+   "chars_orig": 72,
+   "status": "modified",
+   "description": "Fetches five years of historical quarterly stock prices for a given stock ticker symbol. Use for quarterly stock price history over that fixed five-year span, not for live or current stock quotes, lowest or highest values over a specified period, or historical currency exchange rates.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 285
+  },
+  {
+   "name": "amazonproductreviews",
+   "description_orig": "Retrieves product reviews from Amazon using the provided API key, domain, and product ASIN.",
+   "chars_orig": 91,
+   "status": "modified",
+   "description": "Retrieves product reviews from Amazon using the provided API key, product ASIN, Amazon domain, and page number; each page contains 10 reviews. Use for reviews of one known product, not for product searches, offer listings, or determining whether supplied review text is AI-generated.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 283
+  },
+  {
+   "name": "stockprice",
+   "description_orig": "Fetches live stock price updates for a given stock symbol from the specified API.",
+   "chars_orig": 81,
+   "status": "modified",
+   "description": "Fetches live stock price updates for a given stock symbol from the specified API. Use for a live stock quote by ticker symbol, not for historical daily or quarterly prices, long-range stock price history, or price history for non-stock items identified by an item ID.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 267
+  },
+  {
+   "name": "compound_interest",
+   "description_orig": "Calculates the compound interest of an investment.",
+   "chars_orig": 50,
+   "status": "modified",
+   "description": "Calculates the compound interest of an investment from its initial principal, annual interest rate expressed as a decimal, and holding time in years. The optional n sets how many times interest is compounded per year and defaults to 1. Use when compounding frequency matters, rather than for general investment profit or monthly loan repayment calculations.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 357
+  },
+  {
+   "name": "search_wikihow",
+   "description_orig": "Searches for a 'how-to' question on WikiHow and returns summarized methods and steps.",
+   "chars_orig": 85,
+   "status": "modified",
+   "description": "Searches WikiHow for a 'how-to' question supplied in q and returns summarized methods and steps. Choose this for targeted WikiHow guidance on a particular task; do not use it to fetch a random selection of WikiHow steps or to perform a general web search.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 255
+  },
+  {
+   "name": "split_list",
+   "description_orig": "Splits a list into chunks of a specified size.",
+   "chars_orig": 46,
+   "status": "reverted_judge",
+   "description": "Splits a list into chunks of a specified size.",
+   "rejected_text": "Splits the input list lst into chunks, with chunk_size specifying the number of elements in each chunk. Use it to divide an existing list into smaller lists of a requested size; it does not flatten nested lists, and it does not shuffle a deck or draw cards.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": false,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass_first": false
+   },
+   "chars_new": 46
+  },
+  {
+   "name": "get_all_scores",
+   "description_orig": "Retrieve a paginated list of all scores from the API.",
+   "chars_orig": 53,
+   "status": "reverted_judge",
+   "description": "Retrieve a paginated list of all scores from the API.",
+   "rejected_text": "Retrieve a paginated list of all scores from the API. Optionally set page (page number, default 1) and per_page (number of scores per page, default 3). Use for score listings, not for a specific game's summary, stock performance summaries, or songs by an artist.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": false,
+    "judge_available": true,
+    "confirm_verdict": null,
+    "pass_first": false
+   },
+   "chars_new": 53
+  },
+  {
+   "name": "reverse",
+   "description_orig": "Performs reverse geocoding to obtain location details from longitude and latitude coordinates.",
+   "chars_orig": 94,
+   "status": "modified",
+   "description": "Performs reverse geocoding to obtain location details from latitude and longitude coordinates. The response language can optionally be set with a valid ISO 639-1 code, and polygon details can optionally be included. Use when latitude and longitude are already known; not for IP address geolocation or converting easting and northing coordinates.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 345
+  },
+  {
+   "name": "v1_riddles",
+   "description_orig": "Retrieves random riddles from the API Ninjas Riddles API endpoint.",
+   "chars_orig": 66,
+   "status": "modified",
+   "description": "Retrieves random riddles from the API Ninjas Riddles API endpoint. Use for requests for random riddles, including when a specific quantity is needed, rather than fetching a riddle by ID or retrieving a challenge. The optional limit sets the number of riddles to return and must be between 1 and 20.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 298
+  },
+  {
+   "name": "investment_profit",
+   "description_orig": "Calculates the profit from an investment based on the initial amount, annual return rate, and time.",
+   "chars_orig": 99,
+   "status": "modified",
+   "description": "Calculates investment profit from the initial amount, an annual return rate expressed as a decimal, and the number of years held. Use for profit calculations based only on those inputs; not for compound-interest calculations with a compounding schedule, or for growth projections involving additional contributions or inflation adjustments.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 340
+  },
+  {
+   "name": "greatest_of_all_time_songs_of_the_summer",
+   "description_orig": "Fetches the Greatest of All Time Songs of the Summer chart from the Billboard API.",
+   "chars_orig": 82,
+   "status": "unchanged_L3_failed",
+   "description": "Fetches the Greatest of All Time Songs of the Summer chart from the Billboard API.",
+   "chars_new": 82
+  },
+  {
+   "name": "get_person_by_id",
+   "description_orig": "Fetches the information of a person from the system using their `person_id`.",
+   "chars_orig": 76,
+   "status": "reverted_judge",
+   "description": "Fetches the information of a person from the system using their `person_id`.",
+   "rejected_text": "Fetches a person's information from the system using that person's unique person_id. Use only when the goal is to retrieve information for the person identified by person_id; do not select it merely because a request mentions a person or an ID when the lookup concerns a title's actors, staff short information, or another specialized person search.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": false,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass_first": false
+   },
+   "chars_new": 76
+  },
+  {
+   "name": "fixtures",
+   "description_orig": "Fetches fixtures for a given language, timezone, and optionally for a specific competitor or competition.",
+   "chars_orig": 105,
+   "status": "modified",
+   "description": "Fetches fixtures for a specified language and timezone, optionally filtered by competition or competitor identifier, with an optional last update identifier for obtaining updated data. It does not look up matches by calendar date or UTC offset and does not fetch qualifying results for a season year and round.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 310
+  },
+  {
+   "name": "v1_convert",
+   "description_orig": "Converts a sum of money from one currency to another using the specified conversion type and RapidAPI key.",
+   "chars_orig": 106,
+   "status": "modified",
+   "description": "Converts a sum of money from one currency ID to another using a RapidAPI key and the specified conversion type, which is optional and defaults to 'commercial'. Use for converting an amount between currencies, not for retrieving an exchange rate on a given date or for drawing cards.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 282
+  },
+  {
+   "name": "v1_category",
+   "description_orig": "Fetches a list of trending categories from the Tokapi Mobile API using specified query parameters.",
+   "chars_orig": 98,
+   "status": "reverted_judge",
+   "description": "Fetches a list of trending categories from the Tokapi Mobile API using specified query parameters.",
+   "rejected_text": "Fetches a list of trending categories from the Tokapi Mobile API. Use for trending category listings filtered by region code, with count setting the number of categories (default 10), offset for pagination (default 0), and region defaulting to US. It does not fetch category flag images, sportsbook game-odds schedules, or motorcycle data.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": false,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass_first": false
+   },
+   "chars_new": 98
+  },
+  {
+   "name": "fixtures",
+   "description_orig": "Retrieves the fixtures for an entire season based on the competition ID and season ID.",
+   "chars_orig": 86,
+   "status": "modified",
+   "description": "Retrieves the fixtures for an entire season based on the competition ID (comp_id) and season ID (season_id). Use for a competition's full-season fixture list, not for matches on a specific date, live details of an individual match by match ID, or league standings such as away standings.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 287
+  },
+  {
+   "name": "stock_get_key_statistics_data",
+   "description_orig": "Gets key statistics data for a given stock symbol and region using the RapidAPI service.",
+   "chars_orig": 88,
+   "status": "modified",
+   "description": "Retrieves key statistics data for a given stock ticker symbol and market region using RapidAPI; the region is optional and defaults to US. Choose this for key statistics, not for annual average dividend yield, latest equity data, or historical stock data over a specified date range.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 283
+  },
+  {
+   "name": "downloader",
+   "description_orig": "This function searches for MP3 music using the given keywords and returns the results from the specified page.",
+   "chars_orig": 110,
+   "status": "modified",
+   "description": "Searches for MP3 music using the provided keywords and returns results from the specified page; the optional page parameter selects the search-results page. Use for paginated keyword searches for MP3 music, not for downloading songs from URLs, retrieving details of a specific track, or finding email and phone information.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 323
+  },
+  {
+   "name": "titles_id",
+   "description_orig": "Fetches movie title details from the Movies Database API using the given IMDb ID.",
+   "chars_orig": 81,
+   "status": "modified",
+   "description": "Fetches movie title details from the Movies Database API using a required IMDb ID. The optional info parameter selects the information type, such as base_info, mini_info, or image. Choose this for movie lookups keyed by an IMDb ID, not for finding poems by title or retrieving movie details without that ID.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 307
+  },
+  {
+   "name": "get_country_by_id",
+   "description_orig": "Fetches and returns data for a single country based on its identifier.",
+   "chars_orig": 70,
+   "status": "modified",
+   "description": "Fetches and returns data for a single country based on its unique integer identifier, is_id. Use this when the request identifies one country by that identifier; not for country lookups by name, requests about multiple countries, or requests seeking a specialized kind of country information rather than this identifier-based country data.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 339
+  },
+  {
+   "name": "get_game_statistics",
+   "description_orig": "Fetches statistics for a given game using the ViperScore RapidAPI.",
+   "chars_orig": 66,
+   "status": "modified",
+   "description": "Fetches statistics for a given game through the ViperScore RapidAPI, using gameid, the unique identifier of the game. Use for game statistics, not for airport statistics, pregame team form data, or generating charades words.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 224
+  },
+  {
+   "name": "top_athletes",
+   "description_orig": "Fetches the top athletes based on the provided parameters by making a request to the allscores API.",
+   "chars_orig": 99,
+   "status": "modified",
+   "description": "Fetches top athletes for a specified sport type from the allscores API. Supports setting the language ID, number of athletes to return, numeric sport type, and timezone name. Use for athlete rankings by sport, not for video-game player ranks or season-win leaderboards, and not for song charts.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 294
+  },
+  {
+   "name": "get_details_of_a_news_item",
+   "description_orig": "Fetches the details of a news item including the title, image, body, and other properties from the specified API using the provided parameters.",
+   "chars_orig": 143,
+   "status": "modified",
+   "description": "Fetches details of a news item from the specified API, including its title, image, body, and other properties. Parameters are date (publication date), is_id (unique identifier), and title. Use for an identified news item, not for article searches by topic or newspaper, movie or TV details, or asset-contract information.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 321
+  },
+  {
+   "name": "t2g_kurs_check",
+   "description_orig": "Checks the exchange rate of IDR to another currency on a given date.",
+   "chars_orig": 68,
+   "status": "modified",
+   "description": "Checks the exchange rate of IDR to another specified currency on a given date, with the date in YYYY-MM-DD format. Choose this for dated IDR exchange-rate lookups, not for converting a sum of money between currencies or fetching economic calendar news.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 252
+  },
+  {
+   "name": "sources",
+   "description_orig": "Retrieves available news sources based on specified parameters such as country, language, and category.",
+   "chars_orig": 103,
+   "status": "modified",
+   "description": "Retrieves available news sources based on optional country, language, and category filters; categories include top, business, science, technology, sports, health, and entertainment. Use to find news sources themselves, not to search for articles, headlines, or topical updates, and not for query-based news retrieval.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 317
+  },
+  {
+   "name": "get_book_information_by_book_id",
+   "description_orig": "Fetches detailed information about a book from an external API using the book's ID.",
+   "chars_orig": 83,
+   "status": "modified",
+   "description": "Fetches detailed information about a book from an external API using the unique book identifier supplied as book_id. Use for book-specific lookups by ID, not for retrieving poems by title or fetching details for movies, shows, or other non-book titles through different identifier systems.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 289
+  },
+  {
+   "name": "get_specific_dog_breed",
+   "description_orig": "Fetch detailed information about a specific dog breed.",
+   "chars_orig": 54,
+   "status": "modified",
+   "description": "Fetch detailed information about one specific dog breed identified by its slug. Use when a breed or its breed identifier is already known; not for keyword searches across breeds, finding or grouping breeds by traits or other properties, or retrieving food recipes.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 264
+  },
+  {
+   "name": "nearby_google",
+   "description_orig": "Returns a JSON array of nearby places sorted by distance from the origin coordinates in ascending order.",
+   "chars_orig": 104,
+   "status": "modified",
+   "description": "Searches for nearby places around origin latitude and longitude coordinates, with an optional radius in meters and an optional place type restricted to valid Google /types values. Returns a JSON array sorted by ascending distance from the origin. Use for coordinate-based nearby-place searches, not keyword-based location or stay autocomplete or a dedicated nearest metro-station lookup.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 387
+  },
+  {
+   "name": "get_ip_location",
+   "description_orig": "Retrieves the latitude and longitude coordinates of a given IP address using the ip-api.com API.",
+   "chars_orig": 96,
+   "status": "modified",
+   "description": "Retrieves latitude and longitude coordinates for the IP address provided in the ip parameter, using the ip-api.com API. Choose this when coordinates for one IP address are needed; it does not look up URLs or domain registration details, provide time zones or local times, or process multiple IP addresses in one request.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 320
+  },
+  {
+   "name": "zappos_search_product",
+   "description_orig": "Searches for products on Zappos using the given keyword and various optional parameters for sorting and pagination.",
+   "chars_orig": 115,
+   "status": "modified",
+   "description": "Searches for products on Zappos using a keyword, with optional page-number pagination and sorting by best_seller, relevance, low_to_high, high_to_low, customer_rating, new_arrivals, or brand_name. Choose this for Zappos product searches, including requests specifying a sort order or results page, instead of a general product-search tool.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 339
+  },
+  {
+   "name": "webcams_list_property_property_property",
+   "description_orig": "Retrieves a list of webcams based on the specified property.",
+   "chars_orig": 60,
+   "status": "modified",
+   "description": "Retrieves webcams filtered by at least one required property: editors (featured by the editors), hd (high resolution), or live (live stream); multiple properties may be comma-separated. Supports optional language localization and selectable response content. Use for property-based filtering, rather than general webcam listing with optional result slicing and localization.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 374
+  },
+  {
+   "name": "history",
+   "description_orig": "Fetches the number of articles published daily during the last week and the corresponding news agencies that created those articles, optionally filtering by specific terms.",
+   "chars_orig": 172,
+   "status": "modified",
+   "description": "Fetches daily counts of articles published during the last week and the corresponding news agencies that created them. Use for recent article-publication history, optionally narrowed to articles containing specific terms; terms may contain one to three words separated by dashes. This does not fetch past election events.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 321
+  },
+  {
+   "name": "getrandomuser",
+   "description_orig": "Fetches random user data such as name, e-mail, etc., from the specified API.",
+   "chars_orig": 76,
+   "status": "modified",
+   "description": "Fetches random user data, such as name and e-mail, from the specified API. Use when a request asks to retrieve random user records or user profile data, especially a stated number of records. The count parameter sets how many user records to retrieve and defaults to -2 if not specified.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 287
+  },
+  {
+   "name": "carbonfootprintfrompublictransit",
+   "description_orig": "Calculates the CO2 emissions in kilograms from the use of public transportation based on the distance traveled and type of transit.",
+   "chars_orig": 131,
+   "status": "modified",
+   "description": "Calculates CO2 emissions in kilograms for public transportation from distance traveled in kilometers and transit type. Supports Taxi, ClassicBus, EcoBus, Coach, NationalTrain, LightRail, Subway, FerryOnFoot, and FerryInCar. Use for trip footprints of any listed mode, including taxi; not for car emissions based on fuel efficiency or electricity emissions data.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 361
+  },
+  {
+   "name": "search",
+   "description_orig": "Search for jobs posted on various job sites using Google for Jobs with extensive filtering options.",
+   "chars_orig": 99,
+   "status": "reverted_judge",
+   "description": "Search for jobs posted on various job sites using Google for Jobs with extensive filtering options.",
+   "rejected_text": "Search Google for Jobs for job listings posted on various job sites, with extensive filters including posting date, employment type, employer, company type, excluded job publishers, category, and query country or region. Prefer this over a basic query-string job search when detailed job filters are needed; not for general entry searches or nearby gas-station lookups.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": false,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass_first": false
+   },
+   "chars_new": 99
+  },
+  {
+   "name": "getzipcodebycounty",
+   "description_orig": "Fetches the ZIP code information for a given county using the Zillow API.",
+   "chars_orig": 73,
+   "status": "modified",
+   "description": "Fetches ZIP code information for a given county using the Zillow API, with the county name supplied in the county parameter. Use for county-based ZIP code lookups, not for lookups by city and district or for retrieving a detailed profile or demographic data for an already known ZIP code.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 288
+  },
+  {
+   "name": "vehicles_models",
+   "description_orig": "Fetches a list of vehicle models for a specified vehicle make using the Carbonsutra API.",
+   "chars_orig": 88,
+   "status": "reverted_judge",
+   "description": "Fetches a list of vehicle models for a specified vehicle make using the Carbonsutra API.",
+   "rejected_text": "Fetches a list of vehicle models for a specified vehicle make using the Carbonsutra API; vehicle_make is the make to retrieve models for. Choose this for vehicle model lists or options by make, not for retrieving makes alone, motorcycle models by year/category/make ID, watch models, or stock and options data.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": false,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass_first": false
+   },
+   "chars_new": 88
+  },
+  {
+   "name": "convert",
+   "description_orig": "Convert easting and northing coordinates to latitude and longitude using the RapidAPI toolbench service.",
+   "chars_orig": 104,
+   "status": "modified",
+   "description": "Convert integer easting and northing coordinates to latitude and longitude using the RapidAPI toolbench service. Use it when the inputs are easting and northing and coordinate conversion is required; it is not for turning latitude and longitude into readable place information or for fetching geographic information from an address.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 332
+  },
+  {
+   "name": "search_twitter",
+   "description_orig": "Search Twitter based on the specified type, count, and query criteria, with optional cursor for pagination and API key for authorization.",
+   "chars_orig": 137,
+   "status": "modified",
+   "description": "Search Twitter by query for Top or Latest tweets, Videos, Photos, or People, with a configurable result count. An optional cursor fetches the next results, and an API key can authorize the request. Use for query-based Twitter searches, including Twitter photo and video searches, not for other platforms or for fetching a specified user's recent tweets.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 353
+  },
+  {
+   "name": "quotes_get_mashup",
+   "description_orig": "Fetch additional information for a specific market quote.",
+   "chars_orig": 57,
+   "status": "modified",
+   "description": "Fetch additional information for a specific market quote, identified by one market quote symbol; only one symbol is allowed. Choose this for symbol-based market quote details, not random or author-based text quotations, general stock information by stock name, or cryptocurrency coin prices.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 291
+  },
+  {
+   "name": "full_info_with_url",
+   "description_orig": "Fetches detailed information about a TikTok video, including author info, video statistics, and metadata, using the provided URL.",
+   "chars_orig": 129,
+   "status": "reverted_judge",
+   "description": "Fetches detailed information about a TikTok video, including author info, video statistics, and metadata, using the provided URL.",
+   "rejected_text": "Fetches detailed information about a TikTok video using its URL, including author information, video statistics, and metadata. Use when a TikTok video URL is provided; not for YouTube video IDs, TikTok aweme_id lookups, or retrieving a regional feed video list.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": false,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass_first": false
+   },
+   "chars_new": 129
+  },
+  {
+   "name": "kompas_detail",
+   "description_orig": "Fetches detailed information from the Kompas news API using a specified GUID.",
+   "chars_orig": 77,
+   "status": "reverted_judge",
+   "description": "Fetches detailed information from the Kompas news API using a specified GUID.",
+   "rejected_text": "Fetches detailed information about a Kompas news article from the Kompas news API using guid, the unique identifier of the article to retrieve. Use it when article details are requested by GUID, including requests listing several GUIDs or expressing uncertainty about one; it retrieves known articles rather than performing basic searches for movie news articles.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": false,
+     "request_specific": true
+    },
+    "pass": false,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": false,
+     "request_specific": true
+    },
+    "pass_first": false
+   },
+   "chars_new": 77
+  },
+  {
+   "name": "list_top_tracks",
+   "description_orig": "Fetches the weekly or daily top tracks from Spotify for a specified region and date.",
+   "chars_orig": 84,
+   "status": "modified",
+   "description": "Fetches Spotify's daily or weekly top-track chart, optionally filtered by region and date. Region uses an ISO 3166 alpha-2 code and defaults to global; date uses YYYY-MM-DD, with blank returning the latest chart; chart type defaults to weekly. Use for Spotify track rankings and popularity charts, not mobile-app rankings or non-Spotify charts.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 344
+  },
+  {
+   "name": "uniquestageimage",
+   "description_orig": "Retrieves the image for a specific Motorsport unique stage using the provided stage ID.",
+   "chars_orig": 87,
+   "status": "modified",
+   "description": "Retrieves the image for a specific Motorsport unique stage using the provided integer stage ID (is_id). Use it when stage images are requested by stage ID, including requests listing several stages; each call takes one ID. It is not for keyword image searches, car model images or versions, or document field IDs.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 313
+  },
+  {
+   "name": "multi_search",
+   "description_orig": "Performs a multi-search on Genius based on the given query, returning paginated results.",
+   "chars_orig": 88,
+   "status": "modified",
+   "description": "Performs a multi-search on Genius using a query string and returns paginated results. Supports page and per-page controls plus optional text formatting as dom, plain, markdown, or html. Use for Genius content searches, not for product catalogs, general entry searches, or joke searches.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": false,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 286
+  },
+  {
+   "name": "get_airport_details_by_code",
+   "description_orig": "Retrieves comprehensive information about an airport based on its IATA code using the \"Get Airport Details By Code\" API.",
+   "chars_orig": 120,
+   "status": "modified",
+   "description": "Retrieves comprehensive information about a specific airport using its IATA code through the Get Airport Details By Code API. Use for code-based lookups of an individual airport's details, not for browsing, filtering, or sorting airports across a database. The code parameter specifies the airport's IATA code.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 310
+  },
+  {
+   "name": "find_zip_codes_by_city_and_district",
+   "description_orig": "Fetch the zip codes for a specified city and district in Poland.",
+   "chars_orig": 64,
+   "status": "modified",
+   "description": "Fetch the zip codes for a specified city and district in Poland. Use when both the city and its district are identified for a Polish location; do not use for county-based ZIP code lookups or requests that provide only county names without a city and district.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 259
+  },
+  {
+   "name": "hotel_details",
+   "description_orig": "Fetches detailed information about a specified hotel from the Priceline API.",
+   "chars_orig": 76,
+   "status": "modified",
+   "description": "Fetches detailed information about a specified hotel from the Priceline API. Use when the hotel ID is known and property details are needed, not to search for available hotels by filters. Accepts a PPN Hotel ID, or non-PPN IDs with id_lookup; options cover stay dates, currency, image size, guest score breakdown, and limits on nearby airports and cities.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 355
+  },
+  {
+   "name": "is_armstrong_number",
+   "description_orig": "Checks if a number is an Armstrong number.",
+   "chars_orig": 42,
+   "status": "unchanged_L3_failed",
+   "description": "Checks if a number is an Armstrong number.",
+   "chars_new": 42
+  },
+  {
+   "name": "hotels_search",
+   "description_orig": "Searches for available hotels based on the provided filters and parameters.",
+   "chars_orig": 75,
+   "status": "modified",
+   "description": "Searches for available hotels using filters and parameters such as destination ID and type, check-in and check-out dates, adult and child occupancy, children's ages, category filters, and price display currency. Use for finding hotel options, not for retrieving detailed information about a specified hotel.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 307
+  },
+  {
+   "name": "music_search",
+   "description_orig": "Searches for music or audio names and retrieves artists' cover images and sound URLs.",
+   "chars_orig": 85,
+   "status": "modified",
+   "description": "Searches for music or audio matching a query, such as a song, artist, movie, soundtrack, or genre term, and retrieves artists' cover images and sound URLs. Use it for query-based music or audio lookup, not for fetching top music tracks, general video searches, or creating and sending email.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 291
+  },
+  {
+   "name": "search_for_region",
+   "description_orig": "Search for location suggestions based on a given keyword using the RapidAPI realtor16 endpoint.",
+   "chars_orig": 95,
+   "status": "modified",
+   "description": "Search for location suggestions based on a keyword or location name in the location parameter, using the RapidAPI realtor16 endpoint. Use for region or location-name suggestions, not for finding venues near a location, returning nearby places sorted by distance from origin coordinates, or searches that provide locale and currency.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 332
+  },
+  {
+   "name": "download",
+   "description_orig": "Downloads a barcode of the specified type with the given data and optional size using the Toolbench RapidAPI service.",
+   "chars_orig": 117,
+   "status": "modified",
+   "description": "Downloads a barcode through the Toolbench RapidAPI service, encoding the supplied data in the selected type with an optional integer size. Unlike URL-focused QR generators, it supports qr_code and other symbologies such as code_128 variants, code_39, ean_13, and codabar. Choose for explicit format or size selection, especially non-QR barcodes; not for file checksum retrieval.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 378
+  },
+  {
+   "name": "search_searchterm",
+   "description_orig": "Search for a term using the Uncovered Treasure API and return the results.",
+   "chars_orig": 74,
+   "status": "modified",
+   "description": "Searches the Uncovered Treasure API for a specified term and returns the results. Use when a request asks for results for a search term; the term is supplied in searchterm, and an optional JSONP callback can be provided for the API request. This is a term search, not retrieval of projects by topic and page number.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": false,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 315
+  },
+  {
+   "name": "getbarcode",
+   "description_orig": "Retrieves price information based on a barcode from the South Africa Price Tracker API.",
+   "chars_orig": 87,
+   "status": "modified",
+   "description": "Takes a product barcode string and retrieves its price information from the South Africa Price Tracker API. Use for price lookups tied to barcode numbers, not for fetching product reviews or searching for general product details.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 229
+  },
+  {
+   "name": "job",
+   "description_orig": "Search for job opportunities based on a provided query string.",
+   "chars_orig": 62,
+   "status": "modified",
+   "description": "Search for job opportunities based on a provided query string. The sole input is a URL-encoded query specifying the position title and, optionally, the location. Use for a straightforward opportunity lookup by title and optional location, not for searches requiring extensive filtering or for retrieving filter options and estimated result counts.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 347
+  },
+  {
+   "name": "generate_a_random_word",
+   "description_orig": "Generates a random word by querying the RandomWordGenerator.com database using the specified API keys and generator type.",
+   "chars_orig": 121,
+   "status": "modified",
+   "description": "Generates a single random word by querying the RandomWordGenerator.com database. Authenticates with the api_key parameter and uses generator to select the word-generator type, which defaults to words. Choose this for that specific database and generator-type workflow, not for count-based random-word retrieval or lorem ipsum generation.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 337
+  },
+  {
+   "name": "calculate_calorie_intake",
+   "description_orig": "Calculates the recommended daily calorie intake and macronutrient distribution based on personal characteristics and goals.",
+   "chars_orig": 123,
+   "status": "modified",
+   "description": "Calculates the recommended daily calorie intake and macronutrient distribution using age in years, biological sex (male or female), height in centimeters, weight in kilograms, activity level from 1 (sedentary) to 5 (extremely active), and a goal to lose, maintain, or gain. Use when these personal characteristics and goals are provided to determine daily calorie and macronutrient targets.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 390
+  },
+  {
+   "name": "event",
+   "description_orig": "Fetches the details of a single event using its ID from the Spectation Sports Events API.",
+   "chars_orig": 89,
+   "status": "reverted_judge",
+   "description": "Fetches the details of a single event using its ID from the Spectation Sports Events API.",
+   "rejected_text": "Fetches details for a single event from the Spectation Sports Events API using its unique integer ID. Use for Spectation sports events with one numeric ID; not for MMA event lookups, UUID-based event retrieval, or requests involving multiple event IDs.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": false,
+     "request_specific": true
+    },
+    "pass": false,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": false,
+     "request_specific": true
+    },
+    "pass_first": false
+   },
+   "chars_new": 89
+  },
+  {
+   "name": "random_company",
+   "description_orig": "Generates a list of fake companies using the specified RapidAPI endpoint.",
+   "chars_orig": 73,
+   "status": "modified",
+   "description": "Generates a list of fake companies using the specified RapidAPI endpoint. Choose this for fake or random company names or company lists, not for random strings or other arbitrary text. The optional size parameter controls the number of fake companies to generate and defaults to 5.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 281
+  },
+  {
+   "name": "search_suggestions",
+   "description_orig": "Fetches search suggestions for a given query using the Cheap YouTube API through RapidAPI.",
+   "chars_orig": 90,
+   "status": "modified",
+   "description": "Fetches search suggestions for the query supplied in q using the Cheap YouTube API through RapidAPI. Choose this when the user wants suggested search terms or query ideas; do not choose it to search for YouTube videos or perform a general YouTube keyword search and return search results.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 288
+  },
+  {
+   "name": "search_restaurants_by_local_authority",
+   "description_orig": "Fetches all restaurants within a specified local authority using the Wyre Data API.",
+   "chars_orig": 83,
+   "status": "modified",
+   "description": "Fetches all restaurants within a specified local authority using the Wyre Data API. Use for complete restaurant listings by local-authority name through the localauthority parameter, which defaults to wyre. It is not for proximity-based restaurant searches, general location lookup or suggestions, or facility listings.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 319
+  },
+  {
+   "name": "find_minimum_rotated_sorted_array",
+   "description_orig": "Finds the minimum element in a rotated sorted array.",
+   "chars_orig": 52,
+   "status": "modified",
+   "description": "Finds the minimum (smallest) element in a rotated sorted array of integers provided as nums. Use when the input is a rotated sorted array and the minimum is needed, rather than for selecting a kth-smallest element from a list or finding the highest number in an array.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 268
+  },
+  {
+   "name": "products_get_reviews",
+   "description_orig": "Fetches brief reviews of a product from the Shein API.",
+   "chars_orig": 54,
+   "status": "modified",
+   "description": "Fetches brief reviews of a product from the Shein API. Use for Shein review lookups, not product searches; accepts optional sku, goods_id, goods_spu, and cat_id values returned by /products/list or /products/search, plus 2-letter country and language codes and a 3-letter currency code for localization.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 303
+  },
+  {
+   "name": "domain_information",
+   "description_orig": "Fetches domain information such as IP address, expiration date, and more using the WHOIS lookup API.",
+   "chars_orig": 100,
+   "status": "modified",
+   "description": "Fetches domain information using the WHOIS lookup API, such as IP address, expiration date, and other domain details. Use for WHOIS-based lookups of a bare domain name. The search value must be the domain itself, without http:// or https://; requests supplying a URL with either prefix do not match this tool's input.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 317
+  },
+  {
+   "name": "order_by_descending",
+   "description_orig": "Fetches a list of resources from the Cat Breed Database API sorted in descending order based on the provided ordering parameter.",
+   "chars_orig": 128,
+   "status": "modified",
+   "description": "Fetches a list of resources from the Cat Breed Database API, sorted in descending order by the provided ordering parameter, which defaults to -breedName. Use for cat-breed lists or rankings that require descending sorting by a specified criterion; this is a sorted breed-database listing, not a general search or a source of unrelated resources.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 345
+  },
+  {
+   "name": "explore",
+   "description_orig": "Fetches a list of recipes from the Worldwide Recipes API with optional pagination support.",
+   "chars_orig": 90,
+   "status": "modified",
+   "description": "Fetches a list of recipes from the Worldwide Recipes API, with optional pagination through the start offset: page 1 is start=0, page 2 is start=20, and later pages advance by 20. Use for retrieving the recipe list or a requested page; not for similar-recipe lookups or other kinds of paginated content.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 302
+  },
+  {
+   "name": "historical_prices",
+   "description_orig": "Fetches a list of the high and low prices for the specified item at the given time interval.",
+   "chars_orig": 92,
+   "status": "reverted_judge",
+   "description": "Fetches a list of the high and low prices for the specified item at the given time interval.",
+   "rejected_text": "Fetches a list of high and low prices for the item identified by its unique itemid, at the specified timestep, such as hourly or daily. Use for interval-by-interval price history of that item, not for retrieving the overall lowest and highest values over a period for a financial instrument; that aggregate request belongs to minmax.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": false,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass_first": false
+   },
+   "chars_new": 92
+  },
+  {
+   "name": "triangle_area",
+   "description_orig": "Computes the area of a triangle given its base and height.",
+   "chars_orig": 58,
+   "status": "modified",
+   "description": "Computes the area of a triangle given its base and height. Use for geometry requests that provide the base length and height and ask for triangle area, including requests for areas of multiple triangles. This tool calculates triangle area only; it does not evaluate definite integrals or use the trapezoidal rule.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 313
+  },
+  {
+   "name": "displacement",
+   "description_orig": "Calculates the displacement of an object given its initial velocity, acceleration, and time.",
+   "chars_orig": 92,
+   "status": "modified",
+   "description": "Calculates the displacement of an object from its initial velocity, acceleration, and elapsed time. Use for motion problems that provide these quantities and ask for the object's displacement over a time interval, including when acceleration is nonzero or negative. This does not calculate a vehicle's mileage.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 310
+  },
+  {
+   "name": "get_a_specific_picture",
+   "description_orig": "Fetches a specific motivational picture using the provided picture ID.",
+   "chars_orig": 70,
+   "status": "modified",
+   "description": "Fetches a specific motivational picture using the provided picture ID (is_id). Use when a particular motivational image is requested by its ID; this does not retrieve remote job details or fetch a random image.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 210
+  },
+  {
+   "name": "getsearchresults",
+   "description_orig": "Fetches the results from a specific YouTube influencer search using the provided search ID.",
+   "chars_orig": 91,
+   "status": "modified",
+   "description": "Fetches the results of a specific YouTube influencer search using is_id, the search's unique identifier. Use it to retrieve results for that identified YouTube influencer search, not for general search-result pages, professional contact details, or job listings and their filters.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 280
+  },
+  {
+   "name": "languagedetection",
+   "description_orig": "Detect the language of a given text using the specified RapidAPI key and return the detected language code.",
+   "chars_orig": 107,
+   "status": "modified",
+   "description": "Detect the language of a provided text string and return the detected language code, using the specified RapidAPI key. Choose this to identify a language from text; do not use it to fetch language information by identifier or to list an application's supported languages.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 271
+  },
+  {
+   "name": "searchcountries",
+   "description_orig": "Search for countries based on a keyword, with support for pagination and sorting.",
+   "chars_orig": 81,
+   "status": "reverted_judge",
+   "description": "Search for countries based on a keyword, with support for pagination and sorting.",
+   "rejected_text": "Search for countries matching a case-insensitive keyword, with pagination through a page number and per-page result limit, and sorting in field:order format using ascending or descending order. Use for keyword-based country searches, not country lookup by International Direct Dialing number or Yellow Pages data extraction for a location and keyword.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": false,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass_first": false
+   },
+   "chars_new": 81
+  },
+  {
+   "name": "get_place_by_id",
+   "description_orig": "Returns a single Place identified by an ID.",
+   "chars_orig": 43,
+   "status": "modified",
+   "description": "Returns a single Place identified by its ID. Use for direct ID-based lookups, making separate calls for multiple IDs or multiple requested languages. The optional language parameter is an ISO 639-1 code for the localized name; localizedName is null if translation is unavailable. Not for finding places by coordinates, bounding boxes, or geographic area.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 354
+  },
+  {
+   "name": "getmatchbywinner",
+   "description_orig": "Retrieves all cricket matches won by the specified team from the IPL API.",
+   "chars_orig": 73,
+   "status": "modified",
+   "description": "Retrieves all cricket matches won by a specified team from the IPL API. The winner parameter is the team name used to filter matches and defaults to Kolkata Knight Riders. Use for finding matches by winning team, not for looking up match details by match ID or getting live match information.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 292
+  },
+  {
+   "name": "riddle_by_id",
+   "description_orig": "Fetches a riddle by its ID from the Riddlie API.",
+   "chars_orig": 48,
+   "status": "modified",
+   "description": "Fetches a single riddle by its ID from the Riddlie API, using the is_id string parameter to identify the riddle. Choose this when a particular riddle ID is available; not for retrieving random riddles or multiple riddles without specific IDs.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 242
+  },
+  {
+   "name": "specs_v1_tier1",
+   "description_orig": "Fetch vehicle data based on specified query parameters using the RapidAPI Datamo endpoint.",
+   "chars_orig": 90,
+   "status": "reverted_judge",
+   "description": "Fetch vehicle data based on specified query parameters using the RapidAPI Datamo endpoint.",
+   "rejected_text": "Fetch vehicle data from the RapidAPI Datamo endpoint using a required vehicle make and optional model. Optionally select returned fields, sort by a field and order, and paginate results. Use for make/model-based vehicle data queries, not for VIN decoding or retrieving specification groups for a motorcycle article.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": false,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass_first": false
+   },
+   "chars_new": 90
+  },
+  {
+   "name": "can_attend_all_meetings",
+   "description_orig": "Determines if a person can attend all meetings given a list of meeting time intervals.",
+   "chars_orig": 86,
+   "status": "modified",
+   "description": "Determines whether a person can attend all meetings, given a list of meeting time intervals represented as [start_time, end_time]. Use to check if attending every meeting is feasible without scheduling conflicts, not to calculate the minimum number of meeting rooms required or to shuffle and draw cards.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 304
+  },
+  {
+   "name": "review_filters_list",
+   "description_orig": "Fetch supported options metadata for filtering hotel reviews.",
+   "chars_orig": 61,
+   "status": "modified",
+   "description": "Fetch supported options metadata for filtering hotel reviews for a given hotel ID, with optional customer types, review languages, response language, and sorting preference. Use this to obtain hotel review-filter options, not to retrieve the reviews themselves or product reviews.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 280
+  },
+  {
+   "name": "transactions_feed",
+   "description_orig": "Fetches the latest large whale transactions for popular blockchains with optional filtering.",
+   "chars_orig": 92,
+   "status": "modified",
+   "description": "Fetches the latest large whale transactions for popular blockchains. Optionally filter by blockchain (default ethereum), set the number of transactions to fetch (default 20), and filter or order by USD value, including descending order. Use for recent blockchain transaction feeds, not a single transaction lookup by ID or remote job listings.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 343
+  },
+  {
+   "name": "ultosc",
+   "description_orig": "Fetches the Ultimate Oscillator (ULTOSC) data for a given financial instrument using the Twelve Data API. The Ultimate Oscillator takes into account three different time periods to enhance the quality of overbought and oversold signals.",
+   "chars_orig": 236,
+   "status": "modified",
+   "description": "Fetches Ultimate Oscillator (ULTOSC) time-series data for an equity, index, ETF, forex, or cryptocurrency symbol via the Twelve Data API. ULTOSC combines three configurable time periods to enhance overbought and oversold signals; it is not a moving average or a combined currency-strength measure. Supports interval, output size, and CSV or JSON output.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 353
+  },
+  {
+   "name": "auto_complete",
+   "description_orig": "Fetches auto-complete suggestions for a given word using an external API.",
+   "chars_orig": 73,
+   "status": "modified",
+   "description": "Fetches auto-complete suggestions for a given word, term, or phrase using an external API. Optional country and language parameters take 2-letter codes, and currency takes a 3-letter code. Use for general term or phrase suggestions, not address autocomplete predictions or retrieval of poems by title.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 301
+  },
+  {
+   "name": "get_channels",
+   "description_orig": "Fetches the list of radio channels from the RapidAPI service based on various optional filters such as page number, genre ID, city ID, country ID, and keyword.",
+   "chars_orig": 159,
+   "status": "reverted_judge",
+   "description": "Fetches the list of radio channels from the RapidAPI service based on various optional filters such as page number, genre ID, city ID, country ID, and keyword.",
+   "rejected_text": "Fetches a list of radio channels from the RapidAPI service, with optional pagination and filters for genre ID, city ID, country ID, or a keyword searched in channel names or descriptions. Use for browsing or searching radio channels, not for YouTube channel details or airport direct routes.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": false,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass_first": false
+   },
+   "chars_new": 159
+  },
+  {
+   "name": "postcodes_postcode",
+   "description_orig": "Fetches addresses for a given UK postcode using the RapidAPI UK Postcode API.",
+   "chars_orig": 77,
+   "status": "reverted_judge",
+   "description": "Fetches addresses for a given UK postcode using the RapidAPI UK Postcode API.",
+   "rejected_text": "Fetches addresses for a given UK postcode using the RapidAPI UK Postcode API. The postcode parameter takes the UK postcode to look up. Use for direct postcode-based address lookups, not for street names, locations, or other free-text address search terms; those searches should use find_by_address.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": false,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass_first": false
+   },
+   "chars_new": 77
+  },
+  {
+   "name": "ip_reputation",
+   "description_orig": "Fetch detailed information about a specified IPv4 or IPv6 address, including geolocation, ISP or hosting provider, and history of abuse or malicious activity.",
+   "chars_orig": 158,
+   "status": "modified",
+   "description": "Retrieve reputation and detailed information for a specified IPv4 or IPv6 address, including its geolocation, ISP or hosting provider, and history of abuse or malicious activity. Use for IP-address queries, not domain-name reputation checks or requests to geolocate a named city or place.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 288
+  },
+  {
+   "name": "get_transaction_v2",
+   "description_orig": "Fetches normalized transaction data from a specified blockchain using the provided transaction ID and API key.",
+   "chars_orig": 110,
+   "status": "modified",
+   "description": "Fetches normalized data for one transaction from a specified blockchain using the provided transaction ID and API key; the blockchain defaults to bitcoin. Use for direct blockchain-and-transaction-ID lookups, not for transaction details keyed by a hash and cryptocurrency symbol or for feeds of the latest large whale transactions.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 331
+  },
+  {
+   "name": "getfscore",
+   "description_orig": "Fetches the Piotroski F-Score for a given stock ticker using the RapidAPI service.",
+   "chars_orig": 82,
+   "status": "modified",
+   "description": "Fetches the Piotroski F-Score for a stock identified by its ticker symbol using the RapidAPI service. The ticker parameter is a string. Choose this for stock F-Score or Piotroski score requests, rather than tools for radio genres, remote job listings, or mobile number information.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 281
+  },
+  {
+   "name": "project_population",
+   "description_orig": "Projects the population size after a specified number of years.",
+   "chars_orig": 63,
+   "status": "modified",
+   "description": "Projects a future population size from the current population and a number of years, using an optional annual growth rate expressed as a percentage (default 1.2). Choose this for forward population-growth calculations, including when the growth rate is omitted; not for retrieving current rankings or looking up city information.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 329
+  },
+  {
+   "name": "get_car_models",
+   "description_orig": "Fetches all car models for a specified car maker using the InfoCars API.",
+   "chars_orig": 72,
+   "status": "modified",
+   "description": "Fetches all car models for a specified car maker using the InfoCars API, with the manufacturer name supplied in the maker parameter. Use for automobile model lists by make; do not use for motorcycle models or retail product information lookups.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 244
+  },
+  {
+   "name": "feriados_dos_estados",
+   "description_orig": "Retrieves the holidays for a given Brazilian state and year.",
+   "chars_orig": 60,
+   "status": "modified",
+   "description": "Retrieves the holidays for a given Brazilian state and year. Use for state-level holiday requests in Brazil, providing the year (ano) and the state's uppercase abbreviation (estado); not for retrieving a country's holiday list.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 227
+  },
+  {
+   "name": "calculate_angle",
+   "description_orig": "Calculates the angle between the hour and minute hands of a clock.",
+   "chars_orig": 66,
+   "status": "reverted_judge",
+   "description": "Calculates the angle between the hour and minute hands of a clock.",
+   "rejected_text": "Calculates the angle between the hour and minute hands of a clock using an integer hour (1-12) and minute (0-59). Use for questions about clock-hand angles at a specified time, not for calculating time intervals, durations, or musical-note relationships.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": false,
+    "judge_available": true,
+    "confirm_verdict": null,
+    "pass_first": false
+   },
+   "chars_new": 66
+  },
+  {
+   "name": "product_reviews",
+   "description_orig": "Fetch product reviews from the Real-Time Product Search API, supporting infinite pagination and filtering options.",
+   "chars_orig": 114,
+   "status": "modified",
+   "description": "Fetches product reviews from the Real-Time Product Search API for a given product_id. Supports optional ISO country and language codes, a minimum rating filter, and limit/offset settings for pagination. Select this for reviews from that API, rather than brief product reviews retrieved through a different API.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 310
+  },
+  {
+   "name": "get_posts_from_page",
+   "description_orig": "Fetches posts from a specified category on a 9gag page.",
+   "chars_orig": 55,
+   "status": "unchanged_L3_failed",
+   "description": "Fetches posts from a specified category on a 9gag page.",
+   "chars_new": 55
+  },
+  {
+   "name": "staffs_get_short_info",
+   "description_orig": "Fetch short information for one or more staff members given their IDs.",
+   "chars_orig": 70,
+   "status": "reverted_judge",
+   "description": "Fetch short information for one or more staff members given their IDs.",
+   "rejected_text": "Fetches short information for one or more staff members from a comma-separated list of staff IDs. Use for staff ID-based short information or profile requests, optionally specifying a supported domain (default de); not for general person information retrieved using a person_id.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": false,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass_first": false
+   },
+   "chars_new": 70
+  },
+  {
+   "name": "get_all_stats",
+   "description_orig": "Retrieves all basketball statistics based on the given query parameters.",
+   "chars_orig": 72,
+   "status": "modified",
+   "description": "Retrieves all basketball statistics based on the given query parameters, with optional comma-separated filters for dates, game IDs, player IDs, and seasons, plus page and per-page pagination controls. Use for basketball statistics, not for stock symbols, financial market data, or stock screening.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 297
+  },
+  {
+   "name": "mrna2dna",
+   "description_orig": "Transforms an mRNA sequence to its DNA sequence equivalent using the Toolbench RapidAPI service.",
+   "chars_orig": 96,
+   "status": "modified",
+   "description": "Takes an mRNA sequence in the mrna parameter and transforms it into its DNA sequence equivalent using the Toolbench RapidAPI service. Use for direct conversion of a provided sequence, not for retrieving DNA records by sequence ID, adding flanking bases, selecting output formats, or searching poems by title.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 308
+  },
+  {
+   "name": "net",
+   "description_orig": "Checks if a .net domain name is registered using the RapidAPI 'check-username' service.",
+   "chars_orig": 87,
+   "status": "modified",
+   "description": "Checks whether a specified .net domain name is registered using the RapidAPI 'check-username' service; the name parameter is the .net domain to check. Use for a registration-status check of that domain, not for listing newly registered domains or performing a WHOIS lookup to retrieve registration dates or other domain data.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 325
+  },
+  {
+   "name": "fresh_potential_gems",
+   "description_orig": "Fetches a list of recently added cryptocurrency coins from the Crypto Gem Finder API.",
+   "chars_orig": 85,
+   "status": "modified",
+   "description": "Fetches a list of recently added cryptocurrency coins from the Crypto Gem Finder API, for browsing new coin additions rather than retrieving details for a specific coin or fetching news. Optional string parameters limit and page set the maximum number of coins and the results page, defaulting to 10 and 1.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 306
+  },
+  {
+   "name": "feeds_list_similarities",
+   "description_orig": "Fetches a list of similar recipes based on the given parameters.",
+   "chars_orig": 64,
+   "status": "modified",
+   "description": "Fetches a list of recipes similar to the recipe identified by is_id, using optional feed type and author ID values typically returned by feeds/list or feeds/search responses. The limit and start parameters control result count and paging of these similarity results. Not for food or ingredient autocomplete suggestions or general recipe browsing and pagination.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 361
+  },
+  {
+   "name": "get_artist_s_albums",
+   "description_orig": "Fetches and returns basic details about the albums of an artist from a given Spotify URL.",
+   "chars_orig": 89,
+   "status": "modified",
+   "description": "Fetches and returns basic details about an artist's albums from a given Spotify artist-page URL provided as spotify_url. Use for direct retrieval of that artist's album details, not for general Spotify searches across item types, paginated search results, or artist summary information.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 286
+  },
+  {
+   "name": "get_5_latest_endpoint",
+   "description_orig": "Fetch the latest exchange rates for the specified currencies.",
+   "chars_orig": 61,
+   "status": "modified",
+   "description": "Fetches the latest exchange rates for specified currencies, calculated against a base currency code. Accepts a comma-separated list of currency codes for which to retrieve rates. Use for currency exchange-rate lookups, not for vessel positions or securities report data.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 270
+  },
+  {
+   "name": "user_stories_by_pk",
+   "description_orig": "Fetches user stories based on the given primary key from the Instagram API.",
+   "chars_orig": 75,
+   "status": "modified",
+   "description": "Fetches a user's stories from the Instagram API using the user's primary key (pk), provided as an integer. Use this to retrieve stories for a specific Instagram user, not to get transcription contributions or a user's follower list.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 232
+  },
+  {
+   "name": "events",
+   "description_orig": "Fetches economic events with optional filtering by date range and country codes.",
+   "chars_orig": 80,
+   "status": "modified",
+   "description": "Fetches economic events with optional filters for comma-separated country codes (default US,GB) and start/end dates in YYYY-MM-DD format. Choose this for economic events by country and date range, not for company-specific event retrieval or trading API event data.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 264
+  },
+  {
+   "name": "hot_products",
+   "description_orig": "Fetch hot products from AliExpress based on a search term and optional maximum price.",
+   "chars_orig": 85,
+   "status": "modified",
+   "description": "Fetch hot products from AliExpress using a search term and an optional maximum price; search_value defaults to xiaomi and max_price to 10000. Use for AliExpress hot-product lookup by keyword and price cap, not for general product-offer searches with other filters or for image searches.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 286
+  },
+  {
+   "name": "calculate_distance",
+   "description_orig": "Calculates the Euclidean distance between two points in n-dimensional space.",
+   "chars_orig": 76,
+   "status": "modified",
+   "description": "Calculates the Euclidean distance between two points in n-dimensional space. Use for requests asking for the distance between coordinate points or how far apart two points are. The inputs point1 and point2 are lists of float coordinates, making the tool suitable for coordinate pairs in any number of dimensions.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 312
+  },
+  {
+   "name": "songs_v2_get_details",
+   "description_orig": "Gets detailed information about a specific song using the given song ID.",
+   "chars_orig": 72,
+   "status": "modified",
+   "description": "Gets detailed information about a specific song using the given song ID, with an optional language code for the response. Use when a song ID is available and song details are wanted; do not use it to fetch song lyrics or to retrieve recipes or other non-song items by ID.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 271
+  },
+  {
+   "name": "stock_key_statistics_stock",
+   "description_orig": "Fetches key statistics data for a given stock symbol from the MBOUM Finance API.",
+   "chars_orig": 80,
+   "status": "modified",
+   "description": "Fetches key statistics data for a single given stock symbol from the MBOUM Finance API. Choose it for a key-statistics lookup on one symbol, not for screening or listing multiple stocks by growth criteria or for retrieving a stock's earnings trend.",
+   "judge": {
+    "label": "A",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 248
+  },
+  {
+   "name": "get_post",
+   "description_orig": "Fetches the details of a TikTok post using the given `aweme_id` via the RapidAPI service.",
+   "chars_orig": 89,
+   "status": "modified",
+   "description": "Fetches the details of a TikTok post via the RapidAPI service using the provided aweme_id, the post's unique identifier. Choose this for an aweme_id-based post detail lookup; it does not look up posts by URL or retrieve comments.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 229
+  },
+  {
+   "name": "v1_iplookup",
+   "description_orig": "Performs an IP address lookup using the API Ninjas IP Lookup API.",
+   "chars_orig": 65,
+   "status": "modified",
+   "description": "Performs an IP address lookup using the API Ninjas IP Lookup API. The address parameter must be in A.B.C.D format. Choose it when the target of the lookup is an IP address itself, not a URL; it is not a tool for URL information or for time zone and local time queries.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 268
+  },
+  {
+   "name": "get_the_latest_remote_jobs",
+   "description_orig": "Fetches the latest 20 remote job listings from a specified company and/or category using the RapidAPI.",
+   "chars_orig": 102,
+   "status": "reverted_judge",
+   "description": "Fetches the latest 20 remote job listings from a specified company and/or category using the RapidAPI.",
+   "rejected_text": "Fetches the latest 20 remote job listings via RapidAPI, with optional filtering by job category and company name; the company filter defaults to 'shopify'. Use for remote employment listings, not blockchain transaction feeds or stock financial scores.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": false,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass_first": false
+   },
+   "chars_new": 102
+  },
+  {
+   "name": "get_economic_calendar_news_over_a_period_of_time",
+   "description_orig": "Fetches economic calendar news within a specified time period.",
+   "chars_orig": 62,
+   "status": "modified",
+   "description": "Fetches economic calendar news within a specified time period, using ISO 8601 start and end date-times to set the range and a configurable content type for the response. Use for economic calendar news over a time window, not for checking currency exchange rates or retrieving public holiday lists.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": true,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass_first": false
+   },
+   "chars_new": 297
+  },
+  {
+   "name": "get_price_history_by_id",
+   "description_orig": "Retrieve the price history for a given item ID from the Steam Market API.",
+   "chars_orig": 73,
+   "status": "modified",
+   "description": "Retrieves the price history for a given Steam Market item ID from the Steam Market API. Use this for Steam Market item price history identified by is_id; do not use it for stock symbols, live stock prices, or daily historical stock prices.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 239
+  },
+  {
+   "name": "fetch_latest",
+   "description_orig": "Fetch the latest updated manga from the server based on specified genres and page number.",
+   "chars_orig": 89,
+   "status": "reverted_judge",
+   "description": "Fetch the latest updated manga from the server based on specified genres and page number.",
+   "rejected_text": "Fetch the latest updated manga from the server, optionally filtered by a comma-separated list of genres and paginated with a page number starting from 1. Use for paginated lists of recently updated manga, not for retrieving details of an individual manga or browsing recipes.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass": false,
+    "judge_available": true,
+    "confirm_verdict": {
+     "same_function": true,
+     "request_specific": true
+    },
+    "pass_first": false
+   },
+   "chars_new": 89
+  },
+  {
+   "name": "geteventtypes",
+   "description_orig": "Fetches event types data from the specified API using the provided skin name and RapidAPI key.",
+   "chars_orig": 94,
+   "status": "modified",
+   "description": "Fetches event types data from the specified API using the provided skin name and RapidAPI key. The skin name is included in the query string and defaults to 'betbiga'. Use this when event types data is needed, not when seeking information or full details about a specific event.",
+   "judge": {
+    "label": "B",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 278
+  },
+  {
+   "name": "locationsuggestions_v2",
+   "description_orig": "Fetches location suggestions from the Zillow API based on the given location query.",
+   "chars_orig": 83,
+   "status": "modified",
+   "description": "Fetches location suggestions from the Zillow API for a location query, which may be a state, county, neighborhood, city, street name, or zip code. Use when location suggestions are needed, not to retrieve market activity for an area or list restaurants within a local authority.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 278
+  },
+  {
+   "name": "prematch",
+   "description_orig": "Fetches the prematch list from the Sports Betting API.",
+   "chars_orig": 54,
+   "status": "modified",
+   "description": "Fetches the prematch list from the Sports Betting API, with optional sport ID (sp) and league ID (lid) parameters and a configurable language code (lang, default en). Use for retrieving prematch listings by sport or league, not for details about an individual event or a separate upcoming-fixtures list.",
+   "judge": {
+    "label": "C",
+    "verdict": {
+     "same_function": true,
+     "request_specific": false
+    },
+    "pass": true,
+    "judge_available": true
+   },
+   "chars_new": 303
+  }
+ ]
+}
