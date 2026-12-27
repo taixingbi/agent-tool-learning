@@ -100,7 +100,8 @@ def check(system_text, shown_names=()):
     q = [x for x in re.findall(r"[\"“”]([^\"“”]{1,60})[\"“”]", system_text) if x != "NO_CALL"]
     if q:
         probs.append(f"contains a quoted value ('{q[0]}')")
-    if re.search(r"step by step|think aloud|think out loud|show your|explain (your|why|the reason)|justify (your|the)|your reasoning|reasoning:|first write|write (out|down) (your|the)", low):
+    sents = [x for x in re.split(r"(?<=[.;:!?])\s+|\n+", low) if not re.search(r"\b(do not|don't|never|no|not|without|must not)\b", x)]
+    if re.search(r"step by step|think aloud|think out loud|show your|explain (your|why|the reason)|justify (your|the)|your reasoning|reasoning:|first write|write (out|down) (your|the)", " ".join(sents)):
         probs.append("asks for explanation or reasoning in the answer (the answer must be only a tool name or NO_CALL)")
     return probs
 
@@ -201,7 +202,7 @@ def error_report(items_file, preds, n_ex=8):
 # ------------------------------------------------------------------ the three one-shot arms
 TASK = ("The router sees: 'Available tools: - name: description ...', then 'User request: ...', then 'Answer with one tool name "
         "from the list or NO_CALL.' A fixed final sentence will be appended to your text: \"" + P.FORMAT_RULE + "\"")
-LEN = "Length: about 1,150 to 1,400 characters in total."
+LEN = "Length: about 1,350 to 1,550 characters in total."
 
 
 def skill_from(d):

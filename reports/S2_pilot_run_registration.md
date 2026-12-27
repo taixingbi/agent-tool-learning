@@ -74,6 +74,8 @@ All data is listed in `data/manifests/derived/pt_s2.json`:
 
 **Freeze re-issued once (before any prompt was saved).** The first P1 generation failed only because the digit check rejected the modular layout's own section numbers ("1. Is a tool needed?"). The fix exempts exactly that numbering; nothing else changed. `results/S2B_freeze.json` was re-written after the fix, and the first freeze is in git history (`1caa6d6`).
 
+**Freeze re-issued a second time (still before any prompt was saved).** The second P1 / P2 run failed only on generator calibration: P1 drafts were 247–265 tokens (the requested 1,150–1,400 characters was too short for the band), and P2 drafts were rejected for "do not explain your decision" (a negation inherited from P0). The requested length is now 1,350–1,550 characters, and the reasoning check skips sentences containing a negator. No model output was used to make these changes.
+
 **Calibration of the reasoning check.** Before the freeze, the N2-dev smoke test showed that "do not … explain" lists were wrongly rejected, so the check was narrowed to positive cues. The smoke output was discarded.
 
 ## 5. Registered analysis (`s2_analyze.py`)

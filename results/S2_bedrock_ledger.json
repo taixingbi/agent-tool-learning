@@ -6,7 +6,7 @@
   "cache_write": 4.125
  },
  "price_source": "Kimi K3 list price (AWS Price List API, us-east-1) as a proxy for K3.1; estimate, not billing",
- "total_usd": 0.77485,
+ "total_usd": 1.060669,
  "reserved_usd": 0.0,
  "calls": [
   {
@@ -190,6 +190,90 @@
    "cost_usd": 0.038831,
    "latency_s": 9.28,
    "utc": "2026-12-27T01:32:43Z"
+  },
+  {
+   "kind": "P1",
+   "label": "P1",
+   "ok": true,
+   "attempts": 1,
+   "error_type": null,
+   "input_tokens": 7,
+   "cache_write": 0,
+   "cache_read": 510,
+   "output_tokens": 2653,
+   "cost_usd": 0.043966,
+   "latency_s": 10.3,
+   "utc": "2026-12-27T01:33:25Z"
+  },
+  {
+   "kind": "P1",
+   "label": "P1",
+   "ok": true,
+   "attempts": 1,
+   "error_type": null,
+   "input_tokens": 7,
+   "cache_write": 550,
+   "cache_read": 0,
+   "output_tokens": 1385,
+   "cost_usd": 0.025144,
+   "latency_s": 6.05,
+   "utc": "2026-12-27T01:33:32Z"
+  },
+  {
+   "kind": "P1",
+   "label": "P1",
+   "ok": true,
+   "attempts": 1,
+   "error_type": null,
+   "input_tokens": 7,
+   "cache_write": 550,
+   "cache_read": 0,
+   "output_tokens": 1590,
+   "cost_usd": 0.028527,
+   "latency_s": 6.48,
+   "utc": "2026-12-27T01:33:38Z"
+  },
+  {
+   "kind": "P2",
+   "label": "P2",
+   "ok": true,
+   "attempts": 1,
+   "error_type": null,
+   "input_tokens": 7,
+   "cache_write": 0,
+   "cache_read": 424,
+   "output_tokens": 5109,
+   "cost_usd": 0.084462,
+   "latency_s": 18.34,
+   "utc": "2026-12-27T01:33:57Z"
+  },
+  {
+   "kind": "P2",
+   "label": "P2",
+   "ok": true,
+   "attempts": 1,
+   "error_type": null,
+   "input_tokens": 7,
+   "cache_write": 0,
+   "cache_read": 456,
+   "output_tokens": 2785,
+   "cost_usd": 0.046126,
+   "latency_s": 11.57,
+   "utc": "2026-12-27T01:34:08Z"
+  },
+  {
+   "kind": "P2",
+   "label": "P2",
+   "ok": true,
+   "attempts": 1,
+   "error_type": null,
+   "input_tokens": 7,
+   "cache_write": 0,
+   "cache_read": 456,
+   "output_tokens": 3480,
+   "cost_usd": 0.057594,
+   "latency_s": 13.03,
+   "utc": "2026-12-27T01:34:21Z"
   }
  ],
  "by_kind": {
@@ -198,12 +282,12 @@
    "cost_usd": 0.205993
   },
   "P1": {
-   "calls": 6,
-   "cost_usd": 0.361285
+   "calls": 9,
+   "cost_usd": 0.458922
   },
   "P2": {
-   "calls": 4,
-   "cost_usd": 0.207572
+   "calls": 7,
+   "cost_usd": 0.395754
   }
  }
 }
