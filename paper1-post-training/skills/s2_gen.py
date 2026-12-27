@@ -95,7 +95,7 @@ def check(system_text, shown_names=()):
     lk = sorted(S.ngrams(system_text) & grams)
     if lk:
         probs.append(f"copies a phrase from a request or tool description ('{lk[0]}')")
-    if re.search(r"\d", system_text):
+    if re.search(r"\d", re.sub(r"(?m)^\d+\. ", "", system_text)):   # the modular layout's own section numbers are allowed
         probs.append("contains a digit")
     q = [x for x in re.findall(r"[\"“”]([^\"“”]{1,60})[\"“”]", system_text) if x != "NO_CALL"]
     if q:

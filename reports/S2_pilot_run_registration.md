@@ -72,6 +72,8 @@ All data is listed in `data/manifests/derived/pt_s2.json`:
 | Reasoning | no positive instruction to reason or explain in the answer |
 | Format | the fixed format rule is appended last |
 
+**Freeze re-issued once (before any prompt was saved).** The first P1 generation failed only because the digit check rejected the modular layout's own section numbers ("1. Is a tool needed?"). The fix exempts exactly that numbering; nothing else changed. `results/S2B_freeze.json` was re-written after the fix, and the first freeze is in git history (`1caa6d6`).
+
 **Calibration of the reasoning check.** Before the freeze, the N2-dev smoke test showed that "do not … explain" lists were wrongly rejected, so the check was narrowed to positive cues. The smoke output was discarded.
 
 ## 5. Registered analysis (`s2_analyze.py`)

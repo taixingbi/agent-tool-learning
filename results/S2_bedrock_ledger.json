@@ -6,7 +6,7 @@
   "cache_write": 4.125
  },
  "price_source": "Kimi K3 list price (AWS Price List API, us-east-1) as a proxy for K3.1; estimate, not billing",
- "total_usd": 0.205993,
+ "total_usd": 0.77485,
  "reserved_usd": 0.0,
  "calls": [
   {
@@ -50,12 +50,160 @@
    "cost_usd": 0.06792,
    "latency_s": 17.53,
    "utc": "2026-12-27T01:28:46Z"
+  },
+  {
+   "kind": "P1",
+   "label": "P1",
+   "ok": true,
+   "attempts": 1,
+   "error_type": null,
+   "input_tokens": 7,
+   "cache_write": 510,
+   "cache_read": 0,
+   "output_tokens": 3005,
+   "cost_usd": 0.051709,
+   "latency_s": 12.17,
+   "utc": "2026-12-27T01:30:21Z"
+  },
+  {
+   "kind": "P1",
+   "label": "P1",
+   "ok": true,
+   "attempts": 1,
+   "error_type": null,
+   "input_tokens": 7,
+   "cache_write": 554,
+   "cache_read": 0,
+   "output_tokens": 2372,
+   "cost_usd": 0.041446,
+   "latency_s": 9.99,
+   "utc": "2026-12-27T01:30:32Z"
+  },
+  {
+   "kind": "P1",
+   "label": "P1",
+   "ok": true,
+   "attempts": 1,
+   "error_type": null,
+   "input_tokens": 7,
+   "cache_write": 526,
+   "cache_read": 0,
+   "output_tokens": 5364,
+   "cost_usd": 0.090699,
+   "latency_s": 20.6,
+   "utc": "2026-12-27T01:30:53Z"
+  },
+  {
+   "kind": "P2",
+   "label": "P2",
+   "ok": true,
+   "attempts": 1,
+   "error_type": null,
+   "input_tokens": 7,
+   "cache_write": 424,
+   "cache_read": 0,
+   "output_tokens": 2863,
+   "cost_usd": 0.049012,
+   "latency_s": 10.84,
+   "utc": "2026-12-27T01:31:03Z"
+  },
+  {
+   "kind": "P2",
+   "label": "P2",
+   "ok": true,
+   "attempts": 1,
+   "error_type": null,
+   "input_tokens": 7,
+   "cache_write": 456,
+   "cache_read": 0,
+   "output_tokens": 5467,
+   "cost_usd": 0.09211,
+   "latency_s": 20.54,
+   "utc": "2026-12-27T01:31:24Z"
+  },
+  {
+   "kind": "P1",
+   "label": "P1",
+   "ok": true,
+   "attempts": 1,
+   "error_type": null,
+   "input_tokens": 7,
+   "cache_write": 0,
+   "cache_read": 510,
+   "output_tokens": 2265,
+   "cost_usd": 0.037564,
+   "latency_s": 10.28,
+   "utc": "2026-12-27T01:31:51Z"
+  },
+  {
+   "kind": "P1",
+   "label": "P1",
+   "ok": true,
+   "attempts": 1,
+   "error_type": null,
+   "input_tokens": 7,
+   "cache_write": 0,
+   "cache_read": 526,
+   "output_tokens": 4933,
+   "cost_usd": 0.081591,
+   "latency_s": 19.89,
+   "utc": "2026-12-27T01:32:12Z"
+  },
+  {
+   "kind": "P1",
+   "label": "P1",
+   "ok": true,
+   "attempts": 1,
+   "error_type": null,
+   "input_tokens": 7,
+   "cache_write": 554,
+   "cache_read": 0,
+   "output_tokens": 3392,
+   "cost_usd": 0.058276,
+   "latency_s": 14.82,
+   "utc": "2026-12-27T01:32:27Z"
+  },
+  {
+   "kind": "P2",
+   "label": "P2",
+   "ok": true,
+   "attempts": 1,
+   "error_type": null,
+   "input_tokens": 7,
+   "cache_write": 0,
+   "cache_read": 424,
+   "output_tokens": 1664,
+   "cost_usd": 0.027619,
+   "latency_s": 6.61,
+   "utc": "2026-12-27T01:32:33Z"
+  },
+  {
+   "kind": "P2",
+   "label": "P2",
+   "ok": true,
+   "attempts": 1,
+   "error_type": null,
+   "input_tokens": 7,
+   "cache_write": 484,
+   "cache_read": 0,
+   "output_tokens": 2231,
+   "cost_usd": 0.038831,
+   "latency_s": 9.28,
+   "utc": "2026-12-27T01:32:43Z"
   }
  ],
  "by_kind": {
   "smoke": {
    "calls": 3,
    "cost_usd": 0.205993
+  },
+  "P1": {
+   "calls": 6,
+   "cost_usd": 0.361285
+  },
+  "P2": {
+   "calls": 4,
+   "cost_usd": 0.207572
   }
  }
 }
