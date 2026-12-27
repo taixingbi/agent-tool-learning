@@ -67,6 +67,22 @@ def main():
             out["attraction"][f"{m}:{lib}"] = {"wrong_picks_of_modified_tool_L0": cnt["L0"], f"wrong_picks_of_modified_tool_{lib}": cnt[lib],
                                                "correct_L0": cnt["L0_correct"], f"correct_{lib}": cnt[f"{lib}_correct"]}
     out["nondeterminism_floor_utrb_untouched"] = floor
+    # 4. forced choice (pure discrimination) and call rate by partition, UTRB-v1, L0 -> each library
+    bt = A.Boot({i: items[i]["provenance"]["pid"] for i in items})
+    fc = {}
+    for m in ("base", "sft"):
+        a = {r["id"]: r for r in S.rows(A.path("L0", m, "eval"))}
+        for lib in ("L1", "L2", "L3"):
+            b = {r["id"]: r for r in S.rows(A.path(lib, m, "eval"))}
+            ms = set(libs[lib])
+            P = {i: part(items[i], ms) for i in items}
+            fc[f"{m}:{lib}-L0"] = {p: {"forced_choice": bt.diff(lambda i: float(b[i]["forced"] in items[i]["gold"]), lambda i: float(a[i]["forced"] in items[i]["gold"]),
+                                                                [i for i in items if P[i] == p and items[i]["label"] == "tool"]),
+                                       "called": bt.diff(lambda i: float(b[i]["pred"] != "NO_CALL" and b[i]["outcome"] != "invalid_output"),
+                                                         lambda i: float(a[i]["pred"] != "NO_CALL" and a[i]["outcome"] != "invalid_output"),
+                                                         [i for i in items if P[i] == p and items[i]["label"] == "tool"])}
+                                   for p in ("direct_gold_modified", "exposed_modified_distractor")}
+    out["forced_choice_by_partition_utrb"] = fc
     out["l0_rerun_vs_stored"] = json.load(open(S.ROOT / "results/S1_analysis.json"))["l0_compatibility_vs_stored"]
     p = S.ROOT / "results/S1_posthoc.json"
     p.write_text(json.dumps(out, indent=1) + "\n")

@@ -2,7 +2,7 @@
 
 | Research unit | Status | Index | Code | Reports | Results | Decisions |
 |---|---|---|---|---|---|---|
-| **Paper 1 (working, D-096) — Skill optimization vs model post-training** | **S0 prepared; pilot awaiting approval** | [reports/S0_research_decision.md](reports/S0_research_decision.md) | `paper1-post-training/skills/` (S0: `s0_pool_audit.py`) | `reports/S0_*.md` | `results/S0_pool_audit.json` | D-096 |
+| **Paper 1 (working, D-096 / D-097) — Skill optimization vs model post-training** | **S1 pilot done: NO-GO for expanding skill optimization** | [reports/S1_research_decision.md](reports/S1_research_decision.md) | `paper1-post-training/skills/` | `reports/S0_*.md`, `reports/S1*.md` | `results/S0_pool_audit.json`, `results/S1*.json` | D-096, D-097 |
 | **Paper 2 (working, D-096) — Continual skill learning** | literature only | [reports/S0_paper2_continual_skill_learning.md](reports/S0_paper2_continual_skill_learning.md) | — | `reports/S0_paper2_continual_skill_learning.md` | — | D-096 |
 | Paper 1 post-training study (SFT, GRPO; the post-training half of the skill comparison) | complete (D-095) | [paper1-post-training/README.md](paper1-post-training/README.md) | `paper1-post-training/` (imports `paper1-tool-routing/routing/` read-only; reuses `src/training/sft_train.py`, `src/training/grpo/loss.py`) | `reports/PT_*.md` | `results/PT_*.json`; per-run outputs in `results/pt_runs/` (gitignored) | D-072 onward |
 | Baseline — Tool Routing Baseline | complete | [baseline/README.md](baseline/README.md) | `paper1-tool-routing/` | `reports/P1*_*.md`, `reports/PAPER1_*.md`, [BASELINE_final_summary.md](reports/BASELINE_final_summary.md) | `results/P1_*.json`, `results/P1E_*.json` | D-065, D-066, D-068 to D-071 |
@@ -84,3 +84,16 @@
 | Code | `paper1-post-training/skills/s0_pool_audit.py` (CPU; counts only) |
 | Results | `results/S0_pool_audit.json` |
 | Tests | `tests/test_s0.py` |
+
+## S1: minimum skill-optimization pilot (D-097)
+
+| Item | Path |
+|---|---|
+| Reports | `reports/S1A_confirm3_dataset_audit.md`, `S1B_preregistered_pilot.md`, `S1C_skill_optimization_results.md`, `S1D_unified_comparison.md`, `S1E_skill_interference_analysis.md`, `S1F_skill_vs_post_training.md`, `S1_cost_and_efficiency.md`, `S1_research_decision.md` |
+| Code | `paper1-post-training/skills/`: `s1_common.py`, `s1a_build.py`, `s1a_embed.py`, `s1a_audit.py`, `s1b_power.py`, `s1b_freeze.py`, `s1c_select.py`, `s1c_kimi.py`, `s1d_render.py`, `s1_analyze.py` (registered), `s1_posthoc.py` (exploratory), `s1_tables.py`; `scripts/s1_window_jobs.sh` |
+| Skill libraries | `paper1-post-training/skills/libraries/` (`selection.json`, `L1.json`, `L2.json`, `L3.json`, `generation_summary.json`) |
+| Window | `scripts/gpu/plans/s1_w1.plan`, `s1_w1_jobs.txt` |
+| Data (gitignored) | `data/processed/pt/s1/`: `sealed/confirm3.jsonl` (sealed), `s1_opt.jsonl`, `s1_val.jsonl`, `items/`, `kimi_history.jsonl`; manifest `data/manifests/derived/pt_s1.json` |
+| Results | `results/S1A_confirm3_audit.json`, `S1B_power.json`, `S1B_freeze.json`, `S1_analysis.json`, `S1_posthoc.json`, `S1_bedrock_ledger.json`; per-item predictions in `results/pt_runs/s1/` (gitignored) |
+| Tests | `tests/test_s1.py` |
+

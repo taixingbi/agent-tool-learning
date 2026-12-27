@@ -19,7 +19,10 @@ The focus is training and evaluation, not a new agent framework.
 - **Paper 1 (working): skill optimization vs model post-training for tool routing.**
   - S0 preparation is done (CPU only): a verified literature review, controlled design, transfer / interference / architecture plans and a dataset audit.
   - **Literature:** every proposed mechanism already exists; the remaining gaps are empirical.
-  - **Recommendation:** CONDITIONAL GO for a minimum pilot, awaiting approval ([S0_research_decision.md](reports/S0_research_decision.md)).
+  - **Recommendation:** CONDITIONAL GO for a minimum pilot ([S0_research_decision.md](reports/S0_research_decision.md)).
+  - **S1 pilot done (D-097, 2026-12-27).** confirm3 was built and sealed first (440 independent requests; not evaluated). On UTRB-v1, a single error-driven rewrite of 169 tool descriptions changed the base model's joint accuracy by **+0.00 pp [−0.81, +0.81]**. It was no better than length-matched generic rewriting, did not transfer to SFT (−0.32), and recovered none of the SFT gain (+13.4 pp).
+  - Rewrites redistribute the base router's choices toward the rewritten tools (direct items +11 pp, exposed items −2 pp).
+  - **NO-GO for expanding skill optimization** ([S1_research_decision.md](reports/S1_research_decision.md)).
 - **Paper 2 (working): continual skill learning in non-stationary agent environments.** Literature and datasets only; not started.
 
 **Earlier status (2026-12-25): one preparatory stage and two papers (D-072).** See [REPOSITORY_INDEX.md](REPOSITORY_INDEX.md) and [MIGRATION_MAP.md](reports/MIGRATION_MAP.md). The table below is the D-072 structure; its "Paper 1" row is the completed post-training study (D-073 to D-095), which is now the post-training half of the skill-first comparison.

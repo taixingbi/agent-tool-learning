@@ -97,3 +97,38 @@ def test_aggregates_have_no_request_text():
             assert k not in ("request", "user", "system", "fn", "fp"), (f, k)
             if isinstance(v, str):
                 assert len(v) < 400 or v.startswith(("data/", "results/", "paper1")) or k in ("method", "definition", "status", "price_source"), (f, k)
+
+
+A_PATH = ROOT / "results/S1_analysis.json"
+
+
+@pytest.mark.skipif(not A_PATH.exists(), reason="S1 analysis not run")
+def test_s1_analysis_complete_and_registered_decision():
+    a = json.load(open(A_PATH))
+    assert a["missing_cells"] == [] and len(a["metrics"]) == 8
+    assert all(a["metrics"][c]["all"]["joint"]["n"] == 2840 for c in a["metrics"])
+    c4, c3 = a["contrasts"]["C4_PRIMARY_error_vs_orig_base"], a["contrasts"]["C3_error_vs_generic_base"]
+    nogo = c4["ci95_pp"][1] < 3.0 and c3["ci95_pp"][0] <= 0
+    assert a["screening_pass"] is False and nogo   # the registered NO-GO condition (S1B section 6)
+
+
+@pytest.mark.skipif(not (ROOT / "results/S1B_freeze.json").exists(), reason="no freeze")
+def test_s1_frozen_files_unchanged_and_budget():
+    fr = json.load(open(ROOT / "results/S1B_freeze.json"))
+    for f, h in fr["files"].items():
+        if (ROOT / f).exists():
+            assert S.sha(ROOT / f) == h, f
+    led = json.load(open(ROOT / "results/S1_bedrock_ledger.json"))
+    assert sum(r["cost_usd"] for r in led["runs"]) <= 30.0
+
+
+@pytest.mark.skipif(not (S.LIBDIR / "L3.json").exists(), reason="no libraries")
+def test_libraries_change_only_descriptions_within_cap():
+    sel = {(t["name"], t["description_orig"]) for t in json.load(open(S.LIBDIR / "selection.json"))["selected_tools"]}
+    for lib in ("L1", "L2", "L3"):
+        L = json.load(open(S.LIBDIR / f"{lib}.json"))
+        assert {(e["name"], e["description_orig"]) for e in L["entries"]} == sel
+        for e in L["entries"]:
+            assert len(e["description"]) <= S.DESC_CAP
+            if e["status"] != "modified":
+                assert e["description"] == e["description_orig"]

@@ -1747,3 +1747,51 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Not done:** no GPU use or node contact; no Bedrock calls; no skill optimization; no training; no annotation; no confirm2 reuse.
 
 *Accepted (pending review).*
+
+**D-097 · 2026-12-27 · S1 minimum skill-optimization pilot (approved with reduced scope): NO-GO for expanding skill optimization.**
+- **Approved scope:**
+  - CPU preparation;
+  - one gpu-node-1 window (≤ 60 min of shared-7B downtime);
+  - Bedrock cap $30 (Kimi K3.1 as optimizer only);
+  - two frozen checkpoints (Qwen2.5-1.5B base, original SFT) × four libraries.
+  - No training, no gpu-node-2, no Paper 2, N9 paused.
+- **S1-A, confirm3 built, audited and sealed before any skill text** (`4ef9e3d`):
+  - 440 independent requests: 220 xLAM tool + 220 genuine NO_CALL (203 BFCL irrelevance + 17 environment no-tool; no constructed gold-removed items).
+  - 2,200 items at K = 5–100; sha256 `68c084d0a854…`.
+  - Below the ~640 target: 76 When2Call gold-removed rows without an identifiable removed tool were skipped, and 24 were bge-m3 near-duplicates. Criteria were not weakened.
+  - Re-audit: zero hits on every check against the current checkpoints' training data, every other Paper 1 file and the optimization / validation sets.
+  - Archived-model exposure is flagged, not excluded.
+  - `pt_eval.py` refuses the sealed directory unless `PT_S1_CONFIRM3_APPROVED=1`.
+  - Optimization set O: 1,346 train-region requests. Validation set V: 544. Disjoint.
+- **S1-B, preregistered and frozen before the window** (`2aa3de3`):
+  - Cells: E0–E7. Primary C4 = base L3 − base L0, joint, on the identical 2,840 UTRB-v1 items. Holm over six contrasts.
+  - Criteria: ≥ +3 pp, CI > 0, L3 > L2, no NO_CALL / correct-tool regression beyond −2 pp.
+  - Power from stored pairs: MDE 1.4–1.8 pp.
+  - Registered tool selection from O errors of the base model only (≤ 200 tools, verified schemas), a two-call blind judge, and length-matched no-feedback controls (L1 structured, L2 generic).
+- **Execution:**
+  - One window: downtime 2,467 s (41.1 min); the shared 7B was restored and verified twice.
+  - Kimi generation for 200 tools: L3 169 kept, L1 194, L2 197.
+  - Estimated $17.63 in total, including smoke tests (K3 proxy prices).
+  - All 22 frozen files were unchanged.
+- **Results (screening on UTRB-v1; not confirmation):**
+  - C4 = **+0.00 pp [−0.81, +0.81]**.
+  - C3 (L3 − L2) = +0.25 [−0.49, +0.99].
+  - C5 (transfer to SFT) = −0.32 [−0.85, +0.25].
+  - C6 (base + L3 − SFT + L0) = −13.38 [−15.46, −11.27].
+  - Recovered fraction of the SFT gain: 0.00 [−0.06, +0.06].
+  - V (held-out): base L3 − L0 = −1.49 [−2.76, −0.24].
+  - **Mechanism (library level):** on the base model, any rewrite raises the rewritten tool's selection. Direct items gain +11 to +13 pp; exposed items lose about −2 pp (wrong picks 30 → 47). The two cancel. The SFT checkpoint is insensitive to descriptions.
+  - **Error attribution:** SFT fixes 474 of 1,406 base errors; skills fix 61 (50 of them shared). Neither fixes unnecessary calls on genuine NO_CALL requests.
+- **Decision:**
+  - Under the registered rule (C4's upper bound below +3 pp and C3's CI including 0): **NO-GO for expanding skill optimization**. The negative result is preserved for Paper 1.
+  - confirm3 stays sealed. Paper 2 and N9 remain paused.
+  - A uniform-rewrite boundary test is noted as a post-hoc hypothesis only, not recommended as a priority.
+  - [S1_research_decision.md](reports/S1_research_decision.md).
+- **Noncritical issues:**
+  - the L0 re-run agreed with the stored rows on 97.8% of predictions (base), from serving nondeterminism;
+  - 28 judge reverts, concentrated in L3;
+  - 22 throttled calls;
+  - the sensitive-data grep matched a public schema placeholder (`test@gmail.com`), which was pushed before inspection; the check now fails closed.
+
+*Accepted (pending review).*
+

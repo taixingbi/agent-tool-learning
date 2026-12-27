@@ -56,4 +56,8 @@
 |---|---|---|---|
 | S0 literature, skill definition, gaps, designs, dataset audit, Paper 2 foundations | D-096 | [S0_research_decision](../reports/S0_research_decision.md) (index of all eleven S0 reports) | done (CPU only) |
 | S0 pool audit (unused-request inventory for a future confirm3) | D-096 | [S0_dataset_and_contamination_plan](../reports/S0_dataset_and_contamination_plan.md); `skills/s0_pool_audit.py`; `results/S0_pool_audit.json` | done |
-| S1 minimum skill pilot (P0 confirm3 build + W1–W3 + Kimi) | — | [S0_controlled_experiment_design §7](../reports/S0_controlled_experiment_design.md) | **awaiting approval** |
+| S1-A confirm3 (built, audited, **sealed**; 440 requests) | D-097 | [S1A_confirm3_dataset_audit](../reports/S1A_confirm3_dataset_audit.md) | done; **not evaluated** (separate approval) |
+| S1-B preregistration and freeze (E0–E7, criteria, power) | D-097 | [S1B_preregistered_pilot](../reports/S1B_preregistered_pilot.md) | done |
+| S1-C skill optimization (200 selected tools; L3 169 / L1 194 / L2 197 modified) | D-097 | [S1C_skill_optimization_results](../reports/S1C_skill_optimization_results.md) | done |
+| S1-D–F unified comparison, interference, skills vs post-training | D-097 | [S1D](../reports/S1D_unified_comparison.md), [S1E](../reports/S1E_skill_interference_analysis.md), [S1F](../reports/S1F_skill_vs_post_training.md) | done (screening) |
+| S1 cost and decision | D-097 | [S1_cost_and_efficiency](../reports/S1_cost_and_efficiency.md), [S1_research_decision](../reports/S1_research_decision.md) | **NO-GO** for expanding skill optimization |
