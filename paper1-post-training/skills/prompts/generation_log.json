@@ -1,0 +1,36 @@
+{
+ "decision": "D-099",
+ "P1": {
+  "file": "paper1-post-training/skills/prompts/P1.txt",
+  "sha256": "ff2227ae7847eb3856a7ccaa6107ad6a66412ed25b5196b22952c74c80824a70",
+  "tokens": 298,
+  "chars": 1535,
+  "attempts": [
+   {
+    "attempt": 1,
+    "problems": [
+     "the whole prompt is 256 tokens; it must be between 270 and 330 tokens (about 1369-1673 characters)"
+    ],
+    "tokens": 256
+   },
+   {
+    "attempt": 2,
+    "problems": [],
+    "tokens": 298
+   }
+  ]
+ },
+ "P2": {
+  "file": "paper1-post-training/skills/prompts/P2.txt",
+  "sha256": "7ca8f325556a0f4064709b3a7e40ed2e4d6b5b5a47b8836405691f9311ad212a",
+  "tokens": 320,
+  "chars": 1560,
+  "attempts": [
+   {
+    "attempt": 1,
+    "problems": [],
+    "tokens": 320
+   }
+  ]
+ }
+}
