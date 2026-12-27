@@ -61,3 +61,5 @@
 | S1-C skill optimization (200 selected tools; L3 169 / L1 194 / L2 197 modified) | D-097 | [S1C_skill_optimization_results](../reports/S1C_skill_optimization_results.md) | done |
 | S1-D–F unified comparison, interference, skills vs post-training | D-097 | [S1D](../reports/S1D_unified_comparison.md), [S1E](../reports/S1E_skill_interference_analysis.md), [S1F](../reports/S1F_skill_vs_post_training.md) | done (screening) |
 | S1 cost and decision | D-097 | [S1_cost_and_efficiency](../reports/S1_cost_and_efficiency.md), [S1_research_decision](../reports/S1_research_decision.md) | **NO-GO** for expanding skill optimization |
+| S2 agent-side routing prompt / skill: literature, definition, gaps, pilot design, interference plan, Paper 2 direction | D-098 | [S2_research_decision](../reports/S2_research_decision.md) (index of all seven S2 reports) | done (CPU only); **pilot awaiting approval** |
+

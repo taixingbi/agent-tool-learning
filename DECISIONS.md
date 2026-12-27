@@ -1795,3 +1795,34 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 
 *Accepted (pending review).*
 
+**D-098 · 2026-12-27 · S2: agent-side routing prompt and skill optimization (research preparation only).**
+- **Direction corrected.**
+  - In production, third-party tool descriptions are not agent-owned. S2 optimizes only the **agent system prompt and a versioned, modular routing skill**, with the catalogue and weights frozen.
+  - S1 (D-097) is preserved as a separate negative result for tool-description optimization. Its NO-GO is not carried over.
+- **Frozen catalogue.**
+  - `paper1-post-training/skills/s2_prompt.py` changes only the system message. The R_name user message stays byte-identical, and P0 reproduces R_name exactly (tested).
+  - Catalogue set hashes are in `results/S2_catalogue_hashes.json`.
+- **Literature** (about 95 verified entries on top of S0; three sweeps; primary pages):
+  - agent-side system-prompt optimization for tool use exists (PRISM 2609.05736, Reinforced Agent 2604.27233, MAS-PromptBench), but only on large models and without fine-tuning arms;
+  - prompt-only abstention instructions mostly shift propensity (When2Tool 2605.09252, incl. Qwen3-1.7B);
+  - error-driven decision rules (ERGO) and versioned, gated skills (SkillOpt, SRT, EvoSkillQA) exist;
+  - modular organization at identical content has no reliable accuracy evidence, but format effects are large;
+  - optimized-prompt transfer is unreliable (Chess APO), and base → SFT transfer is unstudied.
+- **Gaps (empirical only):**
+  - G1: agent-side optimization vs SFT / GRPO at ≤ 2B with NO_CALL;
+  - G2: decision vs propensity;
+  - G3: base → SFT transfer;
+  - G4: content vs organization, with causal module ablations;
+  - G5: placebo band;
+  - G6: upgrade to 7B.
+- **Pilot designed (not run):**
+  - **Arms:** P0, PNC, P1, P2 (+ band), P3, P3i, P4 modular skill (gated module edits, versioned), P4-flat, P4-perm, and P5 GEPA at a matched budget.
+  - **Data:** O2 / V2 with hard-candidate dataset-irrelevance NO_CALL rows.
+  - **Primary:** P4 − P0, base, UTRB-v1 joint, Holm over 9 contrasts. The criteria include the matched-call-rate / AUROC test for "better decisions, not only propensity".
+  - **Plus:** an interference plan (leave-one-module-out, 2 × 2 interaction, negative flips) and a Paper 2 direction (continual agent-side skill learning; foundations only).
+- **Estimate:** 3 windows of ≤ 60 min (≈ 2.1–2.3 h downtime) or a one-window fallback; 0 training; Bedrock ≈ $8–15 (cap requested $25).
+- **Recommendation:** **CONDITIONAL GO**, awaiting approval ([S2_research_decision.md](reports/S2_research_decision.md)).
+- **Not done:** no GPU or node contact; no Bedrock; no training; no description rewriting; no confirm3 evaluation; no Paper 2 experiment; N9 paused.
+
+*Accepted (pending review).*
+
