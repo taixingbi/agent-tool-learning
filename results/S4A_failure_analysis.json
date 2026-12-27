@@ -1,0 +1,145 @@
+{
+ "decision": "D-101",
+ "data": "O2m (optimization feedback); V2g summary only",
+ "q7_O2m": {
+  "summary": {
+   "n": 2026,
+   "joint": 64.462,
+   "nocall_acc": 37.53,
+   "correct_tool": 83.0,
+   "forced_choice": 87.5,
+   "unnecessary_call": 62.349,
+   "missed_call": 7.333,
+   "wrong_tool": 8.917,
+   "invalid": 0.494,
+   "call_rate": 79.862,
+   "skipped": 0,
+   "exact_score_missing": 0
+  },
+  "categories": {
+   "wrong_tool_other": 61,
+   "wrong_tool_similar": 46,
+   "missed_call": 88,
+   "invalid_output": 10,
+   "unnecessary_call": 515
+  },
+  "candidate_overload_tool_error_pct": {
+   "20": 14.0,
+   "100": 20.0
+  },
+  "ambiguous_error_pct": {
+   "ambiguous": 45.45,
+   "n_ambiguous": 66,
+   "unambiguous": 35.2
+  },
+  "similar_distractor_tool_error_pct": {
+   "gold_distractor_cos_ge_0.70": 20.0,
+   "n": 710,
+   "other": 12.65
+  },
+  "nocall_error_pct_by_kind": {
+   "dataset_irrelevant": {
+    "n": 826,
+    "unnecessary_call_pct": 62.47
+   }
+  },
+  "instruction_following": {
+   "invalid": 10,
+   "invented_or_altered_name": 9,
+   "extra_text": 1,
+   "examples": [
+    "calculate_loan_payment",
+    "predict_evolutionary_rate",
+    "get_listings",
+    "get_random_movie",
+    "getdessertsbythere_id",
+    "getcertificationdetails",
+    "get_specific_picture",
+    "analyze_text_sentiment_analysis",
+    "search_for_any_category_or pornstar_name",
+    "get_user_likes"
+   ]
+  }
+ },
+ "q7_V2g_summary": {
+  "n": 1274,
+  "joint": 70.251,
+  "nocall_acc": 32.544,
+  "correct_tool": 83.868,
+  "forced_choice": 87.607,
+  "unnecessary_call": 67.16,
+  "missed_call": 6.303,
+  "wrong_tool": 9.295,
+  "invalid": 0.471,
+  "call_rate": 86.264,
+  "skipped": 0,
+  "exact_score_missing": 0
+ },
+ "base15_O2m_historical": {
+  "summary": {
+   "n": 2026,
+   "joint": 48.519,
+   "nocall_acc": 19.734,
+   "correct_tool": 68.333,
+   "forced_choice": 0.0,
+   "unnecessary_call": 75.908,
+   "missed_call": 9.167,
+   "wrong_tool": 19.333,
+   "invalid": 3.653,
+   "call_rate": 82.873,
+   "skipped": 0,
+   "exact_score_missing": 2026
+  },
+  "categories": {
+   "wrong_tool_similar": 76,
+   "missed_call": 110,
+   "wrong_tool_other": 156,
+   "invalid_output": 74,
+   "unnecessary_call": 627
+  },
+  "candidate_overload_tool_error_pct": {
+   "20": 21.0,
+   "100": 42.33
+  },
+  "ambiguous_error_pct": {
+   "ambiguous": 45.45,
+   "n_ambiguous": 66,
+   "unambiguous": 51.68
+  },
+  "similar_distractor_tool_error_pct": {
+   "gold_distractor_cos_ge_0.70": 32.39,
+   "n": 710,
+   "other": 30.61
+  },
+  "nocall_error_pct_by_kind": {
+   "dataset_irrelevant": {
+    "n": 826,
+    "unnecessary_call_pct": 80.27
+   }
+  },
+  "instruction_following": {
+   "invalid": 74,
+   "invented_or_altered_name": 44,
+   "extra_text": 30,
+   "examples": [
+    "get_random_string",
+    "get_all_suburbs_by_postcode",
+    "list_of_top_tracks",
+    "get_economic_calendar",
+    "get_webcams_list_region_region_region",
+    "list_of_titles",
+    "getvideodetails, youtube_search",
+    "get_project_population",
+    "check_palindrome",
+    "get_videos_by_playlist_id"
+   ]
+  },
+  "source": "results/pt_runs/s2/s2P0m.n7sft.R_name.s1_opt.jsonl"
+ },
+ "overlap_q7_vs_base15": {
+  "both_right": 887,
+  "only_1.5B_wrong": 419,
+  "only_7B_wrong": 96,
+  "both_wrong": 624
+ }
+}

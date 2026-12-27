@@ -1,0 +1,1 @@
+Always choose the most precise fitting tool. If no tool fits, answer NO_CALL. Avoid choosing similar but differently scoped tools. Refrain from selecting unrelated tools. Ensure the answer is exactly one listed tool name or NO_CALL. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.

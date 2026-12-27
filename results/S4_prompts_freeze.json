@@ -1,0 +1,32 @@
+{
+ "decision": "D-101",
+ "frozen_utc": "2026-12-27T18:41:40Z",
+ "prompts": {
+  "P0": {
+   "sha256": "54d6a648e12511a94661981641ee83cb217ecb38af546f8e243cd8dc7b8e3e69",
+   "tokens": 81
+  },
+  "P3T": {
+   "sha256": "9042d64ace617aa31df32bbfac31884d9897ffa0ba5212e7b1191a6c5d0151c5",
+   "tokens": 308
+  },
+  "Q1": {
+   "sha256": "9b6622fbb7427a67e81f79e4dc181226ccdc2ebe386fa594f15014e2eeddbb1a",
+   "tokens": 94
+  },
+  "Q2": {
+   "sha256": "23d8118563db761ba73a569c8d298bb8d662b725edc7fd83192847ece38e8267",
+   "tokens": 70
+  },
+  "Q3": {
+   "sha256": "54d6a648e12511a94661981641ee83cb217ecb38af546f8e243cd8dc7b8e3e69",
+   "tokens": 81
+  },
+  "QC": {
+   "sha256": "6c0714dd0407248a9e205178cea5ff062e2f7fedce35b032aae236f126efa516",
+   "tokens": 85
+  }
+ },
+ "optimization_log_sha256": "5532ea5f3dfab5115b5ec2ae6a6984ada6d4345d1b5960c983cd8b6c71f8567f",
+ "failure_analysis_sha256": "96cdcdb80da49a678183b532345039c20597bc6f1e831f2d313eee217bf2598f"
+}

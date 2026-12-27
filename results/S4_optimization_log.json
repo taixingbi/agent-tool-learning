@@ -1,0 +1,988 @@
+{
+ "decision": "D-101",
+ "gate": {
+  "joint_min_gain": 0.5,
+  "nocall_acc_max_drop": 1.0,
+  "correct_tool_max_drop": 1.0,
+  "forced_choice_max_drop": 1.0,
+  "missed_call_max_rise": 1.0,
+  "invalid_max_rise": 0.5
+ },
+ "rounds": 3,
+ "per_round": 3,
+ "evals": [
+  {
+   "tag": "P0.O2m",
+   "file": "results/pt_runs/s4/val/P0.O2m.jsonl",
+   "sha256": "f680891ab4af0829a8558c000cc3c5a029eab2cad8b8b8556405f5f0ab1630b7",
+   "items": 2026,
+   "requests": 6078,
+   "wall_s": 993.5,
+   "workers": 8,
+   "foreign_requests": 0.0,
+   "skipped": 0,
+   "system_sha256": "54d6a648e12511a94661981641ee83cb217ecb38af546f8e243cd8dc7b8e3e69",
+   "utc": "2026-12-27T15:56:44Z"
+  },
+  {
+   "tag": "P0.V2g",
+   "file": "results/pt_runs/s4/val/P0.V2g.jsonl",
+   "sha256": "fddd66156427d71ac877afaf700b78e41047307855d626aa04c1965aba221882",
+   "items": 1274,
+   "requests": 3822,
+   "wall_s": 681.5,
+   "workers": 8,
+   "foreign_requests": 0.0,
+   "skipped": 0,
+   "system_sha256": "54d6a648e12511a94661981641ee83cb217ecb38af546f8e243cd8dc7b8e3e69",
+   "utc": "2026-12-27T16:08:05Z"
+  },
+  {
+   "tag": "Q3.r1.c1.unnecessary_call",
+   "file": "results/pt_runs/s4/val/Q3.r1.c1.unnecessary_call.jsonl",
+   "sha256": "2778c2d1c17f785aa6eaa7d184a07035522f0d90dae40ef7cb21c7b0bdf353dc",
+   "items": 1274,
+   "requests": 3822,
+   "wall_s": 682.0,
+   "workers": 8,
+   "foreign_requests": 0.0,
+   "skipped": 0,
+   "system_sha256": "ea124586c1bcfffcd307a09fd075eee95b886143b3a225acdce2c802617b9e07",
+   "utc": "2026-12-27T16:19:54Z"
+  },
+  {
+   "tag": "Q3.r1.c2.missed_call",
+   "file": "results/pt_runs/s4/val/Q3.r1.c2.missed_call.jsonl",
+   "sha256": "e7bc2c60c09147255c1c9ee804881779aa15990865b182c1e03391766aad7779",
+   "items": 1274,
+   "requests": 3822,
+   "wall_s": 682.8,
+   "workers": 8,
+   "foreign_requests": 0.0,
+   "skipped": 0,
+   "system_sha256": "8925142665ea5a3333fb79f2dcbd47230e66e0eb07740cc13ab4ce5549e88d91",
+   "utc": "2026-12-27T16:31:18Z"
+  },
+  {
+   "tag": "Q3.r1.c3.wrong_tool_other",
+   "file": "results/pt_runs/s4/val/Q3.r1.c3.wrong_tool_other.jsonl",
+   "sha256": "5b0e4bb428941efea4a3d027e4a33791ee94128e5974743b367c5d79c3d3bd47",
+   "items": 1274,
+   "requests": 3822,
+   "wall_s": 693.0,
+   "workers": 8,
+   "foreign_requests": 0.0,
+   "skipped": 0,
+   "system_sha256": "77a7721fbfc39c80dc57f8db9a095f9e962b75e96bfb967ac66b5e0582049d77",
+   "utc": "2026-12-27T16:42:51Z"
+  },
+  {
+   "tag": "Q3.r2.c1.unnecessary_call",
+   "file": "results/pt_runs/s4/val/Q3.r2.c1.unnecessary_call.jsonl",
+   "sha256": "e759a60a7d97cb7a293fdb39d4ea824a7b6913145a25edd65554c5e5423c1257",
+   "items": 1274,
+   "requests": 3822,
+   "wall_s": 701.9,
+   "workers": 8,
+   "foreign_requests": 0.0,
+   "skipped": 0,
+   "system_sha256": "72a2539dfa8ba9fe0172af975d869a12560f7157d8e01d83de68a8138c5ccfa5",
+   "utc": "2026-12-27T16:54:34Z"
+  },
+  {
+   "tag": "Q3.r2.c2.missed_call",
+   "file": "results/pt_runs/s4/val/Q3.r2.c2.missed_call.jsonl",
+   "sha256": "abed14cf38b946c4dd672a601d96c54605bcf31549b6d695291257b76d67a382",
+   "items": 1274,
+   "requests": 3822,
+   "wall_s": 691.5,
+   "workers": 8,
+   "foreign_requests": 0.0,
+   "skipped": 0,
+   "system_sha256": "73c4a8f5d0ac92cef6d7328a15a233ea22912c47a4b08ec7c068bf990d7b080f",
+   "utc": "2026-12-27T17:06:06Z"
+  },
+  {
+   "tag": "Q3.r2.c3.wrong_tool_other",
+   "file": "results/pt_runs/s4/val/Q3.r2.c3.wrong_tool_other.jsonl",
+   "sha256": "69eba4fabd49e81f32f0149d0f4f22639e7897c48342c829b8689cd13e42cd83",
+   "items": 1274,
+   "requests": 3822,
+   "wall_s": 688.9,
+   "workers": 8,
+   "foreign_requests": 0.0,
+   "skipped": 0,
+   "system_sha256": "bbb365f70c3de74027224ed83824a9740b4051252bc14bb2392abf1b2363b95b",
+   "utc": "2026-12-27T17:17:36Z"
+  },
+  {
+   "tag": "Q3.r3.c1.unnecessary_call",
+   "file": "results/pt_runs/s4/val/Q3.r3.c1.unnecessary_call.jsonl",
+   "sha256": "63b3e1ff39f90b54d23983419c879a141fbf7c50690bd8825b5b115d3e31652f",
+   "items": 1274,
+   "requests": 3822,
+   "wall_s": 703.3,
+   "workers": 8,
+   "foreign_requests": 0.0,
+   "skipped": 0,
+   "system_sha256": "20f99acbe6a6b20e38b35ecd882365b4560352bbc6c4c1473c24291203e0e28d",
+   "utc": "2026-12-27T17:29:21Z"
+  },
+  {
+   "tag": "Q3.r3.c2.missed_call",
+   "file": "results/pt_runs/s4/val/Q3.r3.c2.missed_call.jsonl",
+   "sha256": "fa83480089744f4b338fc4fbec349bb16137a06e08b88d9b4ccc4995ddeb6b06",
+   "items": 1274,
+   "requests": 3822,
+   "wall_s": 724.5,
+   "workers": 8,
+   "foreign_requests": 0.0,
+   "skipped": 0,
+   "system_sha256": "72e569620e75c9d88b97f67a3e88287bd0fa9bddac4c6c02a2cd0b7910ee6e10",
+   "utc": "2026-12-27T17:41:26Z"
+  },
+  {
+   "tag": "Q3.r3.c3.wrong_tool_other",
+   "file": "results/pt_runs/s4/val/Q3.r3.c3.wrong_tool_other.jsonl",
+   "sha256": "9a68ef15a3e2bcb8788055d3adbdec9991cdccf3776f7446aea8358c8e070eeb",
+   "items": 1274,
+   "requests": 3822,
+   "wall_s": 700.8,
+   "workers": 8,
+   "foreign_requests": 0.0,
+   "skipped": 0,
+   "system_sha256": "b4e8c8154fd1560be576e46b3c8e0d32f0b1f2bde797479b6a291a04238ffe0f",
+   "utc": "2026-12-27T17:53:08Z"
+  },
+  {
+   "tag": "Q1.V2g",
+   "file": "results/pt_runs/s4/val/Q1.V2g.jsonl",
+   "sha256": "e64572d329ade2f40b0bd4018b5598957aca187c928a12e57f0965985e9080d0",
+   "items": 1274,
+   "requests": 3822,
+   "wall_s": 705.1,
+   "workers": 8,
+   "foreign_requests": 0.0,
+   "skipped": 0,
+   "system_sha256": "9b6622fbb7427a67e81f79e4dc181226ccdc2ebe386fa594f15014e2eeddbb1a",
+   "utc": "2026-12-27T18:04:54Z"
+  },
+  {
+   "tag": "Q2.V2g",
+   "file": "results/pt_runs/s4/val/Q2.V2g.jsonl",
+   "sha256": "ea0a48eb645e7a6cb9842814894b5f382571a4b9b4453b1d48b677981ccab3c2",
+   "items": 1274,
+   "requests": 3822,
+   "wall_s": 684.4,
+   "workers": 8,
+   "foreign_requests": 0.0,
+   "skipped": 0,
+   "system_sha256": "23d8118563db761ba73a569c8d298bb8d662b725edc7fd83192847ece38e8267",
+   "utc": "2026-12-27T18:16:19Z"
+  },
+  {
+   "tag": "QC.V2g",
+   "file": "results/pt_runs/s4/val/QC.V2g.jsonl",
+   "sha256": "16aa5998c5ede0711087472e260c0a9c23bc4890fd6908224890a85b0111040a",
+   "items": 1274,
+   "requests": 3822,
+   "wall_s": 733.4,
+   "workers": 8,
+   "foreign_requests": 0.0,
+   "skipped": 0,
+   "system_sha256": "6c0714dd0407248a9e205178cea5ff062e2f7fedce35b032aae236f126efa516",
+   "utc": "2026-12-27T18:28:33Z"
+  },
+  {
+   "tag": "P3T.V2g",
+   "file": "results/pt_runs/s4/val/P3T.V2g.jsonl",
+   "sha256": "ef3f1ae8d92c6713ae4fa9de23191cf9cee2d38907c9eedd2cc130be56df166f",
+   "items": 1274,
+   "requests": 3822,
+   "wall_s": 760.4,
+   "workers": 8,
+   "foreign_requests": 0.0,
+   "skipped": 0,
+   "system_sha256": "9042d64ace617aa31df32bbfac31884d9897ffa0ba5212e7b1191a6c5d0151c5",
+   "utc": "2026-12-27T18:41:13Z"
+  }
+ ],
+ "P0_V2g": {
+  "n": 1274,
+  "joint": 70.251,
+  "nocall_acc": 32.544,
+  "correct_tool": 83.868,
+  "forced_choice": 87.607,
+  "unnecessary_call": 67.16,
+  "missed_call": 6.303,
+  "wrong_tool": 9.295,
+  "invalid": 0.471,
+  "call_rate": 86.264,
+  "skipped": 0,
+  "exact_score_missing": 0
+ },
+ "generation": [
+  {
+   "label": "Q1",
+   "accepted_by_checks": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "seed": 4101,
+     "raw_reply": "{\"prompt\":\"Always choose the most precise matching tool. If multiple tools seem suitable, select the one with the closest match. Prioritize exact matches over similar-sounding tools. Only choose NO_CALL if no tool fits the request at all. Avoid tools with broader or narrower scopes than required. Ensure the selected tool\u2019s functionality aligns with the request\u2019s intent.\"}",
+     "problems": [],
+     "tokens": 94
+    }
+   ],
+   "system_text": "Always choose the most precise matching tool. If multiple tools seem suitable, select the one with the closest match. Prioritize exact matches over similar-sounding tools. Only choose NO_CALL if no tool fits the request at all. Avoid tools with broader or narrower scopes than required. Ensure the selected tool\u2019s functionality aligns with the request\u2019s intent. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL."
+  },
+  {
+   "label": "Q2",
+   "accepted_by_checks": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "seed": 4201,
+     "raw_reply": "{\"prompt\": \"Always choose the most precise fitting tool. If no tool fits, answer NO_CALL. Avoid choosing similar but differently scoped tools. Refrain from selecting unrelated tools. Ensure the answer is exactly one listed tool name or NO_CALL.\"}",
+     "problems": [],
+     "tokens": 70
+    }
+   ],
+   "system_text": "Always choose the most precise fitting tool. If no tool fits, answer NO_CALL. Avoid choosing similar but differently scoped tools. Refrain from selecting unrelated tools. Ensure the answer is exactly one listed tool name or NO_CALL. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL."
+  },
+  {
+   "label": "Q3.r1.c1.unnecessary_call",
+   "accepted_by_checks": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "seed": 4411,
+     "raw_reply": "{\"rule\": \"Only select a tool if it clearly matches the user request.\"}",
+     "problems": [],
+     "tokens": 93
+    }
+   ],
+   "system_text": "You are a tool router. You receive a user request and a list of available tools. Decide whether one of the available tools should be called to handle the request. If yes, answer with exactly that tool's name. If none of the tools is appropriate, answer NO_CALL. Only select a tool if it clearly matches the user request. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL."
+  },
+  {
+   "label": "Q3.r1.c2.missed_call",
+   "accepted_by_checks": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "seed": 4412,
+     "raw_reply": "{\"rule\": \"Consider all tools that could partially match the request before choosing NO_CALL.\"}",
+     "problems": [],
+     "tokens": 95
+    }
+   ],
+   "system_text": "You are a tool router. You receive a user request and a list of available tools. Decide whether one of the available tools should be called to handle the request. If yes, answer with exactly that tool's name. If none of the tools is appropriate, answer NO_CALL. Consider all tools that could partially match the request before choosing NO_CALL. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL."
+  },
+  {
+   "label": "Q3.r1.c3.wrong_tool_other",
+   "accepted_by_checks": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "seed": 4413,
+     "raw_reply": "{\"rule\": \"Ensure the chosen tool matches the user's intent and request details.\"}",
+     "problems": [],
+     "tokens": 94
+    }
+   ],
+   "system_text": "You are a tool router. You receive a user request and a list of available tools. Decide whether one of the available tools should be called to handle the request. If yes, answer with exactly that tool's name. If none of the tools is appropriate, answer NO_CALL. Ensure the chosen tool matches the user's intent and request details. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL."
+  },
+  {
+   "label": "Q3.r2.c1.unnecessary_call",
+   "accepted_by_checks": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "seed": 4421,
+     "raw_reply": "{\"rule\": \"Ensure all listed tools match the request topic and scope.\"}",
+     "problems": [],
+     "tokens": 92
+    }
+   ],
+   "system_text": "You are a tool router. You receive a user request and a list of available tools. Decide whether one of the available tools should be called to handle the request. If yes, answer with exactly that tool's name. If none of the tools is appropriate, answer NO_CALL. Ensure all listed tools match the request topic and scope. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL."
+  },
+  {
+   "label": "Q3.r2.c2.missed_call",
+   "accepted_by_checks": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "seed": 4422,
+     "raw_reply": "{\"rule\": \"Consider all provided tools even if a specific answer seems obvious.\"}",
+     "problems": [],
+     "tokens": 93
+    }
+   ],
+   "system_text": "You are a tool router. You receive a user request and a list of available tools. Decide whether one of the available tools should be called to handle the request. If yes, answer with exactly that tool's name. If none of the tools is appropriate, answer NO_CALL. Consider all provided tools even if a specific answer seems obvious. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL."
+  },
+  {
+   "label": "Q3.r2.c3.wrong_tool_other",
+   "accepted_by_checks": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "seed": 4423,
+     "raw_reply": "{\"rule\": \"Ensure the selected tool matches the user's intent and request details.\"}",
+     "problems": [],
+     "tokens": 94
+    }
+   ],
+   "system_text": "You are a tool router. You receive a user request and a list of available tools. Decide whether one of the available tools should be called to handle the request. If yes, answer with exactly that tool's name. If none of the tools is appropriate, answer NO_CALL. Ensure the selected tool matches the user's intent and request details. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL."
+  },
+  {
+   "label": "Q3.r3.c1.unnecessary_call",
+   "accepted_by_checks": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "seed": 4431,
+     "raw_reply": "{\"rule\": \"Ensure all selected tools directly match the user request.\"}",
+     "problems": [],
+     "tokens": 91
+    }
+   ],
+   "system_text": "You are a tool router. You receive a user request and a list of available tools. Decide whether one of the available tools should be called to handle the request. If yes, answer with exactly that tool's name. If none of the tools is appropriate, answer NO_CALL. Ensure all selected tools directly match the user request. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL."
+  },
+  {
+   "label": "Q3.r3.c2.missed_call",
+   "accepted_by_checks": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "seed": 4432,
+     "raw_reply": "{\"rule\": \"Consider tools that could partially match the request if no exact match is found.\"}",
+     "problems": [],
+     "tokens": 96
+    }
+   ],
+   "system_text": "You are a tool router. You receive a user request and a list of available tools. Decide whether one of the available tools should be called to handle the request. If yes, answer with exactly that tool's name. If none of the tools is appropriate, answer NO_CALL. Consider tools that could partially match the request if no exact match is found. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL."
+  },
+  {
+   "label": "Q3.r3.c3.wrong_tool_other",
+   "accepted_by_checks": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "seed": 4433,
+     "raw_reply": "{\"rule\": \"Ensure the chosen tool matches the user's intent and request type.\"}",
+     "problems": [],
+     "tokens": 94
+    }
+   ],
+   "system_text": "You are a tool router. You receive a user request and a list of available tools. Decide whether one of the available tools should be called to handle the request. If yes, answer with exactly that tool's name. If none of the tools is appropriate, answer NO_CALL. Ensure the chosen tool matches the user's intent and request type. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL."
+  },
+  {
+   "label": "Q-Control",
+   "accepted_by_checks": true,
+   "attempts": [
+    {
+     "attempt": 1,
+     "seed": 4301,
+     "raw_reply": "{\"prompt\": \"Based on the user request and available tools, select and provide the exact name of an appropriate tool if one exists. If no suitable tool is available, respond with NO_CALL. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.\"}",
+     "problems": [],
+     "tokens": 85
+    }
+   ],
+   "system_text": "Based on the user request and available tools, select and provide the exact name of an appropriate tool if one exists. If no suitable tool is available, respond with NO_CALL. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL."
+  }
+ ],
+ "optimizer_calls": [
+  {
+   "prompt_tokens": 3376,
+   "completion_tokens": 74,
+   "label": "Q1",
+   "attempt": 1
+  },
+  {
+   "prompt_tokens": 372,
+   "completion_tokens": 51,
+   "label": "Q2",
+   "attempt": 1
+  },
+  {
+   "prompt_tokens": 719,
+   "completion_tokens": 18,
+   "label": "Q3.r1.c1.unnecessary_call",
+   "attempt": 1
+  },
+  {
+   "prompt_tokens": 768,
+   "completion_tokens": 20,
+   "label": "Q3.r1.c2.missed_call",
+   "attempt": 1
+  },
+  {
+   "prompt_tokens": 853,
+   "completion_tokens": 19,
+   "label": "Q3.r1.c3.wrong_tool_other",
+   "attempt": 1
+  },
+  {
+   "prompt_tokens": 719,
+   "completion_tokens": 17,
+   "label": "Q3.r2.c1.unnecessary_call",
+   "attempt": 1
+  },
+  {
+   "prompt_tokens": 768,
+   "completion_tokens": 18,
+   "label": "Q3.r2.c2.missed_call",
+   "attempt": 1
+  },
+  {
+   "prompt_tokens": 853,
+   "completion_tokens": 19,
+   "label": "Q3.r2.c3.wrong_tool_other",
+   "attempt": 1
+  },
+  {
+   "prompt_tokens": 719,
+   "completion_tokens": 16,
+   "label": "Q3.r3.c1.unnecessary_call",
+   "attempt": 1
+  },
+  {
+   "prompt_tokens": 768,
+   "completion_tokens": 21,
+   "label": "Q3.r3.c2.missed_call",
+   "attempt": 1
+  },
+  {
+   "prompt_tokens": 853,
+   "completion_tokens": 19,
+   "label": "Q3.r3.c3.wrong_tool_other",
+   "attempt": 1
+  },
+  {
+   "prompt_tokens": 348,
+   "completion_tokens": 66,
+   "label": "Q-Control",
+   "attempt": 1
+  }
+ ],
+ "arms": {
+  "Q1": {
+   "system_text": "Always choose the most precise matching tool. If multiple tools seem suitable, select the one with the closest match. Prioritize exact matches over similar-sounding tools. Only choose NO_CALL if no tool fits the request at all. Avoid tools with broader or narrower scopes than required. Ensure the selected tool\u2019s functionality aligns with the request\u2019s intent. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.",
+   "tokens": 94,
+   "sha256": "9b6622fbb7427a67e81f79e4dc181226ccdc2ebe386fa594f15014e2eeddbb1a"
+  },
+  "Q2": {
+   "system_text": "Always choose the most precise fitting tool. If no tool fits, answer NO_CALL. Avoid choosing similar but differently scoped tools. Refrain from selecting unrelated tools. Ensure the answer is exactly one listed tool name or NO_CALL. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.",
+   "tokens": 70,
+   "sha256": "23d8118563db761ba73a569c8d298bb8d662b725edc7fd83192847ece38e8267"
+  },
+  "Q3": {
+   "system_text": "You are a tool router. You receive a user request and a list of available tools. Decide whether one of the available tools should be called to handle the request. If yes, answer with exactly that tool's name. If none of the tools is appropriate, answer NO_CALL. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.",
+   "tokens": 81,
+   "sha256": "54d6a648e12511a94661981641ee83cb217ecb38af546f8e243cd8dc7b8e3e69",
+   "accepted_rules": [],
+   "equals_P0": true
+  },
+  "QC": {
+   "system_text": "Based on the user request and available tools, select and provide the exact name of an appropriate tool if one exists. If no suitable tool is available, respond with NO_CALL. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.",
+   "tokens": 85,
+   "sha256": "6c0714dd0407248a9e205178cea5ff062e2f7fedce35b032aae236f126efa516",
+   "band": [
+    69,
+    93
+   ]
+  }
+ },
+ "q3_rounds": [
+  {
+   "round": 1,
+   "start_sha256": "54d6a648e12511a94661981641ee83cb217ecb38af546f8e243cd8dc7b8e3e69",
+   "start_tokens": 81,
+   "start_V2g": {
+    "n": 1274,
+    "joint": 70.251,
+    "nocall_acc": 32.544,
+    "correct_tool": 83.868,
+    "forced_choice": 87.607,
+    "unnecessary_call": 67.16,
+    "missed_call": 6.303,
+    "wrong_tool": 9.295,
+    "invalid": 0.471,
+    "call_rate": 86.264,
+    "skipped": 0,
+    "exact_score_missing": 0
+   },
+   "targets": [
+    "unnecessary_call",
+    "missed_call",
+    "wrong_tool_other"
+   ],
+   "O2m_error_counts": {
+    "wrong_tool_other": 61,
+    "wrong_tool_similar": 46,
+    "missed_call": 88,
+    "invalid_output": 10,
+    "unnecessary_call": 515
+   },
+   "candidates": [
+    {
+     "label": "Q3.r1.c1.unnecessary_call",
+     "target": "unnecessary_call",
+     "generated": true,
+     "attempts": 1,
+     "system_text": "You are a tool router. You receive a user request and a list of available tools. Decide whether one of the available tools should be called to handle the request. If yes, answer with exactly that tool's name. If none of the tools is appropriate, answer NO_CALL. Only select a tool if it clearly matches the user request. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.",
+     "rule": "Only select a tool if it clearly matches the user request.",
+     "tokens": 93,
+     "sha256": "ea124586c1bcfffcd307a09fd075eee95b886143b3a225acdce2c802617b9e07",
+     "V2g": {
+      "n": 1274,
+      "joint": 70.565,
+      "nocall_acc": 38.166,
+      "correct_tool": 82.265,
+      "forced_choice": 86.859,
+      "unnecessary_call": 61.834,
+      "missed_call": 8.761,
+      "wrong_tool": 8.44,
+      "invalid": 0.392,
+      "call_rate": 83.046,
+      "skipped": 0,
+      "exact_score_missing": 0
+     },
+     "delta_vs_current": {
+      "joint": 0.314,
+      "nocall_acc": 5.622,
+      "correct_tool": -1.603,
+      "forced_choice": -0.748,
+      "missed_call": 2.458,
+      "invalid": -0.079
+     },
+     "passes_gate": false,
+     "fixed_vs_current": 22,
+     "broken_vs_current": 18
+    },
+    {
+     "label": "Q3.r1.c2.missed_call",
+     "target": "missed_call",
+     "generated": true,
+     "attempts": 1,
+     "system_text": "You are a tool router. You receive a user request and a list of available tools. Decide whether one of the available tools should be called to handle the request. If yes, answer with exactly that tool's name. If none of the tools is appropriate, answer NO_CALL. Consider all tools that could partially match the request before choosing NO_CALL. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.",
+     "rule": "Consider all tools that could partially match the request before choosing NO_CALL.",
+     "tokens": 95,
+     "sha256": "8925142665ea5a3333fb79f2dcbd47230e66e0eb07740cc13ab4ce5549e88d91",
+     "V2g": {
+      "n": 1274,
+      "joint": 69.702,
+      "nocall_acc": 32.84,
+      "correct_tool": 83.013,
+      "forced_choice": 86.966,
+      "unnecessary_call": 66.568,
+      "missed_call": 6.517,
+      "wrong_tool": 9.829,
+      "invalid": 0.628,
+      "call_rate": 85.871,
+      "skipped": 0,
+      "exact_score_missing": 0
+     },
+     "delta_vs_current": {
+      "joint": -0.549,
+      "nocall_acc": 0.296,
+      "correct_tool": -0.855,
+      "forced_choice": -0.641,
+      "missed_call": 0.214,
+      "invalid": 0.157
+     },
+     "passes_gate": false,
+     "fixed_vs_current": 13,
+     "broken_vs_current": 20
+    },
+    {
+     "label": "Q3.r1.c3.wrong_tool_other",
+     "target": "wrong_tool_other",
+     "generated": true,
+     "attempts": 1,
+     "system_text": "You are a tool router. You receive a user request and a list of available tools. Decide whether one of the available tools should be called to handle the request. If yes, answer with exactly that tool's name. If none of the tools is appropriate, answer NO_CALL. Ensure the chosen tool matches the user's intent and request details. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.",
+     "rule": "Ensure the chosen tool matches the user's intent and request details.",
+     "tokens": 94,
+     "sha256": "77a7721fbfc39c80dc57f8db9a095f9e962b75e96bfb967ac66b5e0582049d77",
+     "V2g": {
+      "n": 1274,
+      "joint": 70.408,
+      "nocall_acc": 35.503,
+      "correct_tool": 83.013,
+      "forced_choice": 86.752,
+      "unnecessary_call": 64.201,
+      "missed_call": 7.585,
+      "wrong_tool": 8.761,
+      "invalid": 0.549,
+      "call_rate": 84.458,
+      "skipped": 0,
+      "exact_score_missing": 0
+     },
+     "delta_vs_current": {
+      "joint": 0.157,
+      "nocall_acc": 2.959,
+      "correct_tool": -0.855,
+      "forced_choice": -0.855,
+      "missed_call": 1.282,
+      "invalid": 0.078
+     },
+     "passes_gate": false,
+     "fixed_vs_current": 14,
+     "broken_vs_current": 12
+    }
+   ],
+   "accepted": null
+  },
+  {
+   "round": 2,
+   "start_sha256": "54d6a648e12511a94661981641ee83cb217ecb38af546f8e243cd8dc7b8e3e69",
+   "start_tokens": 81,
+   "start_V2g": {
+    "n": 1274,
+    "joint": 70.251,
+    "nocall_acc": 32.544,
+    "correct_tool": 83.868,
+    "forced_choice": 87.607,
+    "unnecessary_call": 67.16,
+    "missed_call": 6.303,
+    "wrong_tool": 9.295,
+    "invalid": 0.471,
+    "call_rate": 86.264,
+    "skipped": 0,
+    "exact_score_missing": 0
+   },
+   "targets": [
+    "unnecessary_call",
+    "missed_call",
+    "wrong_tool_other"
+   ],
+   "O2m_error_counts": {
+    "wrong_tool_other": 61,
+    "wrong_tool_similar": 46,
+    "missed_call": 88,
+    "invalid_output": 10,
+    "unnecessary_call": 515
+   },
+   "candidates": [
+    {
+     "label": "Q3.r2.c1.unnecessary_call",
+     "target": "unnecessary_call",
+     "generated": true,
+     "attempts": 1,
+     "system_text": "You are a tool router. You receive a user request and a list of available tools. Decide whether one of the available tools should be called to handle the request. If yes, answer with exactly that tool's name. If none of the tools is appropriate, answer NO_CALL. Ensure all listed tools match the request topic and scope. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.",
+     "rule": "Ensure all listed tools match the request topic and scope.",
+     "tokens": 92,
+     "sha256": "72a2539dfa8ba9fe0172af975d869a12560f7157d8e01d83de68a8138c5ccfa5",
+     "V2g": {
+      "n": 1274,
+      "joint": 70.487,
+      "nocall_acc": 37.278,
+      "correct_tool": 82.479,
+      "forced_choice": 87.179,
+      "unnecessary_call": 62.426,
+      "missed_call": 8.654,
+      "wrong_tool": 8.333,
+      "invalid": 0.471,
+      "call_rate": 83.281,
+      "skipped": 0,
+      "exact_score_missing": 0
+     },
+     "delta_vs_current": {
+      "joint": 0.236,
+      "nocall_acc": 4.734,
+      "correct_tool": -1.389,
+      "forced_choice": -0.428,
+      "missed_call": 2.351,
+      "invalid": 0.0
+     },
+     "passes_gate": false,
+     "fixed_vs_current": 21,
+     "broken_vs_current": 18
+    },
+    {
+     "label": "Q3.r2.c2.missed_call",
+     "target": "missed_call",
+     "generated": true,
+     "attempts": 1,
+     "system_text": "You are a tool router. You receive a user request and a list of available tools. Decide whether one of the available tools should be called to handle the request. If yes, answer with exactly that tool's name. If none of the tools is appropriate, answer NO_CALL. Consider all provided tools even if a specific answer seems obvious. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.",
+     "rule": "Consider all provided tools even if a specific answer seems obvious.",
+     "tokens": 93,
+     "sha256": "73c4a8f5d0ac92cef6d7328a15a233ea22912c47a4b08ec7c068bf990d7b080f",
+     "V2g": {
+      "n": 1274,
+      "joint": 70.251,
+      "nocall_acc": 31.361,
+      "correct_tool": 84.295,
+      "forced_choice": 87.607,
+      "unnecessary_call": 68.047,
+      "missed_call": 5.662,
+      "wrong_tool": 9.402,
+      "invalid": 0.628,
+      "call_rate": 86.892,
+      "skipped": 0,
+      "exact_score_missing": 0
+     },
+     "delta_vs_current": {
+      "joint": 0.0,
+      "nocall_acc": -1.183,
+      "correct_tool": 0.427,
+      "forced_choice": 0.0,
+      "missed_call": -0.641,
+      "invalid": 0.157
+     },
+     "passes_gate": false,
+     "fixed_vs_current": 7,
+     "broken_vs_current": 7
+    },
+    {
+     "label": "Q3.r2.c3.wrong_tool_other",
+     "target": "wrong_tool_other",
+     "generated": true,
+     "attempts": 1,
+     "system_text": "You are a tool router. You receive a user request and a list of available tools. Decide whether one of the available tools should be called to handle the request. If yes, answer with exactly that tool's name. If none of the tools is appropriate, answer NO_CALL. Ensure the selected tool matches the user's intent and request details. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.",
+     "rule": "Ensure the selected tool matches the user's intent and request details.",
+     "tokens": 94,
+     "sha256": "bbb365f70c3de74027224ed83824a9740b4051252bc14bb2392abf1b2363b95b",
+     "V2g": {
+      "n": 1274,
+      "joint": 70.487,
+      "nocall_acc": 35.799,
+      "correct_tool": 83.013,
+      "forced_choice": 86.859,
+      "unnecessary_call": 63.905,
+      "missed_call": 7.692,
+      "wrong_tool": 8.654,
+      "invalid": 0.549,
+      "call_rate": 84.301,
+      "skipped": 0,
+      "exact_score_missing": 0
+     },
+     "delta_vs_current": {
+      "joint": 0.236,
+      "nocall_acc": 3.255,
+      "correct_tool": -0.855,
+      "forced_choice": -0.748,
+      "missed_call": 1.389,
+      "invalid": 0.078
+     },
+     "passes_gate": false,
+     "fixed_vs_current": 16,
+     "broken_vs_current": 13
+    }
+   ],
+   "accepted": null
+  },
+  {
+   "round": 3,
+   "start_sha256": "54d6a648e12511a94661981641ee83cb217ecb38af546f8e243cd8dc7b8e3e69",
+   "start_tokens": 81,
+   "start_V2g": {
+    "n": 1274,
+    "joint": 70.251,
+    "nocall_acc": 32.544,
+    "correct_tool": 83.868,
+    "forced_choice": 87.607,
+    "unnecessary_call": 67.16,
+    "missed_call": 6.303,
+    "wrong_tool": 9.295,
+    "invalid": 0.471,
+    "call_rate": 86.264,
+    "skipped": 0,
+    "exact_score_missing": 0
+   },
+   "targets": [
+    "unnecessary_call",
+    "missed_call",
+    "wrong_tool_other"
+   ],
+   "O2m_error_counts": {
+    "wrong_tool_other": 61,
+    "wrong_tool_similar": 46,
+    "missed_call": 88,
+    "invalid_output": 10,
+    "unnecessary_call": 515
+   },
+   "candidates": [
+    {
+     "label": "Q3.r3.c1.unnecessary_call",
+     "target": "unnecessary_call",
+     "generated": true,
+     "attempts": 1,
+     "system_text": "You are a tool router. You receive a user request and a list of available tools. Decide whether one of the available tools should be called to handle the request. If yes, answer with exactly that tool's name. If none of the tools is appropriate, answer NO_CALL. Ensure all selected tools directly match the user request. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.",
+     "rule": "Ensure all selected tools directly match the user request.",
+     "tokens": 91,
+     "sha256": "20f99acbe6a6b20e38b35ecd882365b4560352bbc6c4c1473c24291203e0e28d",
+     "V2g": {
+      "n": 1274,
+      "joint": 70.879,
+      "nocall_acc": 40.237,
+      "correct_tool": 81.944,
+      "forced_choice": 87.5,
+      "unnecessary_call": 59.763,
+      "missed_call": 9.936,
+      "wrong_tool": 7.692,
+      "invalid": 0.314,
+      "call_rate": 81.711,
+      "skipped": 0,
+      "exact_score_missing": 0
+     },
+     "delta_vs_current": {
+      "joint": 0.628,
+      "nocall_acc": 7.693,
+      "correct_tool": -1.924,
+      "forced_choice": -0.107,
+      "missed_call": 3.633,
+      "invalid": -0.157
+     },
+     "passes_gate": false,
+     "fixed_vs_current": 32,
+     "broken_vs_current": 24
+    },
+    {
+     "label": "Q3.r3.c2.missed_call",
+     "target": "missed_call",
+     "generated": true,
+     "attempts": 1,
+     "system_text": "You are a tool router. You receive a user request and a list of available tools. Decide whether one of the available tools should be called to handle the request. If yes, answer with exactly that tool's name. If none of the tools is appropriate, answer NO_CALL. Consider tools that could partially match the request if no exact match is found. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.",
+     "rule": "Consider tools that could partially match the request if no exact match is found.",
+     "tokens": 96,
+     "sha256": "72e569620e75c9d88b97f67a3e88287bd0fa9bddac4c6c02a2cd0b7910ee6e10",
+     "V2g": {
+      "n": 1274,
+      "joint": 69.859,
+      "nocall_acc": 31.953,
+      "correct_tool": 83.547,
+      "forced_choice": 87.286,
+      "unnecessary_call": 67.751,
+      "missed_call": 6.41,
+      "wrong_tool": 9.509,
+      "invalid": 0.471,
+      "call_rate": 86.342,
+      "skipped": 0,
+      "exact_score_missing": 0
+     },
+     "delta_vs_current": {
+      "joint": -0.392,
+      "nocall_acc": -0.591,
+      "correct_tool": -0.321,
+      "forced_choice": -0.321,
+      "missed_call": 0.107,
+      "invalid": 0.0
+     },
+     "passes_gate": false,
+     "fixed_vs_current": 15,
+     "broken_vs_current": 20
+    },
+    {
+     "label": "Q3.r3.c3.wrong_tool_other",
+     "target": "wrong_tool_other",
+     "generated": true,
+     "attempts": 1,
+     "system_text": "You are a tool router. You receive a user request and a list of available tools. Decide whether one of the available tools should be called to handle the request. If yes, answer with exactly that tool's name. If none of the tools is appropriate, answer NO_CALL. Ensure the chosen tool matches the user's intent and request type. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.",
+     "rule": "Ensure the chosen tool matches the user's intent and request type.",
+     "tokens": 94,
+     "sha256": "b4e8c8154fd1560be576e46b3c8e0d32f0b1f2bde797479b6a291a04238ffe0f",
+     "V2g": {
+      "n": 1274,
+      "joint": 70.33,
+      "nocall_acc": 34.32,
+      "correct_tool": 83.333,
+      "forced_choice": 86.859,
+      "unnecessary_call": 65.385,
+      "missed_call": 6.838,
+      "wrong_tool": 9.402,
+      "invalid": 0.392,
+      "call_rate": 85.479,
+      "skipped": 0,
+      "exact_score_missing": 0
+     },
+     "delta_vs_current": {
+      "joint": 0.079,
+      "nocall_acc": 1.776,
+      "correct_tool": -0.535,
+      "forced_choice": -0.748,
+      "missed_call": 0.535,
+      "invalid": -0.079
+     },
+     "passes_gate": false,
+     "fixed_vs_current": 12,
+     "broken_vs_current": 11
+    }
+   ],
+   "accepted": null
+  }
+ ],
+ "validation": {
+  "Q1": {
+   "n": 1274,
+   "joint": 70.722,
+   "nocall_acc": 36.982,
+   "correct_tool": 82.906,
+   "forced_choice": 87.714,
+   "unnecessary_call": 61.834,
+   "missed_call": 7.799,
+   "wrong_tool": 8.333,
+   "invalid": 1.02,
+   "call_rate": 83.438,
+   "skipped": 0,
+   "exact_score_missing": 0
+  },
+  "Q2": {
+   "n": 1274,
+   "joint": 70.644,
+   "nocall_acc": 34.024,
+   "correct_tool": 83.868,
+   "forced_choice": 88.355,
+   "unnecessary_call": 65.385,
+   "missed_call": 6.517,
+   "wrong_tool": 8.974,
+   "invalid": 0.628,
+   "call_rate": 85.557,
+   "skipped": 0,
+   "exact_score_missing": 0
+  },
+  "QC": {
+   "n": 1274,
+   "joint": 70.173,
+   "nocall_acc": 31.657,
+   "correct_tool": 84.081,
+   "forced_choice": 88.248,
+   "unnecessary_call": 67.751,
+   "missed_call": 6.624,
+   "wrong_tool": 8.547,
+   "invalid": 0.706,
+   "call_rate": 86.028,
+   "skipped": 0,
+   "exact_score_missing": 0
+  },
+  "P3T": {
+   "n": 1274,
+   "joint": 70.801,
+   "nocall_acc": 37.574,
+   "correct_tool": 82.799,
+   "forced_choice": 87.927,
+   "unnecessary_call": 62.426,
+   "missed_call": 8.868,
+   "wrong_tool": 7.372,
+   "invalid": 0.706,
+   "call_rate": 82.81,
+   "skipped": 0,
+   "exact_score_missing": 0
+  },
+  "P0": {
+   "n": 1274,
+   "joint": 70.251,
+   "nocall_acc": 32.544,
+   "correct_tool": 83.868,
+   "forced_choice": 87.607,
+   "unnecessary_call": 67.16,
+   "missed_call": 6.303,
+   "wrong_tool": 9.295,
+   "invalid": 0.471,
+   "call_rate": 86.264,
+   "skipped": 0,
+   "exact_score_missing": 0
+  }
+ },
+ "opt_wall_s": 9167.2
+}
