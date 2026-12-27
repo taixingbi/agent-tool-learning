@@ -1,0 +1,22 @@
+{
+ "decision": "D-098",
+ "status": "catalogue frozen for S2; any S2 arm must reproduce these hashes",
+ "p0_system_sha256": "54d6a648e12511a94661981641ee83cb217ecb38af546f8e243cd8dc7b8e3e69",
+ "conditions_py_sha256": "f2da967fde5d1dd2d18be1229b16ab042a4e7c6554faa28e06223c0b42f73f15",
+ "registry_sha256": "26f1b692fd60a81c4076cf65565d1991d4b516833892767b3ee77d8a01a6f81a",
+ "sets": {
+  "utrb_v1": {
+   "items": 2840,
+   "catalogue_set_sha256": "c2bc16cfb9b9a7a7728caca271a03be3a45b1acff4493bb6a2aa801648228aff"
+  },
+  "s1_opt": {
+   "items": 5834,
+   "catalogue_set_sha256": "f43ce1a5e9437f9cc36b79ef0894ee8d00f51a4b9289dddf207783e98fe508b8"
+  },
+  "s1_val": {
+   "items": 2416,
+   "catalogue_set_sha256": "4b4d1847736a47990af3207a92f8eed77f77d361b6dd8d13825a0f004a5c72ec"
+  }
+ },
+ "confirm3_file_sha256_sealed_not_read": "68c084d0a8545c1caaaab6719b9412a4c96c6e3ec3d4e9a48495f0edd2e41046"
+}
