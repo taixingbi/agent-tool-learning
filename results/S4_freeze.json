@@ -1,0 +1,103 @@
+{
+ "decision": "D-101",
+ "frozen_utc": "2026-12-27T15:39:57Z",
+ "files": {
+  "paper1-post-training/skills/s1_common.py": "e52cb6c5e1aaeea0c34ff20340fd5618228062a856a32af62ec9f213001d298b",
+  "paper1-post-training/skills/s1_analyze.py": "4cb33e85de386afea7f6f19e1adb8416152d60c8aca9da04fe08977f9d55fb6d",
+  "paper1-post-training/skills/s2_prompt.py": "e4a46544abc3529bb77247ad7afe26728ef7da4659f814f0264a9b6707204ee0",
+  "paper1-post-training/skills/s2_gen.py": "b3ac50545880db835a1714364897403588b59df9fa548e98d344418d87f62bfd",
+  "paper1-post-training/skills/s2_analyze.py": "eec8ba324bd02eb61d46d74b56774e69767e1dee1d0cfd633d4d60b05df9e678",
+  "paper1-post-training/skills/s3_analyze.py": "ab0a92537b57e2b7e24fd946e67734a2afef951e588ac93a2da438b8c1608d89",
+  "paper1-post-training/skills/s3_latency.py": "860f1da4e4a54d8cb391b7571445173953bdf0421c466a38f17b044553f034fc",
+  "paper1-post-training/skills/s4_common.py": "182fc39a1df7c378f5e8fdab3feb025c3dd505a4626f8bba61e73aaa8115e88a",
+  "paper1-post-training/skills/s4_opt.py": "1ef279f35692a2d398c131816882016a57420fb9f0f2f341746ba5b664a398cb",
+  "paper1-post-training/skills/s4_screen.py": "60853f5c5bc656e275947fe37f800dcde39559b0483773b4f038e9b5db387a43",
+  "paper1-post-training/skills/s4_analyze.py": "8aefb14d38f0a355174cbbb27922a43e9396e14189fef50643e690c0e4a890ef",
+  "paper1-post-training/skills/s4_freeze.py": "45bea96570daa392117144ef6f3642bda36c178b958cef07863afaa27f9ac414",
+  "paper1-post-training/skills/prompts/P0.txt": "54d6a648e12511a94661981641ee83cb217ecb38af546f8e243cd8dc7b8e3e69",
+  "paper1-post-training/skills/prompts/P3.txt": "9042d64ace617aa31df32bbfac31884d9897ffa0ba5212e7b1191a6c5d0151c5",
+  "paper1-post-training/eval/pt_eval.py": "a9a93148e02dc137212b7968072b49ebd50657db04edf4412b6286728bc0d4db",
+  "paper1-tool-routing/routing/conditions.py": "f2da967fde5d1dd2d18be1229b16ab042a4e7c6554faa28e06223c0b42f73f15",
+  "paper1-tool-routing/routing/core.py": "be61016b5dac72709f7dc025717dc6e86342a4b8789ae3ec8586b68d924eb44f",
+  "scripts/s4_run.sh": "72e77425924cad6c59c47a78e0c3b0da2d79d792a4afed8895867992ca7a426d",
+  "reports/S4_model_specific_preregistration.md": "749e5f5413dd86639376cfbd478f3a29f9f714245c6fb5d656009c198ef09158",
+  "data/processed/pt/s2/O2m.jsonl": "4f4f0d9dc17cf48c911b3b819175bb472c6bf1df7c7f2e62d512aa993d3faf63",
+  "data/processed/pt/s2/V2g.jsonl": "e56a3c7f010274c42821d8d01148a5b89797c57bf3ef72f84853d7756e20b19c",
+  "data/processed/pt/s1/items/utrb_L0.jsonl": "80fd972e496c1a2da332adb7a804d1b22623388c99ee9d4c88883f6f534ddafd",
+  "data/processed/pt/n2/eval.jsonl": "fcd48820fa6096d0d32220b2823889c399b220957a99aabeaf4642db16b58637",
+  "paper1-post-training/benchmark/manifests/utrb_v1.json": "7578d9aa0124d396449769ba4c1015fe9175fb5063581afc6ec5cfa79149d3e2",
+  "results/S2_catalogue_hashes.json": "034abf5e2e8a6037353bc13ac63f79e1ebe4f643aba87ce97828f627526712c3",
+  "results/S2A_data_audit.json": "5c4503ec5b880ffa63cce6a6e2abcb945d995bb49487e3e219a7d39dcc2a0508",
+  "data/raw/qwen25_1p5b_tokenizer/tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "data/raw/qwen25_1p5b_tokenizer/tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+ },
+ "contamination_checks": {
+  "O2m_V2g_pid": 0,
+  "O2m_V2g_text": 0,
+  "O2mV2g_utrb_pid": 0,
+  "O2mV2g_utrb_text": 0,
+  "confirm3": "covered by results/S2A_data_audit.json (O2 / V2 supersets; hashes re-verified); confirm3 not read in S4"
+ },
+ "gate": {
+  "joint_min_gain": 0.5,
+  "nocall_acc_max_drop": 1.0,
+  "correct_tool_max_drop": 1.0,
+  "forced_choice_max_drop": 1.0,
+  "missed_call_max_rise": 1.0,
+  "invalid_max_rise": 0.5
+ },
+ "rounds": 3,
+ "per_round": 3,
+ "max_q3_candidates": 9,
+ "budget_tokens": {
+  "Q1": [
+   40,
+   200
+  ],
+  "Q2": [
+   40,
+   160
+  ],
+  "Q3": [
+   40,
+   200
+  ],
+  "Q3_rule": [
+   5,
+   50
+  ]
+ },
+ "generation": {
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "max_tokens": 450,
+  "retries": 2,
+  "seed0": 4101
+ },
+ "optimizer_system": "You write the agent-owned routing instructions (the system prompt) of a tool router. The router is a 7B-parameter language model. It receives a user request and a list of candidate tools (name: description) written by third parties, which you cannot change, and must answer with exactly one tool name or NO_CALL, in a single short answer with no explanation. Your instructions must be general decision rules that work for any catalogue: never mention specific tools, tool names, requests, people, places, numbers or quoted values; plain English; short sentences. Reply with JSON only.",
+ "protocol_sentence": "Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.",
+ "contrasts_holm": [
+  "C1_PRIMARY_Q3_vs_P0",
+  "C2_CRIT_Q3_vs_P0Cal",
+  "C3_CRIT_Q3_vs_QC",
+  "C4_Q1_vs_P0",
+  "C5_Q2_vs_P0",
+  "C6_P0Cal_vs_P0",
+  "C7_Q3_vs_P3T",
+  "C8_QC_vs_P0"
+ ],
+ "mme_pp": 3.0,
+ "protected_tolerance_pp": 2.0,
+ "serving": {
+  "service": "shared vLLM 0.17.1 on gpu-node-1 :8000 (not restarted; no reload)",
+  "model": "Qwen/Qwen2.5-7B-Instruct @ a09a35458c702b33eeacc393d103063234e8bc28",
+  "flags": "--dtype float16 --max-model-len 4096 --gpu-memory-utilization 0.80 --enable-prefix-caching --enable-prompt-tokens-details",
+  "workers": "8 (4 if other clients' traffic > 2 % of S4 requests in an evaluation)",
+  "no_token_id": 8996,
+  "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f"
+ },
+ "s3_rows_for_compatibility": {
+  "P0": "e0e8cf99165acbcc54501c0e25118dbc3d9bdeef7a02985f9b765e33d8abf66a",
+  "P3T": "65a8e1f1f15375fba41e8f7abe23acfc5e397e61a0a1c0c8fff29e611afe7993"
+ }
+}
