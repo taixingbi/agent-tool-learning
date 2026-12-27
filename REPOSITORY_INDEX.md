@@ -2,7 +2,7 @@
 
 | Research unit | Status | Index | Code | Reports | Results | Decisions |
 |---|---|---|---|---|---|---|
-| **Paper 1 (working, D-096 / D-097) — Skill optimization vs model post-training** | **S1 done (tool descriptions: NO-GO); S2 one-window pilot done (agent-side prompts: NO-GO); S3 done (7B transfer: outcome B)** | [reports/S3_research_decision.md](reports/S3_research_decision.md) | `paper1-post-training/skills/` | `reports/S0_*.md`, `reports/S1*.md` | `results/S0_pool_audit.json`, `results/S1*.json`, `results/S2*.json`, `results/S3*.json` | D-096 to D-100 |
+| **Paper 1 (working, D-096 / D-097) — Skill optimization vs model post-training** | **S1 done (tool descriptions: NO-GO); S2 one-window pilot done (agent-side prompts: NO-GO); S3 done (7B transfer: outcome B); S4 done (7B-specific optimization: NO-GO)** | [reports/S4_research_decision.md](reports/S4_research_decision.md) | `paper1-post-training/skills/` | `reports/S0_*.md`, `reports/S1*.md` | `results/S0_pool_audit.json`, `results/S1*.json`, `results/S2*.json`, `results/S3*.json`, `results/S4*.json` | D-096 to D-101 |
 | **Paper 2 (working, D-096) — Continual skill learning** | literature only | [reports/S0_paper2_continual_skill_learning.md](reports/S0_paper2_continual_skill_learning.md) | — | `reports/S0_paper2_continual_skill_learning.md` | — | D-096 |
 | Paper 1 post-training study (SFT, GRPO; the post-training half of the skill comparison) | complete (D-095) | [paper1-post-training/README.md](paper1-post-training/README.md) | `paper1-post-training/` (imports `paper1-tool-routing/routing/` read-only; reuses `src/training/sft_train.py`, `src/training/grpo/loss.py`) | `reports/PT_*.md` | `results/PT_*.json`; per-run outputs in `results/pt_runs/` (gitignored) | D-072 onward |
 | Baseline — Tool Routing Baseline | complete | [baseline/README.md](baseline/README.md) | `paper1-tool-routing/` | `reports/P1*_*.md`, `reports/PAPER1_*.md`, [BASELINE_final_summary.md](reports/BASELINE_final_summary.md) | `results/P1_*.json`, `results/P1E_*.json` | D-065, D-066, D-068 to D-071 |
@@ -124,3 +124,13 @@
 | Code | `paper1-post-training/skills/`: `s3_analyze.py` (registered), `s3_latency.py`, `s3_freeze.py`, `s3_unified.py` (descriptive, post-freeze); driver `scripts/s3_run.sh` (shared 7B via ssh tunnel; no downtime) |
 | Results | `results/S3_freeze.json`, `S3_analysis.json` (incl. row-file sha256), `S3_unified.json`; predictions, run log, service monitor and latency probe in `results/pt_runs/s3/` (gitignored) |
 | Tests | `tests/test_s3.py` |
+
+## S4: model-specific agent prompt optimization on the 7B (D-101)
+
+| Item | Path |
+|---|---|
+| Reports | `reports/S4_model_specific_preregistration.md`, `S4_7B_failure_analysis.md`, `S4_prompt_optimization_history.md`, `S4_validation_and_regression_results.md`, `S4_call_propensity_analysis.md`, `S4_efficiency_analysis.md`, `S4_unified_comparison.md`, `S4_research_decision.md` |
+| Code | `paper1-post-training/skills/`: `s4_common.py` (requests A / B / C, exact score), `s4_opt.py` (S4-A failure analysis, S4-C Q1 / Q2 / Q3 / Q-Control), `s4_freeze.py` (design and prompt freezes), `s4_screen.py` (S4-D), `s4_analyze.py` (registered), `s4_unified.py` (descriptive, post-freeze); driver `scripts/s4_run.sh` (shared 7B via ssh tunnel; no downtime) |
+| Prompts | `paper1-post-training/skills/prompts/s4/` (Q1, Q2, Q3 = P0, QC) |
+| Results | `results/S4_freeze.json`, `S4_prompts_freeze.json`, `S4A_failure_analysis.json`, `S4_optimization_log.json`, `S4_analysis.json`, `S4_unified.json`; development and sealed predictions, run log, service monitor and latency probe in `results/pt_runs/s4/` (gitignored) |
+| Tests | `tests/test_s4.py` |

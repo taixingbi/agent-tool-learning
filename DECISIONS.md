@@ -1862,3 +1862,26 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Decision:** registered **outcome B** (robust, not improved). Static agent-side prompt optimization stops; no 7B-specific pilot or frontier comparison is recommended. Paper 1 is completed as a controlled study (S1–S3 plus post-training). Paper 2 direction kept, experiments paused; Paper 3 prospective. confirm3 stays sealed ([S3_research_decision.md](reports/S3_research_decision.md)).
 
 *Accepted (pending review).*
+
+**D-101 · 2026-12-27 · S4 model-specific agent prompt optimization (approved, inference only, local 7B as optimizer): NO-GO — no accepted edit; no S4 prompt beats P0, its calibrated threshold or a generic rewrite.**
+- **Scope:** preregistration, code and freeze before any candidate ([S4_model_specific_preregistration.md](reports/S4_model_specific_preregistration.md), `e933136`). Arms: P0, P0-Cal, P3-Transfer, Q1 (one-shot rewrite from the O2m error report), Q2 (concise skill), Q3 (gated loop, ≤ 3 rounds × 3 single-rule candidates), Q-Control (generic rewrite, length-banded).
+  - Feedback from O2m only; gate on V2g only; UTRB-v1 screening; confirm3 sealed.
+  - New request C gives the exact log P(NO), fixing the top-20 truncation (which hit 35–45 % of rows).
+  - GEPA excluded for budget (documented).
+- **Execution:**
+  - S4-A 10:40–11:08 AM ET; S4-C 11:08 AM–1:41 PM ET (12 optimizer calls; 15 evaluations).
+  - Prompts frozen and pushed (`2dd51a2`) before S4-D, which ran 1:42–3:50 PM ET.
+  - ≤ 8 requests in flight; 0 foreign traffic; health 200 throughout; no restart, flush, Bedrock, Kimi, training or paid call.
+- **Results:**
+  - **S4-A:** the 7B's errors are 72 % unnecessary calls (O2m NO_CALL 37.5 %, correct tool 83 %, forced 87.5 %).
+  - **S4-C:** all 9 Q3 candidates failed the gate. Over-calling rules raised NO_CALL 4.7–7.7 pp but cost missed calls (+2.4 to +3.6) and correct tool (−1.4 to −1.9). **Q3 = P0** as preregistered. Q1 / Q2 mostly targeted tool precision. Q-Control repeats the protocol sentence (frozen as generated; disclosed).
+  - **S4-D (UTRB-v1):**
+    - C1 Q3 − P0 = +0.04 [0.00, 0.11] (run-to-run floor);
+    - C2 Q3 − P0-Cal = −0.21 [−0.56, +0.14];
+    - C3 Q3 − Q-Control = +0.39 [−0.53, +1.27];
+    - Q1 +0.18, Q2 +0.53, P3-T +0.92, Q-Control −0.35; all n.s., Holm ≥ 0.64.
+  - **Propensity:** NO_CALL gains are propensity. Exact-score AUROC 0.665–0.686 (Δ ≤ +0.013). At matched call rate, arm − P0 ranges from −0.56 to +0.88, all CIs include 0. P0-Cal (τ = 0.564) +0.25 [−0.11, +0.60].
+  - **Unified (S4-E, descriptive):** across S1–S4, 26 prompt or description variants, none improving with a CI excluding 0. 1.5B → 7B +11.9 pp. Best post-trained 1.5B leads the 7B by +9.9 pp [6.9, 12.8], almost all on NO_CALL.
+- **Decision:** registered **NO-GO**. Agent-side static prompt optimization stops. Paper 1 is completed as a controlled study (S1–S4 plus post-training). Paper 2 direction kept, experiments paused; Paper 3 prospective ([S4_research_decision.md](reports/S4_research_decision.md)).
+
+*Accepted (pending review).*

@@ -1,0 +1,96 @@
+{
+ "evals": [
+  {
+   "tag": "P0.utrb",
+   "file": "results/pt_runs/s4/sealed/P0.utrb.jsonl",
+   "sha256": "65994dfdff116237f36d586735b71c3e3b6ee196419f91fb96e0bccf2fa9662d",
+   "items": 2840,
+   "requests": 8520,
+   "wall_s": 1188.3,
+   "workers": 8,
+   "foreign_requests": 0.0,
+   "skipped": 0,
+   "system_sha256": "54d6a648e12511a94661981641ee83cb217ecb38af546f8e243cd8dc7b8e3e69",
+   "utc": "2026-12-27T19:01:54Z"
+  },
+  {
+   "tag": "Q3.utrb",
+   "file": "results/pt_runs/s4/sealed/Q3.utrb.jsonl",
+   "sha256": "7b2e4649c1c4a730fcda7775aa8bb5f20a587dcf96b58c270a956b96f8e5bd85",
+   "items": 2840,
+   "requests": 8520,
+   "wall_s": 1197.6,
+   "workers": 8,
+   "foreign_requests": 0.0,
+   "skipped": 0,
+   "system_sha256": "54d6a648e12511a94661981641ee83cb217ecb38af546f8e243cd8dc7b8e3e69",
+   "utc": "2026-12-27T19:21:52Z"
+  },
+  {
+   "tag": "QC.utrb",
+   "file": "results/pt_runs/s4/sealed/QC.utrb.jsonl",
+   "sha256": "f09fff9ff5271f2fedafd3f88f00f2a340e4ae8cf414fba279f67cf2d41c3d8b",
+   "items": 2840,
+   "requests": 8520,
+   "wall_s": 1167.8,
+   "workers": 8,
+   "foreign_requests": 0.0,
+   "skipped": 0,
+   "system_sha256": "6c0714dd0407248a9e205178cea5ff062e2f7fedce35b032aae236f126efa516",
+   "utc": "2026-12-27T19:41:20Z"
+  },
+  {
+   "tag": "Q1.utrb",
+   "file": "results/pt_runs/s4/sealed/Q1.utrb.jsonl",
+   "sha256": "b9f98d971c6f2ad984901a4924458e6433fbb79126cda9bf7367ef5b77932c8c",
+   "items": 2840,
+   "requests": 8520,
+   "wall_s": 1204.0,
+   "workers": 8,
+   "foreign_requests": 0.0,
+   "skipped": 0,
+   "system_sha256": "9b6622fbb7427a67e81f79e4dc181226ccdc2ebe386fa594f15014e2eeddbb1a",
+   "utc": "2026-12-27T20:01:24Z"
+  },
+  {
+   "tag": "Q2.utrb",
+   "file": "results/pt_runs/s4/sealed/Q2.utrb.jsonl",
+   "sha256": "4cd7e21f340b6b7c51cf3ee756e074d0dc6dd672e1e3df4b588810fb78d19e3c",
+   "items": 2840,
+   "requests": 8520,
+   "wall_s": 1159.9,
+   "workers": 8,
+   "foreign_requests": 0.0,
+   "skipped": 0,
+   "system_sha256": "23d8118563db761ba73a569c8d298bb8d662b725edc7fd83192847ece38e8267",
+   "utc": "2026-12-27T20:20:44Z"
+  },
+  {
+   "tag": "P3T.utrb",
+   "file": "results/pt_runs/s4/sealed/P3T.utrb.jsonl",
+   "sha256": "fbf5e23c04b4323510b713f25137e7939d26256d003a715b1f85409292e6d953",
+   "items": 2840,
+   "requests": 8520,
+   "wall_s": 1325.9,
+   "workers": 8,
+   "foreign_requests": 0.0,
+   "skipped": 0,
+   "system_sha256": "9042d64ace617aa31df32bbfac31884d9897ffa0ba5212e7b1191a6c5d0151c5",
+   "utc": "2026-12-27T20:42:51Z"
+  }
+ ],
+ "probe": {
+  "items": 270,
+  "arms": [
+   "P0",
+   "QC",
+   "Q1",
+   "Q2",
+   "P3T"
+  ],
+  "duplicates_skipped": [
+   "Q3"
+  ]
+ },
+ "screen_wall_s": 7698.4
+}
