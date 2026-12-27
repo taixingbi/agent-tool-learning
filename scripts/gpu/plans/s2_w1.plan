@@ -1,0 +1,5 @@
+# S2 one-window pilot (D-099; APPROVED by the user: "run the one-window S2 pilot with a $25 cap"). Inference only, no
+# training. One server: the pinned Qwen2.5-1.5B base (served n7sft) + the original SFT LoRA (sftconv). Watchdog 57 min
+# (forced restore of the shared 7B); serve limit 3,300 s. The workstation runs scripts/gpu/plans/s2_w1_jobs.txt.
+# requires: scripts/gpu/serve_lora.sh ckpt/pt/sft/selected/adapter_model.safetensors
+s2_serve|3300|bash scripts/gpu/serve_lora.sh n7sft base sftconv=ckpt/pt/sft/selected

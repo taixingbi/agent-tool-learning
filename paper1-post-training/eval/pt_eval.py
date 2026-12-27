@@ -61,6 +61,8 @@ def main() -> int:
     ap.add_argument("--only-label", default=None, choices=["tool", "no_call"])
     ap.add_argument("--nocall-seq", action="store_true", help="with --forced-only: also the log-prob of the sequence NO_CALL (same prompt)")
     ap.add_argument("--limit", type=int, default=None)
+    # S2 (D-099): agent-side system prompt; only the system message changes (s2_prompt.render_s2), R_name only
+    ap.add_argument("--system-file", default=None, help="text file with the agent-owned system prompt (S2); default: the R_name system prompt")
     ap.add_argument("--tokenizer", default=str(ROOT / "data/raw/qwen25_1p5b_tokenizer"), help="chat template used to render prompts (PT-R5: Granite)")
     a = ap.parse_args()
     from transformers import AutoTokenizer
@@ -81,7 +83,16 @@ def main() -> int:
     out = Path(a.out_dir)
     (out / "sealed").mkdir(parents=True, exist_ok=True)
     cond = a.cond
-    prompts = {ex["id"]: C.render(tok, ex, cond) for ex in items}
+    sys_sha = None
+    if a.system_file:
+        assert cond == "R_name", "--system-file is defined for R_name only"
+        sys.path.insert(0, str(ROOT / "paper1-post-training/skills"))
+        import s2_prompt as S2P
+        system_text = Path(a.system_file).read_text()
+        sys_sha = hashlib.sha256(system_text.encode()).hexdigest()
+        prompts = {ex["id"]: S2P.render_s2(tok, ex, system_text) for ex in items}
+    else:
+        prompts = {ex["id"]: C.render(tok, ex, cond) for ex in items}
 
     def one(model, ex):
         p = prompts[ex["id"]]
@@ -90,7 +101,7 @@ def main() -> int:
         lat = time.perf_counter() - t0
         row = {"id": ex["id"], "split": ex["split"], "track": ex["track"], "label": ex["label"], "k": ex["k"], "cond": cond, "model": model,
                "provisional": ex["provenance"].get("provisional", False), "alias": ex["provenance"].get("gold_alias_of_train_tool"),
-               "subtype": ex.get("subtype")}
+               "subtype": ex.get("subtype"), **({"system_sha256": sys_sha} if sys_sha else {})}
         if a.forced_only:
             idmap = C.identifiers(ex, cond)
             rb = post(url, {"model": model, "prompt": p, "max_tokens": 64, "temperature": 0, "top_p": 1, "seed": 42, "logprobs": 1,

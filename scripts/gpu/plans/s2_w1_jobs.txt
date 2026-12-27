@@ -1,0 +1,12 @@
+# model|command (workstation): S2 one-window pilot (D-099; approved). Order registered in reports/S2_pilot_run_registration.md.
+n7sft|bash scripts/s2_window_jobs.sh t0
+n7sft|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/s2 --cond R_name --items data/processed/pt/s2/O2m.jsonl --models n7sft --tag s2P0m
+n7sft|bash scripts/s2_window_jobs.sh p3_start
+n7sft|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/s2 --cond R_name --items data/processed/pt/s2/V2g.jsonl --models n7sft,sftconv --tag s2P0g
+n7sft|.venv/bin/python paper1-post-training/skills/s2_loop.py --rounds 2 --deadline-min 24
+n7sft|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/s2 --cond R_name --items data/processed/pt/s1/items/utrb_L0.jsonl --models n7sft,sftconv --forced --tag s2P0
+n7sft|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/s2 --cond R_name --items data/processed/pt/s1/items/utrb_L0.jsonl --models n7sft,sftconv --forced --tag s2P4 --system-file paper1-post-training/skills/prompts/P4.txt
+n7sft|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/s2 --cond R_name --items data/processed/pt/s1/items/utrb_L0.jsonl --models n7sft,sftconv --forced --tag s2P2 --system-file paper1-post-training/skills/prompts/P2.txt
+n7sft|bash scripts/s2_window_jobs.sh p3_wait 40 || exit 0; .venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/s2 --cond R_name --items data/processed/pt/s1/items/utrb_L0.jsonl --models n7sft,sftconv --forced --tag s2P3 --system-file paper1-post-training/skills/prompts/P3.txt
+n7sft|bash scripts/s2_window_jobs.sh guard 46 || exit 0; .venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/s2 --cond R_name --items data/processed/pt/s1/items/utrb_L0.jsonl --models n7sft,sftconv --forced --tag s2P1 --system-file paper1-post-training/skills/prompts/P1.txt
+n7sft|bash scripts/s2_window_jobs.sh guard 51 || exit 0; .venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/s2 --cond R_name --items data/processed/pt/s1/items/utrb_L0.jsonl --models n7sft,sftconv --forced --tag s2P4flat --system-file paper1-post-training/skills/prompts/P4flat.txt

@@ -1,0 +1,61 @@
+{
+ "price_usd_per_mtok": {
+  "input": 3.3,
+  "output": 16.5,
+  "cache_read": 0.33,
+  "cache_write": 4.125
+ },
+ "price_source": "Kimi K3 list price (AWS Price List API, us-east-1) as a proxy for K3.1; estimate, not billing",
+ "total_usd": 0.205993,
+ "reserved_usd": 0.0,
+ "calls": [
+  {
+   "kind": "smoke",
+   "label": "smoke",
+   "ok": true,
+   "attempts": 1,
+   "error_type": null,
+   "input_tokens": 7,
+   "cache_write": 2373,
+   "cache_read": 0,
+   "output_tokens": 2414,
+   "cost_usd": 0.049643,
+   "latency_s": 10.86,
+   "utc": "2026-12-27T01:28:08Z"
+  },
+  {
+   "kind": "smoke",
+   "label": "smoke",
+   "ok": true,
+   "attempts": 1,
+   "error_type": null,
+   "input_tokens": 7,
+   "cache_write": 869,
+   "cache_read": 1536,
+   "output_tokens": 5110,
+   "cost_usd": 0.08843,
+   "latency_s": 19.22,
+   "utc": "2026-12-27T01:28:28Z"
+  },
+  {
+   "kind": "smoke",
+   "label": "smoke",
+   "ok": true,
+   "attempts": 1,
+   "error_type": null,
+   "input_tokens": 7,
+   "cache_write": 897,
+   "cache_read": 1536,
+   "output_tokens": 3860,
+   "cost_usd": 0.06792,
+   "latency_s": 17.53,
+   "utc": "2026-12-27T01:28:46Z"
+  }
+ ],
+ "by_kind": {
+  "smoke": {
+   "calls": 3,
+   "cost_usd": 0.205993
+  }
+ }
+}

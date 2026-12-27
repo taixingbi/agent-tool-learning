@@ -1,0 +1,79 @@
+{
+ "decision": "D-099",
+ "seed": 99001,
+ "checks_zero": {
+  "O2_V2_pid": 0,
+  "O2_V2_text": 0,
+  "O2V2_utrb_pid": 0,
+  "O2V2_utrb_text": 0,
+  "O2V2_confirm3_pid": 0,
+  "O2V2_confirm3_text": 0
+ },
+ "nocall_duplicate_texts_dropped": 11,
+ "files": {
+  "O2": {
+   "file": "data/processed/pt/s2/O2.jsonl",
+   "sha256": "cf020e741eba7ba0293a6d95f7eb7f33ca1706dedf9ebaa70bc6eda8d235d163",
+   "items": 6436,
+   "requests": 1948,
+   "by_label_items": {
+    "tool": 5610,
+    "no_call": 826
+   },
+   "nocall_requests_by_source": {
+    "xlam_irrelevance": 391,
+    "glaive_v2": 25,
+    "when2call_train": 410
+   },
+   "catalogue_set_sha256": "c71a64cffc548cdee81cf5c95c70c88be6b3750f82503cc51f8f4bb129ea86fa"
+  },
+  "V2": {
+   "file": "data/processed/pt/s2/V2.jsonl",
+   "sha256": "72bced0afea94b934004f15178700c32ce443487ac41ee740543c036959b81dd",
+   "items": 2678,
+   "requests": 806,
+   "by_label_items": {
+    "tool": 2340,
+    "no_call": 338
+   },
+   "nocall_requests_by_source": {
+    "when2call_train": 168,
+    "xlam_irrelevance": 157,
+    "glaive_v2": 13
+   },
+   "catalogue_set_sha256": "e1caef28fb1cde3cf74a9d018cc0bbe44b28e9db4e08515304c30cd3846e8f77"
+  },
+  "O2m": {
+   "file": "data/processed/pt/s2/O2m.jsonl",
+   "sha256": "4f4f0d9dc17cf48c911b3b819175bb472c6bf1df7c7f2e62d512aa993d3faf63",
+   "items": 2026,
+   "requests": 1426,
+   "by_label_items": {
+    "tool": 1200,
+    "no_call": 826
+   },
+   "nocall_requests_by_source": {
+    "xlam_irrelevance": 391,
+    "glaive_v2": 25,
+    "when2call_train": 410
+   },
+   "catalogue_set_sha256": "32b5c1ae86787a233682af214ea42f08ec5701d0690fe2cf69d4f4c65f7457e9"
+  },
+  "V2g": {
+   "file": "data/processed/pt/s2/V2g.jsonl",
+   "sha256": "e56a3c7f010274c42821d8d01148a5b89797c57bf3ef72f84853d7756e20b19c",
+   "items": 1274,
+   "requests": 806,
+   "by_label_items": {
+    "tool": 936,
+    "no_call": 338
+   },
+   "nocall_requests_by_source": {
+    "when2call_train": 168,
+    "xlam_irrelevance": 157,
+    "glaive_v2": 13
+   },
+   "catalogue_set_sha256": "2718a6cada3dd4213359238967eaca2c5a1ff9b74bb63fb43ec4c462ce2941dc"
+  }
+ }
+}

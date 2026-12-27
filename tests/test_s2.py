@@ -57,3 +57,19 @@ def test_catalogue_manifest_matches_current_data():
     import s1_common as S
     m = json.load(open(p))
     assert P.set_hash(S.utrb_items()) == m["sets"]["utrb_v1"]["catalogue_set_sha256"]
+
+
+def test_s2_content_checks():
+    import s2_gen as G
+    assert any("tokens" in p for p in G.check(P.P0))
+    probs = G.check('Use "get_weather" for 3 cities and think step by step.')
+    assert any("tool name" in p for p in probs) and any("digit" in p for p in probs) and any("reasoning" in p for p in probs)
+    assert not any("reasoning" in p for p in G.check("Do not answer the request, explain, or add arguments."))
+
+
+def test_s2_sets_disjoint():
+    p = ROOT / "data/manifests/derived/pt_s2.json"
+    if not p.exists():
+        pytest.skip("S2 data not built")
+    m = json.load(open(p))
+    assert all(v == 0 for v in m["checks_zero"].values())

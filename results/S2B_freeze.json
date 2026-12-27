@@ -1,0 +1,70 @@
+{
+ "decision": "D-099",
+ "frozen_utc": "2026-12-27T01:29:48Z",
+ "files": {
+  "paper1-post-training/skills/s1_common.py": "e52cb6c5e1aaeea0c34ff20340fd5618228062a856a32af62ec9f213001d298b",
+  "paper1-post-training/skills/s1_analyze.py": "4cb33e85de386afea7f6f19e1adb8416152d60c8aca9da04fe08977f9d55fb6d",
+  "paper1-post-training/skills/s1c_kimi.py": "4563097e4625958b088212f9e7530135b36070621aece161095eebb8f04f5aec",
+  "paper1-post-training/skills/s2_prompt.py": "e4a46544abc3529bb77247ad7afe26728ef7da4659f814f0264a9b6707204ee0",
+  "paper1-post-training/skills/s2a_build.py": "071db8be52071f50147a5ced588945031b340be5d324ff9c998e0cb9200f9fce",
+  "paper1-post-training/skills/s2_gen.py": "cc69a98f31a46b2f7998c3ac37da51dacf4a76306382c6db734127230bc5e0dc",
+  "paper1-post-training/skills/s2_loop.py": "c0d9cd6c384b585dbda64a1558232791e97869112b32d130357b2a6c343de7f3",
+  "paper1-post-training/skills/s2_kimi_call.py": "55e6aaf64985aefddeb890f92287f9cce9527519b3419df2ed715b3695d71431",
+  "paper1-post-training/skills/s2_analyze.py": "eec8ba324bd02eb61d46d74b56774e69767e1dee1d0cfd633d4d60b05df9e678",
+  "paper1-post-training/eval/pt_eval.py": "a9a93148e02dc137212b7968072b49ebd50657db04edf4412b6286728bc0d4db",
+  "paper1-tool-routing/routing/conditions.py": "f2da967fde5d1dd2d18be1229b16ab042a4e7c6554faa28e06223c0b42f73f15",
+  "paper1-tool-routing/routing/core.py": "be61016b5dac72709f7dc025717dc6e86342a4b8789ae3ec8586b68d924eb44f",
+  "scripts/gpu/plans/s2_w1.plan": "b6787647666a9266036a64831362f442cd5c57135993abf34560bdac451b4167",
+  "scripts/gpu/plans/s2_w1_jobs.txt": "2322369f24a96f474854c079f0c9b110440e35b4dc16f243bc0261ca14dbade6",
+  "scripts/s2_window_jobs.sh": "1a2f8aa34f264713714925db49c64098825a5d569f12882bba03b8d55a02f8d5",
+  "reports/S2_pilot_run_registration.md": "04924e8a7a19331b043b4279dbbd43eea681d95e440d30da5d84be92e0dd0a83",
+  "data/manifests/derived/pt_s2.json": "5c4503ec5b880ffa63cce6a6e2abcb945d995bb49487e3e219a7d39dcc2a0508",
+  "data/processed/pt/s2/O2.jsonl": "cf020e741eba7ba0293a6d95f7eb7f33ca1706dedf9ebaa70bc6eda8d235d163",
+  "data/processed/pt/s2/V2.jsonl": "72bced0afea94b934004f15178700c32ce443487ac41ee740543c036959b81dd",
+  "data/processed/pt/s2/O2m.jsonl": "4f4f0d9dc17cf48c911b3b819175bb472c6bf1df7c7f2e62d512aa993d3faf63",
+  "data/processed/pt/s2/V2g.jsonl": "e56a3c7f010274c42821d8d01148a5b89797c57bf3ef72f84853d7756e20b19c",
+  "data/processed/pt/s1/items/utrb_L0.jsonl": "80fd972e496c1a2da332adb7a804d1b22623388c99ee9d4c88883f6f534ddafd",
+  "data/processed/pt/n2/eval.jsonl": "fcd48820fa6096d0d32220b2823889c399b220957a99aabeaf4642db16b58637",
+  "results/S2_catalogue_hashes.json": "034abf5e2e8a6037353bc13ac63f79e1ebe4f643aba87ce97828f627526712c3"
+ },
+ "arms": [
+  "P0",
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P4flat"
+ ],
+ "models": {
+  "base": "n7sft",
+  "sft": "sftconv"
+ },
+ "contrasts_holm": [
+  "C1_PRIMARY_P4_vs_P0_base",
+  "C2_P1_vs_P0_base",
+  "C3_P2_vs_P0_base",
+  "C4_P3_vs_P0_base",
+  "C5_P4_vs_P2_base",
+  "C6_P4_vs_P4flat_base",
+  "C7_P4_vs_P0_sft"
+ ],
+ "descriptive": [
+  "D1_P3_vs_P2_base",
+  "D2_P4_vs_P3_base",
+  "D3_P4_vs_P1_base",
+  "D4_P4base_vs_P0sft",
+  "D5_P0sft_vs_P0base",
+  "D_sft_P1_vs_P0",
+  "D_sft_P2_vs_P0",
+  "D_sft_P3_vs_P0",
+  "D_sft_P4flat_vs_P0"
+ ],
+ "checkpoints": {
+  "base": "Qwen/Qwen2.5-1.5B-Instruct @ 989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "sft": "ckpt/pt/sft/selected adapter sha256 11ff784a2bc15a9320d8d63540dc9d2ff9889ff2f377c094cd57a8bbe4898c89"
+ },
+ "budget": {
+  "bedrock_cap_usd": 25.0,
+  "watchdog_min": 57
+ }
+}
