@@ -115,8 +115,13 @@ def test_s1_analysis_complete_and_registered_decision():
 @pytest.mark.skipif(not (ROOT / "results/S1B_freeze.json").exists(), reason="no freeze")
 def test_s1_frozen_files_unchanged_and_budget():
     fr = json.load(open(ROOT / "results/S1B_freeze.json"))
+    later = {"paper1-post-training/eval/pt_eval.py": "2aa3de3"}   # extended additively by S2 (D-099, --system-file); check the S1-frozen copy in git
     for f, h in fr["files"].items():
-        if (ROOT / f).exists():
+        if f in later:
+            import hashlib
+            blob = subprocess.run(["git", "show", f"{later[f]}:{f}"], cwd=ROOT, capture_output=True).stdout
+            assert hashlib.sha256(blob).hexdigest() == h, f
+        elif (ROOT / f).exists():
             assert S.sha(ROOT / f) == h, f
     led = json.load(open(ROOT / "results/S1_bedrock_ledger.json"))
     assert sum(r["cost_usd"] for r in led["runs"]) <= 30.0

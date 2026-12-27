@@ -73,3 +73,15 @@ def test_s2_sets_disjoint():
         pytest.skip("S2 data not built")
     m = json.load(open(p))
     assert all(v == 0 for v in m["checks_zero"].values())
+
+
+def test_s2_registered_decision():
+    p = ROOT / "results/S2_analysis.json"
+    if not p.exists():
+        pytest.skip("no S2 analysis")
+    a = json.load(open(p))
+    assert a["missing_cells"] == []
+    c1 = a["contrasts"]["C1_PRIMARY_P4_vs_P0_base"]
+    assert a["registered_decision"] == "NO-GO" and c1["ci95_pp"][1] < 3.0
+    led = json.load(open(ROOT / "results/S2_bedrock_ledger.json"))
+    assert led["total_usd"] <= 25.0

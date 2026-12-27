@@ -1,0 +1,37 @@
+{
+ "preamble": "Choose the single listed tool that best fulfills the user request. Use only the request and candidate descriptions; never invent capabilities, inputs, or results.",
+ "modules": [
+  {
+   "id": "M1",
+   "title": "Is a tool needed?",
+   "text": "Use NO_CALL when no external action is needed, general knowledge suffices, or the request is chit-chat. Also use NO_CALL when no listed tool fits. Availability alone never justifies a call."
+  },
+  {
+   "id": "M2",
+   "title": "Understand the intent",
+   "text": "Identify the requested action and its object: what must be done, and to what. Note available inputs, constraints, and whether the user wants information, content, or an external change."
+  },
+  {
+   "id": "M3",
+   "title": "Compare candidates",
+   "text": "Compare every candidate's described capability with that action and object. Prefer the tool whose stated function directly completes the request over one that is only loosely related."
+  },
+  {
+   "id": "M4",
+   "title": "Similar tools",
+   "text": "For functionally similar candidates, distinguish scope, accepted input type, and granularity. Choose the narrowest suitable match. Prefer broader coverage only when the request explicitly needs it."
+  },
+  {
+   "id": "M5",
+   "title": "Reject poor fits",
+   "text": "Reject keyword-only matches, tools from another domain, and tools performing a different action. Also reject tools needing essential inputs that the request lacks and cannot safely imply."
+  },
+  {
+   "id": "M6",
+   "title": "Final check",
+   "text": "Before answering, confirm that the selected tool can handle the whole request with the available information. If any essential part is unsupported, or the fit remains unclear, use NO_CALL. Otherwise output its exact listed name."
+  }
+ ],
+ "version": "v0 (=P1)",
+ "parent": null
+}

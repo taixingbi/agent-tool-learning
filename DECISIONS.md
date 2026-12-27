@@ -1826,3 +1826,24 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 
 *Accepted (pending review).*
 
+**D-099 · 2026-12-27 · S2 one-window pilot (approved, $25 cap): NO-GO for agent-side routing-prompt optimization at 1.5B.**
+- **Scope:** the registered one-window fallback ([S2_pilot_run_registration.md](reports/S2_pilot_run_registration.md)).
+  - {P0 original, P1 structured modular skill, P2 generic length-matched rewrite, P3 single error-driven rewrite, P4 gated modular-skill loop (2 rounds), P4-flat} × {base, SFT}.
+  - UTRB-v1, 2,840 identical items, joint + forced.
+  - Only the agent-owned system prompt changes; the third-party catalogue is byte-identical (hash-verified).
+  - Data: O2 / V2 with hard-candidate dataset-irrelevance NO_CALL rows.
+  - The freeze was re-issued twice before any prompt existed (checker / calibration fixes, documented).
+- **Execution:** one gpu-node-1 window, downtime 2,473 s (41.2 min); the 7B was restored and verified. Kimi K3.1 as generator: 30 calls, est. $1.95 (proxy). No training.
+- **P4 loop:** all 6 module edits failed the V2g gate, so **P4 = P1** (byte-identical; one condition; the same-prompt repeat gives a noise floor of −0.14 pp).
+- **Results (screening):**
+  - **C1 P4 − P0 (base) = −2.68 pp [−4.33, −1.02].** P1 −2.54; P2 (placebo) −2.29; P3 −1.83; P4 − P2 −0.39 n.s.; P4 − P4-flat −1.09.
+  - SFT: every arm −0.9 to −1.5 (C7 −1.41).
+  - NO_CALL accuracy +9.8 pp, but correct tool −7.0 and forced choice −6.0.
+  - At matched call rate P4 is −2.68 vs re-thresholded P0; AUROC n.s.
+  - The NO_CALL gain is a propensity shift, and the instructions damage discrimination.
+  - Recovered fraction of the SFT gain −0.12 to −0.20.
+  - SFT fixes 476 of 1,410 base errors; the prompt 142, while breaking 218.
+- **Decision:** registered **NO-GO**. Paper 1 consolidates "post-training dominates input-side optimization (S1 tool descriptions, S2 agent instructions) at 1.5B". Paper 2 precondition not met: stays paused. confirm3 stays sealed. A 7B re-test on the shared service is noted as an optional, not-started question ([S2R_research_decision.md](reports/S2R_research_decision.md)).
+
+*Accepted (pending review).*
+

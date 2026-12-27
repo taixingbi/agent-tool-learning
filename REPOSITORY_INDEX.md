@@ -2,7 +2,7 @@
 
 | Research unit | Status | Index | Code | Reports | Results | Decisions |
 |---|---|---|---|---|---|---|
-| **Paper 1 (working, D-096 / D-097) — Skill optimization vs model post-training** | **S1 done (tool descriptions: NO-GO); S2 agent-side preparation done, pilot awaiting approval** | [reports/S2_research_decision.md](reports/S2_research_decision.md) | `paper1-post-training/skills/` | `reports/S0_*.md`, `reports/S1*.md` | `results/S0_pool_audit.json`, `results/S1*.json` | D-096, D-097 |
+| **Paper 1 (working, D-096 / D-097) — Skill optimization vs model post-training** | **S1 done (tool descriptions: NO-GO); S2 one-window pilot done (agent-side prompts: NO-GO)** | [reports/S2R_research_decision.md](reports/S2R_research_decision.md) | `paper1-post-training/skills/` | `reports/S0_*.md`, `reports/S1*.md` | `results/S0_pool_audit.json`, `results/S1*.json` | D-096, D-097 |
 | **Paper 2 (working, D-096) — Continual skill learning** | literature only | [reports/S0_paper2_continual_skill_learning.md](reports/S0_paper2_continual_skill_learning.md) | — | `reports/S0_paper2_continual_skill_learning.md` | — | D-096 |
 | Paper 1 post-training study (SFT, GRPO; the post-training half of the skill comparison) | complete (D-095) | [paper1-post-training/README.md](paper1-post-training/README.md) | `paper1-post-training/` (imports `paper1-tool-routing/routing/` read-only; reuses `src/training/sft_train.py`, `src/training/grpo/loss.py`) | `reports/PT_*.md` | `results/PT_*.json`; per-run outputs in `results/pt_runs/` (gitignored) | D-072 onward |
 | Baseline — Tool Routing Baseline | complete | [baseline/README.md](baseline/README.md) | `paper1-tool-routing/` | `reports/P1*_*.md`, `reports/PAPER1_*.md`, [BASELINE_final_summary.md](reports/BASELINE_final_summary.md) | `results/P1_*.json`, `results/P1E_*.json` | D-065, D-066, D-068 to D-071 |
@@ -105,4 +105,14 @@
 | Code | `paper1-post-training/skills/s2_prompt.py` (system-message-only renderer, skill assembly, catalogue hashes; CPU) |
 | Results | `results/S2_catalogue_hashes.json` |
 | Tests | `tests/test_s2.py` |
+
+## S2 one-window pilot (D-099)
+
+| Item | Path |
+|---|---|
+| Reports | `reports/S2_pilot_run_registration.md`, `S2R_pilot_results.md`, `S2R_research_decision.md` |
+| Code | `paper1-post-training/skills/`: `s2a_build.py`, `s2_gen.py`, `s2_kimi_call.py`, `s2_loop.py`, `s2_analyze.py`, `s2b_freeze.py`; `pt_eval.py --system-file`; `scripts/s2_window_jobs.sh`; plans `scripts/gpu/plans/s2_w1.plan`, `s2_w1_jobs.txt` |
+| Prompts (agent-side, tracked) | `paper1-post-training/skills/prompts/` (P0–P4, P4flat, P1_skill / P4_skill, P4_versions, generation_log) |
+| Data (gitignored) | `data/processed/pt/s2/` (O2, V2, O2m, V2g, kimi_history); manifest `data/manifests/derived/pt_s2.json` |
+| Results | `results/S2A_data_audit.json`, `S2B_freeze.json`, `S2B_freeze_addendum.json`, `S2_analysis.json`, `S2_bedrock_ledger.json`; predictions in `results/pt_runs/s2/` (gitignored) |
 

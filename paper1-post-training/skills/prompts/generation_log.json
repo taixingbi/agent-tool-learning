@@ -32,5 +32,36 @@
     "tokens": 320
    }
   ]
+ },
+ "P3": {
+  "file": "paper1-post-training/skills/prompts/P3.txt",
+  "sha256": "9042d64ace617aa31df32bbfac31884d9897ffa0ba5212e7b1191a6c5d0151c5",
+  "tokens": 308,
+  "chars": 1554,
+  "attempts": [
+   {
+    "attempt": 1,
+    "problems": [
+     "mentions a specific tool name ('event')"
+    ],
+    "tokens": 277
+   },
+   {
+    "attempt": 2,
+    "problems": [],
+    "tokens": 308
+   }
+  ],
+  "error_summary": {
+   "items": 2026,
+   "correct": 983,
+   "categories": {
+    "unnecessary_call": 627,
+    "wrong_tool_other": 156,
+    "invalid_output": 74,
+    "wrong_tool_similar": 76,
+    "missed_call": 110
+   }
+  }
  }
 }
