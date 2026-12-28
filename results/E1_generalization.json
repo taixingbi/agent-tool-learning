@@ -1,0 +1,293 @@
+{
+ "decision": "D-104",
+ "status": "descriptive comparison of development (UTRB-v1), confirm2 and confirm3 estimates",
+ "note": "UTRB-v1 NO_CALL items offer request-matched plausible tools; confirm2 / confirm3 NO_CALL items are dataset irrelevance rows. confirm3 is 50 % NO_CALL by request (UTRB-v1 26 %). Compare contrasts, not levels.",
+ "contrasts": {
+  "C1_7B_Q2_vs_P0": {
+   "confirm3": {
+    "diff_pp": 0.36,
+    "ci95_pp": [
+     -0.55,
+     1.27
+    ],
+    "p_holm": 1.0,
+    "verdict": "CONFIRMED NULL (CI excludes a +3 pp benefit)"
+   },
+   "utrb_v1": {
+    "diff_pp": 0.53,
+    "ci95_pp": [
+     -0.32,
+     1.37
+    ]
+   },
+   "confirm2": null,
+   "sign_agrees_with_utrb": true,
+   "shift_pp": -0.17
+  },
+  "C2_7B_P3T_vs_P0": {
+   "confirm3": {
+    "diff_pp": 0.5,
+    "ci95_pp": [
+     -0.41,
+     1.36
+    ],
+    "p_holm": 1.0,
+    "verdict": "CONFIRMED NULL (CI excludes a +3 pp benefit)"
+   },
+   "utrb_v1": {
+    "diff_pp": 0.92,
+    "ci95_pp": [
+     -0.07,
+     1.97
+    ]
+   },
+   "confirm2": null,
+   "sign_agrees_with_utrb": true,
+   "shift_pp": -0.42
+  },
+  "C3_7B_P0Cal_vs_P0": {
+   "confirm3": {
+    "diff_pp": 0.0,
+    "ci95_pp": [
+     -0.36,
+     0.36
+    ],
+    "p_holm": 1.0,
+    "verdict": "CONFIRMED NULL (CI excludes a +3 pp benefit)"
+   },
+   "utrb_v1": {
+    "diff_pp": 0.25,
+    "ci95_pp": [
+     -0.11,
+     0.6
+    ]
+   },
+   "confirm2": null,
+   "sign_agrees_with_utrb": null,
+   "shift_pp": -0.25
+  },
+  "C4_7B_QC2_vs_P0": {
+   "confirm3": {
+    "diff_pp": 0.32,
+    "ci95_pp": [
+     -0.5,
+     1.09
+    ],
+    "p_holm": 1.0,
+    "verdict": "CONFIRMED NULL (CI excludes a +3 pp benefit)"
+   },
+   "utrb_v1": {
+    "diff_pp": -0.28,
+    "ci95_pp": [
+     -0.95,
+     0.42
+    ]
+   },
+   "confirm2": null,
+   "sign_agrees_with_utrb": false,
+   "shift_pp": 0.6
+  },
+  "C5_B_L3_vs_B_P0": {
+   "confirm3": {
+    "diff_pp": -0.5,
+    "ci95_pp": [
+     -1.82,
+     0.77
+    ],
+    "p_holm": 1.0,
+    "verdict": "CONFIRMED NULL (CI excludes a +3 pp benefit)"
+   },
+   "utrb_v1": {
+    "diff_pp": 0.0,
+    "ci95_pp": [
+     -0.81,
+     0.81
+    ]
+   },
+   "confirm2": null,
+   "sign_agrees_with_utrb": null,
+   "shift_pp": -0.5
+  },
+  "C6_B_P3_vs_B_P0": {
+   "confirm3": {
+    "diff_pp": -0.14,
+    "ci95_pp": [
+     -1.68,
+     1.41
+    ],
+    "p_holm": 1.0,
+    "verdict": "CONFIRMED NULL (CI excludes a +3 pp benefit)"
+   },
+   "utrb_v1": {
+    "diff_pp": -1.83,
+    "ci95_pp": [
+     -3.27,
+     -0.39
+    ]
+   },
+   "confirm2": null,
+   "sign_agrees_with_utrb": true,
+   "shift_pp": 1.69
+  },
+  "C7_SFT_vs_B_P0": {
+   "confirm3": {
+    "diff_pp": 16.18,
+    "ci95_pp": [
+     13.91,
+     18.45
+    ],
+    "p_holm": 0.0,
+    "verdict": "DIFFERENCE DETECTED"
+   },
+   "utrb_v1": {
+    "diff_pp": 13.38,
+    "ci95_pp": [
+     11.3,
+     15.46
+    ]
+   },
+   "confirm2": {
+    "diff_pp": 16.35,
+    "ci95_pp": [
+     14.38,
+     18.42
+    ]
+   },
+   "sign_agrees_with_utrb": true,
+   "shift_pp": 2.8
+  },
+  "C8_SFT_vs_B_L3": {
+   "confirm3": {
+    "diff_pp": 16.68,
+    "ci95_pp": [
+     14.36,
+     19.0
+    ],
+    "p_holm": 0.0,
+    "verdict": "DIFFERENCE DETECTED"
+   },
+   "utrb_v1": {
+    "diff_pp": 13.38,
+    "ci95_pp": [
+     11.27,
+     15.46
+    ]
+   },
+   "confirm2": null,
+   "sign_agrees_with_utrb": true,
+   "shift_pp": 3.3
+  },
+  "C9_SFT_vs_7B_P0": {
+   "confirm3": {
+    "diff_pp": 2.73,
+    "ci95_pp": [
+     1.05,
+     4.36
+    ],
+    "p_holm": 0.0154,
+    "verdict": "DIFFERENCE DETECTED"
+   },
+   "utrb_v1": {
+    "diff_pp": 1.65,
+    "ci95_pp": [
+     -0.39,
+     3.7
+    ]
+   },
+   "confirm2": {
+    "diff_pp": 0.23,
+    "ci95_pp": [
+     -1.67,
+     2.07
+    ]
+   },
+   "sign_agrees_with_utrb": true,
+   "shift_pp": 1.08
+  }
+ },
+ "confirm3_levels": {
+  "7B_P0": {
+   "joint": 90.18,
+   "nocall_acc": 94.82,
+   "correct_tool": 85.55,
+   "forced_choice": 89.45
+  },
+  "7B_P3T": {
+   "joint": 90.68,
+   "nocall_acc": 97.0,
+   "correct_tool": 84.36,
+   "forced_choice": 89.73
+  },
+  "7B_Q2": {
+   "joint": 90.55,
+   "nocall_acc": 95.91,
+   "correct_tool": 85.18,
+   "forced_choice": 89.55
+  },
+  "7B_QC2": {
+   "joint": 90.5,
+   "nocall_acc": 94.73,
+   "correct_tool": 86.27,
+   "forced_choice": 89.64
+  },
+  "7B_GEPAN": {
+   "joint": 89.55,
+   "nocall_acc": 92.45,
+   "correct_tool": 86.64,
+   "forced_choice": 89.36
+  },
+  "B_P0": {
+   "joint": 76.73,
+   "nocall_acc": 78.09,
+   "correct_tool": 75.36,
+   "forced_choice": 77.82
+  },
+  "B_L3": {
+   "joint": 76.23,
+   "nocall_acc": 78.0,
+   "correct_tool": 74.45,
+   "forced_choice": 77.73
+  },
+  "B_P3": {
+   "joint": 76.59,
+   "nocall_acc": 85.45,
+   "correct_tool": 67.73,
+   "forced_choice": 73.91
+  },
+  "SFT": {
+   "joint": 92.91,
+   "nocall_acc": 94.82,
+   "correct_tool": 91.0,
+   "forced_choice": 91.73
+  },
+  "GRPO_anc": {
+   "joint": 87.36,
+   "nocall_acc": 99.09,
+   "correct_tool": 75.64,
+   "forced_choice": 90.36
+  },
+  "7B_P0Cal": {
+   "joint": 90.18,
+   "nocall_acc": 95.09,
+   "correct_tool": 85.27,
+   "forced_choice": 89.45
+  },
+  "SFTCal": {
+   "joint": 90.77,
+   "nocall_acc": 98.55,
+   "correct_tool": 83.0,
+   "forced_choice": 91.73
+  }
+ },
+ "sources": {
+  "utrb_v1": [
+   "results/S1_analysis.json",
+   "results/S2_analysis.json",
+   "results/S3_analysis.json",
+   "results/S4_analysis.json",
+   "results/E2_analysis.json"
+  ],
+  "confirm2": "results/PT_confirm2_analysis.json",
+  "confirm3": "results/E1_analysis.json"
+ }
+}
