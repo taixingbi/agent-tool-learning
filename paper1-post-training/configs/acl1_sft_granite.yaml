@@ -1,0 +1,26 @@
+# Paper 1 ACL extension / ACL-1 (D-106): LoRA SFT on the family-disjoint ACL-1 data (arms M3 = sft_std, M4 = sft_hn).
+# Identical to acl1_sft_qwen.yaml except model / revision (Granite 3.1 2B Instruct, Apache-2.0; D-078 selection).
+# Trainer flags: --model/--revision as here, --eot "<|end_of_text|>". Memory gate: per-device 2 x 8; fallback --batch 1
+# (1 x 16, same effective batch) only if step 1 OOMs. 250 optimizer steps = one epoch over 4,000 examples at effective batch 16. Final checkpoint (step 250) is used:
+# no checkpoint selection on dev (registered).
+model: ibm-granite/granite-3.1-2b-instruct
+revision: bbc2aed595bd38bd770263dc3ab831db9794441d
+method: lora
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+learning_rate: 0.0001
+lr_scheduler_type: cosine
+warmup_ratio: 0.03
+weight_decay: 0.0
+max_grad_norm: 1.0
+max_seq_length: 3328
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8
+gradient_checkpointing: true
+bf16: true
+seed: 42
+max_steps: 250
+logging_steps: 5
+loss_masking: completion_only

@@ -1,0 +1,223 @@
+{
+ "decision": "D-106",
+ "seed": 106001,
+ "built_before_any_model_output": true,
+ "k_weights": {
+  "5": 0.2,
+  "10": 0.3,
+  "20": 0.25,
+  "50": 0.15,
+  "100": 0.1
+ },
+ "reverse_tfidf_excluded_pids": [
+  "p010980",
+  "p016521"
+ ],
+ "rules": {
+  "cos_max": 0.88,
+  "cos_flag": 0.8,
+  "buffer_cos": 0.8,
+  "unseen_alias_cos": 0.88,
+  "unseen_alias_name_jaccard": 0.5,
+  "per_family_eval_requests": 15,
+  "max_requests_per_gold": 2
+ },
+ "tools": {
+  "registry": 6444,
+  "held_out_clusters": [
+   1,
+   5,
+   9,
+   14,
+   17,
+   20,
+   21,
+   23,
+   29,
+   33
+  ],
+  "n2_held_out_clusters": [
+   9,
+   20,
+   23,
+   29
+  ],
+  "new_held_out_clusters": [
+   1,
+   5,
+   14,
+   17,
+   21,
+   33
+  ],
+  "H_held_out_family_tools": 1784,
+  "B_buffer_tools": 1275,
+  "U_unseen_tools": 692,
+  "U_alias_free": 692,
+  "T_trainable_tools": 1241,
+  "BU_unseen_alias_buffer_tools": 521,
+  "U2_seen_group_names_held": 182,
+  "paper2_group_excluded": 931,
+  "train_gold_tools": 437,
+  "train_candidate_names": 1086
+ },
+ "prior_files_checked": 61,
+ "prior_eval_like_pids": 19995,
+ "prior_train_only_pids": 13708,
+ "build_stats": {
+  "held_reject_near_duplicate": 135,
+  "held_reject_reverse_vs_training": 5,
+  "pool_buffer_fresh": 1395,
+  "pool_buffer_trained_before": 2741,
+  "pool_nocall_fresh": 4486,
+  "pool_nocall_trained_before": 2117,
+  "pool_seen_tool_fresh": 1905,
+  "pool_seen_tool_trained_before": 4168,
+  "pool_unseen_family_fresh": 2418,
+  "pool_unseen_family_trained_before": 4105,
+  "pool_unseen_tool_fresh": 776,
+  "pool_unseen_tool_trained_before": 577,
+  "seen_reserved": 1219,
+  "seen_reserved_with_trained_gold": 850,
+  "train_reject_overlap_or_template": 12039
+ },
+ "files": {
+  "train_hn.jsonl": {
+   "n": 4000,
+   "sha256": "24e5432d10015f81f8ef2a329d521b5d590ac5d9c743d7b7dc76f4254e0fea0c",
+   "requests": 4000,
+   "by_track_label": {
+    "nocall:no_call": 1720,
+    "seen_tool:tool": 2280
+   },
+   "k": {
+    "5": 783,
+    "10": 1263,
+    "20": 1020,
+    "50": 568,
+    "100": 366
+   },
+   "flag_ambiguous": 118,
+   "fresh_requests": 1100,
+   "sources": {
+    "glaive_v2": 28,
+    "when2call_train": 892,
+    "xlam60k": 2280,
+    "xlam_irrelevance": 800
+   }
+  },
+  "train_std.jsonl": {
+   "n": 4000,
+   "sha256": "df4457fe3c57bc24ea91b6ea82724b23fdb5aa51a4595ee6e433910bfff3a552",
+   "requests": 4000,
+   "by_track_label": {
+    "nocall:no_call": 1720,
+    "seen_tool:tool": 2280
+   },
+   "k": {
+    "5": 783,
+    "10": 1263,
+    "20": 1020,
+    "50": 568,
+    "100": 366
+   },
+   "flag_ambiguous": 4,
+   "fresh_requests": 1100,
+   "sources": {
+    "glaive_v2": 28,
+    "when2call_train": 892,
+    "xlam60k": 2280,
+    "xlam_irrelevance": 800
+   }
+  },
+  "grpo_pool_hn.jsonl": {
+   "n": 1200,
+   "sha256": "cc60643a09367d5b81e29a53969968a508b401eeb2fd738eede7d03cbc200e8e",
+   "requests": 1200,
+   "by_track_label": {
+    "nocall:no_call": 516,
+    "seen_tool:tool": 684
+   },
+   "k": {
+    "5": 238,
+    "10": 373,
+    "20": 286,
+    "50": 185,
+    "100": 118
+   },
+   "flag_ambiguous": 42,
+   "fresh_requests": 331,
+   "sources": {
+    "glaive_v2": 9,
+    "when2call_train": 285,
+    "xlam60k": 684,
+    "xlam_irrelevance": 222
+   }
+  },
+  "dev.jsonl": {
+   "n": 480,
+   "sha256": "df39495e504abccfe7e54b66d9a6dd0ae9ad3b0912261d301e048d5460fa1a0b",
+   "requests": 160,
+   "by_track_label": {
+    "nocall:no_call": 240,
+    "seen_tool:tool": 240
+   },
+   "k": {
+    "5": 160,
+    "20": 160,
+    "100": 160
+   },
+   "flag_ambiguous": 6,
+   "fresh_requests": 160,
+   "sources": {
+    "glaive_v2": 3,
+    "when2call_train": 153,
+    "xlam60k": 240,
+    "xlam_irrelevance": 84
+   }
+  },
+  "eval.jsonl": {
+   "n": 2880,
+   "sha256": "860077cb4c8fa714bc754d3516e1a41fb887403e7786390deab981a8c4e8b320",
+   "requests": 576,
+   "by_track_label": {
+    "nocall:no_call": 750,
+    "seen_tool:tool": 750,
+    "unseen_family:tool": 630,
+    "unseen_tool:tool": 750
+   },
+   "k": {
+    "5": 576,
+    "10": 576,
+    "20": 576,
+    "50": 576,
+    "100": 576
+   },
+   "flag_ambiguous": 310,
+   "fresh_requests": 567,
+   "sources": {
+    "glaive_v2": 50,
+    "when2call_train": 435,
+    "xlam60k": 2130,
+    "xlam_irrelevance": 265
+   }
+  }
+ },
+ "eval_family_requests": {
+  "1": 15,
+  "5": 12,
+  "9": 15,
+  "14": 15,
+  "17": 7,
+  "20": 15,
+  "21": 15,
+  "23": 15,
+  "29": 15,
+  "33": 2
+ },
+ "eval_distinct_golds": {
+  "seen_tool": 117,
+  "unseen_tool": 109,
+  "unseen_family": 103
+ }
+}

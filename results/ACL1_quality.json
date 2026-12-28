@@ -1,0 +1,133 @@
+{
+ "decision": "D-106",
+ "set": "acl1/eval.jsonl",
+ "structural": {
+  "checks": {
+   "items": 2880,
+   "label_valid": 2880,
+   "k_equals_n_candidates": 2880,
+   "tool_ids_unique_in_item": 2880,
+   "names_unique_in_item(normalised)": 2880,
+   "empty_description": 0,
+   "description_over_400_chars_truncated_in_prompt": 0,
+   "tool_items": 2130,
+   "tool_single_gold": 2130,
+   "tool_gold_in_candidates": 2130,
+   "tool_gold_name_matches_candidate": 2130,
+   "tool_gold_name_shared_by_distractor": 0,
+   "nocall_items": 750,
+   "nocall_gold_is_NO_CALL": 750,
+   "nocall_with_source_offered_tools_in_candidates": 0
+  },
+  "rates": {
+   "requests": 576,
+   "requests_with_all_5_K": 576,
+   "label_constant_across_K": 576,
+   "request_text_constant_across_K": 576,
+   "gold_name_constant_across_K": 576,
+   "tool_requests": 426,
+   "tool_candidate_sets_nested_across_K": 0
+  }
+ },
+ "semantic_all": {
+  "items_without_embedding": 0,
+  "tool_gold_embedding_rank_hist(0=top1,5=>=5)": {
+   "0": 1642,
+   "1": 213,
+   "2": 104,
+   "3": 41,
+   "4": 32,
+   "5": 98
+  },
+  "tool_requests_gold_not_embedding_top1_at_any_k": 108,
+  "tool_requests_gold_not_embedding_top1_at_every_k": 80,
+  "tool_items_lexical_distractor_beats_gold": 542,
+  "nocall_items_max_request_candidate_cos_quantiles(50,90,99,max)": [
+   0.6404,
+   0.7709,
+   0.868,
+   0.8686
+  ],
+  "nocall_items_max_cos_ge_0.70": 223,
+  "nocall_items_candidate_name_tokens_all_in_request": 483
+ },
+ "semantic_by_track": {
+  "nocall": {
+   "items_without_embedding": 0,
+   "tool_gold_embedding_rank_hist(0=top1,5=>=5)": {},
+   "tool_requests_gold_not_embedding_top1_at_any_k": 0,
+   "tool_requests_gold_not_embedding_top1_at_every_k": 0,
+   "tool_items_lexical_distractor_beats_gold": 0,
+   "nocall_items_max_request_candidate_cos_quantiles(50,90,99,max)": [
+    0.6404,
+    0.7709,
+    0.868,
+    0.8686
+   ],
+   "nocall_items_max_cos_ge_0.70": 223,
+   "nocall_items_candidate_name_tokens_all_in_request": 483
+  },
+  "seen_tool": {
+   "items_without_embedding": 0,
+   "tool_gold_embedding_rank_hist(0=top1,5=>=5)": {
+    "0": 631,
+    "1": 37,
+    "2": 27,
+    "3": 15,
+    "4": 6,
+    "5": 34
+   },
+   "tool_requests_gold_not_embedding_top1_at_any_k": 26,
+   "tool_requests_gold_not_embedding_top1_at_every_k": 20,
+   "tool_items_lexical_distractor_beats_gold": 157,
+   "nocall_items_max_request_candidate_cos_quantiles(50,90,99,max)": null,
+   "nocall_items_max_cos_ge_0.70": 0,
+   "nocall_items_candidate_name_tokens_all_in_request": 0
+  },
+  "unseen_family": {
+   "items_without_embedding": 0,
+   "tool_gold_embedding_rank_hist(0=top1,5=>=5)": {
+    "0": 456,
+    "1": 84,
+    "2": 30,
+    "3": 11,
+    "4": 12,
+    "5": 37
+   },
+   "tool_requests_gold_not_embedding_top1_at_any_k": 38,
+   "tool_requests_gold_not_embedding_top1_at_every_k": 30,
+   "tool_items_lexical_distractor_beats_gold": 189,
+   "nocall_items_max_request_candidate_cos_quantiles(50,90,99,max)": null,
+   "nocall_items_max_cos_ge_0.70": 0,
+   "nocall_items_candidate_name_tokens_all_in_request": 0
+  },
+  "unseen_tool": {
+   "items_without_embedding": 0,
+   "tool_gold_embedding_rank_hist(0=top1,5=>=5)": {
+    "0": 555,
+    "1": 92,
+    "2": 47,
+    "3": 15,
+    "4": 14,
+    "5": 27
+   },
+   "tool_requests_gold_not_embedding_top1_at_any_k": 44,
+   "tool_requests_gold_not_embedding_top1_at_every_k": 30,
+   "tool_items_lexical_distractor_beats_gold": 196,
+   "nocall_items_max_request_candidate_cos_quantiles(50,90,99,max)": null,
+   "nocall_items_max_cos_ge_0.70": 0,
+   "nocall_items_candidate_name_tokens_all_in_request": 0
+  }
+ },
+ "flag_ambiguous_items_by_track": {
+  "nocall": 0,
+  "seen_tool": 70,
+  "unseen_family": 145,
+  "unseen_tool": 95
+ },
+ "nocall_sources": {
+  "glaive_v2": 10,
+  "xlam_irrelevance": 53,
+  "when2call_train": 87
+ }
+}

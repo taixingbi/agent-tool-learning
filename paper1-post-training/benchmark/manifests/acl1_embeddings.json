@@ -1,0 +1,17 @@
+{
+ "decision": "D-094",
+ "model": "BAAI/bge-m3",
+ "cache_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+ "pooling": "CLS, L2-normalised",
+ "max_length": 512,
+ "device": "cpu float32 -> stored float16 (originals: GPU float16)",
+ "texts": 419,
+ "seconds": 7.7,
+ "file": "data/processed/pt/utrb/acl1_embeddings.npz (gitignored)",
+ "items": [
+  "data/processed/pt/acl1/dev.jsonl",
+  "data/processed/pt/acl1/eval.jsonl"
+ ],
+ "sha256": "4f39871b760981bed90ea1eac8595e2d25fcef980d8978c9fb0eb526c764ebdb",
+ "torch": "2.10.0"
+}
