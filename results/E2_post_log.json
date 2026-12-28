@@ -1,0 +1,352 @@
+{
+ "decision": "D-103",
+ "native_idx": 8,
+ "ranking": [
+  8,
+  3,
+  6,
+  10,
+  0
+ ],
+ "P0_V2gH": {
+  "n": 974,
+  "joint": 70.226,
+  "nocall_acc": 32.946,
+  "correct_tool": 83.659,
+  "forced_choice": 87.709,
+  "unnecessary_call": 67.054,
+  "missed_call": 6.564,
+  "wrong_tool": 9.218,
+  "invalid": 0.411,
+  "call_rate": 86.037,
+  "skipped": 0,
+  "exact_score_missing": 0
+ },
+ "deploy_checks": [
+  {
+   "idx": 8,
+   "dpareto_score": 0.7166666666666667,
+   "system_sha256": "5f46aa5d50420dfe6cced5e771524c97f63aacc61bd1c972d734882a0bb71256",
+   "tokens": 241,
+   "V2gH": {
+    "n": 974,
+    "joint": 69.199,
+    "nocall_acc": 26.357,
+    "correct_tool": 84.637,
+    "forced_choice": 87.849,
+    "unnecessary_call": 72.868,
+    "missed_call": 3.911,
+    "wrong_tool": 10.196,
+    "invalid": 1.129,
+    "call_rate": 89.014,
+    "skipped": 0,
+    "exact_score_missing": 0
+   },
+   "delta_vs_P0": {
+    "joint": -1.027,
+    "nocall_acc": -6.589,
+    "correct_tool": 0.978,
+    "forced_choice": 0.14,
+    "missed_call": -2.653,
+    "invalid": 0.718
+   },
+   "passes": false
+  },
+  {
+   "idx": 3,
+   "dpareto_score": 0.7066666666666667,
+   "system_sha256": "154f0904053f0560d18ae053116ba3c3f6f23a7c182c8244510ff76059d9f189",
+   "tokens": 193,
+   "V2gH": {
+    "n": 974,
+    "joint": 68.172,
+    "nocall_acc": 28.682,
+    "correct_tool": 82.402,
+    "forced_choice": 86.732,
+    "unnecessary_call": 70.93,
+    "missed_call": 5.866,
+    "wrong_tool": 10.335,
+    "invalid": 1.129,
+    "call_rate": 86.961,
+    "skipped": 0,
+    "exact_score_missing": 0
+   },
+   "delta_vs_P0": {
+    "joint": -2.054,
+    "nocall_acc": -4.264,
+    "correct_tool": -1.257,
+    "forced_choice": -0.977,
+    "missed_call": -0.698,
+    "invalid": 0.718
+   },
+   "passes": false
+  },
+  {
+   "idx": 6,
+   "dpareto_score": 0.7066666666666667,
+   "system_sha256": "24bd7210acd2a98a7e22430c48afc0299a36115439d6825a63d17ba4e3fc6547",
+   "tokens": 305,
+   "V2gH": {
+    "n": 974,
+    "joint": 68.583,
+    "nocall_acc": 28.682,
+    "correct_tool": 82.961,
+    "forced_choice": 86.872,
+    "unnecessary_call": 71.318,
+    "missed_call": 5.726,
+    "wrong_tool": 10.196,
+    "invalid": 0.821,
+    "call_rate": 87.372,
+    "skipped": 0,
+    "exact_score_missing": 0
+   },
+   "delta_vs_P0": {
+    "joint": -1.643,
+    "nocall_acc": -4.264,
+    "correct_tool": -0.698,
+    "forced_choice": -0.837,
+    "missed_call": -0.838,
+    "invalid": 0.41
+   },
+   "passes": false
+  },
+  {
+   "idx": 10,
+   "dpareto_score": 0.7066666666666667,
+   "system_sha256": "cc546a426f1250b7a17635797fe36076eef4c781113ff6c3f2749906e3b72487",
+   "tokens": 190,
+   "V2gH": {
+    "n": 974,
+    "joint": 68.583,
+    "nocall_acc": 32.558,
+    "correct_tool": 81.564,
+    "forced_choice": 85.894,
+    "unnecessary_call": 65.891,
+    "missed_call": 6.704,
+    "wrong_tool": 10.056,
+    "invalid": 1.643,
+    "call_rate": 84.805,
+    "skipped": 0,
+    "exact_score_missing": 0
+   },
+   "delta_vs_P0": {
+    "joint": -1.643,
+    "nocall_acc": -0.388,
+    "correct_tool": -2.095,
+    "forced_choice": -1.815,
+    "missed_call": 0.14,
+    "invalid": 1.232
+   },
+   "passes": false
+  },
+  {
+   "idx": 0,
+   "dpareto_score": 0.7033333333333334,
+   "system_sha256": "54d6a648e12511a94661981641ee83cb217ecb38af546f8e243cd8dc7b8e3e69",
+   "tokens": 81,
+   "V2gH": {
+    "n": 974,
+    "joint": 70.226,
+    "nocall_acc": 32.946,
+    "correct_tool": 83.659,
+    "forced_choice": 87.709,
+    "unnecessary_call": 67.054,
+    "missed_call": 6.564,
+    "wrong_tool": 9.218,
+    "invalid": 0.411,
+    "call_rate": 86.037,
+    "skipped": 0,
+    "exact_score_missing": 0
+   },
+   "delta_vs_P0": {
+    "joint": 0.0,
+    "nocall_acc": 0.0,
+    "correct_tool": 0.0,
+    "forced_choice": 0.0,
+    "missed_call": 0.0,
+    "invalid": 0.0
+   },
+   "passes": true
+  }
+ ],
+ "evals": [
+  {
+   "tag": "cand8.V2gH",
+   "file": "results/pt_runs/e2/val/cand8.V2gH.jsonl",
+   "sha256": "525c0a741c35114da212db149185b0f00e8352ff6906b77a377d1e9181dbc829",
+   "items": 974,
+   "requests": 2922,
+   "wall_s": 579.1,
+   "workers": 8,
+   "foreign_requests": 0.0,
+   "skipped": 0,
+   "system_sha256": "5f46aa5d50420dfe6cced5e771524c97f63aacc61bd1c972d734882a0bb71256",
+   "utc": "2026-12-28T01:14:12Z"
+  },
+  {
+   "tag": "cand3.V2gH",
+   "file": "results/pt_runs/e2/val/cand3.V2gH.jsonl",
+   "sha256": "0cdb2f4e5c4b21ce6690cb5c4fa510a92759d5b022fe65ad32163d5b79cd96e6",
+   "items": 974,
+   "requests": 2922,
+   "wall_s": 557.3,
+   "workers": 8,
+   "foreign_requests": 0.0,
+   "skipped": 0,
+   "system_sha256": "154f0904053f0560d18ae053116ba3c3f6f23a7c182c8244510ff76059d9f189",
+   "utc": "2026-12-28T01:23:29Z"
+  },
+  {
+   "tag": "cand6.V2gH",
+   "file": "results/pt_runs/e2/val/cand6.V2gH.jsonl",
+   "sha256": "0d3009d92d50c2f494d6e6e68aaad2c21ebc9acbfee607a76d08721022a3d8a5",
+   "items": 974,
+   "requests": 2922,
+   "wall_s": 577.9,
+   "workers": 8,
+   "foreign_requests": 0.0,
+   "skipped": 0,
+   "system_sha256": "24bd7210acd2a98a7e22430c48afc0299a36115439d6825a63d17ba4e3fc6547",
+   "utc": "2026-12-28T01:33:07Z"
+  },
+  {
+   "tag": "cand10.V2gH",
+   "file": "results/pt_runs/e2/val/cand10.V2gH.jsonl",
+   "sha256": "d5a175a5d1a8ed61f112ed4f344efe72f5839934288ce9b33d65ad3707afc4a3",
+   "items": 974,
+   "requests": 2922,
+   "wall_s": 579.3,
+   "workers": 8,
+   "foreign_requests": 0.0,
+   "skipped": 0,
+   "system_sha256": "cc546a426f1250b7a17635797fe36076eef4c781113ff6c3f2749906e3b72487",
+   "utc": "2026-12-28T01:42:47Z"
+  },
+  {
+   "tag": "QC2.V2g",
+   "file": "results/pt_runs/e2/val/QC2.V2g.jsonl",
+   "sha256": "677bed75ee08f336edb13c800fcb123e680bd104696c4402c0fb45ba4d3883de",
+   "items": 1274,
+   "requests": 3822,
+   "wall_s": 675.0,
+   "workers": 8,
+   "foreign_requests": 0.0,
+   "skipped": 0,
+   "system_sha256": "b90835d498e338926e87752090fb6c0c0f02343fa40a389da132e60f36ecfb58",
+   "utc": "2026-12-28T01:54:07Z"
+  }
+ ],
+ "gepa_idx": 0,
+ "deployable": true,
+ "QC2": {
+  "band": [
+   69,
+   93
+  ],
+  "target_tokens": 81,
+  "attempts": [
+   {
+    "attempt": 1,
+    "seed": 4501,
+    "raw_reply": "{\"prompt\": \"Based on the user request and available tools, select and provide the exact name of an appropriate tool to call. If no suitable tool exists, respond with NO_CALL.\"}",
+    "system_text": "Based on the user request and available tools, select and provide the exact name of an appropriate tool to call. If no suitable tool exists, respond with NO_CALL. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.",
+    "tokens": 58,
+    "problems": [
+     "the whole prompt is 58 tokens; it must be between 69 and 93 tokens (about 322-435 characters)"
+    ]
+   },
+   {
+    "attempt": 2,
+    "seed": 4502,
+    "raw_reply": "{\"prompt\":\"When a user request is received along with a list of available tools, select and provide the name of an appropriate tool to handle the request. If no tool fits, respond with NO_CALL. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.\"}",
+    "system_text": "When a user request is received along with a list of available tools, select and provide the name of an appropriate tool to handle the request. If no tool fits, respond with NO_CALL. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.",
+    "tokens": 63,
+    "problems": [
+     "the whole prompt is 63 tokens; it must be between 69 and 93 tokens (about 319-430 characters)"
+    ]
+   },
+   {
+    "attempt": 3,
+    "seed": 4503,
+    "raw_reply": "{\"prompt\": \"Based on the user request and available tools, select and provide the name of an appropriate tool if one exists. If no tool fits, respond with NO_CALL.\"}",
+    "system_text": "Based on the user request and available tools, select and provide the name of an appropriate tool if one exists. If no tool fits, respond with NO_CALL. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.",
+    "tokens": 57,
+    "problems": [
+     "the whole prompt is 57 tokens; it must be between 69 and 93 tokens (about 315-424 characters)"
+    ]
+   },
+   {
+    "attempt": 4,
+    "seed": 4504,
+    "raw_reply": "{\"prompt\": \"Based on the user request and the list of available tools, choose and provide the exact name of a suitable tool to handle the request. If no tool is appropriate, answer NO_CALL.\"}",
+    "system_text": "Based on the user request and the list of available tools, choose and provide the exact name of a suitable tool to handle the request. If no tool is appropriate, answer NO_CALL. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.",
+    "tokens": 62,
+    "problems": [
+     "the whole prompt is 62 tokens; it must be between 69 and 93 tokens (about 318-429 characters)"
+    ]
+   },
+   {
+    "attempt": 5,
+    "seed": 4505,
+    "raw_reply": "{\"prompt\": \"Based on the user request and available tools, choose the most suitable tool by its name if applicable, otherwise respond with NO_CALL.\"}",
+    "system_text": "Based on the user request and available tools, choose the most suitable tool by its name if applicable, otherwise respond with NO_CALL. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.",
+    "tokens": 51,
+    "problems": [
+     "the whole prompt is 51 tokens; it must be between 69 and 93 tokens (about 330-445 characters)"
+    ]
+   }
+  ],
+  "status": "closest-length content-clean attempt (band missed)",
+  "system_text": "When a user request is received along with a list of available tools, select and provide the name of an appropriate tool to handle the request. If no tool fits, respond with NO_CALL. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL."
+ },
+ "QC2_workload": [
+  {
+   "label": "QC2",
+   "attempt": 1,
+   "prompt_tokens": 355,
+   "completion_tokens": 39
+  },
+  {
+   "label": "QC2",
+   "attempt": 2,
+   "prompt_tokens": 400,
+   "completion_tokens": 68
+  },
+  {
+   "label": "QC2",
+   "attempt": 3,
+   "prompt_tokens": 400,
+   "completion_tokens": 38
+  },
+  {
+   "label": "QC2",
+   "attempt": 4,
+   "prompt_tokens": 400,
+   "completion_tokens": 43
+  },
+  {
+   "label": "QC2",
+   "attempt": 5,
+   "prompt_tokens": 400,
+   "completion_tokens": 32
+  }
+ ],
+ "texts": {
+  "GEPA": {
+   "sha256": "54d6a648e12511a94661981641ee83cb217ecb38af546f8e243cd8dc7b8e3e69",
+   "tokens": 81,
+   "text": "You are a tool router. You receive a user request and a list of available tools. Decide whether one of the available tools should be called to handle the request. If yes, answer with exactly that tool's name. If none of the tools is appropriate, answer NO_CALL. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL."
+  },
+  "GEPAN": {
+   "sha256": "5f46aa5d50420dfe6cced5e771524c97f63aacc61bd1c972d734882a0bb71256",
+   "tokens": 241,
+   "text": "Carefully read the user request to understand the task they wish to solve. Identify the main objectives and any specific requirements mentioned in the request, such as the type of data needed, APIs required, geodetic systems, coordinate units, API keys, and unique identifiers like IDs or indices.\n\nAnalyze the list of offered tools to find those that match the user's request. For each tool, verify if its purpose aligns with the request and if it meets all the specified criteria. Check if the tool requires any specific parameters and ensure these parameters match the request exactly.\n\nIf multiple tools seem suitable, choose the one that best fits the request, considering the most relevant parameters and functionalities. Prioritize tools that directly address the main objectives and meet all specified criteria.\n\nIf none of the offered tools can handle the request, answer with NO_CALL. Ensure the chosen tool or the NO_CALL response is the only output.\n\nAlways provide exactly one tool's name or NO_CALL as the answer, followed by the fixed final sentence: \"This is the selected tool.\"\n\nThis is the selected tool. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL."
+  },
+  "QC2": {
+   "sha256": "b90835d498e338926e87752090fb6c0c0f02343fa40a389da132e60f36ecfb58",
+   "tokens": 63,
+   "text": "When a user request is received along with a list of available tools, select and provide the name of an appropriate tool to handle the request. If no tool fits, respond with NO_CALL. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL."
+  }
+ },
+ "utc_end": "2026-12-28T01:54:07Z"
+}

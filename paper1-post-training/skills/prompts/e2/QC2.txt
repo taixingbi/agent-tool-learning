@@ -1,0 +1,1 @@
+When a user request is received along with a list of available tools, select and provide the name of an appropriate tool to handle the request. If no tool fits, respond with NO_CALL. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.

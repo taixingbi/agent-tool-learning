@@ -1,0 +1,30 @@
+{
+ "decision": "D-103",
+ "frozen_utc": "2026-12-28T01:54:53Z",
+ "prompts": {
+  "GEPA": {
+   "sha256": "54d6a648e12511a94661981641ee83cb217ecb38af546f8e243cd8dc7b8e3e69",
+   "tokens": 81,
+   "checks": []
+  },
+  "QC2": {
+   "sha256": "b90835d498e338926e87752090fb6c0c0f02343fa40a389da132e60f36ecfb58",
+   "tokens": 63,
+   "checks": [
+    "the whole prompt is 63 tokens; it must be between 69 and 93 tokens (about 319-430 characters)"
+   ]
+  },
+  "GEPAN": {
+   "sha256": "5f46aa5d50420dfe6cced5e771524c97f63aacc61bd1c972d734882a0bb71256",
+   "tokens": 241,
+   "checks": []
+  }
+ },
+ "gepa_idx": 0,
+ "native_idx": 8,
+ "deployable": true,
+ "gepa_result_sha256": "105e345ad0029dfa6161b58647a503f1829951a1d80f2f0ca5ecd2d2fb5f1189",
+ "gepa_ledger_sha256": "2bd1e40e83e3ff4d2aa2d8d3fe82d6c1a043de8c8a062fdc70f34b9d191eb868",
+ "reflections_sha256": "db01cef778e9a56ade389c4848631a878e771a6cdc363045a1134bb59ad74f79",
+ "post_log_sha256": "1508fd2766659b5456af00d0b76c0bb82600c1b312efd286044fa602d6d5392a"
+}
