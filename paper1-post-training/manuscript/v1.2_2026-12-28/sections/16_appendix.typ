@@ -10,7 +10,7 @@
 
 @tab:artifacts lists the result file behind each group of results, and @tab:registration the order in which each study was registered.
 
-*Licensing.* Source data are CC BY 4.0 (xLAM, When2Call) and Apache 2.0 (BFCL, Glaive). Project-generated NO_CALL requests and all code are under the repository licence. The base models are used under their published licences.
+*Licensing.* Source data are CC BY 4.0 (xLAM, When2Call) and Apache 2.0 (BFCL, Glaive); the few third-party rows the repository redistributes are listed with their licences in its third-party notices. The base models are used under their published licences. The repository does not yet declare a licence for its own code and project-generated data; one must be chosen before an artifact release.
 
 #figure(
   table(

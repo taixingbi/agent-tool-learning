@@ -2,7 +2,7 @@
 
 **Scope.** This audit checks whether the numbers that Paper 1 reports for the same quantity agree across:
 - manuscript v1.0 and v1.1;
-- the E1 / E2 / D-091 result files;
+- the E1 / E2 / D-095 (confirm2) result files;
 - the new F1 / F2 artifacts.
 
 It also checks whether the statistical procedures are described consistently. It is CPU-only, with no inference and

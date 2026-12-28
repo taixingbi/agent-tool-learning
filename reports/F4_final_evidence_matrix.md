@@ -56,7 +56,7 @@ v1.2. The earlier matrices are kept unchanged.
 | Field | Content |
 |---|---|
 | Statement (v1.2) | SFT improved joint accuracy by +16.4 pp (confirm2) and +16.2 pp (confirm3), similarly on unseen and seen tools (confirm2), and the gain survives every feasible exclusion and hypothetical label noise. |
-| Supporting experiments | confirm2 C1 (CONF, D-091); confirm3 C7, C8 (CONF, E1); Paper-1 confirm Q1 (CONF, 3 seeds); UTRB-v1 (SCREEN) |
+| Supporting experiments | confirm2 C1 (CONF, D-095); confirm3 C7, C8 (CONF, E1); Paper-1 confirm Q1 (CONF, 3 seeds); UTRB-v1 (SCREEN) |
 | Dataset, n | confirm2 609 / 3,045; confirm3 440 / 2,200; Paper-1 confirm 1,388 items |
 | Checkpoints | SFT vs base 1.5B (also vs base + L3) |
 | Status | registered |

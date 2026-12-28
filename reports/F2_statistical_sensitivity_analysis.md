@@ -3,7 +3,7 @@
 > **Status.** Every analysis in this report is **post hoc and exploratory**. The registered results remain the
 > primary results:
 > - E1 / D-104 on confirm3: `results/E1_analysis.json`;
-> - D-091 on confirm2: `results/PT_confirm2_analysis.json`;
+> - D-095 on confirm2: `results/PT_confirm2_analysis.json`;
 > - the UTRB-v1 screening analyses.
 >
 > **Order of work.**

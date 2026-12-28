@@ -17,6 +17,7 @@ This record lists every correction made in manuscript v1.2 relative to v1.0 and 
 | E-03 | §6 and §11 vs Fig. 11 (v1.1) | UTRB-v1 SFT − base given as +13.5 in the text and +13.38 in Fig. 11 without explanation | Two stored runs of the same checkpoints give +13.49 and +13.38. v1.2 states both. | Presentation. |
 | E-04 | Table 4 vs §9 (v1.0 / v1.1) and Fig. 11 (v1.1) | UTRB-v1 7B − SFT printed as −1.5 [−3.6, +0.6] (Table 4) and −1.6 [−3.6, +0.5] (§9); SFT − 7B +1.65 [−0.39, +3.70] (Fig. 11) | Different stored runs and bootstraps of the same contrast give +1.48 to +1.65, and every CI includes 0. v1.2 reports the range once and keeps the registered counterpart in the figure. | Presentation; no conclusion changes. |
 | E-05 | Execution and decision reports (E1) | "196 items / 114 requests decide C9" | Correct as stated (requests with any disagreement item). F2's noise analysis uses the 108 requests with a nonzero net. Both definitions are now given. | Clarification. |
+| E-06 | `reports/F2_sensitivity_preregistration.md` §0 (frozen; not edited) | "D-091 on confirm2" | The confirm2 decision is D-095 (`results/PT_confirm2_freeze.json`). The reference is a label only; the file path it gives is correct, and no procedure is affected. Corrected in the unfrozen F2 / F4 reports. | Clarification |
 
 ## Claim revisions (from F1 / F2; rules frozen before the F2 results)
 
