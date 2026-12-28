@@ -1974,3 +1974,24 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
   - **Awaiting separate approval:** the label audit, further experiments, GEPA reruns, training and Paper 2. N9 remains paused.
 
 *Accepted (pending review).*
+
+**D-105 · 2026-12-28 · Paper 1 final audit and manuscript completion (approved: 8-hour autonomous budget, CPU only; no human annotation, inference, training, GPU contact or paid API): experiments COMPLETE, manuscript v1.2 COMPLETE; human annotation intentionally declined by the research owner.**
+- **Scope decision (research owner):** no human annotation or human label review. It is replaced by automated data-quality checks, post hoc sensitivity analyses and qualified claims. Human validation is recorded as an accepted limitation, **not** as completed.
+- **F1 automated audit** ([report](reports/F1_automated_data_quality_audit.md); `results/F1_data_quality_audit.json`, `F1_prediction_outcomes.json`):
+  - **Structure:** all three request-clustered sets pass every structural check (labels, single gold among candidates, ids, K sets, uniform gold position, prediction completeness and seals).
+  - **Independence:** 0 current-checkpoint overlap on confirm3 / UTRB-v1; the one confirm2 hit is the already excluded p034485. Dataset hashes match.
+  - **Construction:** NO_CALL constructions differ measurably, and candidate sets are not nested across K (erratum E-01).
+- **F2 sensitivity** ([plan](reports/F2_sensitivity_preregistration.md), frozen `4845023`, amendment A1 `8712b4b` (path fix after a crash with no output); [report](reports/F2_statistical_sensitivity_analysis.md); `results/F2_sensitivity.json`):
+  - **SFT gain:** C7 +15.40 to +16.78 across feasible exclusions, and > +9 pp under 20 % random label noise. Forced choice +11.7 to +13.9. A test-set-optimal threshold on the base recovers 2.6 of 16.2 pp.
+  - **Input side:** the null holds in every flag-based exclusion. The frozen rule fired on C6 (1.5B P3 +5.46 on the familiar-gold exclusion, 88 % NO_CALL), so the claim is qualified by label mix.
+  - **SFT − 7B:** the frozen rule fired on C9 (+0.32 [−1.60, +2.13] without familiar-gold requests; adversarial m = 3 requests), so C9 is downgraded.
+- **F3 / F4:** [claim robustness](reports/F3_claim_robustness_analysis.md), [evidence matrix](reports/F4_final_evidence_matrix.md), [consistency audit](reports/F4_statistical_consistency_audit.md), [errata](reports/F4_errata.md) (E-01 to E-06; claim revisions R-01 to R-06).
+- **Manuscript v1.2** ([v1.2_2026-12-28/](paper1-post-training/manuscript/v1.2_2026-12-28/README.md)): restructured. It adds an audit section, a robustness section (Fig. 12) and the mandatory limitations; internal identifiers move to an appendix mapping. 120 / 120 number checks. v1.0, v1.1 and the E2 supplement are unchanged. The LaTeX port is blocked (no toolchain), and no venue is selected.
+- **Checks:** tests 294 passed / 6 skipped; E1 freeze 49 / 49 and F2 freeze 9 / 9; the sensitive staged-diff scan was clean on every commit.
+- **Decision** ([PAPER1_FINAL_RESEARCH_DECISION.md](reports/PAPER1_FINAL_RESEARCH_DECISION.md), [reproducibility](reports/PAPER1_REPRODUCIBILITY.md)):
+  - **Completion:** experiments complete; manuscript complete; scientifically defensible with qualified claims. Venue readiness is not assessed.
+  - **Not started, each needs separate approval:** a second model family, corrected GEPA, new sealed sets, human validation and Paper 2 / Paper 3. N9 remains paused.
+  - **Open owner decision:** the repository declares no licence.
+
+*Accepted (pending review).*
+

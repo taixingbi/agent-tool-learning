@@ -2,7 +2,7 @@
 
 | Research unit | Status | Index | Code | Reports | Results | Decisions |
 |---|---|---|---|---|---|---|
-| **Paper 1 (working, D-096 / D-097) — Skill optimization vs model post-training** | **S1 done (tool descriptions: NO-GO); S2 one-window pilot done (agent-side prompts: NO-GO); S3 done (7B transfer: outcome B); S4 done (7B-specific optimization: NO-GO); manuscript v1.0 drafted (D-102); E2 GEPA baseline done (NO-GO for the tested configuration, D-103); E1 confirm3 done (input-side null confirmed; confirm3 spent, D-104); manuscript v1.1, readiness CONDITIONAL** | [manuscript v1.1](paper1-post-training/manuscript/v1.1_2026-12-28/README.md), [manuscript v1.0](paper1-post-training/manuscript/v1.0_2026-12-27/README.md), [E2 supplement](paper1-post-training/manuscript/v1.1_E2_supplement_2026-12-27/README.md) | `paper1-post-training/skills/` | `reports/S0_*.md`, `reports/S1*.md` | `results/S0_pool_audit.json`, `results/S1*.json`, `results/S2*.json`, `results/S3*.json`, `results/S4*.json`, `results/E2*.json` | D-096 to D-103 |
+| **Paper 1 (working, D-096 / D-097) — Skill optimization vs model post-training** | **S1 done (tool descriptions: NO-GO); S2 one-window pilot done (agent-side prompts: NO-GO); S3 done (7B transfer: outcome B); S4 done (7B-specific optimization: NO-GO); manuscript v1.0 drafted (D-102); E2 GEPA baseline done (NO-GO for the tested configuration, D-103); E1 confirm3 done (input-side null confirmed; confirm3 spent, D-104); manuscript v1.1; D-105 final audit, sensitivity and manuscript v1.2: experiments and manuscript COMPLETE (human annotation declined by the owner)** | [manuscript v1.2](paper1-post-training/manuscript/v1.2_2026-12-28/README.md), [manuscript v1.1](paper1-post-training/manuscript/v1.1_2026-12-28/README.md), [manuscript v1.0](paper1-post-training/manuscript/v1.0_2026-12-27/README.md), [E2 supplement](paper1-post-training/manuscript/v1.1_E2_supplement_2026-12-27/README.md) | `paper1-post-training/skills/` | `reports/S0_*.md`, `reports/S1*.md` | `results/S0_pool_audit.json`, `results/S1*.json`, `results/S2*.json`, `results/S3*.json`, `results/S4*.json`, `results/E2*.json` | D-096 to D-103 |
 | **Paper 2 (working, D-096) — Continual skill learning** | literature only | [reports/S0_paper2_continual_skill_learning.md](reports/S0_paper2_continual_skill_learning.md) | — | `reports/S0_paper2_continual_skill_learning.md` | — | D-096 |
 | Paper 1 post-training study (SFT, GRPO; the post-training half of the skill comparison) | complete (D-095) | [paper1-post-training/README.md](paper1-post-training/README.md) | `paper1-post-training/` (imports `paper1-tool-routing/routing/` read-only; reuses `src/training/sft_train.py`, `src/training/grpo/loss.py`) | `reports/PT_*.md` | `results/PT_*.json`; per-run outputs in `results/pt_runs/` (gitignored) | D-072 onward |
 | Baseline — Tool Routing Baseline | complete | [baseline/README.md](baseline/README.md) | `paper1-tool-routing/` | `reports/P1*_*.md`, `reports/PAPER1_*.md`, [BASELINE_final_summary.md](reports/BASELINE_final_summary.md) | `results/P1_*.json`, `results/P1E_*.json` | D-065, D-066, D-068 to D-071 |
@@ -165,3 +165,16 @@
 | Results | `results/E1_freeze.json` (pre-run; amendments A1, A2), `E1_analysis.json`, `E1_generalization.json`, `E1_audit.json`; sealed rows, `SEALED.json`, run / window logs and the service monitor in `results/pt_runs/e1/` (git-ignored; sha256 recorded) |
 | Data status | `data/processed/pt/s1/sealed/confirm3.jsonl` is **spent** (evaluated once, D-104); do not reuse for selection, tuning or confirmation |
 | Manuscript | `paper1-post-training/manuscript/v1.1_2026-12-28/` (v1.1: E2 + E1 integrated; `main.pdf`; Fig. 10–11; claim matrix section F; number audit 89 checks) |
+
+## D-105: final audit and manuscript completion (CPU only)
+
+| Kind | Location |
+|---|---|
+| Automated data-quality audit (F1) | `reports/F1_automated_data_quality_audit.md`; `results/F1_data_quality_audit.json`, `results/F1_prediction_outcomes.json`; code `paper1-post-training/skills/f1_audit.py`, `f1_outcomes.py` |
+| Sensitivity analysis (F2, post hoc) | plan `reports/F2_sensitivity_preregistration.md` (frozen: `results/F2_freeze.json`, amendment A1); results `results/F2_sensitivity.json`; report `reports/F2_statistical_sensitivity_analysis.md`; code `paper1-post-training/skills/f2_sensitivity.py` |
+| Claims, evidence, consistency, errata (F3, F4) | `reports/F3_claim_robustness_analysis.md`, `F4_final_evidence_matrix.md`, `F4_statistical_consistency_audit.md`, `F4_errata.md` |
+| Reproducibility and decision (F7) | `reports/PAPER1_REPRODUCIBILITY.md`, `reports/PAPER1_FINAL_RESEARCH_DECISION.md` |
+| Manuscript | `paper1-post-training/manuscript/v1.2_2026-12-28/` (final pre-submission draft; `main.pdf`; Fig. 12 new; number audit 120 checks); v1.0, v1.1 and the E2 supplement unchanged |
+| Tests | `tests/test_f2.py` |
+| Data status | confirm3 spent; human validation not performed (declined) |
+

@@ -117,3 +117,12 @@ This lists what prevents stronger conclusions from the Paper 1 evidence. Every l
     - **Labels:** rule-derived. C9 (SFT − 7B +2.73) is decided by 196 disagreement items and is label-dependent.
     - **One pass per arm:** single greedy runs. Two technical interruptions occurred before any row was persisted (amendments A1, A2); the second needed a separately approved second window. Wall-clock exceeded the 8-hour budget while awaiting that approval.
     - **Status:** confirm3 is spent.
+59. **D-105 (final audit and manuscript completion) adds no new evidence. It qualifies the existing evidence.**
+    - **No human labels:** human annotation and human label review were intentionally declined by the research owner. Human label validation is not done, and the automated audit (F1) does not substitute for it. It establishes structural correctness and independence only; its semantic heuristics flag 11–22 % of tool requests as possibly debatable without judging them.
+    - **Post hoc sensitivity (F2):** every analysis was frozen before it ran, but after the registered results were known, so all are exploratory. Intervals are uncorrected, and the oracle thresholds are optimistic by construction.
+    - **Exposure:** exposure exclusions are infeasible on confirm3, which leaves 1 tool request or 17 NO_CALL requests after them. Only the familiar-gold exclusion is feasible, and it keeps 29 tool requests.
+    - **SFT − 7B on confirm3 is fragile:** not detected without familiar-gold requests; 3 targeted label errors remove it. It is reported as "at least matched".
+    - **Input-side joint effects depend on the label mix** (propensity shifts). The 1.5B P3 prompt exceeds +3 pp on an 88 % NO_CALL subset while lowering correct-tool accuracy. Targeted label errors on 2–4 % of confirm3 requests could lift an input-side upper bound to +3 pp.
+    - **Construction:** candidate sets are not nested across K (erratum E-01; statistics unaffected).
+    - **Release:** the repository declares no licence; the LaTeX version was not produced (no toolchain).
+
