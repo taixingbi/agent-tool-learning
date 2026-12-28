@@ -1,0 +1,719 @@
+{
+ "decision": "D-102 / D-104 (v1.1)",
+ "checks": 89,
+ "failed": 0,
+ "results": [
+  {
+   "id": "rep.Q1",
+   "section": "6.1 / Tab. 3",
+   "source": "results/PT_replication_comparison.json",
+   "printed": "[+7.08], [[+5.69, +8.57]]",
+   "value": "[+7.08], [[+5.69, +8.57]]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "rep.Q2",
+   "section": "6.1 / Tab. 3",
+   "source": "results/PT_replication_comparison.json",
+   "printed": "[+4.23], [[+3.15, +5.36]]",
+   "value": "[+4.23], [[+3.15, +5.36]]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "rep.Q3",
+   "section": "6.1 / Tab. 3",
+   "source": "results/PT_replication_comparison.json",
+   "printed": "[+2.86], [[+1.95, +3.79]]",
+   "value": "[+2.86], [[+1.95, +3.79]]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "rep.Q4",
+   "section": "6.1 / Tab. 3",
+   "source": "results/PT_replication_comparison.json",
+   "printed": "[+3.12], [[+2.16, +4.13]]",
+   "value": "[+3.12], [[+2.16, +4.13]]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "rep.Q5",
+   "section": "6.1 / Tab. 3",
+   "source": "results/PT_replication_comparison.json",
+   "printed": "[+0.72], [[-0.29, +1.73]]",
+   "value": "[+0.72], [[-0.29, +1.73]]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "rep.Q6",
+   "section": "6.1 / Tab. 3",
+   "source": "results/PT_replication_comparison.json",
+   "printed": "[-0.43], [90 %: [-0.79, -0.14]]",
+   "value": "[-0.43], [90 %: [-0.79, -0.14]]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "rep.levels",
+   "section": "Tab. 3",
+   "source": "results/PT_replication_comparison.json",
+   "printed": "base 90.2; SFT 97.3 \u00b1 0.5; GRPO 94.4 \u00b1 0.5",
+   "value": "base 90.2; SFT 97.3 \u00b1 0.5; GRPO 94.4 \u00b1 0.5",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "utrb.qwen15_base",
+   "section": "Tab. 4",
+   "source": "results/UTRB_comparison.json",
+   "printed": "[1.5B base], [50.4], [14.0], [63.0], [65.9], [0.591]",
+   "value": "[1.5B base], [50.4], [14.0], [63.0], [65.9], [0.591]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "utrb.sft_orig",
+   "section": "Tab. 4",
+   "source": "results/UTRB_comparison.json",
+   "printed": "[1.5B SFT (seed 42; 3-seed forced 82.5 \u00b1 0.3)], [63.8], [13.1], [81.6], [82.4], [0.652]",
+   "value": "[1.5B SFT (seed 42; 3-seed forced 82.5 \u00b1 0.3)], [63.8], [13.1], [81.6], [82.4], [0.652]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "utrb.grpo_orig",
+   "section": "Tab. 4",
+   "source": "results/UTRB_comparison.json",
+   "printed": "[1.5B GRPO from base (150 steps)], [54.0], [10.5], [69.2], [70.4], [0.626]",
+   "value": "[1.5B GRPO from base (150 steps)], [54.0], [10.5], [69.2], [70.4], [0.626]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "utrb.sft_then_grpo",
+   "section": "Tab. 4",
+   "source": "results/UTRB_comparison.json",
+   "printed": "[1.5B SFT\u2192GRPO], [64.1], [14.3], [81.5], [82.6], [0.655]",
+   "value": "[1.5B SFT\u2192GRPO], [64.1], [14.3], [81.5], [82.6], [0.655]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "utrb.sft_ctrl",
+   "section": "Tab. 4",
+   "source": "results/UTRB_comparison.json",
+   "printed": "[1.5B matched-control SFT], [60.4], [19.6], [74.6], [78.2], [0.603]",
+   "value": "[1.5B matched-control SFT], [60.4], [19.6], [74.6], [78.2], [0.603]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "utrb.sft_cur",
+   "section": "Tab. 4",
+   "source": "results/UTRB_comparison.json",
+   "printed": "[1.5B curriculum hard-negative SFT], [56.3], [3.7], [74.7], [76.9], [0.445]",
+   "value": "[1.5B curriculum hard-negative SFT], [56.3], [3.7], [74.7], [76.9], [0.445]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "utrb.sft_hn",
+   "section": "Tab. 4",
+   "source": "results/UTRB_comparison.json",
+   "printed": "[1.5B hard-negative SFT (HN-SFT)], [71.6], [73.5], [70.9], [81.7], [0.866]",
+   "value": "[1.5B hard-negative SFT (HN-SFT)], [71.6], [73.5], [70.9], [81.7], [0.866]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "utrb.grpo_uni",
+   "section": "Tab. 4",
+   "source": "results/UTRB_comparison.json",
+   "printed": "[1.5B GRPO-uniform from HN-SFT], [72.2], [64.9], [74.7], [82.0], [0.859]",
+   "value": "[1.5B GRPO-uniform from HN-SFT], [72.2], [64.9], [74.7], [82.0], [0.859]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "utrb.qwen7b_base",
+   "section": "Tab. 4",
+   "source": "results/UTRB_comparison.json",
+   "printed": "[7B (no post-training)], [62.4], [20.7], [76.9], [79.8], [0.668]",
+   "value": "[7B (no post-training)], [62.4], [20.7], [76.9], [79.8], [0.668]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "utrb.kimi",
+   "section": "Tab. 4",
+   "source": "results/UTRB_comparison.json",
+   "printed": "[Kimi K3.1 (frontier, API)], [69.4], [7.8], [90.9]",
+   "value": "[Kimi K3.1 (frontier, API)], [69.4], [7.8], [90.9]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "pt.7B vs 1.5B base (same prompt)",
+   "section": "9",
+   "source": "data/figure_data.json (recomputed from UTRB-v1 rows)",
+   "printed": "+11.9 pp [+9.7, +14.3]",
+   "value": "+11.9 pp [+9.7, +14.3]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "pt.7B vs 1.5B SFT",
+   "section": "9",
+   "source": "data/figure_data.json (recomputed from UTRB-v1 rows)",
+   "printed": "-1.6 pp [-3.6, +0.5]",
+   "value": "-1.6 pp [-3.6, +0.5]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "fb.SFT vs base (1.5B)",
+   "section": "8 / Fig. 6",
+   "source": "data/figure_data.json",
+   "printed": "472 / 89",
+   "value": "472 / 89",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "fb.7B vs 1.5B base (same prompt)",
+   "section": "8 / Fig. 6",
+   "source": "data/figure_data.json",
+   "printed": "501 / 162",
+   "value": "501 / 162",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "fb.hard-negative SFT vs SFT",
+   "section": "8 / Fig. 6",
+   "source": "data/figure_data.json",
+   "printed": "fixed 518 items but broke 298",
+   "value": "fixed 518 items but broke 298",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "fb.Q1",
+   "section": "8",
+   "source": "data/figure_data.json",
+   "printed": "93 fixed / 88 broken",
+   "value": "93 fixed / 88 broken",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "S1.C4",
+   "section": "Tab. 5",
+   "source": "results/S1_analysis.json",
+   "printed": "+0.00 [-0.81, +0.81]",
+   "value": "+0.00 [-0.81, +0.81]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "S1.C3",
+   "section": "Tab. 5",
+   "source": "results/S1_analysis.json",
+   "printed": "+0.25 [-0.49, +0.99]",
+   "value": "+0.25 [-0.49, +0.99]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "S1.C5",
+   "section": "Tab. 5",
+   "source": "results/S1_analysis.json",
+   "printed": "-0.32 [-0.85, +0.25]",
+   "value": "-0.32 [-0.85, +0.25]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "S1.V",
+   "section": "7.1",
+   "source": "results/S1_analysis.json",
+   "printed": "-1.49 [-2.76, -0.24]",
+   "value": "-1.49 [-2.76, -0.24]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "S2.C1",
+   "section": "Tab. 5",
+   "source": "results/S2_analysis.json",
+   "printed": "-2.68 [-4.33, -1.02]",
+   "value": "-2.68 [-4.33, -1.02]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "S2.C4",
+   "section": "Tab. 5",
+   "source": "results/S2_analysis.json",
+   "printed": "-1.83 [-3.27, -0.39]",
+   "value": "-1.83 [-3.27, -0.39]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "S2.C7",
+   "section": "Tab. 5",
+   "source": "results/S2_analysis.json",
+   "printed": "-1.41 [-2.15, -0.70]",
+   "value": "-1.41 [-2.15, -0.70]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "S3.C1",
+   "section": "Tab. 5",
+   "source": "results/S3_analysis.json",
+   "printed": "+0.21 [-0.81, +1.16]",
+   "value": "+0.21 [-0.81, +1.16]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "S3.I1",
+   "section": "Tab. 5",
+   "source": "results/S3_analysis.json",
+   "printed": "+2.89 [+1.06, +4.68]], [0.018",
+   "value": "+2.89 [+1.06, +4.68]], [0.018",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "S4.C1",
+   "section": "Tab. 5 / 8",
+   "source": "results/S4_analysis.json",
+   "printed": "+0.04 [0.00, +0.11]",
+   "value": "+0.04 [0.00, +0.11]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "S4.C2",
+   "section": "Tab. 5 / 8",
+   "source": "results/S4_analysis.json",
+   "printed": "-0.21 [-0.56, +0.14]",
+   "value": "-0.21 [-0.56, +0.14]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "S4.C3",
+   "section": "Tab. 5 / 8",
+   "source": "results/S4_analysis.json",
+   "printed": "+0.39 [-0.53, +1.27]",
+   "value": "+0.39 [-0.53, +1.27]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "S4.C5",
+   "section": "Tab. 5 / 8",
+   "source": "results/S4_analysis.json",
+   "printed": "+0.53 [-0.32, +1.37]",
+   "value": "+0.53 [-0.32, +1.37]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "S4.C6",
+   "section": "Tab. 5 / 8",
+   "source": "results/S4_analysis.json",
+   "printed": "+0.25 pp [-0.11, +0.60]",
+   "value": "+0.25 pp [-0.11, +0.60]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "S4.auroc",
+   "section": "8",
+   "source": "results/S4_analysis.json",
+   "printed": "0.6725 exact vs 0.6682 top-20",
+   "value": "0.6725 exact vs 0.6682 top-20",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "S4.outcome",
+   "section": "Tab. 5",
+   "source": "results/S4_analysis.json",
+   "printed": "NO-GO",
+   "value": "NO-GO",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "c2.C1",
+   "section": "Tab. 6",
+   "source": "results/PT_confirm2_analysis.json",
+   "printed": "+16.35 [+14.38, +18.42]",
+   "value": "+16.35 [+14.38, +18.42]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "c2.C2",
+   "section": "Tab. 6",
+   "source": "results/PT_confirm2_analysis.json",
+   "printed": "-4.99 [-6.96, -3.02]",
+   "value": "-4.99 [-6.96, -3.02]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "c2.C3",
+   "section": "Tab. 6",
+   "source": "results/PT_confirm2_analysis.json",
+   "printed": "+1.71 [+0.82, +2.63]",
+   "value": "+1.71 [+0.82, +2.63]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "c2.C4",
+   "section": "Tab. 6",
+   "source": "results/PT_confirm2_analysis.json",
+   "printed": "+0.23 [-1.67, +2.07]",
+   "value": "+0.23 [-1.67, +2.07]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "c2.C5",
+   "section": "Tab. 6",
+   "source": "results/PT_confirm2_analysis.json",
+   "printed": "-1.12 [-3.12, +0.79]",
+   "value": "-1.12 [-3.12, +0.79]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "c2.levels",
+   "section": "Tab. 6",
+   "source": "results/PT_confirm2_analysis.json",
+   "printed": "base 65.5; SFT 81.9",
+   "value": "base 65.5; SFT 81.9",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "c2.kimi_tool",
+   "section": "Tab. 6 / 11",
+   "source": "results/PT_confirm2_analysis.json",
+   "printed": "correct tool 95.6 vs SFT 88.0",
+   "value": "correct tool 95.6 vs SFT 88.0",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "c2.hn_missed",
+   "section": "11.2",
+   "source": "results/PT_confirm2_analysis.json",
+   "printed": "correct tool 66.6 %, missed calls 28.2 %",
+   "value": "correct tool 66.6 %, missed calls 28.2 %",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "n7.up",
+   "section": "6.2",
+   "source": "results/PT_N7B_analysis.json",
+   "printed": "+0.4 pp [-1.0, +1.8]",
+   "value": "+0.4 pp [-1.0, +1.8]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "n7.dn",
+   "section": "6.2",
+   "source": "results/PT_N7B_analysis.json",
+   "printed": "-9.8 pp [-12.2, -7.4]",
+   "value": "-9.8 pp [-12.2, -7.4]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "loop.Q3.r1.c1.unnecessary_call",
+   "section": "Tab. 7",
+   "source": "results/S4_optimization_log.json",
+   "printed": "[+0.31], [+5.62], [-1.60], [+2.46], [fail]",
+   "value": "[+0.31], [+5.62], [-1.60], [+2.46], [fail]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "loop.Q3.r1.c2.missed_call",
+   "section": "Tab. 7",
+   "source": "results/S4_optimization_log.json",
+   "printed": "[-0.55], [+0.30], [-0.85], [+0.21], [fail]",
+   "value": "[-0.55], [+0.30], [-0.85], [+0.21], [fail]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "loop.Q3.r1.c3.wrong_tool_other",
+   "section": "Tab. 7",
+   "source": "results/S4_optimization_log.json",
+   "printed": "[+0.16], [+2.96], [-0.85], [+1.28], [fail]",
+   "value": "[+0.16], [+2.96], [-0.85], [+1.28], [fail]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "loop.Q3.r2.c1.unnecessary_call",
+   "section": "Tab. 7",
+   "source": "results/S4_optimization_log.json",
+   "printed": "[+0.24], [+4.73], [-1.39], [+2.35], [fail]",
+   "value": "[+0.24], [+4.73], [-1.39], [+2.35], [fail]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "loop.Q3.r2.c2.missed_call",
+   "section": "Tab. 7",
+   "source": "results/S4_optimization_log.json",
+   "printed": "[0.00], [-1.18], [+0.43], [-0.64], [fail]",
+   "value": "[0.00], [-1.18], [+0.43], [-0.64], [fail]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "loop.Q3.r2.c3.wrong_tool_other",
+   "section": "Tab. 7",
+   "source": "results/S4_optimization_log.json",
+   "printed": "[+0.24], [+3.25], [-0.85], [+1.39], [fail]",
+   "value": "[+0.24], [+3.25], [-0.85], [+1.39], [fail]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "loop.Q3.r3.c1.unnecessary_call",
+   "section": "Tab. 7",
+   "source": "results/S4_optimization_log.json",
+   "printed": "[+0.63], [+7.69], [-1.92], [+3.63], [fail]",
+   "value": "[+0.63], [+7.69], [-1.92], [+3.63], [fail]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "loop.Q3.r3.c2.missed_call",
+   "section": "Tab. 7",
+   "source": "results/S4_optimization_log.json",
+   "printed": "[-0.39], [-0.59], [-0.32], [+0.11], [fail]",
+   "value": "[-0.39], [-0.59], [-0.32], [+0.11], [fail]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "loop.Q3.r3.c3.wrong_tool_other",
+   "section": "Tab. 7",
+   "source": "results/S4_optimization_log.json",
+   "printed": "[+0.08], [+1.78], [-0.53], [+0.53], [fail]",
+   "value": "[+0.08], [+1.78], [-0.53], [+0.53], [fail]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "e1.C1_7B_Q2_vs_P0",
+   "section": "11 / Tab. confirm3",
+   "source": "results/E1_analysis.json",
+   "printed": "[+0.36 [-0.55, +1.27]]",
+   "value": "[+0.36 [-0.55, +1.27]]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "e1.verdict.C1_7B_Q2_vs_P0",
+   "section": "11 / Tab. confirm3",
+   "source": "results/E1_analysis.json",
+   "printed": "[confirmed null]",
+   "value": "[confirmed null]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "e1.C2_7B_P3T_vs_P0",
+   "section": "11 / Tab. confirm3",
+   "source": "results/E1_analysis.json",
+   "printed": "[+0.50 [-0.41, +1.36]]",
+   "value": "[+0.50 [-0.41, +1.36]]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "e1.verdict.C2_7B_P3T_vs_P0",
+   "section": "11 / Tab. confirm3",
+   "source": "results/E1_analysis.json",
+   "printed": "[confirmed null]",
+   "value": "[confirmed null]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "e1.C3_7B_P0Cal_vs_P0",
+   "section": "11 / Tab. confirm3",
+   "source": "results/E1_analysis.json",
+   "printed": "[0.00 [-0.36, +0.36]]",
+   "value": "[0.00 [-0.36, +0.36]]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "e1.verdict.C3_7B_P0Cal_vs_P0",
+   "section": "11 / Tab. confirm3",
+   "source": "results/E1_analysis.json",
+   "printed": "[confirmed null]",
+   "value": "[confirmed null]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "e1.C4_7B_QC2_vs_P0",
+   "section": "11 / Tab. confirm3",
+   "source": "results/E1_analysis.json",
+   "printed": "[+0.32 [-0.50, +1.09]]",
+   "value": "[+0.32 [-0.50, +1.09]]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "e1.verdict.C4_7B_QC2_vs_P0",
+   "section": "11 / Tab. confirm3",
+   "source": "results/E1_analysis.json",
+   "printed": "[confirmed null]",
+   "value": "[confirmed null]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "e1.C5_B_L3_vs_B_P0",
+   "section": "11 / Tab. confirm3",
+   "source": "results/E1_analysis.json",
+   "printed": "[-0.50 [-1.82, +0.77]]",
+   "value": "[-0.50 [-1.82, +0.77]]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "e1.verdict.C5_B_L3_vs_B_P0",
+   "section": "11 / Tab. confirm3",
+   "source": "results/E1_analysis.json",
+   "printed": "[confirmed null]",
+   "value": "[confirmed null]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "e1.C6_B_P3_vs_B_P0",
+   "section": "11 / Tab. confirm3",
+   "source": "results/E1_analysis.json",
+   "printed": "[-0.14 [-1.68, +1.41]]",
+   "value": "[-0.14 [-1.68, +1.41]]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "e1.verdict.C6_B_P3_vs_B_P0",
+   "section": "11 / Tab. confirm3",
+   "source": "results/E1_analysis.json",
+   "printed": "[confirmed null]",
+   "value": "[confirmed null]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "e1.C7_SFT_vs_B_P0",
+   "section": "11 / Tab. confirm3",
+   "source": "results/E1_analysis.json",
+   "printed": "[+16.18 [+13.91, +18.45]]",
+   "value": "[+16.18 [+13.91, +18.45]]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "e1.C8_SFT_vs_B_L3",
+   "section": "11 / Tab. confirm3",
+   "source": "results/E1_analysis.json",
+   "printed": "[+16.68 [+14.36, +19.00]]",
+   "value": "[+16.68 [+14.36, +19.00]]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "e1.C9_SFT_vs_7B_P0",
+   "section": "11 / Tab. confirm3",
+   "source": "results/E1_analysis.json",
+   "printed": "[+2.73 [+1.05, +4.36]]",
+   "value": "[+2.73 [+1.05, +4.36]]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "e1.max_upper",
+   "section": "abstract / 7 / 11",
+   "source": "results/E1_analysis.json",
+   "printed": "+1.41 pp",
+   "value": "+1.41 pp",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "e1.C9.holm",
+   "section": "11 / Tab. confirm3",
+   "source": "results/E1_analysis.json",
+   "printed": "[0.015]",
+   "value": "[0.015]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "e1.matched.Q2",
+   "section": "8 / Tab. propensity3",
+   "source": "results/E1_analysis.json",
+   "printed": "[+0.41 [-0.45, +1.27]]",
+   "value": "[+0.41 [-0.45, +1.27]]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "e1.matched.P3T",
+   "section": "8 / Tab. propensity3",
+   "source": "results/E1_analysis.json",
+   "printed": "[+0.86 [0.00, +1.68]]",
+   "value": "[+0.86 [0.00, +1.68]]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "e1.matched.QC2",
+   "section": "8 / Tab. propensity3",
+   "source": "results/E1_analysis.json",
+   "printed": "[+0.32 [-0.50, +1.09]]",
+   "value": "[+0.32 [-0.50, +1.09]]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "e1.matched.GEPA-native",
+   "section": "8 / Tab. propensity3",
+   "source": "results/E1_analysis.json",
+   "printed": "[-0.95 [-1.91, -0.05]]",
+   "value": "[-0.95 [-1.91, -0.05]]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "e1.fc.C7_SFT_vs_B_P0",
+   "section": "8 / Tab. propensity3",
+   "source": "results/E1_analysis.json",
+   "printed": "[+13.91 [+10.83, +16.94]]",
+   "value": "[+13.91 [+10.83, +16.94]]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "e1.fc.C6_B_P3_vs_B_P0",
+   "section": "8 / Tab. propensity3",
+   "source": "results/E1_analysis.json",
+   "printed": "[-3.91 [-5.70, -2.23]]",
+   "value": "[-3.91 [-5.70, -2.23]]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "e1.fc.C1_7B_Q2_vs_P0",
+   "section": "8 / Tab. propensity3",
+   "source": "results/E1_analysis.json",
+   "printed": "[+0.09 [-0.82, +1.03]]",
+   "value": "[+0.09 [-0.82, +1.03]]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "e1.D1_7B_GEPAN_vs_P0",
+   "section": "11 / Tab. confirm3",
+   "source": "results/E1_analysis.json",
+   "printed": "-0.64 [-1.64, +0.32]",
+   "value": "-0.64 [-1.64, +0.32]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "e1.D7_GRPOanc_vs_SFT",
+   "section": "11 / Tab. confirm3",
+   "source": "results/E1_analysis.json",
+   "printed": "-5.55 [-7.77, -3.41]",
+   "value": "-5.55 [-7.77, -3.41]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "e1.D6_SFTCal_vs_SFT",
+   "section": "11 / Tab. confirm3",
+   "source": "results/E1_analysis.json",
+   "printed": "-2.14 [-3.73, -0.59]",
+   "value": "-2.14 [-3.73, -0.59]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "e1.D9_SFTCal_vs_7B_P0Cal",
+   "section": "11 / Tab. confirm3",
+   "source": "results/E1_analysis.json",
+   "printed": "+0.59 [-1.23, +2.32]",
+   "value": "+0.59 [-1.23, +2.32]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "e1.levels",
+   "section": "Tab. confirm3",
+   "source": "results/E1_analysis.json",
+   "printed": "7B P0 90.2 / 94.8 / 85.5 / 89.5; 1.5B base 76.7 / 78.1 / 75.4 / 77.8; SFT 92.9 / 94.8 / 91.0 / 91.7",
+   "value": "7B P0 90.2 / 94.8 / 85.5 / 89.5; 1.5B base 76.7 / 78.1 / 75.4 / 77.8; SFT 92.9 / 94.8 / 91.0 / 91.7",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "e1.C9.utrb",
+   "section": "11",
+   "source": "results/E1_generalization.json",
+   "printed": "+1.65 [-0.39, +3.70]",
+   "value": "+1.65 [-0.39, +3.70]",
+   "found_in_manuscript": true
+  },
+  {
+   "id": "e1.C9.c2",
+   "section": "11",
+   "source": "results/E1_generalization.json",
+   "printed": "+0.23 [-1.67, +2.07]",
+   "value": "+0.23 [-1.67, +2.07]",
+   "found_in_manuscript": true
+  }
+ ]
+}

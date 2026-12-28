@@ -1,0 +1,13 @@
+#import "../lib.typ": *
+#block(inset: (x: 1.6em))[
+  #text(weight: "bold")[Abstract.]
+  An agent that calls third-party tools must make a routing decision before anything else: given a request and a catalogue of candidate tools, call exactly one tool or none. An agent developer controls three levers for improving that decision without changing the tools themselves: rewriting the tool descriptions the model reads, optimizing the agent's own system prompt, or post-training the model. We compare all three on identical items, using Qwen2.5-1.5B-Instruct and Qwen2.5-7B-Instruct as routers.
+  The post-training arms are supervised fine-tuning (SFT), GRPO, their combination, and hard-negative variants. The input-side arms are error-driven and generic rewrites, a gated iterative editor, a model-specific self-optimizer and an established reflective optimizer (GEPA, one configuration), with generic-rewrite and calibrated-threshold controls.
+  In five preregistered screening studies on a development-era benchmark, no description or prompt variant improved joint routing accuracy with a confidence interval excluding zero. We then evaluated the preselected input-side arms once on an independent sealed set (2,200 items, 440 requests, 5–100 candidates). Every input-side contrast was a confirmed null: all six lay between −0.50 and +0.50 pp, and every 95 % upper bound was at most +1.41 pp, below the preregistered +3 pp minimum meaningful effect.
+  We separate _call propensity_ (whether to call) from _tool discrimination_ (which tool, under forced choice). The prompts changed only propensity. At a matched call rate on the unmodified model's own call score, no 7B prompt gained more than +0.86 pp.
+  Post-training behaves differently. SFT improved a 1.5B router by +16.2 pp [+13.9, +18.5] on the same independent set, and by +16.4 pp on an earlier sealed set, through discrimination (forced choice +13.9 pp). It beat GRPO at matched training compute because GRPO's binary reward saturates. GRPO after SFT moved only the call decision.
+  A hard-negative gain of +7.7 pp on the development benchmark reversed on an independent set (−5.0 pp), and frozen call thresholds helped, did nothing or hurt depending on how NO_CALL items were constructed.
+  On the newest set, the post-trained 1.5B exceeded the prompted 7B by +2.7 pp [+1.0, +4.4]. This difference is small, below the minimum meaningful effect at its point estimate, measured on tools seen in training, and dependent on rule-derived labels.
+  We conclude that, in this setting, static input-side optimization moves the call threshold, model post-training changes discrimination, and conclusions about abstention depend on how NO_CALL items are constructed.
+]
+#v(0.6em)

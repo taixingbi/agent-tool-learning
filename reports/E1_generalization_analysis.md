@@ -64,7 +64,7 @@ The UTRB-v1 7B uses the same P0 prompt. confirm2 had no input-side arms.
 **Reading it conservatively:**
 - **Direction:** all three point estimates are positive, and the confirm3 interval overlaps both earlier intervals.
 - **Size:** the evidence is consistent with a small SFT advantage of about 0–4 pp that only the confirm3 test detected. It is not a reversal.
-- **Mechanism:** on confirm3 the advantage comes from fewer missed calls (2.6 vs 6.6 %) and higher correct tool (+5.45). NO_CALL accuracy is identical.
+- **Mechanism:** on confirm3 the advantage comes from fewer missed calls (2.5 vs 6.6 %) and higher correct tool (+5.45). NO_CALL accuracy is identical.
 - **A favorable construction:** every confirm3 tool request is `seen_tool`, and 191 of 220 have an SFT-training gold tool.
 - **Operating point:** at both arms' frozen thresholds the difference is +0.59 [−1.23, +2.32] (D9).
 - **What it does not show:** this is not evidence that the 1.5B SFT is generally better than the 7B. Earlier non-detection was not evidence of equivalence either.

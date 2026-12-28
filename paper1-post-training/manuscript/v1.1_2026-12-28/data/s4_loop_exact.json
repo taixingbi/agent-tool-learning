@@ -1,0 +1,56 @@
+{
+ "Q3.r1.c1.unnecessary_call": {
+  "joint": 0.3139717425431711,
+  "nocall_acc": 5.621301775147929,
+  "correct_tool": -1.6025641025641026,
+  "missed_call": 2.4572649572649574
+ },
+ "Q3.r1.c2.missed_call": {
+  "joint": -0.5494505494505495,
+  "nocall_acc": 0.2958579881656805,
+  "correct_tool": -0.8547008547008547,
+  "missed_call": 0.21367521367521367
+ },
+ "Q3.r1.c3.wrong_tool_other": {
+  "joint": 0.15698587127158556,
+  "nocall_acc": 2.9585798816568047,
+  "correct_tool": -0.8547008547008547,
+  "missed_call": 1.2820512820512822
+ },
+ "Q3.r2.c1.unnecessary_call": {
+  "joint": 0.23547880690737832,
+  "nocall_acc": 4.733727810650888,
+  "correct_tool": -1.3888888888888888,
+  "missed_call": 2.3504273504273505
+ },
+ "Q3.r2.c2.missed_call": {
+  "joint": 0.0,
+  "nocall_acc": -1.183431952662722,
+  "correct_tool": 0.42735042735042733,
+  "missed_call": -0.6410256410256411
+ },
+ "Q3.r2.c3.wrong_tool_other": {
+  "joint": 0.23547880690737832,
+  "nocall_acc": 3.2544378698224854,
+  "correct_tool": -0.8547008547008547,
+  "missed_call": 1.3888888888888888
+ },
+ "Q3.r3.c1.unnecessary_call": {
+  "joint": 0.6279434850863422,
+  "nocall_acc": 7.6923076923076925,
+  "correct_tool": -1.9230769230769231,
+  "missed_call": 3.6324786324786325
+ },
+ "Q3.r3.c2.missed_call": {
+  "joint": -0.3924646781789639,
+  "nocall_acc": -0.591715976331361,
+  "correct_tool": -0.32051282051282054,
+  "missed_call": 0.10683760683760683
+ },
+ "Q3.r3.c3.wrong_tool_other": {
+  "joint": 0.07849293563579278,
+  "nocall_acc": 1.7751479289940828,
+  "correct_tool": -0.5341880341880342,
+  "missed_call": 0.5341880341880342
+ }
+}
