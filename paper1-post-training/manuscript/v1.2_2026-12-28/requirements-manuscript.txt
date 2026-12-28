@@ -1,0 +1,5 @@
+# Tools to rebuild the figures and the PDF of manuscript v1.0 (no model access needed).
+# make_figure_data.py runs in the project environment (.venv; needs the repo's skills modules).
+matplotlib==3.11.2
+numpy==2.4.6
+typst==0.15.2
