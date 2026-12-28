@@ -1906,7 +1906,7 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 
 *Accepted (pending review).*
 
-**D-103 · 2026-12-27 · E2 established prompt-optimizer baseline (GEPA) on Qwen2.5-7B (approved, inference only, local 7B as target and reflection model): preregistered; running.**
+**D-103 · 2026-12-27 · E2 established prompt-optimizer baseline (GEPA) on Qwen2.5-7B (approved, inference only, local 7B as target and reflection model): registered NO-GO for the tested configuration.**
 - **Feasibility** ([E2_GEPA_feasibility.md](reports/E2_GEPA_feasibility.md)):
   - **Implementation:** the official `gepa==0.1.4` (gepa-ai, MIT; ICLR 2026 oral), core `gepa.optimize` with a custom routing adapter, in an isolated `.venv-gepa` (pinned; rendering byte-identical to the project venv). `dspy.GEPA` was not used because DSPy's prompt format would change the frozen render and protocol.
   - **Smoke tests:** 2 × 201 metric calls, O2m only, candidates discarded.
@@ -1919,3 +1919,27 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
   - **Arms:** P0, P0-Cal, Q1, Q2, Q3 (= P0), S4 Q-Control (historical, flawed), P3T, GEPA, GEPA-Cal, and a clean length-matched control QC2.
   - **Analysis:** Holm over 6; primary GEPA − P0; critical GEPA − P0-Cal and GEPA − QC2. Adequacy flags make an under-powered or failed search INCONCLUSIVE rather than NO-GO.
   - **Status:** UTRB-v1 screening only; confirm3 sealed.
+- **Execution** (preregistration `2b7532c`; prompt freeze `a12ede6` before any UTRB-v1 row):
+  - stage 1, 7:26–8:04 PM ET: 5,004 metric calls, 200 reflections (171 usable), 12 candidates. The extension was not triggered (no new best after call 3,500);
+  - post, 8:04–8:54 PM ET; screening, 8:55–9:40 PM ET;
+  - ≤ 8 requests in flight; 0 foreign traffic; health 200 throughout; no restart, flush, gpu-node-2, Bedrock or paid call.
+- **Results:**
+  - **Selection set vs held-out validation:** GEPA's best candidate gained +1.3 pp on its 300-item selection set, but all four checked candidates were −1.0 to −2.1 pp vs P0 on V2g-H (974 held-out items; NO_CALL −4.3 to −6.6). The registered GEPA arm is therefore **the seed = P0**.
+  - **UTRB-v1 screening:**
+    - C1 GEPA − P0 = 0.00 (identical);
+    - C2 GEPA − P0-Cal = −0.25 [−0.60, +0.11];
+    - C5 GEPA − QC2 = +0.28 [−0.42, +0.95];
+    - C3 / C4 vs S4 Q1 / Q2 −0.18 / −0.53;
+    - all Holm 1.00.
+  - **GEPA-native (descriptive):** −0.42 [−1.51, +0.67]; at matched call rate −0.95 [−1.97, +0.11]; AUROC −0.014 [−0.027, −0.002]; invalid +1.0 pp; +39 % latency.
+  - **Adequacy flags:** all pass.
+- **Qualifications:**
+  - the registered meta-prompt's wording ("a fixed final sentence … appended automatically") led all 11 candidates to tell the router to append a sentence to its answer (invalid outputs +0.4 to +1.2 pp; disclosed);
+  - one seed; a 7B non-thinking reflector;
+  - screening only.
+- **Decision:** registered **NO-GO** for this configuration, not generalized to GEPA or prompt optimization ([E2_GEPA_research_decision.md](reports/E2_GEPA_research_decision.md)).
+  - **Supplement:** [v1.1_E2_supplement_2026-12-27/](paper1-post-training/manuscript/v1.1_E2_supplement_2026-12-27/README.md); v1.0 unchanged.
+  - **E1:** the confirm3 protocol is proposed only ([E1_confirm3_proposed_protocol.md](reports/E1_confirm3_proposed_protocol.md)).
+  - **Awaiting explicit approval:** confirm3, paid reflection models, a corrected-template rerun, annotation, training and Paper 2. N9 paused.
+
+*Accepted (pending review).*

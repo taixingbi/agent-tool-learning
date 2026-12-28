@@ -1,0 +1,67 @@
+{
+ "status": "descriptive supplement (not registered): GEPA-native vs P0 at matched call rate; target = GEPAN call rate on V2g-H (974 items); P0 threshold from P0 V2g-H rows",
+ "GEPAN_V2gH_call_rate": 0.8901,
+ "tau": -1.1287,
+ "P0_matched_utrb_call_rate": 0.9264,
+ "P0_matched_utrb_joint": 62.82,
+ "GEPAN_minus_P0_matched": {
+  "diff_pp": -0.95,
+  "ci95_pp": [
+   -1.97,
+   0.11
+  ],
+  "p_boot": 0.084,
+  "nocall_acc": {
+   "diff_pp": 0.0,
+   "ci95_pp": [
+    -1.51,
+    1.45
+   ],
+   "p_boot": 1.0,
+   "items": 735,
+   "clusters": 147
+  },
+  "correct_tool": {
+   "diff_pp": -1.28,
+   "ci95_pp": [
+    -2.63,
+    0.05
+   ],
+   "p_boot": 0.0635,
+   "items": 2105,
+   "clusters": 421
+  },
+  "forced_choice": {
+   "diff_pp": -0.81,
+   "ci95_pp": [
+    -2.11,
+    0.47
+   ],
+   "p_boot": 0.2215,
+   "items": 2105,
+   "clusters": 421
+  },
+  "missed_call": {
+   "diff_pp": -0.1,
+   "ci95_pp": [
+    -0.68,
+    0.48
+   ],
+   "p_boot": 0.824,
+   "items": 2105,
+   "clusters": 421
+  },
+  "invalid": {
+   "diff_pp": 1.73,
+   "ci95_pp": [
+    1.23,
+    2.25
+   ],
+   "p_boot": 0.0,
+   "items": 2840,
+   "clusters": 568
+  },
+  "fixed": 79,
+  "broken": 106
+ }
+}

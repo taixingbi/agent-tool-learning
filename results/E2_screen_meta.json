@@ -1,0 +1,42 @@
+{
+ "evals": [
+  {
+   "tag": "QC2.utrb",
+   "file": "results/pt_runs/e2/sealed/QC2.utrb.jsonl",
+   "sha256": "ba0a43049eef92c2d7d1d620ac739956a29c77ee546a3585d4d0d8cad11fa856",
+   "items": 2840,
+   "requests": 8520,
+   "wall_s": 1148.1,
+   "workers": 8,
+   "foreign_requests": 0.0,
+   "skipped": 0,
+   "system_sha256": "b90835d498e338926e87752090fb6c0c0f02343fa40a389da132e60f36ecfb58",
+   "utc": "2026-12-28T02:14:28Z"
+  },
+  {
+   "tag": "GEPAN.utrb",
+   "file": "results/pt_runs/e2/sealed/GEPAN.utrb.jsonl",
+   "sha256": "05f088dd3e9641fb2979f93f310427e1ab0cfeaf00990657d64a659879660577",
+   "items": 2840,
+   "requests": 8520,
+   "wall_s": 1292.6,
+   "workers": 8,
+   "foreign_requests": 0.0,
+   "skipped": 0,
+   "system_sha256": "5f46aa5d50420dfe6cced5e771524c97f63aacc61bd1c972d734882a0bb71256",
+   "utc": "2026-12-28T02:36:01Z"
+  }
+ ],
+ "aliases": {
+  "GEPA": "P0"
+ },
+ "probe": {
+  "items": 270,
+  "arms": [
+   "P0",
+   "QC2",
+   "GEPAN"
+  ]
+ },
+ "screen_wall_s": 2698.4
+}
