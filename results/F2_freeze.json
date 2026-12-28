@@ -13,5 +13,16 @@
   "data/processed/pt/n8/confirm2.jsonl": "19cc3364f651ab0ea4784338dad6d63aafd42dce2dd7b3547ab886573ace76f3",
   "data/processed/pt/n2/eval.jsonl": "fcd48820fa6096d0d32220b2823889c399b220957a99aabeaf4642db16b58637"
  },
- "output_exists_at_freeze": false
+ "output_exists_at_freeze": false,
+ "amendments": [
+  {
+   "id": "A1_flag_path",
+   "utc": "2026-12-28T19:33:37Z",
+   "reason": "first run crashed with KeyError before writing any output: the F1 flag lists are stored at the top level of results/F1_data_quality_audit.json ('flag_lists_for_F2'), not under each set. Path corrected; no subset, threshold or procedure changed.",
+   "file": "paper1-post-training/skills/f2_sensitivity.py",
+   "previous_sha256": "4b3c91cea92b1ead1ca2965901f4f7244b70e63d3e0c6a036a3253de7aeec8b2",
+   "new_sha256": "84686c74b1622187facad7358a6effb34aece2ea49e2458ab08b76bf26fcfbb9",
+   "output_existed_before_amendment": false
+  }
+ ]
 }

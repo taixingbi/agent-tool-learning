@@ -151,11 +151,11 @@ def subsets_confirm3(ds, f1):
     pv = [e["provenance"] for e in it]
     pid = [p["pid"] for p in pv]
     amb_req = {p["pid"] for p in pv if p.get("flag_ambiguous")}
-    neardup = set(f1["sets"]["confirm3"]["flag_lists_for_F2"]["near_duplicate_pids"])
+    neardup = set(f1["flag_lists_for_F2"]["confirm3"]["near_duplicate_pids"])
     sem = {p["pid"] for p in pv if p.get("semantic_flag")}
     sft_golds = {e["gold_name"] for e in S.rows(S.PT / "train_sft.jsonl") if e.get("label") == "tool"}
     fam = {e["provenance"]["pid"] for e in it if e["label"] == "tool" and e["gold_name"] in sft_golds}
-    emb = set(f1["sets"]["confirm3"]["flag_lists_for_F2"]["embedding_gold_not_top1_every_k_pids"])
+    emb = set(f1["flag_lists_for_F2"]["confirm3"]["embedding_gold_not_top1_every_k_pids"])
     lexnc = lexical_nocall(it)
     heur = np.array([(pid[n] in emb) or lexnc[n] for n in range(len(it))])
     A = np.ones(len(it), bool)
@@ -194,7 +194,7 @@ def subsets_confirm2(ds, f1):
     amb_req = {e["provenance"]["pid"] for e in it if e["provenance"].get("flag_ambiguous")}
     sft_golds = {e["gold_name"] for e in S.rows(S.PT / "train_sft.jsonl") if e.get("label") == "tool"}
     fam = {e["provenance"]["pid"] for e in it if e["label"] == "tool" and e["gold_name"] in sft_golds}
-    emb = set(f1["sets"]["confirm2"]["flag_lists_for_F2"]["embedding_gold_not_top1_every_k_pids"])
+    emb = set(f1["flag_lists_for_F2"]["confirm2"]["embedding_gold_not_top1_every_k_pids"])
     lexnc = lexical_nocall(it)
     nc = np.array([e["label"] == "no_call" for e in it])
     m = {"R0_all610": np.ones(len(it), bool), "R1_registered_primary_609": R1,
@@ -215,10 +215,10 @@ def subsets_utrb(ds, f1):
     it = [ds.items[i] for i in ds.ids]
     pid = [e["provenance"]["pid"] for e in it]
     amb_req = {e["provenance"]["pid"] for e in it if e["provenance"].get("flag_ambiguous")}
-    nd = set(f1["sets"]["utrb_v1"]["flag_lists_for_F2"]["near_duplicate_pids"])
+    nd = set(f1["flag_lists_for_F2"]["utrb_v1"]["near_duplicate_pids"])
     sft_golds = {e["gold_name"] for e in S.rows(S.PT / "train_sft.jsonl") if e.get("label") == "tool"}
     fam = {e["provenance"]["pid"] for e in it if e["label"] == "tool" and e["gold_name"] in sft_golds}
-    emb = set(f1["sets"]["utrb_v1"]["flag_lists_for_F2"]["embedding_gold_not_top1_every_k_pids"])
+    emb = set(f1["flag_lists_for_F2"]["utrb_v1"]["embedding_gold_not_top1_every_k_pids"])
     lexnc = lexical_nocall(it)
     nc = np.array([e["label"] == "no_call" for e in it])
     hof = np.array([bool(e["provenance"].get("gold_family_held_out")) for e in it])
