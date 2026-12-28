@@ -1943,3 +1943,11 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
   - **Awaiting explicit approval:** confirm3, paid reflection models, a corrected-template rerun, annotation, training and Paper 2. N9 paused.
 
 *Accepted (pending review).*
+
+**D-104 · 2026-12-27 · E1 one-time independent confirmation on confirm3 (approved: 8-hour autonomous budget, one ≤ 60-min gpu-node-1 window): preregistered and frozen; running.**
+- **Preregistration:** [E1_confirm3_preregistration.md](reports/E1_confirm3_preregistration.md); freeze `results/E1_freeze.json`. Committed and pushed before any confirm3 output; `e1_eval.py` refuses otherwise. Before the freeze, confirm3 was hashed only; it was not read.
+- **Arms:**
+  - **7B:** P0, P3T, Q2, QC2, GEPA-native (descriptive), plus derived P0-Cal (τ₀ = 0.564). The deployed GEPA arm is byte-identical to P0.
+  - **1.5B:** base P0 / L3 library / P3, SFT, GRPO-anchoring, plus derived SFT-Cal (τ = 2.868, from confirm2).
+  - **Checkpoints:** hashes were re-verified on gpu-node-1.
+- **Analysis:** 9 Holm contrasts; paired request-clustered bootstrap, 10,000 resamples, seed 104001. An input-side lever is confirmed positive only if ≥ +3 pp, CI > 0, Holm < 0.05, it beats P0-Cal (7B levers) and the protected metrics are within 2 pp. A confirmed null needs a CI upper bound < +3 pp; otherwise the result is INCONCLUSIVE.

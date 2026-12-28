@@ -1,0 +1,8 @@
+# E1 independent confirmation (D-104; APPROVED by the user: "one bounded gpu-node-1 maintenance window for 1.5B inference",
+# maximum 60 min of shared-7B downtime). Inference only, no training. Watchdog 55 min (forced restore of the shared 7B).
+# Phase n7sft: the pinned Qwen2.5-1.5B base + the original SFT LoRA (sftconv), exactly the aliases of every earlier 1.5B row.
+# Phase n7grpo: the merged hard-negative SFT (the GRPO start) + the frozen GRPO-anchoring adapter (anc025), as in confirm2.
+# The workstation runs scripts/gpu/plans/e1_w1_jobs.txt (requests A, B, C per item; rows sealed with sha256 at collection).
+# requires: scripts/gpu/serve_lora.sh ckpt/pt/sft/selected/adapter_model.safetensors ckpt/pt/n3/hn_merged/model.safetensors ckpt/pt/n4g/anchor/step025/adapter_model.safetensors
+e1_serve_base|1800|bash scripts/gpu/serve_lora.sh n7sft base sftconv=ckpt/pt/sft/selected
+e1_serve_hn|900|bash scripts/gpu/serve_lora.sh n7grpo ckpt/pt/n3/hn_merged anc025=ckpt/pt/n4g/anchor/step025
