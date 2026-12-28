@@ -174,3 +174,14 @@ There are no 1.5B matched-call-rate comparisons: no 1.5B development rows with t
    - For C5 and C6 the positive criterion is therefore Δ ≥ +3 pp, CI > 0, Holm < 0.05 and protected metrics.
 3. **Technical handling:** the in-pass technical retry and the 1 % missing-row rule are made explicit.
 4. **GEPA-native matched call rate:** it uses its V2g-H rows, the only full development rows it has, as in E2.
+
+## 10. Freeze amendment (technical; before any confirm3 output)
+
+**What happened:** the first 7B run (2026-12-27, 22:14 ET, after freeze `9fa4bd5`) stopped inside prompt rendering, **before any request was sent**:
+- eight worker threads triggered the tokenizer's lazy import concurrently, and the import is not thread-safe;
+- **no row was written** (the sealed directory was empty);
+- no model output or label was seen.
+
+**The fix:** `e1_common.run_arm` now renders all prompts in the main thread before the thread pool, as S4's `K.evaluate` does.
+
+**What is unchanged:** the arms, prompts, thresholds, contrasts, analysis and decision rules. The freeze was re-issued with the new file hash.

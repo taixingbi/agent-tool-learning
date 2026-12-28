@@ -72,10 +72,10 @@ def items_for(arm, base_items):
     return base_items if lib == "L0" else S.apply_library(base_items, S.load_library(lib))
 
 
-def eval_one(ex, system, model, endpoint):
+def eval_one(ex, system, model, endpoint, prompt=None):
     """S4 requests A, B, C for one item (K.eval_one with the model and endpoint as parameters)"""
     url = endpoint.rstrip("/") + "/v1/completions"
-    p = K.render(ex, system)
+    p = prompt or K.render(ex, system)
     t0 = time.perf_counter()
     r = post(url, {"model": model, "prompt": p, "max_tokens": 32, "temperature": 0, "top_p": 1, "seed": 42, "logprobs": 20})
     lat = time.perf_counter() - t0
@@ -161,15 +161,18 @@ def run_arm(arm, resume=False):
     t0 = time.time()
     import s4_opt as O
     _, ok0 = O.svc(ep) if fam == "7B" else (None, None)
+    # render every prompt in the main thread first (as S4's K.evaluate does): the tokenizer's lazy import is not
+    # thread-safe (first E1 attempt, 2026-12-27 22:14 ET, failed in rendering before any request was sent)
+    prompts = {e["id"]: K.render(e, system) for e in todo}
     with cf.ThreadPoolExecutor(WORKERS) as pool:
-        new = list(pool.map(lambda ex: eval_one(ex, system, model, ep), todo))
+        new = list(pool.map(lambda ex: eval_one(ex, system, model, ep, prompts[ex["id"]]), todo))
     # technical retry inside the same pass: items whose request returned an error (no output was scored) are re-sent once
     by = {e["id"]: e for e in todo}
     retry = [r["id"] for r in new if r["outcome"] == "skipped"]
     if retry:
         time.sleep(10)
         with cf.ThreadPoolExecutor(min(WORKERS, 4)) as pool:
-            again = {r["id"]: r for r in pool.map(lambda i: eval_one(by[i], system, model, ep), retry)}
+            again = {r["id"]: r for r in pool.map(lambda i: eval_one(by[i], system, model, ep, prompts[i]), retry)}
         new = [again.get(r["id"], r) for r in new]
     _, ok1 = O.svc(ep) if fam == "7B" else (None, None)
     wall = round(time.time() - t0, 1)

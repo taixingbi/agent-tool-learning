@@ -1,8 +1,8 @@
 {
  "decision": "D-104",
- "frozen_utc": "2026-12-28T03:13:54Z",
+ "frozen_utc": "2026-12-28T03:15:46Z",
  "files": {
-  "paper1-post-training/skills/e1_common.py": "92fab014b133339e4f00c38609a4486229b530ea5f0e094fe0c100c3343b371f",
+  "paper1-post-training/skills/e1_common.py": "0b844ee09192184cb80dd09cd3ddc2cc99b335778ae9c6111260ad8c5ff9fe29",
   "paper1-post-training/skills/e1_eval.py": "9d08b1b3753e930b5d7ecbc7c8db1a7e5968189d95f3fd85473c4b7f0a0228a3",
   "paper1-post-training/skills/e1_analyze.py": "194e4e1155d4826095b13dd3175b4d5bebd76b306ad41906cdf33163f031c2ac",
   "paper1-post-training/skills/e1_freeze.py": "5eb1a4a291f88ea3946cbaa108c9188ad51f9d469056323065e4a055707ab272",
@@ -37,7 +37,7 @@
   "scripts/gpu/window_close.sh": "4855c62e0f5df94ce64ca72627c98e59402652ae580163a91ae7542e8dc779c7",
   "scripts/gpu/watchdog.sh": "b01d347fe8cc7cc425e84ef16ab8b631982e6d41ec461477de50120aa1a14b7d",
   "scripts/gpu/vllm_original_launch.sh": "baca3dc221f77611fa3d631fb5daebcdf273df0cd3230b5ad7217d745915c5d7",
-  "reports/E1_confirm3_preregistration.md": "f6658bd1a4cca1c4bafe85002326168727a982f17d5ffce59ff69cbbbc58208e",
+  "reports/E1_confirm3_preregistration.md": "6221b6cd5cfed50777ebd77f088bda23ff378904f7bb1da0b19fb3fa9659b754",
   "reports/E1_confirm3_proposed_protocol.md": "bcf0ab6ee124537b369edee1203e0c0477745133871b7fcbacfc38465fee436b",
   "results/PT_confirm2_freeze.json": "7627642e9ebe14b42385a90c3222377f175103f0a0874b1a67d30a0ed9981191",
   "results/S4_analysis.json": "85412934505cd34870b047907cf200f3871598ab690ef71c6869ff388aa3f86b",
