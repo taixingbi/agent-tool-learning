@@ -1,0 +1,186 @@
+{
+ "decision": "D-106",
+ "status": "POST HOC (confirm2 is spent)",
+ "audit": {
+  "pt": {
+   "requests": 159,
+   "name": 0,
+   "alias": 0,
+   "near": 95,
+   "desc": 2,
+   "name_tok": 82,
+   "provider": 22,
+   "max_cos_quantiles": {
+    "0.5": 0.808,
+    "0.9": 0.864,
+    "0.99": 0.879,
+    "1.0": 0.88
+   },
+   "with_provider_mention": 88,
+   "strict_pass_requests": 77
+  },
+  "n2": {
+   "requests": 159,
+   "name": 0,
+   "alias": 0,
+   "near": 76,
+   "desc": 2,
+   "name_tok": 67,
+   "provider": 22,
+   "max_cos_quantiles": {
+    "0.5": 0.793,
+    "0.9": 0.863,
+    "0.99": 0.879,
+    "1.0": 0.88
+   },
+   "with_provider_mention": 88,
+   "strict_pass_requests": 92
+  }
+ },
+ "contrasts": {
+  "sft_orig-base|seen_tool|all|forced": {
+   "diff_pp": 9.34,
+   "ci95": [
+    6.57,
+    12.41
+   ],
+   "requests": 137
+  },
+  "sft_orig-base|seen_tool|all|joint_correct_tool": {
+   "diff_pp": 13.43,
+   "ci95": [
+    9.78,
+    17.23
+   ],
+   "requests": 137
+  },
+  "sft_orig-base|unseen_tool|all|forced": {
+   "diff_pp": 10.06,
+   "ci95": [
+    6.79,
+    13.21
+   ],
+   "requests": 159
+  },
+  "sft_orig-base|unseen_tool|all|joint_correct_tool": {
+   "diff_pp": 12.58,
+   "ci95": [
+    9.18,
+    15.97
+   ],
+   "requests": 159
+  },
+  "sft_orig-base|unseen_tool|strict|forced": {
+   "diff_pp": 9.09,
+   "ci95": [
+    4.94,
+    13.25
+   ],
+   "requests": 77
+  },
+  "sft_orig-base|unseen_tool|strict|joint_correct_tool": {
+   "diff_pp": 11.43,
+   "ci95": [
+    7.01,
+    16.1
+   ],
+   "requests": 77
+  },
+  "sft_ctrl-base|seen_tool|all|forced": {
+   "diff_pp": 7.59,
+   "ci95": [
+    4.67,
+    10.66
+   ],
+   "requests": 137
+  },
+  "sft_ctrl-base|seen_tool|all|joint_correct_tool": {
+   "diff_pp": 8.61,
+   "ci95": [
+    4.82,
+    12.55
+   ],
+   "requests": 137
+  },
+  "sft_ctrl-base|unseen_tool|all|forced": {
+   "diff_pp": 7.3,
+   "ci95": [
+    4.15,
+    10.57
+   ],
+   "requests": 159
+  },
+  "sft_ctrl-base|unseen_tool|all|joint_correct_tool": {
+   "diff_pp": 5.66,
+   "ci95": [
+    2.01,
+    9.18
+   ],
+   "requests": 159
+  },
+  "sft_ctrl-base|unseen_tool|strict|forced": {
+   "diff_pp": 8.48,
+   "ci95": [
+    5.0,
+    12.17
+   ],
+   "requests": 92
+  },
+  "sft_ctrl-base|unseen_tool|strict|joint_correct_tool": {
+   "diff_pp": 8.04,
+   "ci95": [
+    3.48,
+    12.61
+   ],
+   "requests": 92
+  },
+  "sft_hn-base|seen_tool|all|forced": {
+   "diff_pp": 8.18,
+   "ci95": [
+    5.4,
+    11.24
+   ],
+   "requests": 137
+  },
+  "sft_hn-base|seen_tool|all|joint_correct_tool": {
+   "diff_pp": -4.09,
+   "ci95": [
+    -9.2,
+    0.73
+   ],
+   "requests": 137
+  },
+  "sft_hn-base|unseen_tool|all|forced": {
+   "diff_pp": 9.69,
+   "ci95": [
+    6.29,
+    13.08
+   ],
+   "requests": 159
+  },
+  "sft_hn-base|unseen_tool|all|joint_correct_tool": {
+   "diff_pp": -10.44,
+   "ci95": [
+    -15.85,
+    -5.16
+   ],
+   "requests": 159
+  },
+  "sft_hn-base|unseen_tool|strict|forced": {
+   "diff_pp": 11.09,
+   "ci95": [
+    7.17,
+    15.43
+   ],
+   "requests": 92
+  },
+  "sft_hn-base|unseen_tool|strict|joint_correct_tool": {
+   "diff_pp": -8.26,
+   "ci95": [
+    -15.65,
+    -0.65
+   ],
+   "requests": 92
+  }
+ }
+}
