@@ -1905,3 +1905,17 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Roadmap preserved:** Baseline (preparatory), Paper 1 (static optimization vs post-training), Paper 2 (continual agent-owned prompt / skill learning, failure detection, diagnosis and recovery, including semantic and execution failures, incorrect routing, downstream failures, safe recovery, regression prevention and rollback), Paper 3 (prospective continual model-parameter learning). N9 paused.
 
 *Accepted (pending review).*
+
+**D-103 · 2026-12-27 · E2 established prompt-optimizer baseline (GEPA) on Qwen2.5-7B (approved, inference only, local 7B as target and reflection model): preregistered; running.**
+- **Feasibility** ([E2_GEPA_feasibility.md](reports/E2_GEPA_feasibility.md)):
+  - **Implementation:** the official `gepa==0.1.4` (gepa-ai, MIT; ICLR 2026 oral), core `gepa.optimize` with a custom routing adapter, in an isolated `.venv-gepa` (pinned; rendering byte-identical to the project venv). `dspy.GEPA` was not used because DSPy's prompt format would change the frozen render and protocol.
+  - **Smoke tests:** 2 × 201 metric calls, O2m only, candidates discarded.
+    - **Default meta-prompt:** GEPA's "include niche and domain specific factual information" paragraph made the 7B paste training requests and tool names into 23 / 24 proposals (0 / 24 usable).
+    - **Registered meta-prompt:** only that paragraph is replaced by a generality constraint; 20 / 24 usable. GEPA's search is unchanged.
+  - **Budget:** 5,000 calls is within the paper's 1,839–7,051 range, so it is judged sufficient. No stronger reflection model is requested.
+- **Preregistration** ([E2_GEPA_preregistration.md](reports/E2_GEPA_preregistration.md), `results/E2_freeze.json`):
+  - **Data:** trainset O2m; GEPA valset = 300-item D_pareto part of V2g; V2g-H (974 items, request-disjoint) for the deployability check only.
+  - **Budget:** stage 1 = 5,000 metric calls, with a registered extension to 9,500 if GEPA is still improving (≤ 10,000 including smoke tests); 6-hour cap; $0.
+  - **Arms:** P0, P0-Cal, Q1, Q2, Q3 (= P0), S4 Q-Control (historical, flawed), P3T, GEPA, GEPA-Cal, and a clean length-matched control QC2.
+  - **Analysis:** Holm over 6; primary GEPA − P0; critical GEPA − P0-Cal and GEPA − QC2. Adequacy flags make an under-powered or failed search INCONCLUSIVE rather than NO-GO.
+  - **Status:** UTRB-v1 screening only; confirm3 sealed.

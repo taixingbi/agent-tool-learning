@@ -1,0 +1,179 @@
+{
+ "decision": "D-103",
+ "frozen_utc": "2026-12-28T00:24:57Z",
+ "files": {
+  "paper1-post-training/skills/e2_common.py": "6947a273219685e2709046f85f0ba7769a4b810290e403d87f9ec527110195a3",
+  "paper1-post-training/skills/e2_gepa.py": "ddaa09a1a4d3c13d0b3ca5f35b93a38f492c480f0505bd1c4e104c744e310257",
+  "paper1-post-training/skills/e2_post.py": "1a1f2efa3d3671efd32ab5ae657711e0b1c086ce7f88df9ef9636f2f68f7b3a9",
+  "paper1-post-training/skills/e2_screen.py": "d5c4749f242869d62277aec66ce9aa03ad7c96c66fb51a4194ec705845ac82f8",
+  "paper1-post-training/skills/e2_analyze.py": "b7e08fa8c33ae7597691867a607d6e3f34df73ec843fef04a20d19aea29fa079",
+  "paper1-post-training/skills/e2_freeze.py": "7873be9766959ab022d4c1b744d85a04bbd645d2e99143422dd6cbf8f1e85e44",
+  "paper1-post-training/skills/requirements-e2.txt": "bb5bfb4535c250aebe8fa83355743898a508fbca2049e93972c652c75c5f1525",
+  "paper1-post-training/skills/s1_common.py": "e52cb6c5e1aaeea0c34ff20340fd5618228062a856a32af62ec9f213001d298b",
+  "paper1-post-training/skills/s1_analyze.py": "4cb33e85de386afea7f6f19e1adb8416152d60c8aca9da04fe08977f9d55fb6d",
+  "paper1-post-training/skills/s2_prompt.py": "e4a46544abc3529bb77247ad7afe26728ef7da4659f814f0264a9b6707204ee0",
+  "paper1-post-training/skills/s2_gen.py": "b3ac50545880db835a1714364897403588b59df9fa548e98d344418d87f62bfd",
+  "paper1-post-training/skills/s2_analyze.py": "eec8ba324bd02eb61d46d74b56774e69767e1dee1d0cfd633d4d60b05df9e678",
+  "paper1-post-training/skills/s3_analyze.py": "ab0a92537b57e2b7e24fd946e67734a2afef951e588ac93a2da438b8c1608d89",
+  "paper1-post-training/skills/s3_latency.py": "860f1da4e4a54d8cb391b7571445173953bdf0421c466a38f17b044553f034fc",
+  "paper1-post-training/skills/s4_common.py": "182fc39a1df7c378f5e8fdab3feb025c3dd505a4626f8bba61e73aaa8115e88a",
+  "paper1-post-training/skills/s4_opt.py": "1ef279f35692a2d398c131816882016a57420fb9f0f2f341746ba5b664a398cb",
+  "paper1-post-training/skills/s4_analyze.py": "8aefb14d38f0a355174cbbb27922a43e9396e14189fef50643e690c0e4a890ef",
+  "paper1-post-training/skills/prompts/P0.txt": "54d6a648e12511a94661981641ee83cb217ecb38af546f8e243cd8dc7b8e3e69",
+  "paper1-post-training/skills/prompts/P3.txt": "9042d64ace617aa31df32bbfac31884d9897ffa0ba5212e7b1191a6c5d0151c5",
+  "paper1-post-training/skills/prompts/s4/Q1.txt": "9b6622fbb7427a67e81f79e4dc181226ccdc2ebe386fa594f15014e2eeddbb1a",
+  "paper1-post-training/skills/prompts/s4/Q2.txt": "23d8118563db761ba73a569c8d298bb8d662b725edc7fd83192847ece38e8267",
+  "paper1-post-training/skills/prompts/s4/Q3.txt": "54d6a648e12511a94661981641ee83cb217ecb38af546f8e243cd8dc7b8e3e69",
+  "paper1-post-training/skills/prompts/s4/QC.txt": "6c0714dd0407248a9e205178cea5ff062e2f7fedce35b032aae236f126efa516",
+  "paper1-post-training/eval/pt_eval.py": "a9a93148e02dc137212b7968072b49ebd50657db04edf4412b6286728bc0d4db",
+  "paper1-tool-routing/routing/conditions.py": "f2da967fde5d1dd2d18be1229b16ab042a4e7c6554faa28e06223c0b42f73f15",
+  "paper1-tool-routing/routing/core.py": "be61016b5dac72709f7dc025717dc6e86342a4b8789ae3ec8586b68d924eb44f",
+  "scripts/e2_run.sh": "2c076ea49ed9f9fb49e66e9b15363710ce6acc38bcd5e25405dccd4dd90dfac3",
+  "reports/E2_GEPA_preregistration.md": "00fe39ceeb01cc62517ff9e0d0fa2c901f26fc8d52348ac5d7d417ebe37cbc5b",
+  "reports/E2_GEPA_feasibility.md": "51672c19c17f04f02250b485dca9f0ed73670139271b3ce2be0dc1e08b0a2422",
+  "data/processed/pt/s2/O2m.jsonl": "4f4f0d9dc17cf48c911b3b819175bb472c6bf1df7c7f2e62d512aa993d3faf63",
+  "data/processed/pt/s2/V2g.jsonl": "e56a3c7f010274c42821d8d01148a5b89797c57bf3ef72f84853d7756e20b19c",
+  "data/processed/pt/s1/items/utrb_L0.jsonl": "80fd972e496c1a2da332adb7a804d1b22623388c99ee9d4c88883f6f534ddafd",
+  "paper1-post-training/benchmark/manifests/utrb_v1.json": "7578d9aa0124d396449769ba4c1015fe9175fb5063581afc6ec5cfa79149d3e2",
+  "results/S2_catalogue_hashes.json": "034abf5e2e8a6037353bc13ac63f79e1ebe4f643aba87ce97828f627526712c3",
+  "results/S2A_data_audit.json": "5c4503ec5b880ffa63cce6a6e2abcb945d995bb49487e3e219a7d39dcc2a0508",
+  "results/S4_prompts_freeze.json": "37b32c9fc535266f41ea245d256766c4cc9228f564704f57ffa57d19b930f0e5",
+  "results/S4_analysis.json": "85412934505cd34870b047907cf200f3871598ab690ef71c6869ff388aa3f86b",
+  "results/pt_runs/s4/sealed/SEALED.json": "e11e81e270feaa2d2c8655f57569ac9affbab7206df9c2a75e80a985183eb665",
+  "data/raw/qwen25_1p5b_tokenizer/tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "data/raw/qwen25_1p5b_tokenizer/tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+  ".venv-gepa/lib/python3.11/site-packages/gepa-0.1.4.dist-info/RECORD": "67eea64a2fed95a87af2a3f9709953003f2a302b88edef2c07d72639733513b3"
+ },
+ "contamination_checks": {
+  "O2m_V2g_pid": 0,
+  "O2m_V2g_text": 0,
+  "O2mV2g_utrb_pid": 0,
+  "O2mV2g_utrb_text": 0,
+  "Dpareto_V2gH_pid": 0,
+  "Dpareto_V2gH_text": 0,
+  "confirm3": "covered by results/S2A_data_audit.json (O2 / V2 supersets; hashes re-verified); confirm3 not read in E2"
+ },
+ "splits": {
+  "trainset_D_feedback": {
+   "set": "O2m",
+   "items": 2026
+  },
+  "valset_D_pareto": {
+   "set": "V2g part",
+   "items": 300,
+   "requests": 190,
+   "ids_sha256": "c1109bd3f67eefca340e07c34190fac1440ea0a3be9d15991d1c021c5e439ddb"
+  },
+  "V2g_H": {
+   "items": 974,
+   "requests": 616,
+   "ids_sha256": "66377d4562280f80f3e24ec5893cd241a7822bdf1e8b240d41801c34bad0081d"
+  }
+ },
+ "gepa": {
+  "package": "gepa==0.1.4 (PyPI; github.com/gepa-ai/gepa; MIT)",
+  "api": "gepa.optimize (core; custom GEPAAdapter)",
+  "config": {
+   "seed": 0,
+   "candidate_selection_strategy": "pareto",
+   "frontier_type": "instance",
+   "reflection_minibatch_size": 3,
+   "module_selector": "round_robin",
+   "use_merge": false,
+   "skip_perfect_score": true,
+   "perfect_score": 1.0,
+   "acceptance_criterion": "strict_improvement",
+   "batch_sampler": "epoch_shuffled",
+   "cache_evaluation": false,
+   "val_evaluation_policy": "full_eval",
+   "raise_on_exception": false
+  },
+  "reflection_prompt_template": "I provided an assistant with the following instructions to perform a task for me:\n```\n<curr_param>\n```\n\nThe following are examples of different task inputs provided to the assistant along with the assistant's response for each of them, and some feedback on how the assistant's response could be better:\n```\n<side_info>\n```\n\nYour task is to write a new instruction for the assistant.\n\nRead the inputs carefully and identify the input format and infer detailed task description about the task I wish to solve with the assistant.\n\nRead all the assistant responses and the corresponding feedback. Identify the general decision rules that would have produced the correct answers, and include them in the instruction. The instruction must work for any user request and any list of tools: do not copy or paraphrase any example, request, tool name, tool description, number or quoted value, and do not include examples. The assistant's answer must remain exactly one tool name or NO_CALL, with no explanation; a fixed final sentence saying so is appended to the instruction automatically. Keep the instruction under about 350 words.\n\nProvide the new instructions within ``` blocks.",
+  "reflection_prompt_template_sha256": "0d17fc2f0732dd6dc4813fab43b1307063fa6ba39588447ac579742a7d264ce6",
+  "replaced_default_paragraph": "Read all the assistant responses and the corresponding feedback. Identify all niche and domain specific factual information about the task and include it in the instruction, as a lot of it may not be available to the assistant in the future. The assistant may have utilized a generalizable strategy to solve the task, if so, include that in the instruction as well.",
+  "replacement_paragraph": "Read all the assistant responses and the corresponding feedback. Identify the general decision rules that would have produced the correct answers, and include them in the instruction. The instruction must work for any user request and any list of tools: do not copy or paraphrase any example, request, tool name, tool description, number or quoted value, and do not include examples. The assistant's answer must remain exactly one tool name or NO_CALL, with no explanation; a fixed final sentence saying so is appended to the instruction automatically. Keep the instruction under about 350 words.",
+  "reflection_lm": {
+   "temperature": 0.6,
+   "top_p": 0.95,
+   "top_k": 20,
+   "max_tokens": 1024,
+   "seed0": 5001,
+   "context": 4096
+  },
+  "component": "routing_instructions",
+  "seed_component": "You are a tool router. You receive a user request and a list of available tools. Decide whether one of the available tools should be called to handle the request. If yes, answer with exactly that tool's name. If none of the tools is appropriate, answer NO_CALL.",
+  "protocol_sentence": "Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.",
+  "band_tokens": [
+   40,
+   600
+  ],
+  "quote_max_words": 3,
+  "min_plain_name": 9,
+  "workers": 8
+ },
+ "budget": {
+  "smoke_tests": {
+   "smoke": {
+    "metric_calls": 201,
+    "target_requests": 129,
+    "reflection_calls": 24,
+    "data": "O2m only (30-item O2m validation subset)"
+   },
+   "smoke2": {
+    "metric_calls": 201,
+    "target_requests": 153,
+    "reflection_calls": 24,
+    "data": "O2m only (30-item O2m validation subset)"
+   },
+   "total_metric_calls": 402
+  },
+  "stage1_max_metric_calls": 5000,
+  "extension_max_metric_calls": 9500,
+  "total_cap_incl_smoke": 10000,
+  "wall_cap_s": 21600,
+  "external_usd": 0
+ },
+ "post": {
+  "protected_tolerances": {
+   "nocall_acc": -2.0,
+   "correct_tool": -2.0,
+   "forced_choice": -2.0,
+   "missed_call": 2.0,
+   "invalid": 1.0
+  },
+  "top_candidates_checked": 5,
+  "qc2_seed": 4501,
+  "qc2_attempts": 5
+ },
+ "analysis": {
+  "contrasts_holm": [
+   "C1_PRIMARY_GEPA_vs_P0",
+   "C2_CRIT_GEPA_vs_P0Cal",
+   "C3_GEPA_vs_Q1",
+   "C4_GEPA_vs_Q2",
+   "C5_CRIT_GEPA_vs_QC2",
+   "C6_GEPACal_vs_P0Cal"
+  ],
+  "descriptive": [
+   "D1_GEPA_vs_QC_S4",
+   "D2_GEPA_vs_P3T",
+   "D3_QC2_vs_P0",
+   "D4_GEPAN_vs_P0",
+   "D5_GEPACal_vs_GEPA",
+   "D6_GEPA_vs_Q3"
+  ],
+  "mme_pp": 3.0,
+  "protected_tolerance_pp": 2.0,
+  "adequacy": {
+   "min_metric_calls_stage1": 4500,
+   "min_nonseed_pool": 3,
+   "min_usable_proposal_share": 0.5
+  }
+ },
+ "serving": {
+  "service": "shared vLLM 0.17.1 on gpu-node-1 :8000 (not restarted; no reload)",
+  "model": "Qwen/Qwen2.5-7B-Instruct @ a09a35458c702b33eeacc393d103063234e8bc28",
+  "max_model_len": 4096,
+  "workers": "8 (4 if other clients' traffic > 2 % of an evaluation's requests)"
+ }
+}
