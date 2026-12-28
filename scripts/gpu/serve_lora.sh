@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Paper 1 (post-training): serve a model with vLLM plus LoRA adapters on 127.0.0.1:8100 until the release flag appears.
 #   serve_lora.sh <served-name> <base|local-model-dir> [adapter-name=adapter-dir ...]
+# GPU_UTIL overrides --gpu-memory-utilization (default 0.85, unchanged; E1 w2 uses 0.65 for prompt-logprob headroom, D-104).
 # Same safety model as serve_model.sh (plan job inside p2_window.sh; the window trap restores the shared service).
 set -uo pipefail
 R="$HOME/grpo-tool-calling"; W="$R/window"; NAME="$1"; MODEL="$2"; shift 2
@@ -25,7 +26,7 @@ if [[ ${#OK[@]} -gt 0 ]]; then
   LARGS=(--enable-lora --max-lora-rank 16 --max-loras 4 --max-cpu-loras 16 --lora-modules "${OK[@]}")
 fi
 .venv-gpu/bin/python -m vllm.entrypoints.openai.api_server "${MARGS[@]}" "${LARGS[@]}" --served-model-name "$NAME" \
-  --host 127.0.0.1 --port 8100 --dtype bfloat16 --max-model-len 8192 --gpu-memory-utilization 0.85 \
+  --host 127.0.0.1 --port 8100 --dtype bfloat16 --max-model-len 8192 --gpu-memory-utilization "${GPU_UTIL:-0.85}" \
   --seed 42 --generation-config vllm --enable-prefix-caching --disable-uvicorn-access-log &
 SRV=$!
 echo "server pid $SRV"

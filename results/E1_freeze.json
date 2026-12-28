@@ -27,17 +27,17 @@
   "data/processed/pt/s1/sealed/confirm3.jsonl": "68c084d0a8545c1caaaab6719b9412a4c96c6e3ec3d4e9a48495f0edd2e41046",
   "data/raw/qwen25_1p5b_tokenizer/tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
   "data/raw/qwen25_1p5b_tokenizer/tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
-  "scripts/e1_run.sh": "4afd48919a4049ac3c8c6c1cdcc76954db2f1eb553305a466789b04ca9d105bf",
+  "scripts/e1_run.sh": "2b6c2d3dc11364ce217aad50552244d82e007da08001de93c79eaba2a5ac50f7",
   "scripts/p3_window_local.sh": "0ef57ed69c45e25076b060a0c6ab3491c777476505b57b149c43900417a24e17",
   "scripts/gpu/plans/e1_w1.plan": "4aa4f24eeeab21bb494eaca5870e9f5020f083a0da141a26a28b8a2fc1f71786",
   "scripts/gpu/plans/e1_w1_jobs.txt": "188366e48a473e83d9b847a8d88adba00941f363e44f6eb2f502e06f75af9392",
-  "scripts/gpu/serve_lora.sh": "d9decacdff538d0674e1092aea8cbd5e9031bbdde87aaf32511f27cd77c4068f",
+  "scripts/gpu/serve_lora.sh": "3923361df93381bba6a315bf47c5ba4ad88cd7d6bc52761662a3572171945425",
   "scripts/gpu/p2_window.sh": "c76f6728c8b7f07a002a2442ff889ec9fc2415f0f45420bd808f815ce103dc04",
   "scripts/gpu/window_open.sh": "1bd76d7c1dd743db14b2ac187059a84d5f72ba3afce1716b7286f1f9a4c5ce31",
   "scripts/gpu/window_close.sh": "4855c62e0f5df94ce64ca72627c98e59402652ae580163a91ae7542e8dc779c7",
   "scripts/gpu/watchdog.sh": "b01d347fe8cc7cc425e84ef16ab8b631982e6d41ec461477de50120aa1a14b7d",
   "scripts/gpu/vllm_original_launch.sh": "baca3dc221f77611fa3d631fb5daebcdf273df0cd3230b5ad7217d745915c5d7",
-  "reports/E1_confirm3_preregistration.md": "6221b6cd5cfed50777ebd77f088bda23ff378904f7bb1da0b19fb3fa9659b754",
+  "reports/E1_confirm3_preregistration.md": "16e4e48a9937d2b10daa424ad5ecf4b707a26e703b713c6c2e707d48cae3f6ad",
   "reports/E1_confirm3_proposed_protocol.md": "bcf0ab6ee124537b369edee1203e0c0477745133871b7fcbacfc38465fee436b",
   "results/PT_confirm2_freeze.json": "7627642e9ebe14b42385a90c3222377f175103f0a0874b1a67d30a0ed9981191",
   "results/S4_analysis.json": "85412934505cd34870b047907cf200f3871598ab690ef71c6869ff388aa3f86b",
@@ -47,7 +47,10 @@
   "results/pt_runs/s4/val/Q2.V2g.jsonl": "ea0a48eb645e7a6cb9842814894b5f382571a4b9b4453b1d48b677981ccab3c2",
   "results/pt_runs/s4/val/P3T.V2g.jsonl": "ef3f1ae8d92c6713ae4fa9de23191cf9cee2d38907c9eedd2cc130be56df166f",
   "results/pt_runs/e2/val/QC2.V2g.jsonl": "677bed75ee08f336edb13c800fcb123e680bd104696c4402c0fb45ba4d3883de",
-  "results/pt_runs/e2/val/cand8.V2gH.jsonl": "525c0a741c35114da212db149185b0f00e8352ff6906b77a377d1e9181dbc829"
+  "results/pt_runs/e2/val/cand8.V2gH.jsonl": "525c0a741c35114da212db149185b0f00e8352ff6906b77a377d1e9181dbc829",
+  "scripts/gpu/plans/e1_w2.plan": "a1d4b61460cb9d81e850e7341a6dbf26242b234eb4876517c873415eb45a2557",
+  "scripts/gpu/plans/e1_w2_jobs.txt": "188366e48a473e83d9b847a8d88adba00941f363e44f6eb2f502e06f75af9392",
+  "paper1-post-training/skills/e1_freeze_amend.py": "16f2be53eaa276320b8d20aee8a88d345fae0e87a383af15ccf25c873276165b"
  },
  "confirm3": {
   "file": "data/processed/pt/s1/sealed/confirm3.jsonl",
@@ -222,5 +225,26 @@
    ]
   }
  },
- "one_time_policy": "one complete pass per arm; one in-pass technical retry of error rows; --resume only after a technical interruption (missing ids only, logged); no prompt, threshold, model or arm change after any confirm3 row exists; confirm3 is spent afterwards"
+ "one_time_policy": "one complete pass per arm; one in-pass technical retry of error rows; --resume only after a technical interruption (missing ids only, logged); no prompt, threshold, model or arm change after any confirm3 row exists; confirm3 is spent afterwards",
+ "amendments": [
+  {
+   "id": "A2_window_oom",
+   "prereg_section": 11,
+   "reason": "e1_w1: 1.5B vLLM CUDA OOM in request-C prompt_logprobs at gpu-memory-utilization 0.85; no 1.5B row persisted",
+   "change": "serve_lora.sh GPU_UTIL override (default 0.85); e1_w2.plan uses GPU_UTIL=0.65; e1_run.sh stage window2",
+   "previous_hashes": {
+    "reports/E1_confirm3_preregistration.md": "6221b6cd5cfed50777ebd77f088bda23ff378904f7bb1da0b19fb3fa9659b754",
+    "scripts/e1_run.sh": "4afd48919a4049ac3c8c6c1cdcc76954db2f1eb553305a466789b04ca9d105bf",
+    "scripts/gpu/serve_lora.sh": "d9decacdff538d0674e1092aea8cbd5e9031bbdde87aaf32511f27cd77c4068f"
+   },
+   "sealed_7b_sha256": {
+    "7B_GEPAN.confirm3.jsonl": "ff466f4191dc468f5f228163a3b1d757d72bb62e600c25b6b3d3064e12cadfcb",
+    "7B_P0.confirm3.jsonl": "90413b845badfb3907227260875ceedb47399b3b1c7eecd914a7279e291a1bcc",
+    "7B_P3T.confirm3.jsonl": "9bd214fe5bda063df313d4e4a432aeaa238b4d88eb6a4f21a30ef79a69c2fb9c",
+    "7B_Q2.confirm3.jsonl": "372867a961d0637f31986402004c14075e6afc62b263e9ac35517274429bd91e",
+    "7B_QC2.confirm3.jsonl": "56a785f026ee1e0c3e5511db9ddf9973ac1d9467f8dba872dd15c14477216f06"
+   },
+   "analysis_run_before": false
+  }
+ ]
 }

@@ -1,0 +1,6 @@
+# model|command (workstation): E1 (D-104; approved). One pass per arm on the sealed confirm3 set (guard flag set per command).
+n7sft|PT_S1_CONFIRM3_APPROVED=1 .venv/bin/python -I paper1-post-training/skills/e1_eval.py --arm B_P0
+n7sft|PT_S1_CONFIRM3_APPROVED=1 .venv/bin/python -I paper1-post-training/skills/e1_eval.py --arm B_L3
+n7sft|PT_S1_CONFIRM3_APPROVED=1 .venv/bin/python -I paper1-post-training/skills/e1_eval.py --arm B_P3
+n7sft|PT_S1_CONFIRM3_APPROVED=1 .venv/bin/python -I paper1-post-training/skills/e1_eval.py --arm SFT
+n7grpo|PT_S1_CONFIRM3_APPROVED=1 .venv/bin/python -I paper1-post-training/skills/e1_eval.py --arm GRPO_anc

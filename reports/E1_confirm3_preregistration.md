@@ -185,3 +185,30 @@ There are no 1.5B matched-call-rate comparisons: no 1.5B development rows with t
 **The fix:** `e1_common.run_arm` now renders all prompts in the main thread before the thread pool, as S4's `K.evaluate` does.
 
 **What is unchanged:** the arms, prompts, thresholds, contrasts, analysis and decision rules. The freeze was re-issued with the new file hash.
+
+## 11. Window amendment (technical; after the 7B arms, before any 1.5B output and before any analysis)
+
+**State when it was written** (2026-12-27, about 23:45 ET):
+- The five 7B arms are complete and sealed: 2,200 rows each, 0 skipped, 0 missing exact scores.
+- **No confirm3 result has been computed or inspected**: no accuracy, no contrast, no row-level output.
+- `e1_analyze.py` has not been run.
+
+**What happened in window `e1_w1`** (23:35:55–23:36:58 ET):
+- The 1.5B vLLM engine (`serve_lora.sh`, `--gpu-memory-utilization 0.85`) loaded and began serving `B_P0`.
+- After about 25 s it died with `torch.OutOfMemoryError`: the full-vocabulary log-softmax of request C (`prompt_logprobs`) on a 2,048-token prefill chunk needed 1.13 GiB, and only 875 MiB was free.
+- The `B_P0` client stopped on the reset connection. `run_arm` writes only at the end of a pass, so **no 1.5B row was persisted**, and none was seen.
+- The plan aborted, the window trap restored the shared 7B, and the restore was verified: downtime 62 s; `/v1/models` serves `Qwen/Qwen2.5-7B-Instruct`; the test inference answered 4; GPU 20,205 MiB.
+
+**The fix:**
+- `serve_lora.sh` takes an optional `GPU_UTIL` (default 0.85, unchanged for every earlier plan).
+- The new plan `e1_w2.plan` serves the same models and adapters with `GPU_UTIL=0.65`.
+- The jobs file `e1_w2_jobs.txt` is identical to `e1_w1_jobs.txt`.
+- The memory setting changes only the KV-cache pool size, not the model, prompts, decoding parameters or scoring.
+
+**Status under §4:**
+- This is a technical interruption. Every 1.5B request is "missing", so the one complete pass per 1.5B arm runs in full.
+- It is recorded in the execution report and in the freeze amendment (`results/E1_freeze.json`, key `amendments`).
+
+**What is unchanged:** the arms, prompts, checkpoints, thresholds, contrasts, analysis code and decision rules. The sealed 7B files are hashed into the amendment and are not rerun.
+
+**Approval:** a second downtime window needs the user's approval (brief §5). It is run only after that approval.

@@ -38,5 +38,10 @@ case $STAGE in
     OUT_ROOT=$OUT MODELS="n7sft n7grpo" RUNPREFIX=e1 bash scripts/p3_window_local.sh e1_w1 scripts/gpu/plans/e1_w1.plan 55 scripts/gpu/plans/e1_w1_jobs.txt
     rc=$?; log "end window rc=$rc"; exit $rc
     ;;
+  window2)   # second attempt after the e1_w1 OOM abort (prereg section 11); requires the user's approval of a second window
+    log "start window e1_w2"
+    OUT_ROOT=$OUT MODELS="n7sft n7grpo" RUNPREFIX=e1w2 bash scripts/p3_window_local.sh e1_w2 scripts/gpu/plans/e1_w2.plan 55 scripts/gpu/plans/e1_w2_jobs.txt
+    rc=$?; log "end window2 rc=$rc"; exit $rc
+    ;;
   *) log "unknown stage"; exit 2 ;;
 esac
