@@ -1995,3 +1995,29 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 
 *Accepted (pending review).*
 
+**D-106 · 2026-12-28 · Paper 1 ACL-oriented extension, Tier 1 (approved: 8-hour autonomous budget; GPU work only on gpu-node-2; no gpu-node-1, cloud GPU or paid API): literature / venue audit done, family-disjoint benchmark preregistered and frozen, Tier 1 GPU experiments NOT RUN (gpu-node-2 hardware fault); CONDITIONAL GO for Tier 1 execution.**
+- **Node rule change:** the brief makes gpu-node-2 the only authorized GPU node and forbids gpu-node-1. This reverses the earlier rule ("use gpu-node-1 exclusively").
+- **Infrastructure finding:** gpu-node-2's RTX 3090 has been off the bus since 2026-12-25 10:14 ET (Xid 79; Xid 154 "Node Reboot Required"; about 57,000 driver errors since). It was inspected read-only. No reboot was attempted (no sudo, outside this session's authority), and gpu-node-1 was not contacted. **No training or inference ran.**
+- **ACL-0** ([audit](reports/ACL0_literature_and_novelty_audit.md), [gaps](reports/ACL0_reviewer_gap_analysis.md), [roadmap](reports/ACL_research_roadmap.md), [annex](reports/ACL0_literature_tables.md)):
+  - **Novelty:** propensity vs discrimination is criterion vs sensitivity (SDT; already applied to LLM abstention in 2026), so it is not a new concept. The defensible core is the controlled attribution of which intervention class moves which axis.
+  - **Contrary evidence to address:** JTPRO, PA-Tool, Trace-Free+ (input-side gains) and ToolRL / Tool-N1 (RL > SFT).
+  - **Venue facts:** ACL 2027 ARR deadline 4 Jan 2027; official LaTeX template; 8 pages; a Limitations section is required.
+- **ACL-1** ([design](reports/ACL1_experimental_design.md), [data audit](reports/ACL1_dataset_and_contamination_audit.md), [preregistration](reports/ACL1_preregistration.md); freeze `results/ACL1_freeze.json`, commit `f82781d`, before any training or evaluation):
+  - **Split:** 10 held-out bge-m3 families plus a buffer (cosine 0.80 / name-token 0.5 / identical description); unseen tools (the Paper 1 unseen group plus 182 held-out seen-group names) with an alias buffer (0.88).
+  - **Holdout:** a sealed 576 × 5 K, built from fresh requests (150 seen / 150 unseen / 126 family / 150 NO_CALL).
+  - **Training data:** 4,000-request standard and hard-negative training sets.
+  - **Leakage gates:** all pass.
+  - **Models:** Granite 3.1 2B Instruct (Apache-2.0) as the second family. Llama 3.2 is gated and the Hugging Face token is expired; SmolLM3 is rejected for its Qwen3-distilled post-training.
+  - **Granite code path:** the SFT path was verified by a CPU dry run (`results/ACL2_granite_cpu_dryrun.json`).
+  - **Primary contrasts:** P1–P6 with Holm; +3 pp MME; GO / CONDITIONAL GO / NO-GO rules.
+- **ACL-2** ([cross-model](reports/ACL2_cross_model_generalization.md), [post-training](reports/ACL2_post_training_results.md), [call propensity](reports/ACL2_call_propensity_analysis.md)): **not executed** (hardware). No reduced pilot, because none could answer the registered question without spending the sealed holdout.
+- **ACL-3** ([leakage](reports/ACL3_leakage_audit.md), [unseen tools](reports/ACL3_unseen_tool_generalization.md), [unseen families](reports/ACL3_unseen_family_generalization.md)):
+  - **UTRB-v1 is leakier than recorded:** under strict tool-level rules its held-out-family track is leaky for 66 / 142 requests (no v1.2 claim depends on it). The unseen-tool tracks of UTRB-v1 and confirm2 are partly leaky.
+  - **Post hoc strict-subset reanalysis of existing Qwen predictions (exploratory):** SFT's forced-choice gain transfers to unseen tools (confirm2 +9.1 vs +9.3 seen; UTRB-v1 +11 to +13) and to 4 strict held-out families (+14 to +16).
+  - **Hard-negative SFT** raises discrimination and abstention on unfamiliar tools simultaneously; its joint gain shrinks or reverses.
+- **ACL-4** ([unified results](reports/ACL4_unified_results.md), [statistics](reports/ACL4_statistical_analysis.md), [limitations](reports/ACL4_limitations.md), [decision](reports/ACL4_research_decision.md), [next phase](reports/ACL_next_phase_plan.md), [manuscript revision plan](reports/ACL_manuscript_revision_plan.md)):
+  - **Claims:** C is strengthened (exploratory); A, B, E and F are unchanged; D stays secondary. One model family is still the main weakness.
+  - **Next session:** **CONDITIONAL GO for Tier 1 execution.** Conditions: the node is repaired and healthy, and Hugging Face access works. Then Tier 2, then Tier 3.
+- **Unchanged:** manuscript v1.2 (not modified), confirm2 / confirm3 spent, N9 paused, no Paper 2 / 3, no human annotation.
+
+*Accepted (pending review).*

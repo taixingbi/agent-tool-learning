@@ -1,0 +1,53 @@
+{
+ "decision": "D-106",
+ "purpose": "CPU code-path check of the Granite LoRA SFT path (not an experiment; 2 steps, fp32, no evaluation on ACL-1 eval)",
+ "env": "scratch venv with the requirements-gpu.lock training pins (torch 2.10.0, transformers 4.57.6, peft 0.17.1, accelerate 1.10.1); Apple M4 CPU",
+ "command": "sft_train.py --config paper1-post-training/configs/acl1_sft_granite.yaml --train data/processed/pt/acl1/inputs/sft_hn.granite.jsonl.gz --val-dir <val_dev.granite> --model ibm-granite/granite-3.1-2b-instruct --revision bbc2aed5 --eot <|end_of_text|> --cpu-dry-run",
+ "summary": {
+  "torch": "2.10.0",
+  "cpu_dry_run": true,
+  "model": "ibm-granite/granite-3.1-2b-instruct",
+  "revision": "bbc2aed595bd38bd770263dc3ab831db9794441d",
+  "train_file": "sft_hn.granite.jsonl.gz",
+  "train_content_sha256": "d9ff108cc307bebca7e070da54d84eb06f80b9b67f9311fb6d5cc08e2a7edb22",
+  "train_rows": 4000,
+  "val_sets": {
+   "val_dev.granite": 4
+  },
+  "trainable_params": 28180480,
+  "all_params": 2561712128,
+  "trainable_frac": 0.011000642770115346,
+  "samples_seen": 8,
+  "load_s": 198.8,
+  "train_s": 195.8,
+  "merge_s": 53.8,
+  "s_per_step": 97.88,
+  "train_loss_mean": 0.07289648801088333,
+  "first_losses": [],
+  "last_losses": [],
+  "eval_log": [
+   {
+    "eval_val_dev.granite_loss": 0.948848307132721,
+    "eval_val_dev.granite_runtime": 16.9699,
+    "eval_val_dev.granite_samples_per_second": 0.236,
+    "eval_val_dev.granite_steps_per_second": 0.236,
+    "epoch": 0.002,
+    "step": 2
+   }
+  ],
+  "reload_check": {
+   "adapter_tensors_keys": 560,
+   "adapter_tensors_max_abs_diff": 0.0,
+   "adapter_dtypes": {
+    "in_memory": "torch.float32",
+    "reloaded": "torch.float32"
+   },
+   "max_abs_logit_diff": 0.0,
+   "argmax_agreement": 1.0
+  },
+  "merge_check": {
+   "max_abs_logit_diff_vs_unmerged": 0.0006771087646484375,
+   "argmax_agreement_vs_unmerged": 1.0
+  }
+ }
+}

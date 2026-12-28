@@ -43,6 +43,18 @@ The focus is training and evaluation, not a new agent framework.
     - **Automated data-quality audit** ([F1](reports/F1_automated_data_quality_audit.md)): no structural defect on UTRB-v1, confirm2 or confirm3; no current-checkpoint overlap on confirm3; NO_CALL constructions differ measurably. Candidate sets are not nested across K (erratum E-01).
     - **Post hoc sensitivity, frozen first** ([F2](reports/F2_statistical_sensitivity_analysis.md)): the SFT gain (+15.4 to +16.8 across exclusions; > +9 pp under 20 % label noise) and its discrimination basis are robust. The input-side null holds at the evaluated mix and is qualified by label mix. **SFT − 7B is fragile** (+0.32 n.s. without familiar-gold requests; 3 targeted label errors break it) and is **downgraded** to "at least matched" ([F3](reports/F3_claim_robustness_analysis.md)).
     - **Documents:** [PAPER1_FINAL_RESEARCH_DECISION.md](reports/PAPER1_FINAL_RESEARCH_DECISION.md), [F4 evidence matrix](reports/F4_final_evidence_matrix.md), [errata](reports/F4_errata.md), [reproducibility](reports/PAPER1_REPRODUCIBILITY.md); **manuscript v1.2** [paper1-post-training/manuscript/v1.2_2026-12-28/](paper1-post-training/manuscript/v1.2_2026-12-28/README.md) (`main.pdf`; 120 / 120 numbers checked). Venue not selected; the LaTeX port is blocked (no toolchain). The repository declares no licence yet.
+  - **D-106: ACL-oriented extension, Tier 1. Preregistered and frozen; not executed (GPU fault).**
+    - **Literature / venue audit** ([ACL-0](reports/ACL0_literature_and_novelty_audit.md)): propensity vs discrimination is SDT criterion vs sensitivity (not a new concept). The contribution is the controlled per-axis attribution. ACL 2027 ARR deadline 4 Jan 2027.
+    - **Family-disjoint benchmark** ([ACL-1 preregistration](reports/ACL1_preregistration.md)):
+      - 10 held-out families with similarity buffers, unseen tools with alias buffers, a sealed 576-request holdout;
+      - Granite 3.1 2B as the second model family;
+      - frozen before any output; all leakage gates pass.
+    - **Not run:** gpu-node-2's GPU is off the bus (Xid 79, node reboot required), so no training or inference took place ([ACL-2](reports/ACL2_cross_model_generalization.md)).
+    - **Exploratory, existing Qwen predictions** ([ACL-3](reports/ACL3_unseen_tool_generalization.md)):
+      - SFT's discrimination gain transfers to leakage-strict unseen tools and held-out families;
+      - hard negatives raise abstention on unfamiliar tools;
+      - UTRB-v1's family track is 46 % leaky under strict rules.
+    - **Decision:** **CONDITIONAL GO** for Tier 1 execution ([ACL-4](reports/ACL4_research_decision.md)).
 - **Paper 2 (working): continual skill learning in non-stationary agent environments.** Literature and datasets only; not started.
 
 **Earlier status (2026-12-25): one preparatory stage and two papers (D-072).** See [REPOSITORY_INDEX.md](REPOSITORY_INDEX.md) and [MIGRATION_MAP.md](reports/MIGRATION_MAP.md). The table below is the D-072 structure; its "Paper 1" row is the completed post-training study (D-073 to D-095), which is now the post-training half of the skill-first comparison.

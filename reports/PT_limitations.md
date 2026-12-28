@@ -125,4 +125,10 @@ This lists what prevents stronger conclusions from the Paper 1 evidence. Every l
     - **Input-side joint effects depend on the label mix** (propensity shifts). The 1.5B P3 prompt exceeds +3 pp on an 88 % NO_CALL subset while lowering correct-tool accuracy. Targeted label errors on 2–4 % of confirm3 requests could lift an input-side upper bound to +3 pp.
     - **Construction:** candidate sets are not nested across K (erratum E-01; statistics unaffected).
     - **Release:** the repository declares no licence; the LaTeX version was not produced (no toolchain).
+60. **D-106 (ACL extension, Tier 1) ran no new experiment.**
+    - **Not run:** the cross-family (Granite 3.1 2B) and family-disjoint (Qwen) post-training experiments are preregistered and frozen but not executed. gpu-node-2's GPU is off the bus (Xid 79). Paper 1 remains single-family.
+    - **Exploratory only:** its new numbers are post hoc reanalyses of existing UTRB-v1 / confirm2 predictions on strict subsets defined in this phase.
+    - **Leakage:** under strict tool-level rules, UTRB-v1's held-out-family track is leaky for 66 / 142 requests, and the unseen-tool tracks of UTRB-v1 and confirm2 are partly leaky (alias / related-endpoint overlap). The SFT gains survive on the strict subsets.
+    - **The new holdout:** one data source (xlam-60k tools), 10 embedding-cluster families (2 small), a narrower training tool set, unknown foundation-model exposure, rule-derived labels.
+    - **Other:** Llama 3.2 was not accessible. `python -I` ignores `PYTHONHASHSEED` (builders must re-execute themselves). Full list: [ACL4_limitations.md](ACL4_limitations.md).
 
