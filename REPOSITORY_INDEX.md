@@ -2,7 +2,7 @@
 
 | Research unit | Status | Index | Code | Reports | Results | Decisions |
 |---|---|---|---|---|---|---|
-| **Paper 1 (working, D-096 / D-097) — Skill optimization vs model post-training** | **S1 done (tool descriptions: NO-GO); S2 one-window pilot done (agent-side prompts: NO-GO); S3 done (7B transfer: outcome B); S4 done (7B-specific optimization: NO-GO); manuscript v1.0 drafted (D-102), not submission-ready; E2 GEPA baseline done (NO-GO for the tested configuration, D-103)** | [manuscript v1.0](paper1-post-training/manuscript/v1.0_2026-12-27/README.md), [E2 supplement](paper1-post-training/manuscript/v1.1_E2_supplement_2026-12-27/README.md) | `paper1-post-training/skills/` | `reports/S0_*.md`, `reports/S1*.md` | `results/S0_pool_audit.json`, `results/S1*.json`, `results/S2*.json`, `results/S3*.json`, `results/S4*.json`, `results/E2*.json` | D-096 to D-103 |
+| **Paper 1 (working, D-096 / D-097) — Skill optimization vs model post-training** | **S1 done (tool descriptions: NO-GO); S2 one-window pilot done (agent-side prompts: NO-GO); S3 done (7B transfer: outcome B); S4 done (7B-specific optimization: NO-GO); manuscript v1.0 drafted (D-102); E2 GEPA baseline done (NO-GO for the tested configuration, D-103); E1 confirm3 done (input-side null confirmed; confirm3 spent, D-104); manuscript v1.1, readiness CONDITIONAL** | [manuscript v1.1](paper1-post-training/manuscript/v1.1_2026-12-28/README.md), [manuscript v1.0](paper1-post-training/manuscript/v1.0_2026-12-27/README.md), [E2 supplement](paper1-post-training/manuscript/v1.1_E2_supplement_2026-12-27/README.md) | `paper1-post-training/skills/` | `reports/S0_*.md`, `reports/S1*.md` | `results/S0_pool_audit.json`, `results/S1*.json`, `results/S2*.json`, `results/S3*.json`, `results/S4*.json`, `results/E2*.json` | D-096 to D-103 |
 | **Paper 2 (working, D-096) — Continual skill learning** | literature only | [reports/S0_paper2_continual_skill_learning.md](reports/S0_paper2_continual_skill_learning.md) | — | `reports/S0_paper2_continual_skill_learning.md` | — | D-096 |
 | Paper 1 post-training study (SFT, GRPO; the post-training half of the skill comparison) | complete (D-095) | [paper1-post-training/README.md](paper1-post-training/README.md) | `paper1-post-training/` (imports `paper1-tool-routing/routing/` read-only; reuses `src/training/sft_train.py`, `src/training/grpo/loss.py`) | `reports/PT_*.md` | `results/PT_*.json`; per-run outputs in `results/pt_runs/` (gitignored) | D-072 onward |
 | Baseline — Tool Routing Baseline | complete | [baseline/README.md](baseline/README.md) | `paper1-tool-routing/` | `reports/P1*_*.md`, `reports/PAPER1_*.md`, [BASELINE_final_summary.md](reports/BASELINE_final_summary.md) | `results/P1_*.json`, `results/P1E_*.json` | D-065, D-066, D-068 to D-071 |
@@ -149,9 +149,19 @@
 
 | Item | Path |
 |---|---|
-| Reports | `reports/E2_GEPA_feasibility.md`, `E2_GEPA_preregistration.md`, `E2_GEPA_optimization_history.md`, `E2_GEPA_screening_results.md`, `E2_GEPA_call_propensity_analysis.md`, `E2_GEPA_efficiency.md`, `E2_GEPA_research_decision.md`; proposal `E1_confirm3_proposed_protocol.md` |
+| Reports | `reports/E2_GEPA_feasibility.md`, `E2_GEPA_preregistration.md`, `E2_GEPA_optimization_history.md`, `E2_GEPA_screening_results.md`, `E2_GEPA_call_propensity_analysis.md`, `E2_GEPA_efficiency.md`, `E2_GEPA_research_decision.md` |
 | Code | `paper1-post-training/skills/`: `e2_common.py` (GEPA adapter, feedback, reflection LM, content checks, meta-prompt), `e2_gepa.py` (smoke / staged run), `e2_post.py` (deployability on V2g-H, GEPA-Cal rows, QC2), `e2_screen.py`, `e2_analyze.py` (registered), `e2_freeze.py`, `e2_history.py`; `scripts/e2_run.sh`; `tests/test_e2.py` |
 | Environment | `.venv-gepa` (git-ignored), pinned by `paper1-post-training/skills/requirements-e2.txt` (`gepa==0.1.4`) |
 | Prompts | `paper1-post-training/skills/prompts/e2/` (`GEPA.txt` = P0, `GEPAN.txt` GEPA-native, `QC2.txt` clean control) |
 | Results | `results/E2_freeze.json` (pre-run), `E2_prompts_freeze.json`, `E2_optimization_log.json`, `E2_post_log.json`, `E2_screen_meta.json`, `E2_analysis.json`, `E2_gepan_matched_call_rate.json` (descriptive); rows and raw logs in `results/pt_runs/e2/` (git-ignored; sha256 recorded) |
 | Manuscript supplement | `paper1-post-training/manuscript/v1.1_E2_supplement_2026-12-27/` (`supplement.typ`, `supplement.pdf`, figure S1) |
+
+## E1: one-time independent confirmation on confirm3 (D-104)
+
+| Item | Path |
+|---|---|
+| Reports | `reports/E1_confirm3_proposed_protocol.md`, `E1_confirm3_preregistration.md` (§10–§11 technical amendments), `E1_confirm3_execution.md`, `E1_confirm3_results.md`, `E1_call_propensity_analysis.md`, `E1_generalization_analysis.md`, `E1_research_decision.md` |
+| Code | `paper1-post-training/skills/`: `e1_common.py` (arm registry, gate, one-pass runner), `e1_eval.py`, `e1_analyze.py` (registered), `e1_freeze.py`, `e1_freeze_amend.py`, `e1_generalization.py` (descriptive), `e1_audit.py`; `scripts/e1_run.sh`; plans `scripts/gpu/plans/e1_w{1,2}.plan`, `e1_w{1,2}_jobs.txt`; `tests/test_e1.py` |
+| Results | `results/E1_freeze.json` (pre-run; amendments A1, A2), `E1_analysis.json`, `E1_generalization.json`, `E1_audit.json`; sealed rows, `SEALED.json`, run / window logs and the service monitor in `results/pt_runs/e1/` (git-ignored; sha256 recorded) |
+| Data status | `data/processed/pt/s1/sealed/confirm3.jsonl` is **spent** (evaluated once, D-104); do not reuse for selection, tuning or confirmation |
+| Manuscript | `paper1-post-training/manuscript/v1.1_2026-12-28/` (v1.1: E2 + E1 integrated; `main.pdf`; Fig. 10–11; claim matrix section F; number audit 89 checks) |

@@ -32,7 +32,12 @@ The focus is training and evaluation, not a new agent framework.
     - **Validation:** GEPA's best candidate (+1.3 pp on its own 300-item selection set) and every other candidate fell below P0 on 974 held-out validation items, so the registered GEPA arm is P0.
     - **UTRB-v1 screening:** GEPA − P0-Cal −0.25 [−0.60, +0.11]; GEPA − clean control +0.28 [−0.42, +0.95]; GEPA-native − P0 −0.42 [−1.51, +0.67] (a propensity shift, lower AUROC, +1 pp invalid).
     - **Qualifications:** one seed, a 7B reflector, and a meta-prompt wording defect (disclosed).
-    - **Documents:** [E2_GEPA_research_decision.md](reports/E2_GEPA_research_decision.md); supplement [v1.1_E2_supplement_2026-12-27/](paper1-post-training/manuscript/v1.1_E2_supplement_2026-12-27/README.md); E1 confirm3 protocol proposed, not run ([E1_confirm3_proposed_protocol.md](reports/E1_confirm3_proposed_protocol.md)).
+    - **Documents:** [E2_GEPA_research_decision.md](reports/E2_GEPA_research_decision.md); supplement [v1.1_E2_supplement_2026-12-27/](paper1-post-training/manuscript/v1.1_E2_supplement_2026-12-27/README.md).
+  - **E1 (D-104): one-time independent confirmation on confirm3 (440 requests, 2,200 items; evaluated once, now spent).**
+    - **Input side: INPUT-SIDE NULL CONFIRMED.** All six preselected input-side contrasts (7B Q2, P3T, QC2, P0-Cal; 1.5B L3 library, P3) lie within −0.50 to +0.50 pp, and every 95 % upper bound is ≤ +1.41 pp, below the +3 pp MME. At matched call rate, no 7B prompt gains more than +0.86 pp.
+    - **Post-training:** SFT − 1.5B base +16.18 [+13.91, +18.45], through discrimination (forced choice +13.9). SFT − 7B P0 +2.73 [+1.05, +4.36] (Holm 0.015): small, on seen tools, label-dependent; not a general ranking.
+    - **Execution:** two 1.5B windows were needed (the first aborted after 30 s on GPU OOM; the second was separately approved). Shared-7B downtime was 62 s + 26.7 min; the 7B was restored and verified. $0.
+    - **Documents:** [E1_research_decision.md](reports/E1_research_decision.md) (Paper 1 readiness **CONDITIONAL**: a targeted label audit is proposed, not performed); manuscript **v1.1** [paper1-post-training/manuscript/v1.1_2026-12-28/](paper1-post-training/manuscript/v1.1_2026-12-28/README.md).
 - **Paper 2 (working): continual skill learning in non-stationary agent environments.** Literature and datasets only; not started.
 
 **Earlier status (2026-12-25): one preparatory stage and two papers (D-072).** See [REPOSITORY_INDEX.md](REPOSITORY_INDEX.md) and [MIGRATION_MAP.md](reports/MIGRATION_MAP.md). The table below is the D-072 structure; its "Paper 1" row is the completed post-training study (D-073 to D-095), which is now the post-training half of the skill-first comparison.

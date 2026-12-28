@@ -1944,10 +1944,33 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 
 *Accepted (pending review).*
 
-**D-104 · 2026-12-27 · E1 one-time independent confirmation on confirm3 (approved: 8-hour autonomous budget, one ≤ 60-min gpu-node-1 window): preregistered and frozen; running.**
+**D-104 · 2026-12-27 / 28 · E1 one-time independent confirmation on confirm3 (approved: 8-hour autonomous budget, one ≤ 60-min gpu-node-1 window; a second window approved separately): INPUT-SIDE NULL CONFIRMED; confirm3 spent; manuscript v1.1; Paper 1 readiness CONDITIONAL.**
 - **Preregistration:** [E1_confirm3_preregistration.md](reports/E1_confirm3_preregistration.md); freeze `results/E1_freeze.json`. Committed and pushed before any confirm3 output; `e1_eval.py` refuses otherwise. Before the freeze, confirm3 was hashed only; it was not read.
 - **Arms:**
   - **7B:** P0, P3T, Q2, QC2, GEPA-native (descriptive), plus derived P0-Cal (τ₀ = 0.564). The deployed GEPA arm is byte-identical to P0.
   - **1.5B:** base P0 / L3 library / P3, SFT, GRPO-anchoring, plus derived SFT-Cal (τ = 2.868, from confirm2).
   - **Checkpoints:** hashes were re-verified on gpu-node-1.
 - **Analysis:** 9 Holm contrasts; paired request-clustered bootstrap, 10,000 resamples, seed 104001. An input-side lever is confirmed positive only if ≥ +3 pp, CI > 0, Holm < 0.05, it beats P0-Cal (7B levers) and the protected metrics are within 2 pp. A confirmed null needs a CI upper bound < +3 pp; otherwise the result is INCONCLUSIVE.
+- **Technical amendments, before any result:**
+  - **A1 (`69d1e64`):** prompt rendering moved to the main thread after a thread-unsafe import stopped the first 7B start (no request sent).
+  - **A2 (`8eac185`):** after window e1_w1 aborted on a 1.5B vLLM CUDA OOM (request-C prompt log-softmax at `gpu-memory-utilization` 0.85; no 1.5B row persisted; 7B restored after 62 s), `serve_lora.sh` gained a `GPU_UTIL` override (default unchanged) and `e1_w2.plan` uses 0.65.
+  - The user approved the second window ("Approved, open the second window with the 0.65 setting").
+- **Execution** ([E1_confirm3_execution.md](reports/E1_confirm3_execution.md)):
+  - 7B arms on 12-27, 22:16–23:35 ET (≤ 8 in flight; no foreign traffic, KV ≤ 10.8 %); 1.5B arms in window e1_w2 on 12-28, 07:47–08:14 ET.
+  - Shared-7B downtime 62 s + 1,602 s. After e1_w2: health 200, model id, test completion, KV 0 %, GPU 20,205 MiB. gpu-node-2 untouched; $0.
+  - 10 arms × 2,200 rows; 0 missing / skipped / duplicate rows; no resume (`results/E1_audit.json`, all checks pass).
+  - Wall-clock exceeded the 8-hour budget only while waiting for the second-window approval.
+- **Results** ([E1_confirm3_results.md](reports/E1_confirm3_results.md)):
+  - **C1–C6 confirmed null:** Q2 +0.36, P3T +0.50, P0-Cal 0.00, QC2 +0.32, L3 −0.50, P3 −0.14; max upper bound +1.41 pp; Holm 1.00.
+  - **C7:** SFT − base +16.18 [+13.91, +18.45]. **C8:** SFT − base + L3 +16.68.
+  - **C9:** SFT − 7B P0 +2.73 [+1.05, +4.36], Holm 0.015. It is below the MME at its point estimate, on seen tools and label-dependent; with both arms at frozen thresholds it is +0.59 n.s.
+  - **Propensity** ([E1_call_propensity_analysis.md](reports/E1_call_propensity_analysis.md)): prompts move the call rate, not forced choice; matched-call-rate gains ≤ +0.86 [0.00, +1.68]. SFT forced choice +13.9. GRPO-anchoring keeps SFT discrimination but over-abstains (−5.55 vs SFT). The frozen SFT threshold hurts on confirm3 (−2.14).
+  - **Generalization** ([E1_generalization_analysis.md](reports/E1_generalization_analysis.md)): every input-side contrast moved towards 0 versus UTRB-v1; the 1.5B P3 joint harm (−1.83) did not replicate (−0.14), though its forced-choice harm did.
+- **Decision** ([E1_research_decision.md](reports/E1_research_decision.md)):
+  - **Paper 1 readiness: CONDITIONAL.** It is conditional on a targeted human label audit (about 200 confirm3 requests: the SFT / 7B disagreements, the ambiguous items and a random NO_CALL sample), or on submitting with C9 and the absolute NO_CALL levels marked label-dependent (v1.1 does this).
+  - The audit is proposed only. No annotation was performed.
+  - **Manuscript v1.1:** [v1.1_2026-12-28/](paper1-post-training/manuscript/v1.1_2026-12-28/README.md); v1.0 and the E2 supplement unchanged.
+  - **confirm3 is spent.**
+  - **Awaiting separate approval:** the label audit, further experiments, GEPA reruns, training and Paper 2. N9 remains paused.
+
+*Accepted (pending review).*

@@ -110,4 +110,10 @@ This lists what prevents stronger conclusions from the Paper 1 evidence. Every l
     - **Meta-prompt:** the registered meta-prompt replaces GEPA's "niche facts" paragraph. Its wording ("a fixed final sentence … appended automatically") led every accepted candidate to instruct an appended answer sentence (invalid outputs +0.4 to +1.2 pp).
     - **Untested:** a corrected template, a stronger or frontier reflector, merge, other seeds and larger budgets.
     - **Arm identity:** the registered GEPA arm is P0, by the validation-only deployability rule. GEPA-native is descriptive.
-    - **Not confirmation:** confirm3 is sealed, and no E2 result is a confirmation.
+    - **Not confirmation:** no E2 result is a confirmation. The registered GEPA arm (= P0) has a confirm3 contrast of zero by construction (E1); GEPA-native on confirm3 is descriptive.
+58. **E1 (confirm3) confirms only the preselected arms, once, on seen tools.**
+    - **Coverage:** six input-side arms (7B Q2, P3T, QC2, P0-Cal; 1.5B base L3, P3), SFT, the 1.5B base, the 7B P0 and GRPO-anchoring (descriptive). Other screened variants, the SFT-checkpoint prompt arms, the hard-negative arms and Kimi were not evaluated.
+    - **Independence:** independent of every evaluated checkpoint's training data and of every optimizer input, but not globally untouched. Tool requests come from archived Phase-2 SFT rows (219 / 220), and NO_CALL requests have Phase-1 BFCL evaluation exposure (203 / 220). All tool requests are seen-tool; 191 / 220 have an SFT-training gold.
+    - **Labels:** rule-derived. C9 (SFT − 7B +2.73) is decided by 196 disagreement items and is label-dependent.
+    - **One pass per arm:** single greedy runs. Two technical interruptions occurred before any row was persisted (amendments A1, A2); the second needed a separately approved second window. Wall-clock exceeded the 8-hour budget while awaiting that approval.
+    - **Status:** confirm3 is spent.
