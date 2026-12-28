@@ -1,0 +1,17 @@
+{
+ "decision": "D-105",
+ "phase": "F2 freeze (written before any F2 sensitivity output existed)",
+ "frozen_utc": "2026-12-28T19:32:49Z",
+ "files": {
+  "reports/F2_sensitivity_preregistration.md": "b8b759cdc109bdd8283be49283b454e7113c3bac389e712b55c6d0866df35b45",
+  "paper1-post-training/skills/f2_sensitivity.py": "4b3c91cea92b1ead1ca2965901f4f7244b70e63d3e0c6a036a3253de7aeec8b2",
+  "paper1-post-training/skills/f1_audit.py": "d075f18549e1e188d87c96fc961d9972a948fcc1d8aa7a8e41495e7c6b174446",
+  "results/F1_data_quality_audit.json": "ebec446375f23d1425d81cda0775ed78d6e77adfbf965587429b7658b3d82119",
+  "paper1-post-training/skills/e1_analyze.py": "194e4e1155d4826095b13dd3175b4d5bebd76b306ad41906cdf33163f031c2ac",
+  "paper1-post-training/skills/e1_common.py": "0b844ee09192184cb80dd09cd3ddc2cc99b335778ae9c6111260ad8c5ff9fe29",
+  "data/processed/pt/s1/sealed/confirm3.jsonl": "68c084d0a8545c1caaaab6719b9412a4c96c6e3ec3d4e9a48495f0edd2e41046",
+  "data/processed/pt/n8/confirm2.jsonl": "19cc3364f651ab0ea4784338dad6d63aafd42dce2dd7b3547ab886573ace76f3",
+  "data/processed/pt/n2/eval.jsonl": "fcd48820fa6096d0d32220b2823889c399b220957a99aabeaf4642db16b58637"
+ },
+ "output_exists_at_freeze": false
+}
