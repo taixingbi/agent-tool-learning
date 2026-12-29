@@ -1,3 +1,57 @@
+# Paper 1 ACL extension — ACL-3: unseen-tool generalization
+
+**Decision:** D-107. **Date:** 2026-12-28/29 (ET).
+
+**Status:** confirmatory data now exists. The D-106 post hoc reanalysis of UTRB-v1 and confirm2 is kept verbatim in the appendix below.
+
+**Track:** the ACL-1 sealed holdout's unseen-tool track has 150 requests, 109 distinct gold tools and 750 items. No gold tool, alias (cosine ≥ 0.88), identical description or name-token match appears among any training candidate. This was re-verified before training: 0 of 750 gold items appear in any training candidate list. Audit: [ACL3_leakage_audit.md](ACL3_leakage_audit.md).
+
+**Inference:** the contrasts here are registered *secondary* contrasts, so 95 % CIs are given without multiplicity control.
+
+## 1. Results (seed 42)
+
+Unseen-tool track, % (paired difference vs M0 [95 % CI, request bootstrap]):
+
+| Arm | Forced choice | Correct-tool (joint) | Missed-call rate |
+|---|---|---|---|
+| Granite M0 | 76.3 | 73.3 | 4.8 |
+| Granite M3 | 83.3 (**+7.1** [+3.3, +10.7]) | 81.3 (+8.0 [+4.1, +11.9]) | 6.0 (+1.2 [−1.6, +4.1]) |
+| Granite M4 | 85.7 (**+9.5** [+6.0, +13.1]) | 82.5 (+9.2 [+5.2, +13.2]) | 5.1 (+0.3 [−2.9, +3.6]) |
+| Qwen M0 | 69.3 | 68.9 | 1.9 |
+| Qwen M3 | 84.9 (**+15.6** [+12.1, +19.2]) | 82.7 (+13.7 [+10.3, +17.5]) | 4.4 (+2.5 [+0.7, +4.7]) |
+| Qwen M4 | 85.3 (**+16.0** [+12.1, +20.0]) | 78.9 (+10.0 [+5.2, +14.7]) | 9.1 (+7.2 [+4.1, +10.4]) |
+
+**Transfer gap** (gain on unseen tools − gain on seen tools, forced choice M3 − M0; point estimates):
+- Granite: +7.1 − +8.4 = −1.3;
+- Qwen: +15.6 − +12.8 = +2.8.
+
+Neither family shows a meaningful drop from seen to unseen tools.
+
+## 2. Reading
+
+- **H2 (unseen-tool generalization) is supported in both families,** as secondary evidence with CIs well above 0 and above +3 pp. The discrimination gain carries over to tools that were never in any training candidate list.
+- **Replication of the D-106 post hoc finding.** D-106 found +12.6 pp on a strict UTRB-v1 subset for Qwen. On a clean, preregistered holdout the gain is +15.6 [+12.1, +19.2] for Qwen and +7.1 [+3.3, +10.7] for Granite.
+- **The cost on unseen tools is in call recall, and it is Qwen-specific for hard negatives.**
+  - Qwen M4 misses 9.1 % of calls (M3: 4.4; M4 − M3 +4.7 [+1.5, +8.1]). Its joint correct-tool gain over M0 shrinks from M3's +13.7 to +10.0.
+  - Granite M4 does not show this: missed calls change by −0.9 [−3.3, +1.3] vs M3.
+  - At seed 43 the Qwen cost disappears: M4 − M3 missed calls on unseen tools are −0.4 [−3.7, +2.9]. It is not a reproducible effect.
+- **Seed 43** reproduces the unseen-tool discrimination gain: forced choice M3 − M0 is +7.1 [+4.0, +10.1] for Granite and +14.5 [+11.1, +18.1] for Qwen.
+- **By K** (exploratory): the unseen-tool gain grows with the candidate count, as on seen tools. See the by-K section of `results/ACL4_tables.md`.
+
+## 3. Limits
+
+- **Pre-training exposure.** "Unseen" means unseen in this study's training inputs. Pre-training exposure of either base model to xlam-60k tools cannot be ruled out.
+- **Data source.** The tools come from one data source.
+- **Registered secondary subsets** (`ACL4_secondary.json` → `subsets`; computed after the registered run with the D-106 audit's own rules). Forced choice, M3 − M0:
+  - provider-disjoint (135 requests; excludes the 15 requests whose gold names an API that a training or dev tool names): Granite +8.0 [+4.2, +12.0], Qwen +15.7 [+12.2, +19.4];
+  - flag-free (131 requests; no 0.80–0.88 similarity flag): Granite +7.5 [+3.7, +11.3], Qwen +15.3 [+11.6, +19.1].
+
+  The full-track result is not driven by provider overlap or ambiguous items.
+
+---
+
+## Appendix: D-106 record (preserved verbatim; superseded where the D-107 text above differs)
+
 # Paper 1 ACL extension — ACL-3: unseen tool generalization
 
 **Decision:** D-106. **Date:** 2026-12-28.

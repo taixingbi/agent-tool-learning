@@ -1,5 +1,53 @@
 # Paper 1 ACL extension — next-phase plan
 
+**Decision:** D-107. **Date:** 2026-12-29 (ET).
+
+**Recommendation:** **CONDITIONAL GO for Tier 2** ([ACL4_research_decision.md](ACL4_research_decision.md)). Tier 1 is executed: Session A of the D-106 plan is done, including seed 43 for both families. Only M5 (optional GRPO) was not run. The D-106 plan is kept verbatim in the appendix.
+
+## Session B: ACL evidence update and writing (no compute)
+
+1. **SFT finding.** Integrate D-107: SFT discrimination gains replicate in Granite. Unseen-tool transfer holds in both families; held-out-family transfer is confirmed in Qwen and inconclusive in Granite.
+2. **Hard negatives.** Replace the D-106 exploratory "hard negatives raise abstention on unfamiliar tools" with the D-107 result: not reproducible across seeds and families. The main effect is call/no-call AUROC (+0.25 to +0.27).
+3. **Thresholds.** Describe the threshold baseline together with prevalence: dev is 50 % NO_CALL, eval 26 %.
+4. **Format.** SDT reframing, contrary literature, ACL LaTeX port, 8-page limit and the Responsible NLP checklist, as in D-106.
+5. **Compute accounting.** Record D-107 compute: about 5.6 GPU-h on one RTX 3090.
+
+## Session C: Tier 2 (CPU mapping + about 1–3 GPU-h; preregister first)
+
+1. **BFCL single-turn** (simple / multiple / irrelevance / live) as K-way + NO_CALL. Run the Granite and Qwen M0 / M3 / M4 adapters from D-107 **unchanged**, with no retraining.
+2. **When2Call test split** for CALL vs NO_CALL. Audit overlap with the When2Call train rows used in ACL-1 training.
+3. **MetaTool / ToolE** for awareness and similar-choice selection.
+4. **Contamination audit:** extend `acl3_leakage.py` to each benchmark; freeze; evaluate once.
+5. **Window.** One gpu-node-1 window, serving the existing adapters. Restore the shared 7B afterwards.
+
+## Further Tier 1 (optional, only with a new sealed set)
+
+- **P4 power.** Settling Granite family transfer at the observed +3.5 pp needs about 4× the family requests (about 500). That means a new family-disjoint sealed set, because ACL-1 is spent.
+- **Seeds.** Seeds 44+ for both families, to bound seed variance of the hard-negative call-recall effects.
+- **M5.** GRPO from M4 (registered optional, dropped in D-107).
+
+## Session D: Tier 3 (needs API approval)
+
+Unchanged from D-106:
+- corrected GEPA;
+- JTPRO-style joint optimization;
+- a Granite-specific prompt optimizer;
+- NO_CALL prevalence sweeps on the existing ACL-1 outputs (CPU; descriptive only, the holdout is spent);
+- ablations.
+
+## Out of scope throughout
+
+- Paper 2 and Paper 3;
+- N9;
+- reuse of confirm2 / confirm3 / ACL-1 eval for confirmation or tuning;
+- human annotation, unless the owner reverses D-105.
+
+---
+
+## Appendix: D-106 record (preserved verbatim; superseded where the D-107 text above differs)
+
+# Paper 1 ACL extension — next-phase plan
+
 **Decision:** D-106. **Date:** 2026-12-28. **Recommendation:** CONDITIONAL GO for **further Tier 1 execution** ([ACL4_research_decision.md](ACL4_research_decision.md)).
 
 ## Session A: Tier 1 execution (GPU; about 3–4 GPU-h primary, about 6 with seeds)

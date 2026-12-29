@@ -1,3 +1,87 @@
+# Paper 1 ACL extension — ACL-2: call propensity vs tool discrimination
+
+**Decision:** D-107. **Date:** 2026-12-28/29 (ET).
+
+**Sources:**
+- registered levels and contrasts: `results/ACL2_analysis.json`;
+- exploratory threshold transfer and matched-rate-by-track analyses: `results/ACL4_secondary.json`;
+- rendered tables: `results/ACL4_tables.md`.
+
+**Framing (signal-detection terms; ACL-0):**
+- **Call propensity** is the criterion: how often the router calls a tool.
+- **Call discrimination** is the call-score AUROC: separating tool requests from NO_CALL requests.
+- **Tool discrimination** is forced-choice accuracy: picking the right tool when made to choose.
+
+## 1. Three axes per arm
+
+All items. Forced choice is over tool items.
+
+| Arm | Call propensity | False-call rate | Missed-call rate | Call AUROC | Forced choice | Joint |
+|---|---|---|---|---|---|---|
+| Granite M0 | 87.6 | 81.9 | 6.5 | 0.564 | 76.2 | 57.3 |
+| Granite M1 (dev τ) | 82.2 | 74.1 | 14.9 | 0.564 | 76.2 | 56.4 |
+| Granite M2 (P3) | 76.5 | 68.9 | 16.8 | 0.544 | 74.1 | 54.8 |
+| Granite M3 | 90.8 | 86.7 | 7.1 | 0.543 | 82.7 | 62.5 |
+| Granite M4 | 86.0 | 61.6 | 4.5 | 0.810 | 85.6 | 71.0 |
+| Qwen M0 | 92.4 | 90.1 | 3.8 | 0.510 | 68.9 | 51.0 |
+| Qwen M1 (dev τ) | 58.9 | 58.1 | 40.8 | 0.510 | 68.9 | 41.5 |
+| Qwen M3 | 92.8 | 87.9 | 5.0 | 0.554 | 82.1 | 62.1 |
+| Qwen M4 | 81.6 | 52.4 | 7.7 | 0.827 | 83.4 | 70.6 |
+
+## 2. Findings
+
+1. **Standard SFT (M3) works on tool discrimination, not on propensity.**
+   - Its call rate stays within 3 pp of M0 in both families.
+   - Its call AUROC stays at chance level (0.54–0.55).
+   - All of its joint gain is on tool items: joint on tool items +8.0 (Granite) and +13.4 (Qwen); on NO_CALL items −2.9 (Granite) and +4.8 (Qwen).
+
+   This is the propensity-independent gain that Paper 1 claims, and it now holds in a second family.
+2. **Hard-negative SFT (M4) moves the call decision, and not only the criterion.**
+   - **Criterion:** the call rate falls by 4.8 pp (Granite) and 11.2 pp (Qwen) relative to M3.
+   - **Sensitivity:** the call AUROC rises from 0.54–0.55 to 0.81–0.83.
+   - **Matched call rate:** M0 re-thresholded to M4's own call rate reaches joint 57.1 (Granite) and 47.7 (Qwen), against M4's 71.0 and 70.6. M3 re-thresholded to M4's rate reaches 62.0 and 60.6 (exploratory, `ACL4_secondary.json`), so it also stays well below M4.
+
+   **Correction:** D-106 read the post hoc UTRB-v1 pattern as "hard negatives act mainly on propensity". On ACL-1 that reading is **not supported**: hard negatives raise the *sensitivity* of the call decision.
+3. **Calibrating the threshold on the base model does not help, and can hurt badly.**
+   - M1's threshold maximizes dev joint accuracy. Dev is 50 % NO_CALL; eval is 26 % NO_CALL by item, so the threshold over-abstains on eval.
+   - Qwen M1 loses 9.5 pp joint: the missed-call rate goes from 3.8 to 40.8 %.
+   - Granite M1 changes joint by −1.0 [−2.3, +0.3].
+   - With M0's call AUROC near 0.5, no threshold can do much: the base models' first-token call score barely separates tool requests from NO_CALL requests.
+
+   The comparison "SFT vs calibrated threshold" (P3) is therefore easy to pass. The informative test is the matched call rate (finding 2), and it also favours SFT.
+4. **Dev-fitted thresholds transfer to unseen families no better than to seen tools** (exploratory; each arm's own dev threshold applied to eval).
+
+   Missed-call rate on held-out families, untuned → at dev τ:
+
+   | Arm | Untuned | At dev τ |
+   |---|---|---|
+   | Granite M3 | 11.6 | 22.1 |
+   | Qwen M3 | 6.0 | 29.4 |
+   | Qwen M4 | 11.1 | 21.1 |
+   | Granite M4 | 6.3 | 6.3 (τ ≈ 0.17, essentially the greedy decision) |
+
+   The prevalence shift between dev and eval dominates, and it acts in the same direction on every track.
+5. **The transferred prompt (M2, Granite) lowers propensity indiscriminately.**
+   - The call rate falls 11 pp;
+   - NO_CALL accuracy rises +11.6;
+   - tool-item joint falls −7.5 and forced choice −2.2.
+
+   This matches the 2026 literature's observation that prompting moves call rates without improving discrimination. It is a transferred, not an optimized, prompt.
+
+**Seed 43** reproduces findings 1–3:
+- M3 call AUROC 0.55 in both families; M4 0.81 (Granite) and 0.80 (Qwen);
+- M0 at M4's call rate: 56.9 vs 70.5 (Granite) and 49.1 vs 68.1 (Qwen).
+
+## 3. Implications for the manuscript
+
+- **Supported in two families:** "SFT improves tool discrimination at an unchanged call propensity".
+- **Revised:** "hard negatives mainly lower propensity" (D-106, exploratory) becomes "hard negatives improve call/no-call discrimination (AUROC +0.27) and add a small further gain in tool discrimination".
+- **Threshold baselines:** they must be reported together with prevalence. A dev-fitted threshold is prevalence-specific, and the evaluation prevalence (26 % NO_CALL by item) differs from dev (50 %).
+
+---
+
+## Appendix: D-106 record (preserved verbatim; superseded where the D-107 text above differs)
+
 # Paper 1 ACL extension — ACL-2: call-propensity analysis
 
 **Decision:** D-106. **Date:** 2026-12-28.

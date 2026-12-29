@@ -1,5 +1,29 @@
 # Paper 1 ACL extension — ACL-4: limitations
 
+**Decision:** D-107 (update). **Date:** 2026-12-29 (ET).
+
+The D-106 limitations below remain in force, except items 1 and 2 (no Tier 1 experiment, no new inference), which D-107 resolves. Item 5 (the hard-negative pattern) is now tested; see item 3 below.
+
+## D-107 additions
+
+1. **Two model families, two small sizes** (Qwen2.5-1.5B, Granite 3.1 2B), one data source and one holdout. These results establish replication in a second family. They do not establish generality across model families, sizes or tool ecosystems.
+2. **Seeds.** The primary analysis is seed 42 (registered); seed 43 ran for both families. Two seeds cannot bound seed variance. Seed-to-seed changes in missed-call rates (±1–2.5 pp) are as large as the hard-negative effects on them.
+3. **The hard-negative missed-call trade-off is not reproducible.** It appears only for Qwen at seed 42 (+5 pp on unfamiliar tools). It is absent for Granite and at seed 43. More seeds would be needed to bound it.
+4. **P4 was underpowered** for the effect observed: +3.5 pp against an MDE of about 6.6 pp. Granite family transfer stays inconclusive, and settling it needs a new, larger family-disjoint sealed set.
+5. **M1 is a weak baseline on this holdout.** Its dev-fitted threshold assumes dev's 50 % NO_CALL prevalence, while eval has 26 %, so P3 is easy to pass. The matched-call-rate comparison (descriptive, uses eval) is the more informative control.
+6. **M2 is a transferred prompt** (P3, selected on Qwen) and was run on Granite only. It says nothing about optimized prompting for Granite (Tier 3).
+7. **M5 (GRPO) was not run** (registered optional; dropped for time).
+8. **The holdout is spent.** All later analyses of ACL-1 eval rows are descriptive.
+9. **Secondary subsets were computed after the registered run.** The provider-disjoint and flag-free subsets are registered secondary subsets and use the frozen audit's rules.
+10. **Absolute NO_CALL accuracy is low** for M0 and M3 (10–18 %). It depends on the NO_CALL candidate construction (BM25-plausible + random candidates; item 10 of D-106), so it should not be compared with benchmarks that use different NO_CALL designs.
+11. **Operational cost.** The shared 7B service was down for one maintenance window of 5 h 36 min; the owner authorized this. A cheaper protocol, for example serving the adapters alongside the 7B on a second GPU, was not available.
+
+---
+
+## Appendix: D-106 record (preserved verbatim; superseded where the D-107 text above differs)
+
+# Paper 1 ACL extension — ACL-4: limitations
+
 **Decision:** D-106. **Date:** 2026-12-28.
 
 These limitations add to the 15 mandatory limitations of manuscript v1.2 (§14) and to `PT_limitations.md` items 1–59. They concern this phase and what an ACL reviewer will see.

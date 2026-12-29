@@ -1,0 +1,55 @@
+{
+ "decision": "D-107",
+ "window": "acl_w1",
+ "node": "gpu-node-1",
+ "plan": "scripts/gpu/plans/acl_w1.plan",
+ "jobs": "scripts/gpu/plans/acl_w1_jobs.txt",
+ "service_stopped_et": "2026-12-28T20:29:23-05:00",
+ "service_healthy_et": "2026-12-29T02:05:16-05:00",
+ "downtime_s": 20153,
+ "preflight": {
+  "health": 200,
+  "running": 0,
+  "waiting": 0,
+  "client_connections": 0,
+  "gpu_mem_mib_before": 20205
+ },
+ "restore_verification": {
+  "argv_identical_to_original": true,
+  "health": 200,
+  "models": "Qwen/Qwen2.5-7B-Instruct",
+  "max_model_len": 4096,
+  "test_inference_2plus2": "4",
+  "test_inference_capital_of_france": "Paris",
+  "gpu_mem_mib_after": 20205,
+  "health_60s_later": 200,
+  "watchdog_disarmed": true,
+  "leftover_experiment_processes": 0
+ },
+ "hardware_guard": {
+  "samples": 641,
+  "interval_s": 30,
+  "max_temp_c": 77,
+  "new_xid": 0,
+  "hardware_stop": false,
+  "min_disk_free_gb": 334
+ },
+ "jobs_completed": [
+  "acl_t_g_m3",
+  "acl_t_g_m4",
+  "acl_serve_g",
+  "acl_t_q_m3",
+  "acl_t_q_m4",
+  "acl_serve_q",
+  "acl_guard_g43 (173 min <= 200: run)",
+  "acl_t_g_m3s43",
+  "acl_t_g_m4s43",
+  "acl_serve_g43",
+  "acl_guard_q43 (280 min <= 290: run)",
+  "acl_t_q_m3s43",
+  "acl_t_q_m4s43",
+  "acl_serve_q43"
+ ],
+ "gpu_hours_exclusive": 5.6,
+ "oom_fallback_used": false
+}

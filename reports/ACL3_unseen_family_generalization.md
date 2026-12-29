@@ -1,3 +1,76 @@
+# Paper 1 ACL extension — ACL-3: unseen-family generalization
+
+**Decision:** D-107. **Date:** 2026-12-28/29 (ET).
+
+**Status:** confirmatory data now exists. P4 (Granite) and P5 (Qwen) are registered primaries. The D-106 post hoc UTRB-v1 analysis is kept verbatim in the appendix.
+
+**Track:** 126 requests and 103 distinct gold tools from 10 held-out tool families. The families are N2 bge-m3 clusters: 4 N2 held-out clusters plus 6 drawn with seed 106001. The track has 630 items.
+- **Leakage controls:** every tool in these families, plus a buffer of near neighbours (cosine ≥ 0.80, name-token Jaccard ≥ 0.5 or identical description), was excluded from all training and dev inputs.
+- **Similarity:** the maximum cosine of any family gold to any training tool is 0.795.
+- **Requests per family:** f1 15, f5 12, f9 15, f14 15, f17 7, f20 15, f21 15, f23 15, f29 15, f33 2.
+
+## 1. Primary results (registered; Holm over P1–P6)
+
+| ID | Contrast | Diff (pp) [95 % CI, request bootstrap] | Family-cluster CI (10 clusters, descriptive) | Holm p | Class |
+|---|---|---|---|---|---|
+| P4 | Granite M3 − M0, forced choice | +3.5 [−0.0, +7.1] | [+0.8, +6.0] | 0.063 | **inconclusive** |
+| P5 | Qwen M3 − M0, forced choice | **+10.8** [+7.3, +14.4] | [+7.9, +13.5] | < 0.001 | **supported** |
+
+**P4.** P4 is not "not supported": its CI upper bound (+7.1) exceeds +3 pp. It is also not "supported": the request-bootstrap lower bound is −0.0, the two-sided p is 0.063, and the power analysis put the MDE for 126 requests at about 6.6 pp.
+
+**The non-significance is not evidence that there is no transfer.**
+
+## 2. Secondary results on the family track (seed 42)
+
+| Contrast (forced choice) | Granite | Qwen |
+|---|---|---|
+| M3 − M0 | +3.5 [−0.0, +7.1] | +10.8 [+7.3, +14.4] |
+| M4 − M0 | **+6.8** [+3.3, +10.5] | +11.3 [+8.1, +14.8] |
+| M4 − M3 | +3.3 [+0.3, +6.5] | +0.5 [−1.8, +2.7] |
+| provider-disjoint subset (120 requests), M3 − M0 | +4.0 [+0.2, +7.8] | +11.3 [+7.8, +15.0] |
+| flag-free subset (97 requests), M3 − M0 | +4.7 [+0.4, +9.1] | +11.3 [+7.4, +15.5] |
+
+**Family-level sign consistency** (registered secondary; 8 families with ≥ 10 requests; consistent if ≥ 6 of 8):
+
+| Contrast | Positive families | Consistent? |
+|---|---|---|
+| Granite M3 − M0 | **7 / 8** | yes |
+| Qwen M3 − M0 | **8 / 8** | yes |
+| Granite M4 − M0 | 8 / 8 | yes |
+| Qwen M4 − M0 | 8 / 8 | yes |
+
+The Granite M3 − M0 negative family is f1 (−1.3). f17 (7 requests, below the eligibility bar) is −5.7. In every arm f17 is very hard: forced choice is 0–23 %.
+
+**Seed 43** (reproducibility; not the registered result):
+- P4 Granite +5.9 [+2.4, +9.7], which would be supported;
+- P5 Qwen +9.8 [+6.5, +13.3];
+- family signs 8 / 8 (Granite) and 7 / 8 (Qwen).
+
+## 3. Reading
+
+- **H3 (unseen-family generalization) is partially supported.**
+  - Qwen: confirmed (P5), with the effect about 80 % of its seen-tool size.
+  - Granite: the registered primary (P4, standard SFT, seed 42) is inconclusive. It is positive at both seeds (+3.5, +5.9) and would pass at seed 43. The point estimate is positive, 7 of 8 families are positive, and the family-cluster CI excludes 0, but the registered request-level CI touches 0. Hard-negative SFT on Granite does transfer, at +6.8 [+3.3, +10.5], but that is a secondary contrast.
+- **The gain shrinks from seen tools to held-out families in both families** (transfer gap):
+
+  | Contrast | Granite | Qwen |
+  |---|---|---|
+  | M3 − M0 | −4.9 | −2.0 |
+  | M4 − M0 | −4.7 | −4.6 |
+
+  The held-out families are also harder for the base models, by 10 pp (forced choice: Granite M0 80.7 seen vs 71.0 family; Qwen 73.1 vs 63.3).
+- **The family-track gain depends on K** (exploratory, about 126 requests per K). Granite M3 − M0 forced choice is −2.4 at K = 5 and +10.3 at K = 100; Qwen's is +5.6 at K = 5 and +18.2 at K = 100. Most of the transfer appears with large candidate sets, where the base model degrades most.
+- **Missed calls on held-out families** (the D-106 exploratory concern, H4) are reported in [ACL2_call_propensity_analysis.md](ACL2_call_propensity_analysis.md) and [ACL4_unified_results.md](ACL4_unified_results.md) §4. The 28 % missed-call rate seen post hoc on UTRB-v1 does not replicate. The largest rate on ACL-1 is 11.6 % (Granite M3; Qwen M4 11.1 %). The M4 − M3 sign flips between seeds in both families.
+
+## 4. Limits
+
+- **Statistical power.** There are 10 families, 2 of them small (f17 with 7 requests, f33 with 2), so the family-cluster bootstrap is descriptive. The request-level MDE is about 6.6 pp, so P4 was underpowered for the effect observed.
+- **How "family" is defined.** Families are embedding clusters of one tool registry (xlam-60k). A held-out family is a semantic region of that registry, not a different API ecosystem. Cross-benchmark transfer is Tier 2.
+
+---
+
+## Appendix: D-106 record (preserved verbatim; superseded where the D-107 text above differs)
+
 # Paper 1 ACL extension — ACL-3: unseen tool-family generalization
 
 **Decision:** D-106. **Date:** 2026-12-28.

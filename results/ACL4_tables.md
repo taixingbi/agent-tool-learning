@@ -284,91 +284,125 @@
 | granite:M4-M3 | joint | unseen_family | +2.9 [-0.5, +6.3] | [-0.9, +6.4] |
 | granite:M4-M3 | called | nocall | -25.1 [-30.1, -20.0] | [-30.1, -20.1] |
 | granite:M4-M3 | joint | nocall | +25.5 [+20.5, +30.5] | [+20.4, +30.5] |
-| granite:M3-M0 | missed_call | seen_tool | -3.2 [-6.4, -0.1] | [-5.4, +0.0] |
-| granite:M3-M0 | forced | seen_tool | +8.4 [+5.2, +11.7] | [+4.8, +12.5] |
-| granite:M3-M0 | correct_tool | seen_tool | +11.3 [+7.6, +15.3] | [+7.3, +14.7] |
-| granite:M3-M0 | called | seen_tool | +6.4 [+3.1, +9.9] | [+2.9, +8.9] |
-| granite:M3-M0 | joint | seen_tool | +11.3 [+7.6, +15.5] | [+7.3, +14.7] |
-| granite:M3-M0 | missed_call | unseen_tool | +1.2 [-1.6, +4.1] | [-1.4, +4.1] |
-| granite:M3-M0 | forced | unseen_tool | +7.1 [+3.3, +10.8] | [+3.2, +10.3] |
-| granite:M3-M0 | correct_tool | unseen_tool | +8.0 [+4.3, +11.9] | [+4.3, +10.8] |
-| granite:M3-M0 | called | unseen_tool | +2.3 [-0.8, +5.3] | [-1.5, +6.0] |
-| granite:M3-M0 | joint | unseen_tool | +8.0 [+4.1, +11.9] | [+4.3, +10.8] |
-| granite:M3-M0 | missed_call | unseen_family | +4.6 [+0.3, +8.7] | [+0.0, +8.8] |
-| granite:M3-M0 | forced | unseen_family | +3.5 [+0.0, +7.1] | [+0.9, +5.9] |
-| granite:M3-M0 | correct_tool | unseen_family | +4.1 [-0.3, +8.7] | [+0.2, +7.5] |
-| granite:M3-M0 | called | unseen_family | -1.4 [-5.6, +2.7] | [-5.5, +2.6] |
-| granite:M3-M0 | joint | unseen_family | +4.1 [-0.3, +8.6] | [+0.2, +7.4] |
-| granite:M3-M0 | called | nocall | +4.8 [+1.3, +8.4] | [+1.3, +8.4] |
-| granite:M3-M0 | joint | nocall | -2.9 [-6.0, +0.1] | [-6.1, +0.1] |
-| granite:M4-M0 | missed_call | seen_tool | -5.3 [-8.1, -2.7] | [-6.9, -3.2] |
+| granite:M4s43-M3s43 | missed_call | seen_tool | -2.1 [-4.0, -0.5] | [-4.4, -0.2] |
+| granite:M4s43-M3s43 | forced | seen_tool | +2.4 [+0.4, +4.5] | [+0.1, +4.7] |
+| granite:M4s43-M3s43 | correct_tool | seen_tool | +2.7 [+0.3, +5.2] | [+0.2, +5.2] |
+| granite:M4s43-M3s43 | called | seen_tool | +2.0 [+0.3, +3.9] | [+0.0, +4.1] |
+| granite:M4s43-M3s43 | joint | seen_tool | +2.7 [+0.3, +5.2] | [+0.2, +5.2] |
+| granite:M4s43-M3s43 | missed_call | unseen_tool | +1.1 [-1.3, +3.5] | [-2.0, +3.8] |
+| granite:M4s43-M3s43 | forced | unseen_tool | +3.2 [+1.1, +5.3] | [+1.1, +5.7] |
+| granite:M4s43-M3s43 | correct_tool | unseen_tool | +1.1 [-1.3, +3.3] | [-1.0, +3.4] |
+| granite:M4s43-M3s43 | called | unseen_tool | -1.3 [-3.9, +1.1] | [-4.2, +1.9] |
+| granite:M4s43-M3s43 | joint | unseen_tool | +1.1 [-1.3, +3.3] | [-1.0, +3.4] |
+| granite:M4s43-M3s43 | missed_call | unseen_family | +0.6 [-2.1, +3.6] | [-3.5, +7.1] |
+| granite:M4s43-M3s43 | forced | unseen_family | -0.9 [-4.1, +2.2] | [-4.0, +2.1] |
+| granite:M4s43-M3s43 | correct_tool | unseen_family | -3.2 [-6.8, +0.2] | [-7.4, +0.9] |
+| granite:M4s43-M3s43 | called | unseen_family | -1.3 [-4.3, +1.4] | [-7.5, +2.8] |
+| granite:M4s43-M3s43 | joint | unseen_family | -3.2 [-6.7, +0.3] | [-7.3, +0.8] |
+| granite:M4s43-M3s43 | called | nocall | -27.2 [-32.4, -22.1] | [-32.5, -22.3] |
+| granite:M4s43-M3s43 | joint | nocall | +27.2 [+22.1, +32.4] | [+22.3, +32.4] |
+| granite:M3-M0 | missed_call | seen_tool | -3.2 [-6.4, -0.1] | [-5.4, +0.1] |
+| granite:M3-M0 | forced | seen_tool | +8.4 [+5.2, +11.7] | [+4.7, +12.4] |
+| granite:M3-M0 | correct_tool | seen_tool | +11.3 [+7.6, +15.5] | [+7.4, +14.8] |
+| granite:M3-M0 | called | seen_tool | +6.4 [+3.1, +10.0] | [+2.9, +8.9] |
+| granite:M3-M0 | joint | seen_tool | +11.3 [+7.6, +15.3] | [+7.3, +14.9] |
+| granite:M3-M0 | missed_call | unseen_tool | +1.2 [-1.7, +4.1] | [-1.4, +4.1] |
+| granite:M3-M0 | forced | unseen_tool | +7.1 [+3.3, +10.8] | [+3.1, +10.3] |
+| granite:M3-M0 | correct_tool | unseen_tool | +8.0 [+4.1, +11.9] | [+4.3, +10.8] |
+| granite:M3-M0 | called | unseen_tool | +2.3 [-0.8, +5.3] | [-1.5, +6.1] |
+| granite:M3-M0 | joint | unseen_tool | +8.0 [+4.1, +11.9] | [+4.4, +10.8] |
+| granite:M3-M0 | missed_call | unseen_family | +4.6 [+0.5, +8.9] | [-0.2, +8.8] |
+| granite:M3-M0 | forced | unseen_family | +3.5 [+0.0, +7.1] | [+0.9, +6.0] |
+| granite:M3-M0 | correct_tool | unseen_family | +4.1 [-0.3, +8.7] | [+0.2, +7.4] |
+| granite:M3-M0 | called | unseen_family | -1.4 [-5.6, +2.9] | [-5.5, +2.6] |
+| granite:M3-M0 | joint | unseen_family | +4.1 [-0.3, +8.6] | [+0.2, +7.3] |
+| granite:M3-M0 | called | nocall | +4.8 [+1.2, +8.4] | [+1.3, +8.4] |
+| granite:M3-M0 | joint | nocall | -2.9 [-6.1, +0.1] | [-6.0, +0.0] |
+| granite:M4-M0 | missed_call | seen_tool | -5.3 [-8.3, -2.7] | [-6.9, -3.2] |
 | granite:M4-M0 | forced | seen_tool | +11.5 [+8.0, +15.2] | [+6.9, +16.8] |
-| granite:M4-M0 | correct_tool | seen_tool | +15.1 [+11.1, +19.2] | [+9.8, +20.3] |
+| granite:M4-M0 | correct_tool | seen_tool | +15.1 [+11.1, +19.2] | [+9.9, +20.3] |
 | granite:M4-M0 | called | seen_tool | +8.7 [+5.5, +12.0] | [+5.2, +11.8] |
-| granite:M4-M0 | joint | seen_tool | +15.1 [+11.1, +19.3] | [+10.0, +20.4] |
-| granite:M4-M0 | missed_call | unseen_tool | +0.3 [-2.9, +3.6] | [-4.1, +4.7] |
-| granite:M4-M0 | forced | unseen_tool | +9.5 [+6.1, +12.8] | [+5.8, +12.3] |
-| granite:M4-M0 | correct_tool | unseen_tool | +9.2 [+5.3, +13.1] | [+5.1, +12.6] |
-| granite:M4-M0 | called | unseen_tool | +2.7 [-0.8, +6.1] | [-2.3, +7.3] |
-| granite:M4-M0 | joint | unseen_tool | +9.2 [+5.3, +13.2] | [+5.1, +12.6] |
-| granite:M4-M0 | missed_call | unseen_family | -0.6 [-4.0, +2.7] | [-3.7, +2.6] |
-| granite:M4-M0 | forced | unseen_family | +6.8 [+3.3, +10.5] | [+3.7, +9.5] |
-| granite:M4-M0 | correct_tool | unseen_family | +7.0 [+3.3, +10.9] | [+3.8, +9.4] |
-| granite:M4-M0 | called | unseen_family | +3.2 [-0.3, +6.5] | [-0.5, +5.8] |
-| granite:M4-M0 | joint | unseen_family | +7.0 [+3.2, +10.8] | [+3.7, +9.3] |
-| granite:M4-M0 | called | nocall | -20.3 [-26.3, -14.4] | [-26.3, -14.1] |
-| granite:M4-M0 | joint | nocall | +22.5 [+16.7, +28.4] | [+16.8, +28.3] |
-| qwen:M4-M3 | missed_call | seen_tool | -1.2 [-3.2, +0.5] | [-3.3, +0.7] |
-| qwen:M4-M3 | forced | seen_tool | +3.1 [+0.8, +5.6] | [+0.4, +5.7] |
+| granite:M4-M0 | joint | seen_tool | +15.1 [+11.2, +19.3] | [+9.8, +20.4] |
+| granite:M4-M0 | missed_call | unseen_tool | +0.3 [-3.1, +3.6] | [-4.1, +4.6] |
+| granite:M4-M0 | forced | unseen_tool | +9.5 [+6.0, +12.9] | [+5.9, +12.3] |
+| granite:M4-M0 | correct_tool | unseen_tool | +9.2 [+5.2, +13.1] | [+5.0, +12.5] |
+| granite:M4-M0 | called | unseen_tool | +2.7 [-0.8, +6.1] | [-2.3, +7.2] |
+| granite:M4-M0 | joint | unseen_tool | +9.2 [+5.3, +13.1] | [+5.0, +12.7] |
+| granite:M4-M0 | missed_call | unseen_family | -0.6 [-4.0, +2.7] | [-3.6, +2.5] |
+| granite:M4-M0 | forced | unseen_family | +6.8 [+3.3, +10.5] | [+3.5, +9.5] |
+| granite:M4-M0 | correct_tool | unseen_family | +7.0 [+3.2, +10.9] | [+3.7, +9.5] |
+| granite:M4-M0 | called | unseen_family | +3.2 [-0.3, +6.8] | [-0.5, +5.8] |
+| granite:M4-M0 | joint | unseen_family | +7.0 [+3.2, +10.9] | [+3.8, +9.5] |
+| granite:M4-M0 | called | nocall | -20.3 [-26.3, -14.1] | [-26.3, -14.3] |
+| granite:M4-M0 | joint | nocall | +22.5 [+16.8, +28.3] | [+16.9, +28.4] |
+| qwen:M4-M3 | missed_call | seen_tool | -1.2 [-3.2, +0.5] | [-3.4, +0.6] |
+| qwen:M4-M3 | forced | seen_tool | +3.1 [+0.7, +5.6] | [+0.4, +5.6] |
 | qwen:M4-M3 | correct_tool | seen_tool | +3.5 [+1.2, +5.9] | [+1.7, +5.2] |
-| qwen:M4-M3 | called | seen_tool | +1.1 [-0.8, +3.1] | [-0.7, +2.9] |
-| qwen:M4-M3 | joint | seen_tool | +3.5 [+1.2, +6.0] | [+1.8, +5.1] |
+| qwen:M4-M3 | called | seen_tool | +1.1 [-0.8, +3.2] | [-0.7, +2.9] |
+| qwen:M4-M3 | joint | seen_tool | +3.5 [+1.2, +5.9] | [+1.6, +5.2] |
 | qwen:M4-M3 | missed_call | unseen_tool | +4.7 [+1.5, +8.1] | [+1.5, +7.7] |
-| qwen:M4-M3 | forced | unseen_tool | +0.4 [-1.9, +2.7] | [-1.2, +2.4] |
-| qwen:M4-M3 | correct_tool | unseen_tool | -3.7 [-7.7, +0.1] | [-7.4, +0.1] |
+| qwen:M4-M3 | forced | unseen_tool | +0.4 [-1.7, +2.7] | [-1.2, +2.4] |
+| qwen:M4-M3 | correct_tool | unseen_tool | -3.7 [-7.7, +0.0] | [-7.5, +0.2] |
 | qwen:M4-M3 | called | unseen_tool | -4.7 [-8.3, -1.3] | [-7.6, -1.5] |
-| qwen:M4-M3 | joint | unseen_tool | -3.7 [-7.6, +0.0] | [-7.5, +0.0] |
-| qwen:M4-M3 | missed_call | unseen_family | +5.1 [+1.8, +8.7] | [+1.0, +9.4] |
-| qwen:M4-M3 | forced | unseen_family | +0.5 [-1.8, +2.9] | [-1.3, +2.2] |
-| qwen:M4-M3 | correct_tool | unseen_family | -3.6 [-7.3, -0.2] | [-7.3, -0.8] |
-| qwen:M4-M3 | called | unseen_family | -4.6 [-8.2, -1.1] | [-9.2, +0.3] |
-| qwen:M4-M3 | joint | unseen_family | -3.6 [-7.3, -0.3] | [-7.3, -0.7] |
-| qwen:M4-M3 | called | nocall | -35.5 [-40.5, -30.4] | [-40.7, -30.5] |
-| qwen:M4-M3 | joint | nocall | +35.9 [+30.8, +40.8] | [+30.8, +41.1] |
-| qwen:M3-M0 | missed_call | seen_tool | -1.5 [-4.7, +1.7] | [-6.2, +4.0] |
-| qwen:M3-M0 | forced | seen_tool | +12.8 [+9.3, +16.5] | [+10.4, +15.7] |
-| qwen:M3-M0 | correct_tool | seen_tool | +14.9 [+11.3, +18.5] | [+11.8, +17.8] |
-| qwen:M3-M0 | called | seen_tool | +5.5 [+2.0, +8.8] | [-0.4, +10.7] |
-| qwen:M3-M0 | joint | seen_tool | +14.9 [+11.5, +18.4] | [+11.8, +17.8] |
-| qwen:M3-M0 | missed_call | unseen_tool | +2.5 [+0.7, +4.7] | [+0.0, +5.2] |
-| qwen:M3-M0 | forced | unseen_tool | +15.6 [+12.1, +19.1] | [+11.9, +18.9] |
-| qwen:M3-M0 | correct_tool | unseen_tool | +13.7 [+10.3, +17.3] | [+9.7, +17.2] |
-| qwen:M3-M0 | called | unseen_tool | -0.7 [-2.9, +1.5] | [-3.8, +2.4] |
-| qwen:M3-M0 | joint | unseen_tool | +13.7 [+10.3, +17.3] | [+9.9, +17.2] |
-| qwen:M3-M0 | missed_call | unseen_family | +2.7 [+0.2, +5.6] | [+0.8, +4.7] |
-| qwen:M3-M0 | forced | unseen_family | +10.8 [+7.3, +14.4] | [+8.0, +13.5] |
-| qwen:M3-M0 | correct_tool | unseen_family | +11.1 [+7.5, +15.1] | [+7.3, +14.7] |
-| qwen:M3-M0 | called | unseen_family | -1.1 [-4.1, +1.9] | [-3.1, +1.2] |
+| qwen:M4-M3 | joint | unseen_tool | -3.7 [-7.6, +0.0] | [-7.5, +0.2] |
+| qwen:M4-M3 | missed_call | unseen_family | +5.1 [+1.8, +8.7] | [+1.1, +9.3] |
+| qwen:M4-M3 | forced | unseen_family | +0.5 [-1.9, +2.9] | [-1.3, +2.2] |
+| qwen:M4-M3 | correct_tool | unseen_family | -3.6 [-7.3, -0.3] | [-7.3, -0.8] |
+| qwen:M4-M3 | called | unseen_family | -4.6 [-8.2, -1.1] | [-9.3, +0.2] |
+| qwen:M4-M3 | joint | unseen_family | -3.6 [-7.3, -0.3] | [-7.4, -0.8] |
+| qwen:M4-M3 | called | nocall | -35.5 [-40.7, -30.4] | [-40.7, -30.5] |
+| qwen:M4-M3 | joint | nocall | +35.9 [+30.9, +40.9] | [+30.8, +40.9] |
+| qwen:M4s43-M3s43 | missed_call | seen_tool | -4.1 [-6.7, -1.6] | [-7.2, -1.3] |
+| qwen:M4s43-M3s43 | forced | seen_tool | +2.5 [+0.5, +4.7] | [+0.8, +4.4] |
+| qwen:M4s43-M3s43 | correct_tool | seen_tool | +3.1 [+0.8, +5.5] | [+1.1, +5.2] |
+| qwen:M4s43-M3s43 | called | seen_tool | +3.9 [+1.3, +6.5] | [+1.3, +6.6] |
+| qwen:M4s43-M3s43 | joint | seen_tool | +3.1 [+0.8, +5.5] | [+1.1, +5.2] |
+| qwen:M4s43-M3s43 | missed_call | unseen_tool | -0.4 [-3.7, +2.9] | [-4.8, +4.0] |
+| qwen:M4s43-M3s43 | forced | unseen_tool | +1.9 [+0.1, +3.7] | [+0.1, +3.6] |
+| qwen:M4s43-M3s43 | correct_tool | unseen_tool | -1.2 [-4.3, +1.7] | [-4.5, +1.5] |
+| qwen:M4s43-M3s43 | called | unseen_tool | +0.5 [-2.9, +3.9] | [-4.0, +4.7] |
+| qwen:M4s43-M3s43 | joint | unseen_tool | -1.2 [-4.3, +1.7] | [-4.5, +1.6] |
+| qwen:M4s43-M3s43 | missed_call | unseen_family | -1.4 [-4.6, +1.9] | [-4.5, +1.9] |
+| qwen:M4s43-M3s43 | forced | unseen_family | +2.9 [+0.6, +5.4] | [+1.2, +4.5] |
+| qwen:M4s43-M3s43 | correct_tool | unseen_family | +0.6 [-2.7, +3.8] | [-2.6, +2.9] |
+| qwen:M4s43-M3s43 | called | unseen_family | +1.8 [-1.6, +4.9] | [-1.5, +4.5] |
+| qwen:M4s43-M3s43 | joint | unseen_family | +0.6 [-2.9, +3.8] | [-2.5, +2.8] |
+| qwen:M4s43-M3s43 | called | nocall | -21.9 [-26.4, -17.5] | [-26.4, -17.5] |
+| qwen:M4s43-M3s43 | joint | nocall | +22.1 [+17.9, +26.7] | [+17.9, +26.5] |
+| qwen:M3-M0 | missed_call | seen_tool | -1.5 [-4.7, +1.7] | [-6.4, +4.0] |
+| qwen:M3-M0 | forced | seen_tool | +12.8 [+9.2, +16.4] | [+10.3, +15.6] |
+| qwen:M3-M0 | correct_tool | seen_tool | +14.9 [+11.3, +18.4] | [+11.8, +17.8] |
+| qwen:M3-M0 | called | seen_tool | +5.5 [+2.1, +8.8] | [-0.6, +10.6] |
+| qwen:M3-M0 | joint | seen_tool | +14.9 [+11.3, +18.5] | [+11.8, +17.8] |
+| qwen:M3-M0 | missed_call | unseen_tool | +2.5 [+0.5, +4.5] | [+0.0, +5.2] |
+| qwen:M3-M0 | forced | unseen_tool | +15.6 [+12.3, +19.2] | [+11.8, +19.0] |
+| qwen:M3-M0 | correct_tool | unseen_tool | +13.7 [+10.3, +17.3] | [+9.8, +17.3] |
+| qwen:M3-M0 | called | unseen_tool | -0.7 [-2.8, +1.5] | [-3.8, +2.3] |
+| qwen:M3-M0 | joint | unseen_tool | +13.7 [+10.3, +17.3] | [+9.8, +17.3] |
+| qwen:M3-M0 | missed_call | unseen_family | +2.7 [+0.2, +5.4] | [+0.8, +4.7] |
+| qwen:M3-M0 | forced | unseen_family | +10.8 [+7.1, +14.3] | [+7.8, +13.6] |
+| qwen:M3-M0 | correct_tool | unseen_family | +11.1 [+7.5, +14.9] | [+7.3, +14.7] |
+| qwen:M3-M0 | called | unseen_family | -1.1 [-4.1, +1.9] | [-3.1, +1.1] |
 | qwen:M3-M0 | joint | unseen_family | +11.1 [+7.5, +14.9] | [+7.2, +14.7] |
-| qwen:M3-M0 | called | nocall | -2.3 [-5.5, +0.8] | [-5.5, +0.9] |
-| qwen:M3-M0 | joint | nocall | +4.8 [+2.3, +7.6] | [+2.3, +7.5] |
-| qwen:M4-M0 | missed_call | seen_tool | -2.7 [-5.7, +0.4] | [-7.4, +1.6] |
-| qwen:M4-M0 | forced | seen_tool | +15.9 [+12.3, +19.7] | [+13.1, +18.5] |
-| qwen:M4-M0 | correct_tool | seen_tool | +18.4 [+14.7, +22.1] | [+15.6, +20.7] |
-| qwen:M4-M0 | called | seen_tool | +6.5 [+3.3, +9.9] | [+1.6, +11.6] |
-| qwen:M4-M0 | joint | seen_tool | +18.4 [+14.7, +22.1] | [+15.6, +20.8] |
-| qwen:M4-M0 | missed_call | unseen_tool | +7.2 [+4.1, +10.4] | [+3.7, +11.6] |
-| qwen:M4-M0 | forced | unseen_tool | +16.0 [+12.3, +19.9] | [+12.8, +18.7] |
-| qwen:M4-M0 | correct_tool | unseen_tool | +10.0 [+5.2, +14.7] | [+4.7, +14.2] |
-| qwen:M4-M0 | called | unseen_tool | -5.3 [-8.8, -2.0] | [-10.1, -1.6] |
-| qwen:M4-M0 | joint | unseen_tool | +10.0 [+5.2, +14.8] | [+4.8, +14.3] |
-| qwen:M4-M0 | missed_call | unseen_family | +7.8 [+3.8, +12.1] | [+3.1, +12.9] |
+| qwen:M3-M0 | called | nocall | -2.3 [-5.6, +0.8] | [-5.5, +0.9] |
+| qwen:M3-M0 | joint | nocall | +4.8 [+2.3, +7.5] | [+2.3, +7.6] |
+| qwen:M4-M0 | missed_call | seen_tool | -2.7 [-5.9, +0.5] | [-7.5, +1.6] |
+| qwen:M4-M0 | forced | seen_tool | +15.9 [+12.3, +19.6] | [+13.1, +18.5] |
+| qwen:M4-M0 | correct_tool | seen_tool | +18.4 [+14.8, +22.1] | [+15.7, +20.8] |
+| qwen:M4-M0 | called | seen_tool | +6.5 [+3.2, +9.9] | [+1.4, +11.6] |
+| qwen:M4-M0 | joint | seen_tool | +18.4 [+14.8, +22.1] | [+15.6, +20.8] |
+| qwen:M4-M0 | missed_call | unseen_tool | +7.2 [+4.1, +10.5] | [+3.7, +11.4] |
+| qwen:M4-M0 | forced | unseen_tool | +16.0 [+12.3, +20.0] | [+12.8, +18.6] |
+| qwen:M4-M0 | correct_tool | unseen_tool | +10.0 [+5.3, +14.8] | [+4.7, +14.3] |
+| qwen:M4-M0 | called | unseen_tool | -5.3 [-8.9, -2.1] | [-9.9, -1.5] |
+| qwen:M4-M0 | joint | unseen_tool | +10.0 [+5.3, +14.8] | [+4.8, +14.3] |
+| qwen:M4-M0 | missed_call | unseen_family | +7.8 [+3.6, +12.2] | [+3.1, +12.8] |
 | qwen:M4-M0 | forced | unseen_family | +11.3 [+7.9, +14.8] | [+8.0, +13.9] |
-| qwen:M4-M0 | correct_tool | unseen_family | +7.5 [+2.5, +12.2] | [+1.1, +12.3] |
-| qwen:M4-M0 | called | unseen_family | -5.7 [-10.5, -1.3] | [-11.6, -0.1] |
-| qwen:M4-M0 | joint | unseen_family | +7.5 [+2.5, +12.2] | [+1.2, +12.2] |
-| qwen:M4-M0 | called | nocall | -37.7 [-43.6, -32.0] | [-43.6, -31.9] |
-| qwen:M4-M0 | joint | nocall | +40.7 [+35.2, +46.3] | [+35.2, +46.3] |
+| qwen:M4-M0 | correct_tool | unseen_family | +7.5 [+2.5, +12.2] | [+1.1, +12.4] |
+| qwen:M4-M0 | called | unseen_family | -5.7 [-10.5, -1.4] | [-11.5, -0.1] |
+| qwen:M4-M0 | joint | unseen_family | +7.5 [+2.7, +12.2] | [+1.0, +12.3] |
+| qwen:M4-M0 | called | nocall | -37.7 [-43.6, -32.0] | [-43.5, -32.0] |
+| qwen:M4-M0 | joint | nocall | +40.7 [+35.2, +46.4] | [+35.2, +46.3] |
 
 ## Per-family missed-call and forced-choice rates (held-out families, %)
 
@@ -385,6 +419,21 @@
 | f21 | 15 | 0.0 | 0.0 | 93.3 | 93.3 |
 | f23 | 15 | 1.3 | 6.7 | 93.3 | 89.3 |
 | f29 | 15 | 5.3 | 8.0 | 66.7 | 60.0 |
+| f33 | 2 | 0.0 | 0.0 | 100.0 | 100.0 |
+
+**granite:M4s43-M3s43:**
+
+| Family | requests | missed_M4s43 | missed_M3s43 | forced_M4s43 | forced_M3s43 |
+|---|---|---|---|---|---|
+| f1 | 15 | 0.0 | 4.0 | 84.0 | 78.7 |
+| f5 | 12 | 36.7 | 10.0 | 75.0 | 73.3 |
+| f9 | 15 | 8.0 | 14.7 | 78.7 | 81.3 |
+| f14 | 15 | 10.7 | 9.3 | 68.0 | 73.3 |
+| f17 | 7 | 2.9 | 8.6 | 17.1 | 11.4 |
+| f20 | 15 | 13.3 | 14.7 | 80.0 | 89.3 |
+| f21 | 15 | 0.0 | 0.0 | 94.7 | 93.3 |
+| f23 | 15 | 4.0 | 2.7 | 90.7 | 88.0 |
+| f29 | 15 | 5.3 | 9.3 | 60.0 | 64.0 |
 | f33 | 2 | 0.0 | 0.0 | 100.0 | 100.0 |
 
 **granite:M3-M0:**
@@ -430,6 +479,21 @@
 | f21 | 15 | 0.0 | 0.0 | 92.0 | 93.3 |
 | f23 | 15 | 10.7 | 1.3 | 90.7 | 86.7 |
 | f29 | 15 | 12.0 | 4.0 | 61.3 | 61.3 |
+| f33 | 2 | 0.0 | 0.0 | 100.0 | 100.0 |
+
+**qwen:M4s43-M3s43:**
+
+| Family | requests | missed_M4s43 | missed_M3s43 | forced_M4s43 | forced_M3s43 |
+|---|---|---|---|---|---|
+| f1 | 15 | 2.7 | 9.3 | 86.7 | 85.3 |
+| f5 | 12 | 36.7 | 26.7 | 75.0 | 66.7 |
+| f9 | 15 | 2.7 | 12.0 | 78.7 | 76.0 |
+| f14 | 15 | 2.7 | 4.0 | 64.0 | 65.3 |
+| f17 | 7 | 0.0 | 2.9 | 2.9 | 2.9 |
+| f20 | 15 | 14.7 | 16.0 | 85.3 | 80.0 |
+| f21 | 15 | 0.0 | 1.3 | 94.7 | 92.0 |
+| f23 | 15 | 4.0 | 2.7 | 92.0 | 89.3 |
+| f29 | 15 | 9.3 | 9.3 | 62.7 | 58.7 |
 | f33 | 2 | 0.0 | 0.0 | 100.0 | 100.0 |
 
 **qwen:M3-M0:**
@@ -496,31 +560,57 @@
 | qwen:M4 | 1.54 | 56.7 → 47.1 | unseen_tool | 78.9 → 66.8 | 9.1 → 25.2 | – → – |
 | qwen:M4 | 1.54 | 56.7 → 47.1 | unseen_family | 68.2 → 61.8 | 11.1 → 21.1 | – → – |
 | qwen:M4 | 1.54 | 56.7 → 47.1 | nocall | 47.2 → 67.5 | – → – | 52.4 → 32.5 |
+| granite:M3s43 | 1.18 | 71.5 → 66.9 | all | 63.1 → 62.6 | 5.6 → 9.4 | 88.5 → 85.1 |
+| granite:M3s43 | 1.18 | 71.5 → 66.9 | seen_tool | 87.5 → 86.3 | 4.7 → 6.7 | – → – |
+| granite:M3s43 | 1.18 | 71.5 → 66.9 | unseen_tool | 81.9 → 79.3 | 4.5 → 9.2 | – → – |
+| granite:M3s43 | 1.18 | 71.5 → 66.9 | unseen_family | 74.0 → 71.4 | 7.9 → 13.0 | – → – |
+| granite:M3s43 | 1.18 | 71.5 → 66.9 | nocall | 10.9 → 14.9 | – → – | 88.5 → 85.1 |
+| granite:M4s43 | 1.05 | 59.8 → 55.4 | all | 70.5 → 71.4 | 5.4 → 9.7 | 61.3 → 49.6 |
+| granite:M4s43 | 1.05 | 59.8 → 55.4 | seen_tool | 90.1 → 88.4 | 2.5 → 4.8 | – → – |
+| granite:M4s43 | 1.05 | 59.8 → 55.4 | unseen_tool | 82.9 → 78.7 | 5.6 → 11.5 | – → – |
+| granite:M4s43 | 1.05 | 59.8 → 55.4 | unseen_family | 70.8 → 67.5 | 8.6 → 13.5 | – → – |
+| granite:M4s43 | 1.05 | 59.8 → 55.4 | nocall | 38.1 → 50.4 | – → – | 61.3 → 49.6 |
+| qwen:M3s43 | 3.25 | 72.5 → 48.3 | all | 61.7 → 53.7 | 7.5 → 37.0 | 86.5 → 57.9 |
+| qwen:M3s43 | 3.25 | 72.5 → 48.3 | seen_tool | 83.5 → 66.3 | 6.8 → 29.9 | – → – |
+| qwen:M3s43 | 3.25 | 72.5 → 48.3 | unseen_tool | 81.2 → 55.7 | 6.7 → 39.9 | – → – |
+| qwen:M3s43 | 3.25 | 72.5 → 48.3 | unseen_family | 70.6 → 50.2 | 9.2 → 42.2 | – → – |
+| qwen:M3s43 | 3.25 | 72.5 → 48.3 | nocall | 12.9 → 42.1 | – → – | 86.5 → 57.9 |
+| qwen:M4s43 | 2.27 | 60.0 → 46.7 | all | 68.1 → 68.3 | 5.5 → 21.9 | 64.7 → 33.5 |
+| qwen:M4s43 | 2.27 | 60.0 → 46.7 | seen_tool | 86.5 → 79.1 | 2.7 → 13.6 | – → – |
+| qwen:M4s43 | 2.27 | 60.0 → 46.7 | unseen_tool | 80.0 → 64.1 | 6.3 → 29.7 | – → – |
+| qwen:M4s43 | 2.27 | 60.0 → 46.7 | unseen_family | 71.3 → 62.4 | 7.8 → 22.4 | – → – |
+| qwen:M4s43 | 2.27 | 60.0 → 46.7 | nocall | 35.1 → 66.5 | – → – | 64.7 → 33.5 |
 
 ## Matched call rate by track (descriptive)
 
 | Arm @ rate | Track | Target call rate | Joint | Reference arm joint |
 |---|---|---|---|---|
+| granite:M0@M4_rate | all | 86.0 | 57.1 | 71.0 |
 | granite:M0@M4_rate | seen_tool | 97.1 | 79.3 | 91.2 |
 | granite:M0@M4_rate | unseen_tool | 94.0 | 73.3 | 82.5 |
 | granite:M0@M4_rate | unseen_family | 92.4 | 66.5 | 73.2 |
 | granite:M0@M4_rate | nocall | 61.6 | 38.4 | 37.6 |
+| granite:M3@M4_rate | all | 86.0 | 62.0 | 71.0 |
 | granite:M3@M4_rate | seen_tool | 97.1 | 88.4 | 91.2 |
 | granite:M3@M4_rate | unseen_tool | 94.0 | 81.1 | 82.5 |
 | granite:M3@M4_rate | unseen_family | 92.4 | 71.4 | 73.2 |
 | granite:M3@M4_rate | nocall | 61.6 | 38.4 | 37.6 |
+| granite:M0@M3_rate | all | 90.8 | 57.8 | 62.5 |
 | granite:M0@M3_rate | seen_tool | 94.8 | 77.9 | 87.5 |
 | granite:M0@M3_rate | unseen_tool | 93.6 | 73.2 | 81.3 |
 | granite:M0@M3_rate | unseen_family | 87.8 | 63.8 | 70.3 |
 | granite:M0@M3_rate | nocall | 86.7 | 13.3 | 12.1 |
+| qwen:M0@M4_rate | all | 81.6 | 47.7 | 70.6 |
 | qwen:M0@M4_rate | seen_tool | 96.1 | 70.9 | 87.6 |
 | qwen:M0@M4_rate | unseen_tool | 90.3 | 64.3 | 78.9 |
 | qwen:M0@M4_rate | unseen_family | 88.7 | 56.0 | 68.2 |
 | qwen:M0@M4_rate | nocall | 52.4 | 47.6 | 47.2 |
+| qwen:M3@M4_rate | all | 81.6 | 60.6 | 70.6 |
 | qwen:M3@M4_rate | seen_tool | 96.1 | 84.5 | 87.6 |
 | qwen:M3@M4_rate | unseen_tool | 90.3 | 80.1 | 78.9 |
 | qwen:M3@M4_rate | unseen_family | 88.7 | 69.2 | 68.2 |
 | qwen:M3@M4_rate | nocall | 52.4 | 47.6 | 47.2 |
+| qwen:M0@M3_rate | all | 92.8 | 50.8 | 62.1 |
 | qwen:M0@M3_rate | seen_tool | 95.1 | 70.1 | 84.1 |
 | qwen:M0@M3_rate | unseen_tool | 94.9 | 66.8 | 82.7 |
 | qwen:M0@M3_rate | unseen_family | 93.3 | 59.2 | 71.9 |
@@ -565,3 +655,53 @@
 | granite:M2 | unseen_tool | 86.0 / 80.7 | 81.3 / 74.7 | 73.3 / 63.3 | 71.3 / 64.0 | 62.0 / 49.3 |
 | granite:M2 | unseen_family | 80.2 / 71.4 | 76.2 / 67.5 | 69.8 / 61.9 | 66.7 / 57.9 | 55.6 / 38.9 |
 | granite:M2 | nocall | – / 30.7 | – / 28.0 | – / 25.3 | – / 19.3 | – / 30.0 |
+| granite:M3s43 | all | 89.0 / 67.7 | 85.9 / 65.3 | 82.4 / 62.3 | 80.3 / 60.2 | 79.1 / 60.1 |
+| granite:M3s43 | seen_tool | 92.0 / 90.7 | 90.0 / 89.3 | 86.7 / 86.7 | 90.0 / 88.0 | 85.3 / 82.7 |
+| granite:M3s43 | unseen_tool | 89.3 / 88.7 | 88.7 / 88.7 | 80.0 / 81.3 | 79.3 / 75.3 | 79.3 / 75.3 |
+| granite:M3s43 | unseen_family | 84.9 / 84.1 | 77.8 / 77.0 | 80.2 / 76.2 | 69.8 / 67.5 | 71.4 / 65.1 |
+| granite:M3s43 | nocall | – / 10.0 | – / 8.0 | – / 7.3 | – / 11.3 | – / 18.0 |
+| granite:M4s43 | all | 88.7 / 78.3 | 86.8 / 72.4 | 85.2 / 69.1 | 83.1 / 67.0 | 81.2 / 65.6 |
+| granite:M4s43 | seen_tool | 94.0 / 93.3 | 92.7 / 91.3 | 90.7 / 89.3 | 90.7 / 88.7 | 88.0 / 88.0 |
+| granite:M4s43 | unseen_tool | 91.3 / 90.0 | 89.3 / 85.3 | 84.7 / 80.7 | 84.7 / 81.3 | 82.7 / 77.3 |
+| granite:M4s43 | unseen_family | 79.4 / 77.0 | 77.0 / 73.8 | 79.4 / 72.2 | 72.2 / 65.9 | 71.4 / 65.1 |
+| granite:M4s43 | nocall | – / 52.7 | – / 39.3 | – / 34.7 | – / 32.0 | – / 32.0 |
+| qwen:M3s43 | all | 89.7 / 68.2 | 81.5 / 62.7 | 81.7 / 62.0 | 77.0 / 58.2 | 76.5 / 57.5 |
+| qwen:M3s43 | seen_tool | 92.0 / 90.0 | 83.3 / 82.7 | 86.0 / 84.7 | 84.0 / 82.7 | 82.0 / 77.3 |
+| qwen:M3s43 | unseen_tool | 90.7 / 89.3 | 85.3 / 84.7 | 85.3 / 84.7 | 78.0 / 73.3 | 80.0 / 74.0 |
+| qwen:M3s43 | unseen_family | 85.7 / 83.3 | 74.6 / 74.6 | 72.2 / 69.8 | 67.5 / 65.1 | 65.9 / 60.3 |
+| qwen:M3s43 | nocall | – / 12.7 | – / 10.7 | – / 10.0 | – / 12.7 | – / 18.7 |
+| qwen:M4s43 | all | 90.6 / 78.8 | 85.0 / 70.0 | 82.6 / 67.2 | 83.6 / 64.6 | 76.5 / 59.9 |
+| qwen:M4s43 | seen_tool | 93.3 / 92.0 | 88.0 / 87.3 | 86.7 / 84.7 | 88.0 / 88.0 | 84.0 / 80.7 |
+| qwen:M4s43 | unseen_tool | 92.0 / 88.0 | 88.0 / 82.7 | 86.0 / 82.0 | 83.3 / 75.3 | 79.3 / 72.0 |
+| qwen:M4s43 | unseen_family | 85.7 / 81.8 | 77.8 / 73.8 | 73.8 / 69.8 | 78.6 / 70.6 | 64.3 / 60.3 |
+| qwen:M4s43 | nocall | – / 54.0 | – / 36.7 | – / 32.7 | – / 25.3 | – / 26.7 |
+
+## Seed 43 (reproducibility): the registered analysis rerun with seed-43 adapters
+
+| ID | Diff (pp) [95 % CI] | p (Holm) | Class |
+|---|---|---|---|
+| P1 | +5.8 [+3.9, +7.7] | 0.0 | supported |
+| P2 | +7.1 [+5.1, +9.0] | 0.0 | supported |
+| P3 | +6.8 [+4.3, +9.2] | 0.0 | supported |
+| P4 | +5.9 [+2.4, +9.7] | 0.0028 | supported |
+| P5 | +9.8 [+6.5, +13.3] | 0.0 | supported |
+| P6 | +1.7 [+0.3, +3.1] | 0.0218 | supported, below the +3 pp minimum meaningful effect |
+
+| Seed 43 − seed 42 | Diff (pp) [95 % CI] |
+|---|---|
+| granite:M3s43-s42|joint|all | +0.6 [-0.4, +1.6] |
+| granite:M3s43-s42|forced|tool | +0.6 [-0.6, +1.9] |
+| granite:M3s43-s42|missed_call|tool | -1.6 [-2.6, -0.5] |
+| granite:M3s43-s42|forced|unseen_family | +2.4 [+0.0, +4.9] |
+| granite:M4s43-s42|joint|all | -0.6 [-1.8, +0.7] |
+| granite:M4s43-s42|forced|tool | -0.6 [-1.8, +0.5] |
+| granite:M4s43-s42|missed_call|tool | +0.9 [+0.1, +1.7] |
+| granite:M4s43-s42|forced|unseen_family | -1.9 [-4.3, +0.5] |
+| qwen:M3s43-s42|joint|all | -0.4 [-1.4, +0.5] |
+| qwen:M3s43-s42|forced|tool | -0.8 [-1.8, +0.2] |
+| qwen:M3s43-s42|missed_call|tool | +2.5 [+1.5, +3.5] |
+| qwen:M3s43-s42|forced|unseen_family | -0.9 [-2.9, +0.9] |
+| qwen:M4s43-s42|joint|all | -2.5 [-3.9, -1.2] |
+| qwen:M4s43-s42|forced|tool | +0.2 [-0.8, +1.3] |
+| qwen:M4s43-s42|missed_call|tool | -2.2 [-3.4, -1.2] |
+| qwen:M4s43-s42|forced|unseen_family | +1.4 [-0.8, +3.8] |

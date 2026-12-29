@@ -21,6 +21,11 @@ Sections:
  4. matched call rate per track: M0 and M3 re-thresholded to M4's call rate within the track (descriptive; uses eval);
  5. seed 43 (reproducibility): the frozen analyze() rerun with seed-43 adapters in place of seed 42 (M0 unchanged),
     plus paired seed-43 − seed-42 differences for M3 / M4.
+ 6. the registered secondary subsets (added 2026-12-29, after the registered run; the subset rules are the frozen D-106
+    audit's own):
+    - provider-disjoint: gold descriptions naming no API / service that a training or dev tool names (acl3_leakage.providers);
+    - flag-free: provenance.flag_ambiguous False.
+    Both are computed for the unseen-tool and unseen-family tracks, forced choice and joint.
 """
 from __future__ import annotations
 
@@ -150,8 +155,8 @@ def main() -> int:
             ks_, kt = f"{famname}:{src}", f"{famname}:{tgt}"
             if ks_ not in L or kt not in L:
                 continue
-            for t in tracks:
-                sel = [i for i in ids if items[i]["track"] == t]
+            for t in ("all",) + tracks:
+                sel = [i for i in ids if t == "all" or items[i]["track"] == t]
                 tr = A.metrics(L[kt][0], L[kt][1], items, sel)["call_propensity"]
                 res["matched_rate_by_track"][f"{ks_}@{tgt}_rate|{t}"] = {
                     "target_call_rate": tr, "joint": A.matched_joint(L[ks_][0], L[ks_][1], items, sel, tr),
@@ -174,6 +179,25 @@ def main() -> int:
             for metric, sub_ in (("joint", "all"), ("forced", "tool"), ("missed_call", "tool"), ("forced", "unseen_family")):
                 sel = ids if sub_ == "all" else [i for i in tool_ids if sub_ == "tool" or items[i]["track"] == sub_]
                 res["seed43"][f"{k}-s42|{metric}|{sub_}"] = A.paired(vec(J3, F3, metric, sel), vec(J2, F2, metric, sel), sel, req, rng)
+    # 6. provider-disjoint and flag-free subsets (registered secondary subsets; rules from the D-106 audit)
+    import acl3_leakage as LK
+    ROOTA = A.ROOT / "data/processed/pt/acl1"
+    trd = A.rows(ROOTA / "train_hn.jsonl") + A.rows(ROOTA / "train_std.jsonl") + A.rows(ROOTA / "grpo_pool_hn.jsonl") + A.rows(ROOTA / "dev.jsonl")
+    prov = set().union(*(LK.providers(d) for _, d in LK.tools_of(trd)))
+    pflag = {i: bool(LK.providers(LK.gold_of(items[i])[1]) & prov) for i in tool_ids}
+    cnt = {t: len({req(i) for i in tool_ids if items[i]["track"] == t and pflag[i]}) for t in ("unseen_tool", "unseen_family")}
+    res["subsets"] = {"provider_flagged_requests": cnt}
+    for t in ("unseen_tool", "unseen_family"):
+        for name, keep in (("provider_disjoint", lambda i: not pflag[i]), ("flag_free", lambda i: not items[i]["provenance"].get("flag_ambiguous"))):
+            sel = [i for i in tool_ids if items[i]["track"] == t and keep(i)]
+            for famname in ("granite", "qwen"):
+                for x, y in (("M3", "M0"), ("M4", "M0"), ("M4", "M3")):
+                    kx, ky = f"{famname}:{x}", f"{famname}:{y}"
+                    if kx in L and ky in L:
+                        for metric in ("forced", "correct_tool"):
+                            c = A.paired(vec(*L[kx], metric, sel), vec(*L[ky], metric, sel), sel, req, rng)
+                            c["requests"] = len({req(i) for i in sel})
+                            res["subsets"][f"{kx}-{y}|{metric}|{t}|{name}"] = c
     Path(a.out).write_text(json.dumps(res, indent=1) + "\n")
     return 0
 
