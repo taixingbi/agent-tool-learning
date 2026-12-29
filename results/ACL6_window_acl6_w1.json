@@ -1,0 +1,83 @@
+{
+ "decision": "D-109",
+ "window": "acl6_w1",
+ "node": "gpu-node-1 (this project; shared Qwen2.5-7B service)",
+ "plan": "scripts/gpu/plans/acl6_w1.plan",
+ "jobs": "scripts/gpu/plans/acl6_w1_jobs.txt",
+ "inference_only": true,
+ "training": false,
+ "preflight": {
+  "health": 200,
+  "running": 0,
+  "waiting": 0,
+  "client_connections": 0,
+  "gpu_mem_mib_before": 20205,
+  "xid_this_boot": 0,
+  "launch_argv": "matches scripts/gpu/vllm_original_launch.sh",
+  "adapter_hashes": "8/8 match D-107 (full sha256, node-side check before serving)"
+ },
+ "attempt_1": {
+  "stopped_et": "2026-12-29T14:45:27-05:00",
+  "healthy_et": "2026-12-29T14:47:09-05:00",
+  "downtime_s": 102,
+  "cause": "Granite target out of memory at start-up beside the FP8 reflector (amendment A1); no ACL-6 row produced; restored and verified by the trap"
+ },
+ "attempt_2": {
+  "service_stopped_et": "2026-12-29T14:48:19-05:00 (SIGTERM to the verified listener)",
+  "service_healthy_et": "2026-12-29T16:42:13-05:00",
+  "downtime_s": 6834
+ },
+ "downtime_total_s": 6936,
+ "downtime_total": "1 h 55 min 36 s (102 s + 1 h 53 min 54 s)",
+ "restore_verification": {
+  "launch_argv": "identical to the pre-window command line",
+  "health": 200,
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "max_model_len": 4096,
+  "test_inference": [
+   "4 (window_close.sh)",
+   "Paris (manual chat completion)"
+  ],
+  "gpu_mem_mib_after": 20205,
+  "leftover_experimental_processes": 0,
+  "watchdog": "stopped",
+  "xid_after": 0
+ },
+ "hardware_guard": {
+  "samples": 223,
+  "peak_temp_c": 78,
+  "new_xid": 0,
+  "min_disk_free_gb": 334,
+  "peak_gpu_mem_mib": 23115,
+  "hardware_stop": false
+ },
+ "served": {
+  "t3_g": "granite-3.1-2b-instruct @ bbc2aed + 4 D-107 adapters (share 0.36) beside the reflector",
+  "t3_q": "Qwen2.5-1.5B-Instruct @ 989aa79 + 4 D-107 adapters (share 0.36) beside the reflector",
+  "t3_gh": "granite-3.1-2b-instruct @ bbc2aed + 4 adapters, alone (share 0.85), holdout only",
+  "reflector": "Qwen2.5-7B-Instruct @ a09a354, vLLM FP8 weight-only (Marlin), share 0.45, max-num-seqs 16, 8,192 context"
+ },
+ "gates": {
+  "smoke": "pass both families (0 format violations)",
+  "cal_completeness": "8/8 SFT arms pass (acl2_check)",
+  "prompt_freeze": "committed ab8fb6f before any holdout row",
+  "holdout_completeness": "8/8 SFT arms pass (acl2_check --sealed); prompt arms 12/12 complete (2,952 rows each, 0 skipped)"
+ },
+ "rows": {
+  "gepa_target_requests": 11733,
+  "gepa_reflections": 312,
+  "sel_rows": 36520,
+  "sel_files": 83,
+  "cal_rows": 26400,
+  "cal_files": 20,
+  "holdout_rows": 59040,
+  "holdout_files": 20,
+  "requests_per_cal_or_holdout_row": "2 (greedy + forced)"
+ },
+ "throughput_rows_per_s": {
+  "granite": "11-18 (prefill-bound, K up to 50)",
+  "qwen": "35-40"
+ },
+ "gpu_hours_exclusive": 1.93,
+ "sealed_registry": "results/pt_runs/acl6/sealed/SEALED.json (gitignored rows; hashes in results/ACL6_sealed_hashes.json)"
+}

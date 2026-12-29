@@ -227,3 +227,29 @@ bash scripts/acl5_run.sh 200                     # gpu-node-1 window; owner auth
 .venv/bin/python -I paper1-post-training/acl/acl5_exploratory.py
 .venv/bin/python -I paper1-post-training/acl/acl5_tables.py
 ```
+
+## D-109: ACL Tier 3, corrected GEPA, new sealed holdout, distribution shift (gpu-node-1; one inference window)
+
+| Kind | Location |
+|---|---|
+| Audits (before inference) | `reports/ACL6_prompt_optimizer_audit.md` (E2 defect), `reports/ACL6_novelty_update.md` (verified sources, ARR facts), `reports/ACL6_dataset_and_contamination_audit.md` |
+| Preregistration and freezes | `reports/ACL6_preregistration.md`, `results/ACL6_freeze.json` (41 files); amendment A1 (serving memory) `reports/ACL6_preregistration_amendments.md`; prompt freeze `results/ACL6_prompt_freeze.json` (committed before the holdout) |
+| Data and manifests | `data/processed/pt/acl6/{holdout,cal,sel,opt,pareto}.jsonl` (gitignored; third-party text); manifest `data/manifests/derived/pt_acl6.json`; exposure audit `results/ACL6_contamination.json` |
+| Code | `paper1-post-training/acl/acl6_build.py`, `acl6_contamination.py`, `acl6_gepa.py` (corrected GEPA), `acl6_smoke_gate.py`, `acl6_select.py`, `acl6_gepa_summary.py`, `acl6_freeze.py`, `acl6_analyze.py` (registered), `acl6_tables.py`; tests `tests/test_acl6.py` |
+| Prompts | `paper1-post-training/acl/prompts/acl6/` (frozen `{q,g}_{P1,P2,P3,PN0,PN1}.txt`, selection records, every GEPA candidate under `candidates/`) |
+| Window | `scripts/acl6_run.sh`, `scripts/acl6/{gepa_pair,eval_stage,freeze_commit}.sh`, `scripts/gpu/serve_acl6.sh`, `scripts/gpu/plans/acl6_w1.plan`, `acl6_w1_jobs.txt`; record `results/ACL6_window_acl6_w1.json` |
+| Results | registered `results/ACL6_analysis.json`; tables `results/ACL6_tables.md`; GEPA cost records `results/ACL6_gepa_runs.json`; sealed-row sha256 `results/ACL6_sealed_hashes.json` (rows gitignored under `results/pt_runs/acl6/`) |
+| Reports | `reports/ACL6_corrected_GEPA_results.md`, `ACL6_prompt_optimization_history.md`, `ACL6_distribution_shift_analysis.md`, `ACL6_matched_call_rate_analysis.md`, `ACL6_threshold_robustness.md`, `ACL6_hidden_regressions.md`, `ACL6_unified_results.md`, `ACL6_statistical_analysis.md`, `ACL6_research_decision.md`, `ACL_manuscript_evidence_update_D109.md`, `ACL_final_claim_matrix.md`, `ACL_reviewer_gap_analysis.md`, `ACL_manuscript_revision_plan.md` (D-109 text first) |
+| Data status | ACL-6 holdout **spent** (one evaluation, D-109); `cal` / `sel` are development data; `opt` / `pareto` are D-107 training inputs |
+
+**Reproduce D-109:**
+
+```bash
+PYTHONHASHSEED=0 .venv/bin/python -I paper1-post-training/acl/acl6_build.py
+HF_HUB_OFFLINE=1 .venv-bfcl/bin/python -I paper1-post-training/acl/acl6_contamination.py
+.venv/bin/python -I paper1-post-training/acl/acl6_freeze.py protocol
+HF_HUB_OFFLINE=1 .venv-gepa/bin/python paper1-post-training/acl/acl6_gepa.py check
+SENSITIVE_RE='<operator pattern>' bash scripts/acl6_run.sh 240     # gpu-node-1 window; owner authorization required
+.venv/bin/python -I paper1-post-training/acl/acl6_analyze.py        # registered; run once
+.venv/bin/python -I paper1-post-training/acl/acl6_tables.py
+```
