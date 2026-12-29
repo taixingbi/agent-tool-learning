@@ -1,0 +1,31 @@
+{
+ "decision": "D-110",
+ "model": "allenai/OLMo-2-1124-7B-Instruct",
+ "revision": "470b1fba1ae01581f270116362ee4aa1b97f4c84",
+ "eot": "<|endoftext|>",
+ "max_len": 3328,
+ "files": {
+  "data/processed/pt/d110/inputs/sft_std.olmo.jsonl.gz": {
+   "rows": 4000,
+   "tokens_total": 2815456,
+   "mean_len": 703.9,
+   "max_len": 2545,
+   "sha256": "c8847886dfc7d9b23b8d2e31751bec04f1073251282a6b1980e1bf0246719fac"
+  },
+  "data/processed/pt/d110/inputs/sft_hn.olmo.jsonl.gz": {
+   "rows": 4000,
+   "tokens_total": 2810763,
+   "mean_len": 702.7,
+   "max_len": 2624,
+   "sha256": "0db207d7349dabf8e0f15c1d9b22888ec74f21281abe32a3404af654f2173de0"
+  },
+  "data/processed/pt/d110/inputs/val_olmo/val_dev.jsonl.gz": {
+   "rows": 240,
+   "tokens_total": 241048,
+   "mean_len": 1004.4,
+   "max_len": 2566,
+   "sha256": "15418013f3284d18c64be4c9dd66ed3fcf8481d4818c76a5c08bc975d57928ba"
+  }
+ },
+ "render_example_head": "<|endoftext|><|system|>\nYou are a tool router. You receive a user request and a list of available tools. Decide whether one of the available tools should be cal"
+}

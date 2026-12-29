@@ -1,0 +1,86 @@
+{
+ "decision": "D-110",
+ "model": "BAAI/bge-m3",
+ "threshold": 0.9,
+ "reference": {
+  "checkpoint_training_requests": 5200,
+  "history_eval_requests": 7438,
+  "all_prior_normalised_requests": 37249
+ },
+ "sets": {
+  "apibank": {
+   "requests": 389,
+   "clusters": 212,
+   "exact_normalised_overlap_with_any_prior_request": 0,
+   "max_cos_checkpoint_training": {
+    "median": 0.613,
+    "max": 0.7578,
+    "n_ge": 0
+   },
+   "max_cos_history_eval": {
+    "median": 0.6648,
+    "max": 0.8524,
+    "n_ge": 0
+   },
+   "excluded_pids": [],
+   "excluded_pids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "gold_tools": 49,
+   "gold_in_checkpoint_training_candidates": 0,
+   "gold_in_any_prior_candidate_list": 6
+  },
+  "acl7": {
+   "requests": 240,
+   "clusters": 240,
+   "exact_normalised_overlap_with_any_prior_request": 127,
+   "max_cos_checkpoint_training": {
+    "median": 0.7461,
+    "max": 0.989,
+    "n_ge": 21
+   },
+   "max_cos_history_eval": {
+    "median": 0.735,
+    "max": 0.9729,
+    "n_ge": 15
+   },
+   "excluded_pids": [
+    "p001185",
+    "p002244",
+    "p003149",
+    "p004403",
+    "p005723",
+    "p006919",
+    "p008272",
+    "p009904",
+    "p010636",
+    "p012513",
+    "p013544",
+    "p015304",
+    "p016698",
+    "p016884",
+    "p018410",
+    "p018504",
+    "p019502",
+    "p019687",
+    "p020361",
+    "p023397",
+    "p024438",
+    "p025088",
+    "p029311",
+    "p035045",
+    "p037920",
+    "p045069",
+    "p045982",
+    "p046981",
+    "p048034",
+    "p048182",
+    "p048409",
+    "p050041",
+    "p053836"
+   ],
+   "excluded_pids_sha256": "57b87e248a8ba6fe76bffac5022e9a9b9a940fb9affe73aeffa4d392f010698b",
+   "gold_tools": 193,
+   "gold_in_checkpoint_training_candidates": 71,
+   "gold_in_any_prior_candidate_list": 193
+  }
+ }
+}

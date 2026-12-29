@@ -1,0 +1,6 @@
+# model|command (workstation): D-110 window d110_w1. Each family: calibration splits, then the one-time sealed test splits.
+t4_q|bash scripts/d110/eval.sh q
+t4_q|.venv/bin/python -I paper1-post-training/acl/acl2_check.py --dir results/pt_runs/d110 --items data/processed/pt/acl7/holdout.jsonl --tag d110i --models t4_q,q_m3,q_m4,q_m3s43,q_m4s43 --forced --sealed
+t4_g|bash scripts/d110/eval.sh g
+t4_g|.venv/bin/python -I paper1-post-training/acl/acl2_check.py --dir results/pt_runs/d110 --items data/processed/pt/acl7/holdout.jsonl --tag d110i --models t4_g,g_m3,g_m4,g_m3s43,g_m4s43 --forced --sealed
+t4_o|bash scripts/d110/eval.sh o

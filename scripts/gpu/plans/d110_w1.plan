@@ -1,0 +1,12 @@
+# Paper 1 D-110 (preregistration reports/D110_preregistration.md): ONE consolidated gpu-node-1 maintenance window.
+# Order: adapter hash check -> bounded OLMo LoRA smoke test (memory / throughput; not an arm; failure is not fatal and
+# skips OLMo training) -> Qwen (base + 4 frozen D-107 adapters) -> Granite (same) -> OLMo LoRA SFT standard, then
+# hard-negative (seed 42, D-107 recipe) -> OLMo (base + 2 new adapters). The shared 7B is restored by the EXIT trap.
+# requires: scripts/gpu/serve_d110.sh scripts/gpu/d110_train.sh scripts/gpu/acl5_hashcheck.sh data/processed/pt/d110/inputs/sft_std.olmo.jsonl.gz data/processed/pt/d110/inputs/sft_hn.olmo.jsonl.gz data/processed/pt/d110/inputs/val_olmo/val_dev.jsonl.gz paper1-post-training/configs/d110_sft_olmo.yaml
+d110_hash|120|bash scripts/gpu/acl5_hashcheck.sh
+d110_smoke|1500|bash scripts/gpu/d110_train.sh std 42 6 || touch window/skip_olmo_train
+d110_serve_q|3600|bash scripts/gpu/serve_d110.sh t4_q qwen q_m3=ckpt/acl/q_m3_s42/adapter q_m4=ckpt/acl/q_m4_s42/adapter q_m3s43=ckpt/acl/q_m3_s43/adapter q_m4s43=ckpt/acl/q_m4_s43/adapter
+d110_serve_g|5400|bash scripts/gpu/serve_d110.sh t4_g granite g_m3=ckpt/acl/g_m3_s42/adapter g_m4=ckpt/acl/g_m4_s42/adapter g_m3s43=ckpt/acl/g_m3_s43/adapter g_m4s43=ckpt/acl/g_m4_s43/adapter
+d110_train_o_std|9000|test -f window/skip_olmo_train || bash scripts/gpu/d110_train.sh std 42 || touch window/skip_olmo_hn
+d110_train_o_hn|9000|test -f window/skip_olmo_train || test -f window/skip_olmo_hn || bash scripts/gpu/d110_train.sh hn 42 || true
+d110_serve_o|5400|bash scripts/gpu/serve_d110.sh t4_o olmo o_m3=ckpt/d110/o_m3_s42/adapter o_m4=ckpt/d110/o_m4_s42/adapter

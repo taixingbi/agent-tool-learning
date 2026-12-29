@@ -1,0 +1,98 @@
+{
+ "decision": "D-110",
+ "builder": "paper1-post-training/acl/d110_apibank_build.py",
+ "builder_sha256": "ba876122bf6ad03b9e2a34146f71e89f1b9289cb80ec9f89b28bbb04c8ad40f5",
+ "source": "API-Bank (liminghao1630/API-Bank on the Hugging Face Hub; MIT licence)",
+ "raw_sha256": {
+  "level-1-api.json": "0d3155c5495399836b5b1f1cc4eb6d5d50efa16b2734af50a016a158e9dd79bb",
+  "lv1-api-train.json": "df55440a51e1ed86c261b3c1be1e636ac41a0f337eb3d3c23c7f1c8d5ba8154e"
+ },
+ "test": {
+  "api_call_points": 399,
+  "dialogs": 212,
+  "apis": 49,
+  "gold_counts": {
+   "GetUserToken": 82,
+   "EmergencyKnowledge": 19,
+   "RecordHealthData": 19,
+   "QueryStock": 16,
+   "OpenBankAccount": 15,
+   "QueryRegistration": 15,
+   "ModifyRegistration": 14,
+   "DeleteAccount": 14,
+   "CancelRegistration": 13,
+   "AddAgenda": 13,
+   "QueryBalance": 13,
+   "AppointmentRegistration": 11,
+   "Calculator": 9,
+   "QueryHistoryToday": 9,
+   "ForgotPassword": 8,
+   "ModifyReminder": 8,
+   "DocumentQA": 8,
+   "SymptomSearch": 7,
+   "RegisterUser": 7,
+   "ModifyPassword": 6,
+   "GetToday": 6,
+   "ModifyAlarm": 6,
+   "QueryHealthData": 5,
+   "QueryScene": 5,
+   "AddReminder": 5,
+   "CancelTimedSwitch": 5,
+   "Dictionary": 5,
+   "ModifyMeeting": 5,
+   "DeleteAgenda": 5,
+   "BookHotel": 5,
+   "QueryReminder": 4,
+   "DeleteAlarm": 4,
+   "Translate": 4,
+   "QueryMeeting": 3,
+   "AddAlarm": 3,
+   "AddMeeting": 3,
+   "PlayMusic": 3,
+   "TimedSwitch": 3,
+   "DeleteScene": 3,
+   "ModifyAgenda": 2,
+   "QueryAlarm": 1,
+   "ImageCaption": 1,
+   "DeleteReminder": 1,
+   "Wiki": 1,
+   "SearchEngine": 1,
+   "SpeechRecognition": 1,
+   "DeleteMeeting": 1,
+   "SendEmail": 1,
+   "QueryAgenda": 1
+  }
+ },
+ "cal": {
+  "api_call_points": 200,
+  "dialogs": 200,
+  "apis_in_pool": 1766
+ },
+ "files": {
+  "apibank_test": {
+   "path": "data/processed/pt/d110/apibank_test.jsonl",
+   "sha256": "2158d9557dea7ce40202c22dc2246450f6b19fec580bbfd1ae64b7f8508dd653",
+   "items": 1995,
+   "by_kind_label": {
+    "native:tool": 399,
+    "k5:tool": 399,
+    "k5:no_call": 399,
+    "k10:tool": 399,
+    "k10:no_call": 399
+   },
+   "stats": {}
+  },
+  "apibank_cal": {
+   "path": "data/processed/pt/d110/apibank_cal.jsonl",
+   "sha256": "2111d1272a85f9fc016b9b31ef903deff89edae92859840e6f0bce9e68a628a9",
+   "items": 800,
+   "by_kind_label": {
+    "k5:tool": 200,
+    "k5:no_call": 200,
+    "k10:tool": 200,
+    "k10:no_call": 200
+   },
+   "stats": {}
+  }
+ }
+}

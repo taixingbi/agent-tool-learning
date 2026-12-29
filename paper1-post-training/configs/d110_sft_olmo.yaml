@@ -1,0 +1,25 @@
+# Paper 1 D-110 Phase B: LoRA SFT of the third model family (OLMo 2 7B Instruct) on the FROZEN D-107 ACL-1 data.
+# Identical to acl1_sft_qwen.yaml / acl1_sft_granite.yaml (r16 / alpha 32 / dropout 0.05, all linear projections, lr 1e-4 cosine,
+# 2 x 8 = 16 effective, 250 steps, completion-only loss, final checkpoint) except the model. BF16 LoRA (no quantization);
+# the registered memory fallback is 1 x 16 (same effective batch).
+model: allenai/OLMo-2-1124-7B-Instruct
+revision: 470b1fba1ae01581f270116362ee4aa1b97f4c84
+method: lora
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+learning_rate: 0.0001
+lr_scheduler_type: cosine
+warmup_ratio: 0.03
+weight_decay: 0.0
+max_grad_norm: 1.0
+max_seq_length: 3328
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8
+gradient_checkpointing: true
+bf16: true
+seed: 42
+max_steps: 250
+logging_steps: 5
+loss_masking: completion_only
