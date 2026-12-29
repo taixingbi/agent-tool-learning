@@ -78,7 +78,11 @@ def main() -> int:
     allcfg = {**{k: v for k, v in cfg.items() if Path(v["joint"]).exists()}, **cfg43}
     L = {k: load(v, items, ids, tool_ids) for k, v in allcfg.items()}
     req = lambda i: items[i]["provenance"]["pid"]  # noqa: E731
-    fam = lambda i: (f"nc:{req(i)}" if items[i]["label"] == "no_call" else f"f{items[i]['provenance'].get('gold_family')}")  # noqa: E731
+    # tool families as in the frozen analyze(): the held-out family id, else the N2 cluster of the gold (fix 2026-12-29: the first
+    # version used gold_family only, which is None outside the unseen-family track and collapsed those tracks into one cluster)
+    fam = lambda i: (f"nc:{req(i)}" if items[i]["label"] == "no_call" else  # noqa: E731
+                     f"f{items[i]['provenance']['gold_family']}" if items[i]["provenance"].get("gold_family") is not None
+                     else f"fc{items[i]['provenance'].get('gold_cluster')}")
     rng = np.random.default_rng(SEED2)
     res = {"decision": "D-107", "status": "EXPLORATORY / descriptive; not the registered analysis (acl2_analyze.py)",
            "arms": sorted(L), "by_k_track": {}, "threshold_transfer": {}, "hard_negative": {}, "matched_rate_by_track": {},
