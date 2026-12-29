@@ -1,0 +1,37 @@
+{
+ "granite:M0": {
+  "joint": "results/pt_runs/acl2/sealed/acl_eval.acl_g.R_name.eval.jsonl",
+  "forced": null,
+  "dev": "results/pt_runs/acl2/acl_dev.acl_g.R_name.dev.jsonl"
+ },
+ "granite:M3": {
+  "joint": "results/pt_runs/acl2/sealed/acl_eval.g_m3.R_name.eval.jsonl",
+  "forced": null,
+  "dev": "results/pt_runs/acl2/acl_dev.g_m3.R_name.dev.jsonl"
+ },
+ "granite:M4": {
+  "joint": "results/pt_runs/acl2/sealed/acl_eval.g_m4.R_name.eval.jsonl",
+  "forced": null,
+  "dev": "results/pt_runs/acl2/acl_dev.g_m4.R_name.dev.jsonl"
+ },
+ "qwen:M0": {
+  "joint": "results/pt_runs/acl2/sealed/acl_eval.acl_q.R_name.eval.jsonl",
+  "forced": null,
+  "dev": "results/pt_runs/acl2/acl_dev.acl_q.R_name.dev.jsonl"
+ },
+ "qwen:M3": {
+  "joint": "results/pt_runs/acl2/sealed/acl_eval.q_m3.R_name.eval.jsonl",
+  "forced": null,
+  "dev": "results/pt_runs/acl2/acl_dev.q_m3.R_name.dev.jsonl"
+ },
+ "qwen:M4": {
+  "joint": "results/pt_runs/acl2/sealed/acl_eval.q_m4.R_name.eval.jsonl",
+  "forced": null,
+  "dev": "results/pt_runs/acl2/acl_dev.q_m4.R_name.dev.jsonl"
+ },
+ "granite:M2": {
+  "joint": "results/pt_runs/acl2/sealed/acl_evalM2.acl_g.R_name.eval.jsonl",
+  "forced": null,
+  "dev": null
+ }
+}

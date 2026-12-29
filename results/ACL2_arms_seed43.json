@@ -1,0 +1,18 @@
+{
+ "granite:M3s43": {
+  "joint": "results/pt_runs/acl2/sealed/acl_eval.g_m3s43.R_name.eval.jsonl",
+  "dev": "results/pt_runs/acl2/acl_dev.g_m3s43.R_name.dev.jsonl"
+ },
+ "granite:M4s43": {
+  "joint": "results/pt_runs/acl2/sealed/acl_eval.g_m4s43.R_name.eval.jsonl",
+  "dev": "results/pt_runs/acl2/acl_dev.g_m4s43.R_name.dev.jsonl"
+ },
+ "qwen:M3s43": {
+  "joint": "results/pt_runs/acl2/sealed/acl_eval.q_m3s43.R_name.eval.jsonl",
+  "dev": "results/pt_runs/acl2/acl_dev.q_m3s43.R_name.dev.jsonl"
+ },
+ "qwen:M4s43": {
+  "joint": "results/pt_runs/acl2/sealed/acl_eval.q_m4s43.R_name.eval.jsonl",
+  "dev": "results/pt_runs/acl2/acl_dev.q_m4s43.R_name.dev.jsonl"
+ }
+}
