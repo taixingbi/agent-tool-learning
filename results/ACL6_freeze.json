@@ -1,7 +1,7 @@
 {
  "decision": "D-109",
  "kind": "protocol freeze (before any ACL-6 inference)",
- "utc": "2026-12-29T19:44:06Z",
+ "utc": "2026-12-29T19:44:54Z",
  "files": {
   "data/processed/pt/acl6/holdout.jsonl": "4008a836ac80b0499bab812edd213a53bffab2304459fa569c01a0757a80bce3",
   "data/processed/pt/acl6/cal.jsonl": "90952c89573131d57dfd415c5f05a752db92f87765c4b5dd1288fa86b6db2ade",
@@ -34,7 +34,7 @@
   "scripts/gpu/plans/acl6_w1.plan": "4d4c017aff0dc97e2bddf442556a235c8ac496329b3710520f4a821b0638ece9",
   "scripts/gpu/plans/acl6_w1_jobs.txt": "49067da9586addafc68eabf1912a4a83208969321c3329bf7e3ac4c9bccdee94",
   "scripts/acl6/gepa_pair.sh": "2a2aeabada87ee55a2e8edf794badeb9444237f52d516ba3dc7b6fdd0190eae8",
-  "scripts/acl6/eval_stage.sh": "a9b776f72b7ba42cbb757ffc1c9f597f19bffb39926e7a710be8a266d7259fe6",
+  "scripts/acl6/eval_stage.sh": "4f85a9a1e8fdeab33f3d3ad1f1218c9d416fdda51821b9d544b813b2de62e957",
   "scripts/acl6/freeze_commit.sh": "fb797cd8ee2daae816e91bad0429e5908308fd23e38356aca76c80c6bad66737",
   "scripts/acl6_run.sh": "18ba3ef458bccd5936c4161c1f2eadb25d1156f02e50ccf348290d78dbbf9cab",
   "paper1-post-training/acl/acl6_contamination.py": "b50358b351c355d4d63eff19ea985372e6e1ecaab6882f05f22164838dcd69e9",

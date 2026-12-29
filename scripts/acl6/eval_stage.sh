@@ -15,7 +15,7 @@ case "$ST" in
   sel)
     "${EV[@]}" --items data/processed/pt/acl6/sel.jsonl --models "$BASE" --tag t3s_P0
     .venv-gepa/bin/python paper1-post-training/acl/acl6_select.py write-candidates "$F"
-    for f in $(.venv/bin/python -I -c "import json,sys;d=json.load(open('$PD/candidates/${F}_index.json'));print(' '.join(c['name'] for c in d['candidates'] if not c.get('missing') and c.get('violations')==[] and not c.get('is_seed_candidate')))"); do
+    for f in $(.venv/bin/python -I -c "import json,sys;d=json.load(open('$PD/candidates/${F}_index.json'));print(' '.join(c['name'] for c in d['candidates'] if not c.get('missing') and (c.get('baseline') or (c.get('violations')==[] and not c.get('is_seed_candidate')))))"); do
       "${EV[@]}" --items data/processed/pt/acl6/sel.jsonl --models "$BASE" --tag "t3s_$f" --system-file "$PD/candidates/$f.txt"
     done
     .venv-gepa/bin/python paper1-post-training/acl/acl6_select.py select "$F" ;;
