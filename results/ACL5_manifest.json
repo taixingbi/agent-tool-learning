@@ -1,0 +1,156 @@
+{
+ "decision": "D-108",
+ "seed": 108001,
+ "inputs": {
+  "data/raw/bfcl_v4/BFCL_v4_irrelevance.json": "2b6ed4c2e992cdcf5f1678a701851f944bef7550ee026ed1ddb89efed5be01a6",
+  "data/raw/bfcl_v4/BFCL_v4_live_irrelevance.json": "6559fda2beaceb609a2cd2e504c65b4a56cb448e1ef88fddfd199e163d163349",
+  "data/raw/bfcl_v4/BFCL_v4_live_multiple.json": "fd8ccfad4d911420d0e3341dbe2fff77d1d341da934248b9bb2bda24ab3a10c8",
+  "data/raw/bfcl_v4/BFCL_v4_live_parallel.json": "6c26e9fdc3350cf596e6d1ea9c179cbff834761bccf562f4141ed29a839ca421",
+  "data/raw/bfcl_v4/BFCL_v4_live_parallel_multiple.json": "21d4b9319c1faac431e22757b367ea28917fe467364c3a4b17f16ec06d4f6e79",
+  "data/raw/bfcl_v4/BFCL_v4_live_relevance.json": "e03f9e241657a137cba48a89ee12f47bf3fcb7e4f6274263e9c699a0c974203a",
+  "data/raw/bfcl_v4/BFCL_v4_live_simple.json": "1af2ac87dca47556db7b7e37e51e28b459a38b594e3c7b3c792b4903598ca0c4",
+  "data/raw/bfcl_v4/BFCL_v4_multiple.json": "aef168155ebd74b7ac2401198b201343bc7d16d7a3d7e0d4e6d8ee82c6969b2a",
+  "data/raw/bfcl_v4/BFCL_v4_parallel.json": "19f51a82eff42e5d62541aa500115a056eb78f437c2ba1f10415fd7c8e5dda84",
+  "data/raw/bfcl_v4/BFCL_v4_parallel_multiple.json": "8863ea8433239f55c5f016154cf0830853c89f693c6ea270396a2fa121960579",
+  "data/raw/bfcl_v4/BFCL_v4_simple_python.json": "82dd63ba502eb2520c6b5d1d9a5c4b590e03ff261565175561f6228a367d1991",
+  "data/raw/bfcl_v4/possible_answer/BFCL_v4_live_multiple.json": "97e90d59c5bd76c55a2920ce93e5566e9046307d3f558578f085f9d3a56c3084",
+  "data/raw/bfcl_v4/possible_answer/BFCL_v4_live_parallel.json": "8a9f189ff0e832ebbbbdade1fd95a7dbcc67406e9177df3f0aad76f59ab00350",
+  "data/raw/bfcl_v4/possible_answer/BFCL_v4_live_parallel_multiple.json": "f5b5f360556c5feb51db46fb9f56ee4b304f4b45b161599bbb14161c98a2873f",
+  "data/raw/bfcl_v4/possible_answer/BFCL_v4_live_simple.json": "fec9cfa9744a936f9126981e85a2023da1e63e273eafebc81923a1162fad70ce",
+  "data/raw/bfcl_v4/possible_answer/BFCL_v4_multiple.json": "244e00ce9395df948bcafc7bee64e8f9c87ef70887587d83cae45b13699f3047",
+  "data/raw/bfcl_v4/possible_answer/BFCL_v4_parallel.json": "8a6aa19c1adddc6a5a2f7e40f9dbf30cc7e95815e7b830c90589ab318229e0f0",
+  "data/raw/bfcl_v4/possible_answer/BFCL_v4_parallel_multiple.json": "5ebf24f458c1f16300c05505d83d6f0a1b68b79be273a033febd0d4f840507e3",
+  "data/raw/bfcl_v4/possible_answer/BFCL_v4_simple_python.json": "90cd5bc653690ee8e459b5b3f3fc9458606f7f3fcbf795bb51b7dc581f8c86dc",
+  "data/raw/when2call/test/when2call_test_llm_judge.jsonl": "0b710578e3b02479e5acf5688140ec5edf71383fa5c093481c7536b57fd13b25",
+  "data/raw/when2call/test/when2call_test_mcq.jsonl": "8c3694e583eeeb8dbc297e6cd90da70efc68efa4b6adb7227523e828c6b7b14c",
+  "data/splits/bfcl_v4_p1_splits.json": "c408d1deae213a4957118da46b4522d9e99d1489acc32064cdb4929c78ac4f9c",
+  "data/raw/metatool/dataset/tmp_dataset/Task1.json": "3b5966d92acb28be4e61c877d9b9c2d4b42a0fe720b925db432bf82441ceefac",
+  "data/raw/metatool/dataset/tmp_dataset/Task2-Subtask1.json": "618e882d3d443e11b5c6fb2c983057004c0b3d67056a56c82e8afccba1773ad6",
+  "data/raw/metatool/dataset/tmp_dataset/Task2-Subtask2.json": "0720e711f864210c1a2dd1de5ae54bf9c65eaefd160d89c58c6e88fe93689ef5",
+  "data/raw/metatool/dataset/tmp_dataset/Task2-Subtask3.json": "f893730a94cc6342d4171f4eb7187277fc7cc4a218b9060668039cab069f4a75",
+  "data/raw/metatool/dataset/tmp_dataset/Task2-Subtask4.json": "d7851cee10048f9d650b15f795c50daf097abb2ef4b893f9bb45abfedea0ea63"
+ },
+ "exclusions": {
+  "bfcl.live_irrelevance.not_single_user_message": 50,
+  "bfcl.live_irrelevance.zero_functions": 4,
+  "bfcl.live_multiple.not_single_user_message": 37,
+  "bfcl.live_simple.not_single_user_message": 11,
+  "w2c.cannot_answer.zero_tools": 258
+ },
+ "files": {
+  "bfcl_dev.jsonl": {
+   "rows": 247,
+   "sha256": "3cf7516decde5a4e39c20e1f52185a5cf6e06b202e7b72e59495aff74c01b3ac"
+  },
+  "bfcl_test.jsonl": {
+   "rows": 2686,
+   "sha256": "46e102c16e4ce631c027c5430859cba54f61dbc1ca6fcc6988782d77385eb721"
+  },
+  "bfcl.jsonl": {
+   "rows": 2933,
+   "sha256": "8fb9e38f74e29f78b292474ef7a41d946b03fcb468da14d932c1b164c361bde3",
+   "by_split_track_label": {
+    "dev|bfcl_irrelevance|no_call": 20,
+    "dev|bfcl_live_irrelevance|no_call": 70,
+    "dev|bfcl_live_multiple|tool": 87,
+    "dev|bfcl_live_simple|tool": 20,
+    "dev|bfcl_multiple|tool": 16,
+    "dev|bfcl_simple_python|tool": 34,
+    "test|bfcl_irrelevance|no_call": 220,
+    "test|bfcl_live_irrelevance|no_call": 760,
+    "test|bfcl_live_multiple|tool": 929,
+    "test|bfcl_live_simple|tool": 227,
+    "test|bfcl_multiple|tool": 184,
+    "test|bfcl_simple_python|tool": 366
+   },
+   "k_distribution": {
+    "1": 1376,
+    "2": 371,
+    "3": 445,
+    "4": 261,
+    "5": 263,
+    "6": 108,
+    "7": 50,
+    "8": 24,
+    "9": 12,
+    "10": 19,
+    "12": 1,
+    "26": 1,
+    "37": 2
+   },
+   "nocall_prevalence": {
+    "dev": 0.3644,
+    "test": 0.3649
+   }
+  },
+  "w2c_dev.jsonl": {
+   "rows": 684,
+   "sha256": "2e1d97a7f39d9582cd7f3068134413bcd22c183a53dee0fdfb6a959cc39fc7ac"
+  },
+  "w2c_test.jsonl": {
+   "rows": 2710,
+   "sha256": "c6774c48d9f385f835eb15e5e13f5ded7de652819e9c9f0ce5d1e6462fe17a5f"
+  },
+  "w2c.jsonl": {
+   "rows": 3394,
+   "sha256": "ac85b7856b792723444159fa1cbbf39b30cbae56893f641d3b6ef30b6268323b",
+   "by_split_track_label": {
+    "dev|w2c_cannot_answer|no_call": 211,
+    "dev|w2c_request_for_info|rfi": 214,
+    "dev|w2c_tool_call|tool": 259,
+    "test|w2c_cannot_answer|no_call": 826,
+    "test|w2c_request_for_info|rfi": 848,
+    "test|w2c_tool_call|tool": 1036
+   },
+   "k_distribution": {
+    "1": 712,
+    "2": 706,
+    "3": 666,
+    "4": 524,
+    "5": 444,
+    "6": 163,
+    "7": 70,
+    "8": 47,
+    "9": 34,
+    "10": 22,
+    "25": 1,
+    "26": 2,
+    "36": 1,
+    "37": 2
+   },
+   "nocall_prevalence": {
+    "dev": 0.4489,
+    "test": 0.4436
+   }
+  },
+  "mt_dev.jsonl": {
+   "rows": 880,
+   "sha256": "f063f3ec3f75a79aeb7b5d6e27608c910bdff166ac87a0b771bf40206af1898e"
+  },
+  "mt_test.jsonl": {
+   "rows": 2910,
+   "sha256": "c4acfcb1a2837397a61d7b0a563badf3eb2c768c3020e2f1b9b5749c98ffc12c"
+  },
+  "mt.jsonl": {
+   "rows": 3790,
+   "sha256": "671e236995e5f357914949e8a3c6334447e1b853a8a618910c31396b23a40118",
+   "by_split_track_label": {
+    "dev|mt_reliability|no_call": 200,
+    "dev|mt_scenario|tool": 480,
+    "dev|mt_similar|tool": 200,
+    "test|mt_reliability|no_call": 795,
+    "test|mt_scenario|tool": 1320,
+    "test|mt_similar|tool": 795
+   },
+   "k_distribution": {
+    "5": 100,
+    "10": 3390,
+    "15": 300
+   },
+   "nocall_prevalence": {
+    "dev": 0.2273,
+    "test": 0.2732
+   }
+  }
+ }
+}

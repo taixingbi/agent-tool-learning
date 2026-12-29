@@ -1,0 +1,55 @@
+{
+  "name": "metatool",
+  "kind": "github",
+  "repo": "HowieHwong/MetaTool",
+  "revision": "35e81bb7576826e980c80fed8f8c0a2b4a1e6fbb",
+  "license": "MIT",
+  "gated": false,
+  "downloaded_at": "2026-12-29T13:34:28+00:00",
+  "paper": "Huang et al., MetaTool Benchmark for Large Language Models: Deciding Whether to Use Tools and Which to Use, ICLR 2024 (arXiv:2310.03128)",
+  "note": "anonymous shallow git clone; only the constructed task files (dataset/tmp_dataset), plugin_des.json and LICENSE are kept. tool_embedding.pkl was never loaded (untrusted pickle).",
+  "files": [
+    {
+      "path": "data/raw/metatool/LICENSE",
+      "source_path": "LICENSE",
+      "bytes": 1066,
+      "sha256": "7d3e10ed82f071f6f96ff6bf660826472ca1045d546cdd2ccb3ffda2103588f7"
+    },
+    {
+      "path": "data/raw/metatool/dataset/tmp_dataset/Task1.json",
+      "source_path": "dataset/tmp_dataset/Task1.json",
+      "bytes": 2354893,
+      "sha256": "3b5966d92acb28be4e61c877d9b9c2d4b42a0fe720b925db432bf82441ceefac"
+    },
+    {
+      "path": "data/raw/metatool/dataset/tmp_dataset/Task2-Subtask1.json",
+      "source_path": "dataset/tmp_dataset/Task2-Subtask1.json",
+      "bytes": 4238882,
+      "sha256": "618e882d3d443e11b5c6fb2c983057004c0b3d67056a56c82e8afccba1773ad6"
+    },
+    {
+      "path": "data/raw/metatool/dataset/tmp_dataset/Task2-Subtask2.json",
+      "source_path": "dataset/tmp_dataset/Task2-Subtask2.json",
+      "bytes": 8437531,
+      "sha256": "0720e711f864210c1a2dd1de5ae54bf9c65eaefd160d89c58c6e88fe93689ef5"
+    },
+    {
+      "path": "data/raw/metatool/dataset/tmp_dataset/Task2-Subtask3.json",
+      "source_path": "dataset/tmp_dataset/Task2-Subtask3.json",
+      "bytes": 4175043,
+      "sha256": "f893730a94cc6342d4171f4eb7187277fc7cc4a218b9060668039cab069f4a75"
+    },
+    {
+      "path": "data/raw/metatool/dataset/tmp_dataset/Task2-Subtask4.json",
+      "source_path": "dataset/tmp_dataset/Task2-Subtask4.json",
+      "bytes": 1602478,
+      "sha256": "d7851cee10048f9d650b15f795c50daf097abb2ef4b893f9bb45abfedea0ea63"
+    },
+    {
+      "path": "data/raw/metatool/plugin_des.json",
+      "source_path": "dataset/plugin_des.json",
+      "bytes": 22484,
+      "sha256": "c446ade5acfb8e16c477124250665021e63b11bf6cb232db04fc9ba6bed0389a"
+    }
+  ]
+}

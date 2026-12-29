@@ -1,0 +1,13 @@
+{
+ "decision": "D-108",
+ "model": "BAAI/bge-m3",
+ "cache_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+ "pooling": "CLS, L2-normalised",
+ "max_length": 512,
+ "device": "cpu float32 -> stored float16",
+ "texts": 13656,
+ "seconds": 251.6,
+ "file": "data/processed/pt/acl5/_embeddings.npz (gitignored)",
+ "sha256": "39dcc72626440031083b9cedf05af4fb49f904764eff4c02b0fadf273769dbd8",
+ "torch": "2.16.0"
+}
