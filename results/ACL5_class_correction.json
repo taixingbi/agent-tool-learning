@@ -1,0 +1,90 @@
+{
+ "decision": "D-108",
+ "amendment": "A1 (post-run label correction)",
+ "relabelled": {
+  "C1g_bfcl": {
+   "registered_label": "supported, below the +3 pp minimum meaningful effect",
+   "corrected_label": "not supported (significant effect in the opposite direction)",
+   "diff": -3.38,
+   "ci95": [
+    -4.8,
+    -2.12
+   ],
+   "p_holm": 0.0
+  },
+  "C1q_bfcl": {
+   "registered_label": "supported, below the +3 pp minimum meaningful effect",
+   "corrected_label": "not supported (significant effect in the opposite direction)",
+   "diff": -3.05,
+   "ci95": [
+    -4.64,
+    -1.66
+   ],
+   "p_holm": 0.0
+  },
+  "C1q_w2c": {
+   "registered_label": "supported, below the +3 pp minimum meaningful effect",
+   "corrected_label": "not supported (significant effect in the opposite direction)",
+   "diff": -2.09,
+   "ci95": [
+    -3.21,
+    -0.97
+   ],
+   "p_holm": 0.0
+  }
+ },
+ "registered_hypotheses": {
+  "H1_g": "partially supported",
+  "H2_g": "inconclusive",
+  "H1_q": "inconclusive",
+  "H2_q": "inconclusive",
+  "H1": "partially supported",
+  "H2": "inconclusive",
+  "H3": "not supported",
+  "H4_benchmarks_E3_beats_E1b": {
+   "granite": 1,
+   "qwen": 1
+  },
+  "H4": "partially supported",
+  "H5_material_regressions": [],
+  "H5": "supported",
+  "primary_robust_on_clean_subsets": {
+   "T1g_mt": true
+  },
+  "decision_tier3": "CONDITIONAL GO",
+  "inputs": [
+   "partially supported",
+   "inconclusive",
+   "partially supported",
+   "supported"
+  ]
+ },
+ "corrected_hypotheses": {
+  "H1_g": "partially supported",
+  "H2_g": "inconclusive",
+  "H1_q": "inconclusive",
+  "H2_q": "inconclusive",
+  "H1": "partially supported",
+  "H2": "inconclusive",
+  "H3": "not supported",
+  "H4_benchmarks_E3_beats_E1b": {
+   "granite": 1,
+   "qwen": 1
+  },
+  "H4": "partially supported",
+  "H5_material_regressions": [],
+  "H5": "supported",
+  "primary_robust_on_clean_subsets": {
+   "T1g_mt": true
+  },
+  "decision_tier3": "CONDITIONAL GO",
+  "inputs": [
+   "partially supported",
+   "inconclusive",
+   "partially supported",
+   "supported"
+  ]
+ },
+ "decision_changed": false,
+ "hypothesis_classes_changed": {}
+}

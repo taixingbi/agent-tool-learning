@@ -1,0 +1,61 @@
+{
+ "decision": "D-108",
+ "window": "acl5_w1",
+ "node": "gpu-node-1 (this project; shared Qwen2.5-7B service)",
+ "plan": "scripts/gpu/plans/acl5_w1.plan",
+ "jobs": "scripts/gpu/plans/acl5_w1_jobs.txt",
+ "inference_only": true,
+ "training": false,
+ "preflight": {
+  "health": 200,
+  "running": 0,
+  "waiting": 0,
+  "client_connections": 0,
+  "gpu_mem_mib_before": 20205,
+  "adapter_hashes": "8/8 match D-107 (full sha256, node-side check before serving)"
+ },
+ "service_stopped_et": "2026-12-29T08:40:35-05:00 (SIGTERM to the verified listener)",
+ "service_healthy_et": "2026-12-29T09:01:23-05:00",
+ "downtime_s": 1248,
+ "downtime": "20 min 48 s",
+ "restore_verification": {
+  "launch_argv": "identical to the pre-window command line (pid / start-time prefix removed)",
+  "health": 200,
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "max_model_len": 4096,
+  "test_inference": [
+   "4 (window_close.sh)",
+   "Paris (manual chat completion)"
+  ],
+  "gpu_mem_mib_after": 20205,
+  "health_after_60s": 200,
+  "watchdog": "stopped",
+  "leftover_experimental_processes": 0
+ },
+ "hardware_guard": {
+  "samples": 41,
+  "peak_temp_c": 75,
+  "new_xid": 0,
+  "min_disk_free_gb": 334,
+  "hardware_stop": false
+ },
+ "gates": {
+  "dev_gate": "30/30 pass (5 arms x 3 benchmarks x 2 families): forced INVALID 0 %, greedy invalid <= 0.73 %, scorer coverage median >= 0.993",
+  "sealed_completeness": "30/30 pass (acl2_check --sealed)"
+ },
+ "served": {
+  "t2_g": "granite-3.1-2b-instruct @ bbc2aed + g_m3 g_m4 g_m3s43 g_m4s43",
+  "t2_q": "Qwen2.5-1.5B-Instruct @ 989aa79 + q_m3 q_m4 q_m3s43 q_m4s43"
+ },
+ "rows": {
+  "eval_rows": 101170,
+  "requests": "2 per row (greedy + forced)"
+ },
+ "throughput_rows_per_s": {
+  "granite": "50-80",
+  "qwen": "120-140"
+ },
+ "gpu_hours_exclusive": 0.35,
+ "sealed_files": 30,
+ "sealed_registry": "results/pt_runs/acl5/sealed/SEALED.json (gitignored rows; hashes in results/ACL5_sealed_hashes.json)"
+}

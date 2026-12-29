@@ -1,0 +1,142 @@
+{
+ "granite:E0": {
+  "bfcl": {
+   "test": "results/pt_runs/acl5/sealed/t2_bfcl.t2_g.R_name.test.jsonl",
+   "dev": "results/pt_runs/acl5/t2_bfcl_dev.t2_g.R_name.dev.jsonl"
+  },
+  "w2c": {
+   "test": "results/pt_runs/acl5/sealed/t2_w2c.t2_g.R_name.test.jsonl",
+   "dev": "results/pt_runs/acl5/t2_w2c_dev.t2_g.R_name.dev.jsonl"
+  },
+  "mt": {
+   "test": "results/pt_runs/acl5/sealed/t2_mt.t2_g.R_name.test.jsonl",
+   "dev": "results/pt_runs/acl5/t2_mt_dev.t2_g.R_name.dev.jsonl"
+  }
+ },
+ "granite:E2": {
+  "bfcl": {
+   "test": "results/pt_runs/acl5/sealed/t2_bfcl.g_m3.R_name.test.jsonl",
+   "dev": "results/pt_runs/acl5/t2_bfcl_dev.g_m3.R_name.dev.jsonl"
+  },
+  "w2c": {
+   "test": "results/pt_runs/acl5/sealed/t2_w2c.g_m3.R_name.test.jsonl",
+   "dev": "results/pt_runs/acl5/t2_w2c_dev.g_m3.R_name.dev.jsonl"
+  },
+  "mt": {
+   "test": "results/pt_runs/acl5/sealed/t2_mt.g_m3.R_name.test.jsonl",
+   "dev": "results/pt_runs/acl5/t2_mt_dev.g_m3.R_name.dev.jsonl"
+  }
+ },
+ "granite:E3": {
+  "bfcl": {
+   "test": "results/pt_runs/acl5/sealed/t2_bfcl.g_m4.R_name.test.jsonl",
+   "dev": "results/pt_runs/acl5/t2_bfcl_dev.g_m4.R_name.dev.jsonl"
+  },
+  "w2c": {
+   "test": "results/pt_runs/acl5/sealed/t2_w2c.g_m4.R_name.test.jsonl",
+   "dev": "results/pt_runs/acl5/t2_w2c_dev.g_m4.R_name.dev.jsonl"
+  },
+  "mt": {
+   "test": "results/pt_runs/acl5/sealed/t2_mt.g_m4.R_name.test.jsonl",
+   "dev": "results/pt_runs/acl5/t2_mt_dev.g_m4.R_name.dev.jsonl"
+  }
+ },
+ "granite:E4": {
+  "bfcl": {
+   "test": "results/pt_runs/acl5/sealed/t2_bfcl.g_m3s43.R_name.test.jsonl",
+   "dev": "results/pt_runs/acl5/t2_bfcl_dev.g_m3s43.R_name.dev.jsonl"
+  },
+  "w2c": {
+   "test": "results/pt_runs/acl5/sealed/t2_w2c.g_m3s43.R_name.test.jsonl",
+   "dev": "results/pt_runs/acl5/t2_w2c_dev.g_m3s43.R_name.dev.jsonl"
+  },
+  "mt": {
+   "test": "results/pt_runs/acl5/sealed/t2_mt.g_m3s43.R_name.test.jsonl",
+   "dev": "results/pt_runs/acl5/t2_mt_dev.g_m3s43.R_name.dev.jsonl"
+  }
+ },
+ "granite:E5": {
+  "bfcl": {
+   "test": "results/pt_runs/acl5/sealed/t2_bfcl.g_m4s43.R_name.test.jsonl",
+   "dev": "results/pt_runs/acl5/t2_bfcl_dev.g_m4s43.R_name.dev.jsonl"
+  },
+  "w2c": {
+   "test": "results/pt_runs/acl5/sealed/t2_w2c.g_m4s43.R_name.test.jsonl",
+   "dev": "results/pt_runs/acl5/t2_w2c_dev.g_m4s43.R_name.dev.jsonl"
+  },
+  "mt": {
+   "test": "results/pt_runs/acl5/sealed/t2_mt.g_m4s43.R_name.test.jsonl",
+   "dev": "results/pt_runs/acl5/t2_mt_dev.g_m4s43.R_name.dev.jsonl"
+  }
+ },
+ "qwen:E0": {
+  "bfcl": {
+   "test": "results/pt_runs/acl5/sealed/t2_bfcl.t2_q.R_name.test.jsonl",
+   "dev": "results/pt_runs/acl5/t2_bfcl_dev.t2_q.R_name.dev.jsonl"
+  },
+  "w2c": {
+   "test": "results/pt_runs/acl5/sealed/t2_w2c.t2_q.R_name.test.jsonl",
+   "dev": "results/pt_runs/acl5/t2_w2c_dev.t2_q.R_name.dev.jsonl"
+  },
+  "mt": {
+   "test": "results/pt_runs/acl5/sealed/t2_mt.t2_q.R_name.test.jsonl",
+   "dev": "results/pt_runs/acl5/t2_mt_dev.t2_q.R_name.dev.jsonl"
+  }
+ },
+ "qwen:E2": {
+  "bfcl": {
+   "test": "results/pt_runs/acl5/sealed/t2_bfcl.q_m3.R_name.test.jsonl",
+   "dev": "results/pt_runs/acl5/t2_bfcl_dev.q_m3.R_name.dev.jsonl"
+  },
+  "w2c": {
+   "test": "results/pt_runs/acl5/sealed/t2_w2c.q_m3.R_name.test.jsonl",
+   "dev": "results/pt_runs/acl5/t2_w2c_dev.q_m3.R_name.dev.jsonl"
+  },
+  "mt": {
+   "test": "results/pt_runs/acl5/sealed/t2_mt.q_m3.R_name.test.jsonl",
+   "dev": "results/pt_runs/acl5/t2_mt_dev.q_m3.R_name.dev.jsonl"
+  }
+ },
+ "qwen:E3": {
+  "bfcl": {
+   "test": "results/pt_runs/acl5/sealed/t2_bfcl.q_m4.R_name.test.jsonl",
+   "dev": "results/pt_runs/acl5/t2_bfcl_dev.q_m4.R_name.dev.jsonl"
+  },
+  "w2c": {
+   "test": "results/pt_runs/acl5/sealed/t2_w2c.q_m4.R_name.test.jsonl",
+   "dev": "results/pt_runs/acl5/t2_w2c_dev.q_m4.R_name.dev.jsonl"
+  },
+  "mt": {
+   "test": "results/pt_runs/acl5/sealed/t2_mt.q_m4.R_name.test.jsonl",
+   "dev": "results/pt_runs/acl5/t2_mt_dev.q_m4.R_name.dev.jsonl"
+  }
+ },
+ "qwen:E4": {
+  "bfcl": {
+   "test": "results/pt_runs/acl5/sealed/t2_bfcl.q_m3s43.R_name.test.jsonl",
+   "dev": "results/pt_runs/acl5/t2_bfcl_dev.q_m3s43.R_name.dev.jsonl"
+  },
+  "w2c": {
+   "test": "results/pt_runs/acl5/sealed/t2_w2c.q_m3s43.R_name.test.jsonl",
+   "dev": "results/pt_runs/acl5/t2_w2c_dev.q_m3s43.R_name.dev.jsonl"
+  },
+  "mt": {
+   "test": "results/pt_runs/acl5/sealed/t2_mt.q_m3s43.R_name.test.jsonl",
+   "dev": "results/pt_runs/acl5/t2_mt_dev.q_m3s43.R_name.dev.jsonl"
+  }
+ },
+ "qwen:E5": {
+  "bfcl": {
+   "test": "results/pt_runs/acl5/sealed/t2_bfcl.q_m4s43.R_name.test.jsonl",
+   "dev": "results/pt_runs/acl5/t2_bfcl_dev.q_m4s43.R_name.dev.jsonl"
+  },
+  "w2c": {
+   "test": "results/pt_runs/acl5/sealed/t2_w2c.q_m4s43.R_name.test.jsonl",
+   "dev": "results/pt_runs/acl5/t2_w2c_dev.q_m4s43.R_name.dev.jsonl"
+  },
+  "mt": {
+   "test": "results/pt_runs/acl5/sealed/t2_mt.q_m4s43.R_name.test.jsonl",
+   "dev": "results/pt_runs/acl5/t2_mt_dev.q_m4s43.R_name.dev.jsonl"
+  }
+ }
+}
