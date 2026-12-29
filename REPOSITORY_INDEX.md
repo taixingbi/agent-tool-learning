@@ -188,4 +188,16 @@
 | Cross-model (ACL-2) | `reports/ACL2_cross_model_generalization.md` (blocked; node finding; CPU dry run), `ACL2_post_training_results.md`, `ACL2_call_propensity_analysis.md`; `results/ACL2_granite_cpu_dryrun.json` |
 | Unseen tools / families (ACL-3) | `reports/ACL3_leakage_audit.md`, `ACL3_unseen_tool_generalization.md`, `ACL3_unseen_family_generalization.md`; `results/ACL3_leakage_audit.json`, `ACL3_posthoc_utrb.json`, `ACL3_confirm2_posthoc.json` |
 | Analysis and decision (ACL-4) | `reports/ACL4_unified_results.md`, `ACL4_statistical_analysis.md`, `ACL4_limitations.md`, `ACL4_research_decision.md`, `ACL_next_phase_plan.md`, `ACL_manuscript_revision_plan.md` |
-| Data status | `data/processed/pt/acl1/eval.jsonl` is **sealed and unread** (no model output exists); confirm2 / confirm3 spent; UTRB-v1 development-era |
+| Data status (D-106; superseded by D-107) | `data/processed/pt/acl1/eval.jsonl` was sealed and unread at D-106. **D-107 evaluated it once; it is now spent** |
+
+## D-107: ACL Tier 1 executed (gpu-node-1; one maintenance window)
+
+| Kind | Location |
+|---|---|
+| Amendment (before execution) | `reports/ACL1_preregistration_amendments.md` (A1: node correction, hardware guard, dev integrity gate, seed-43 time guards, M5 dropped) |
+| Window | `scripts/acl_run.sh` (driver and hardware guard), `scripts/gpu/acl_train.sh`, `scripts/gpu/acl_guard.sh`, `scripts/gpu/plans/acl_w1.plan`, `acl_w1_jobs.txt`; record `results/ACL2_window_acl_w1.json` |
+| Code | `paper1-post-training/acl/acl2_check.py` (completeness gate), `acl4_secondary.py` (exploratory), `acl4_tables.py`; tests `tests/test_acl_d107.py` |
+| Results | registered `results/ACL2_analysis.json` (arms `results/ACL2_arms.json`); seed 43 `results/ACL4_secondary_seed43_registered.json`; exploratory `results/ACL4_secondary.json`; tables `results/ACL4_tables.md`; sealed-row sha256 `results/ACL2_sealed_hashes.json` (per-item rows gitignored under `results/pt_runs/acl2/`) |
+| Reports | the ACL-2 / ACL-3 / ACL-4 reports (D-107 text first, D-106 text preserved as an appendix), `reports/ACL_next_phase_plan.md`, `reports/ACL_manuscript_evidence_update_D107.md` |
+| Checkpoints | `ckpt/acl/{g,q}_{m3,m4}_s{42,43}/adapter` on gpu-node-1 (not committed; sha256 in the post-training report) |
+| Data status | ACL-1 eval **spent** (one evaluation, D-107); confirm2 / confirm3 spent; UTRB-v1 development-era |

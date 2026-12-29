@@ -2021,3 +2021,60 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - **Unchanged:** manuscript v1.2 (not modified), confirm2 / confirm3 spent, N9 paused, no Paper 2 / 3, no human annotation.
 
 *Accepted (pending review).*
+
+**D-107 · 2026-12-28/29 · Paper 1 ACL Tier 1 executed (approved: 8-hour autonomous budget; gpu-node-1 only, with one authorized interruption of the shared 7B; no gpu-node-2, cloud GPU or paid API): SFT discrimination gain replicates in Granite 3.1 2B; unseen-tool transfer in both families; held-out-family transfer confirmed for Qwen, inconclusive for Granite; hard-negative abstention cost not reproducible; ACL-1 holdout spent; CONDITIONAL GO for Tier 2.**
+- **Node correction (owner):** the D-106 assignment was reversed in error. gpu-node-1 belongs to this project; gpu-node-2 belongs to another project and was not contacted in D-107.
+- **Amendment A1, before execution** ([amendments](reports/ACL1_preregistration_amendments.md), commit `a055af9`). It changes infrastructure and mechanics only:
+  - gpu-node-1 with restore;
+  - a 30 s hardware guard (85 °C × 4, Xid, disk, nvidia-smi);
+  - a dev completeness gate before the sealed eval;
+  - seed-43 time guards (200 / 290 min);
+  - M5 dropped.
+
+  The amendment is kept in a separate file so the frozen hash of the preregistration stays valid. The exploratory analysis script was committed before any sealed row existed (`506d997`).
+- **Execution:**
+  - **Window:** one gpu-node-1 window. The shared 7B was stopped after an idle preflight at 20:29 ET and restored at 02:05 ET (**downtime 5 h 36 min**). Restoration verified: argv identical, HTTP 200, model id, test inferences, GPU memory.
+  - **Hardware:** peak 77 °C, no Xid, no hardware stop.
+  - **Training:** 8 LoRA SFT runs (Granite / Qwen × standard / hard-negative × seeds 42 / 43), frozen configs, final step 250, no OOM fallback.
+  - **Compute:** about 5.6 exclusive GPU-hours.
+- **Phase B checks:**
+  - the inference prompt equals the frozen training prefix on 240 / 240 dev rows per model;
+  - no BOS mismatch;
+  - first-token scorer coverage 99.7–99.9 %;
+  - Granite LoRA serving works in vLLM 0.17.1.
+- **Registered analysis** (seed 42; run once; code hash matches the freeze) ([ACL-2](reports/ACL2_cross_model_generalization.md), [statistics](reports/ACL4_statistical_analysis.md)):
+
+  | ID | Contrast | Result | Class |
+  |---|---|---|---|
+  | P1 | Granite M3 − M0, joint | +5.2 [+3.3, +7.2] | supported |
+  | P2 | Granite M3 − M0, forced | +6.5 [+4.5, +8.4] | supported |
+  | P3 | Granite M3 − M1, joint | +6.2 [+3.7, +8.6] | supported |
+  | P4 | Granite M3 − M0, forced, held-out families | +3.5 [−0.0, +7.1], Holm p 0.063 | inconclusive |
+  | P5 | Qwen M3 − M0, forced, held-out families | +10.8 [+7.3, +14.4] | supported |
+  | P6 | Granite M4 − M3, forced | +2.9 [+1.5, +4.4] | supported, below +3 pp |
+
+  The registered rule gives **CONDITIONAL GO**.
+- **Seed 43** (reproducibility, not registered): P1–P3 and P5 reproduce; P4 +5.9 [+2.4, +9.7]; P6 +1.7.
+- **Secondary and exploratory results** ([ACL-3 tools](reports/ACL3_unseen_tool_generalization.md), [ACL-3 families](reports/ACL3_unseen_family_generalization.md), [call propensity](reports/ACL2_call_propensity_analysis.md), [unified](reports/ACL4_unified_results.md)):
+  1. **Unseen tools:** forced M3 − M0 +7.1 (Granite) and +15.6 (Qwen); this holds on the provider-disjoint and flag-free subsets.
+  2. **Standard SFT leaves call propensity and call AUROC unchanged** (0.54–0.55). Hard-negative SFT raises call AUROC to 0.81–0.83 and NO_CALL accuracy by +25 / +36 pp.
+  3. **The D-106 "hard negatives raise abstention on unfamiliar tools" is not reproducible.** Qwen +5.1 at seed 42 vs −1.4 at seed 43; Granite −5.2 / +0.6. The 28 % missed-call level does not replicate.
+  4. **The dev-fitted threshold M1 hurts** (Qwen −9.5 joint), because of the dev/eval NO_CALL prevalence shift (50 % vs 26 %). The matched-call-rate control favours SFT.
+  5. **The transferred prompt M2 on Granite:** joint −2.5.
+  6. **Gains grow with K** (Granite forced M3 − M0: 0 at K = 5, +11.5 at K = 100).
+- **Hypotheses (brief):**
+
+  | Hypothesis | Classification |
+  |---|---|
+  | H1 | supported |
+  | H2 | supported |
+  | H3 | partially supported |
+  | H4 | partially supported (the small discrimination gain holds; the abstention cost does not) |
+  | H5 | supported, with caveats |
+
+- **Bookkeeping:**
+  - **Manuscript:** v1.2 not modified; evidence update in [ACL_manuscript_evidence_update_D107.md](reports/ACL_manuscript_evidence_update_D107.md).
+  - **Next phase:** **CONDITIONAL GO for Tier 2** ([decision](reports/ACL4_research_decision.md), [plan](reports/ACL_next_phase_plan.md)).
+  - **Unchanged:** confirm2 / confirm3 spent, N9 paused, no Paper 2 / 3, no human annotation, no Tier 2 / 3 work.
+
+*Accepted (pending review).*

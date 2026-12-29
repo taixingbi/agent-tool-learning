@@ -55,6 +55,16 @@ The focus is training and evaluation, not a new agent framework.
       - hard negatives raise abstention on unfamiliar tools;
       - UTRB-v1's family track is 46 % leaky under strict rules.
     - **Decision:** **CONDITIONAL GO** for Tier 1 execution ([ACL-4](reports/ACL4_research_decision.md)).
+  - **D-107: ACL Tier 1 executed (gpu-node-1, one maintenance window; the owner corrected the D-106 node assignment).**
+    - **Arms:** Granite 3.1 2B and Qwen2.5-1.5B, M0 / M1 / M3 / M4 (plus M2 for Granite), seeds 42 and 43. The sealed ACL-1 holdout (576 requests × 5 K) was evaluated once and is now **spent** ([ACL-2](reports/ACL2_cross_model_generalization.md)).
+    - **Registered results** (seed 42):
+      - **P1 / P2 / P3 supported:** Granite SFT forced choice +6.5 pp [+4.5, +8.4]; joint +5.2; beats the calibrated threshold by +6.2.
+      - **P5 supported:** Qwen held-out families +10.8.
+      - **P4 inconclusive:** Granite held-out families +3.5 [−0.0, +7.1]; +5.9 at seed 43.
+      - **P6:** Granite hard negatives over standard SFT +2.9, below the +3 pp minimum meaningful effect.
+    - **Unseen tools:** the gain transfers in both families (+7.1 / +15.6) ([ACL-3](reports/ACL3_unseen_tool_generalization.md)).
+    - **Hard negatives** mainly improve call/no-call discrimination (AUROC 0.54 → 0.81). The D-106 exploratory "abstention on unfamiliar tools" does **not** reproduce across seeds ([ACL-4](reports/ACL4_unified_results.md)).
+    - **Decision:** **CONDITIONAL GO** for Tier 2 ([decision](reports/ACL4_research_decision.md)). The shared 7B was restored and verified after 5 h 36 min of downtime.
 - **Paper 2 (working): continual skill learning in non-stationary agent environments.** Literature and datasets only; not started.
 
 **Earlier status (2026-12-25): one preparatory stage and two papers (D-072).** See [REPOSITORY_INDEX.md](REPOSITORY_INDEX.md) and [MIGRATION_MAP.md](reports/MIGRATION_MAP.md). The table below is the D-072 structure; its "Paper 1" row is the completed post-training study (D-073 to D-095), which is now the post-training half of the skill-first comparison.

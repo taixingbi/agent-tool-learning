@@ -132,3 +132,10 @@ This lists what prevents stronger conclusions from the Paper 1 evidence. Every l
     - **The new holdout:** one data source (xlam-60k tools), 10 embedding-cluster families (2 small), a narrower training tool set, unknown foundation-model exposure, rule-derived labels.
     - **Other:** Llama 3.2 was not accessible. `python -I` ignores `PYTHONHASHSEED` (builders must re-execute themselves). Full list: [ACL4_limitations.md](ACL4_limitations.md).
 
+61. **D-107 (ACL Tier 1 executed)** replicates SFT's discrimination gain in a second family, but leaves these limits:
+    - **Scope:** two model families (1.5–2.5 B), one data source (xlam-60k) and one holdout, which is now spent; two seeds.
+    - **Held-out families:** Granite transfer is registered-inconclusive (P4 +3.5 [−0.0, +7.1]).
+    - **Baselines:** the dev-calibrated threshold (M1) is weakened by a dev/eval NO_CALL prevalence shift (50 % vs 26 %). The prompt baseline on Granite (M2) is transferred, not optimized.
+    - **Hard negatives:** the D-106 abstention concern was not reproducible across seeds. Seed variation in missed-call rates (±1–2.5 pp) is as large as the effects.
+    - **Not run:** M5 (GRPO).
+    - Full list: [ACL4_limitations.md](ACL4_limitations.md).
