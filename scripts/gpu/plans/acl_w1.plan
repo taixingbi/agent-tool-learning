@@ -1,0 +1,25 @@
+# Paper 1 ACL-2 / ACL-3 Tier 1 (D-107; preregistration reports/ACL1_preregistration.md + amendment A1): ONE consolidated
+# gpu-node-1 maintenance window (owner authorization in the D-107 brief). The shared 7B is restored by the p2_window.sh EXIT
+# trap (plus the detached watchdog).
+# Order:
+#  1. Granite M3 / M4 SFT (seed 42), then serve Granite base (M0, M2) + both adapters;
+#  2. Qwen M3 / M4 SFT (seed 42), then serve Qwen base + both adapters;
+#  3. seed 43 for both families, each block behind a time guard.
+# Final adapters (step 250) only; no checkpoint selection. GRPO (M5, optional) is dropped for time (amendment A1).
+# A Granite serving failure is not fatal: it writes window/skip_acl_g and the Qwen block still runs.
+# requires: src/training/sft_train.py scripts/gpu/acl_train.sh scripts/gpu/acl_guard.sh scripts/gpu/serve_lora.sh paper1-post-training/configs/acl1_sft_granite.yaml paper1-post-training/configs/acl1_sft_qwen.yaml data/processed/pt/acl1/inputs/sft_std.granite.jsonl.gz data/processed/pt/acl1/inputs/sft_hn.granite.jsonl.gz data/processed/pt/acl1/inputs/sft_std.qwen.jsonl.gz data/processed/pt/acl1/inputs/sft_hn.qwen.jsonl.gz data/processed/pt/acl1/inputs/val_granite/val_dev.granite.jsonl.gz data/processed/pt/acl1/inputs/val_qwen/val_dev.qwen.jsonl.gz
+acl_mkdir|60|mkdir -p ckpt/acl && test ! -e ckpt/acl/g_m3_s42
+acl_t_g_m3|5400|bash scripts/gpu/acl_train.sh granite std 42
+acl_t_g_m4|5400|bash scripts/gpu/acl_train.sh granite hn 42
+acl_serve_g|3600|bash scripts/gpu/serve_lora.sh acl_g granite g_m3=ckpt/acl/g_m3_s42/adapter g_m4=ckpt/acl/g_m4_s42/adapter || touch window/skip_acl_g
+acl_t_q_m3|3600|bash scripts/gpu/acl_train.sh qwen std 42
+acl_t_q_m4|3600|bash scripts/gpu/acl_train.sh qwen hn 42
+acl_serve_q|2400|bash scripts/gpu/serve_lora.sh acl_q base q_m3=ckpt/acl/q_m3_s42/adapter q_m4=ckpt/acl/q_m4_s42/adapter
+acl_guard_g43|60|bash scripts/gpu/acl_guard.sh acl_g43 200
+acl_t_g_m3s43|5400|test -f window/skip_acl_g43 || bash scripts/gpu/acl_train.sh granite std 43
+acl_t_g_m4s43|5400|test -f window/skip_acl_g43 || bash scripts/gpu/acl_train.sh granite hn 43
+acl_serve_g43|2400|test -f window/skip_acl_g43 || bash scripts/gpu/serve_lora.sh acl_g43 granite g_m3s43=ckpt/acl/g_m3_s43/adapter g_m4s43=ckpt/acl/g_m4_s43/adapter
+acl_guard_q43|60|bash scripts/gpu/acl_guard.sh acl_q43 290
+acl_t_q_m3s43|3600|test -f window/skip_acl_q43 || bash scripts/gpu/acl_train.sh qwen std 43
+acl_t_q_m4s43|3600|test -f window/skip_acl_q43 || bash scripts/gpu/acl_train.sh qwen hn 43
+acl_serve_q43|2400|test -f window/skip_acl_q43 || bash scripts/gpu/serve_lora.sh acl_q43 base q_m3s43=ckpt/acl/q_m3_s43/adapter q_m4s43=ckpt/acl/q_m4_s43/adapter

@@ -1,0 +1,24 @@
+# model|command (workstation): ACL-2 Tier 1 window acl_w1 (D-107). For each family:
+#  1. dev joint rows (registered; M1's threshold is fitted on M0 dev rows);
+#  2. integrity gate (completeness only);
+#  3. the ONE-TIME sealed eval (joint + forced);
+#  4. completeness check.
+# Granite also runs M2 (frozen P3 as the system message, transferred).
+acl_g|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/acl2 --cond R_name --items data/processed/pt/acl1/dev.jsonl --models acl_g,g_m3,g_m4 --tag acl_dev --tokenizer data/raw/granite31_2b_tokenizer
+acl_g|.venv/bin/python -I paper1-post-training/acl/acl2_check.py --dir results/pt_runs/acl2 --items data/processed/pt/acl1/dev.jsonl --tag acl_dev --models acl_g,g_m3,g_m4
+acl_g|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/acl2 --cond R_name --items data/processed/pt/acl1/eval.jsonl --models acl_g,g_m3,g_m4 --tag acl_eval --forced --tokenizer data/raw/granite31_2b_tokenizer
+acl_g|.venv/bin/python -I paper1-post-training/acl/acl2_check.py --dir results/pt_runs/acl2 --items data/processed/pt/acl1/eval.jsonl --tag acl_eval --models acl_g,g_m3,g_m4 --forced --sealed
+acl_g|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/acl2 --cond R_name --items data/processed/pt/acl1/eval.jsonl --models acl_g --tag acl_evalM2 --forced --system-file paper1-post-training/skills/prompts/P3.txt --tokenizer data/raw/granite31_2b_tokenizer
+acl_g|.venv/bin/python -I paper1-post-training/acl/acl2_check.py --dir results/pt_runs/acl2 --items data/processed/pt/acl1/eval.jsonl --tag acl_evalM2 --models acl_g --forced --sealed
+acl_q|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/acl2 --cond R_name --items data/processed/pt/acl1/dev.jsonl --models acl_q,q_m3,q_m4 --tag acl_dev --tokenizer data/raw/qwen25_1p5b_tokenizer
+acl_q|.venv/bin/python -I paper1-post-training/acl/acl2_check.py --dir results/pt_runs/acl2 --items data/processed/pt/acl1/dev.jsonl --tag acl_dev --models acl_q,q_m3,q_m4
+acl_q|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/acl2 --cond R_name --items data/processed/pt/acl1/eval.jsonl --models acl_q,q_m3,q_m4 --tag acl_eval --forced --tokenizer data/raw/qwen25_1p5b_tokenizer
+acl_q|.venv/bin/python -I paper1-post-training/acl/acl2_check.py --dir results/pt_runs/acl2 --items data/processed/pt/acl1/eval.jsonl --tag acl_eval --models acl_q,q_m3,q_m4 --forced --sealed
+acl_g43|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/acl2 --cond R_name --items data/processed/pt/acl1/dev.jsonl --models g_m3s43,g_m4s43 --tag acl_dev --tokenizer data/raw/granite31_2b_tokenizer
+acl_g43|.venv/bin/python -I paper1-post-training/acl/acl2_check.py --dir results/pt_runs/acl2 --items data/processed/pt/acl1/dev.jsonl --tag acl_dev --models g_m3s43,g_m4s43
+acl_g43|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/acl2 --cond R_name --items data/processed/pt/acl1/eval.jsonl --models g_m3s43,g_m4s43 --tag acl_eval --forced --tokenizer data/raw/granite31_2b_tokenizer
+acl_g43|.venv/bin/python -I paper1-post-training/acl/acl2_check.py --dir results/pt_runs/acl2 --items data/processed/pt/acl1/eval.jsonl --tag acl_eval --models g_m3s43,g_m4s43 --forced --sealed
+acl_q43|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/acl2 --cond R_name --items data/processed/pt/acl1/dev.jsonl --models q_m3s43,q_m4s43 --tag acl_dev --tokenizer data/raw/qwen25_1p5b_tokenizer
+acl_q43|.venv/bin/python -I paper1-post-training/acl/acl2_check.py --dir results/pt_runs/acl2 --items data/processed/pt/acl1/dev.jsonl --tag acl_dev --models q_m3s43,q_m4s43
+acl_q43|.venv/bin/python -I paper1-post-training/eval/pt_eval.py --out-dir results/pt_runs/acl2 --cond R_name --items data/processed/pt/acl1/eval.jsonl --models q_m3s43,q_m4s43 --tag acl_eval --forced --tokenizer data/raw/qwen25_1p5b_tokenizer
+acl_q43|.venv/bin/python -I paper1-post-training/acl/acl2_check.py --dir results/pt_runs/acl2 --items data/processed/pt/acl1/eval.jsonl --tag acl_eval --models q_m3s43,q_m4s43 --forced --sealed
