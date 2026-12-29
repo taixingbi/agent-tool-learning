@@ -241,7 +241,7 @@ The four shift mechanisms are kept separate:
 - **Node:** gpu-node-1 only; never gpu-node-2.
 - **Before stopping the shared 7B:** read-only preflight (health, running and waiting requests, client connections, GPU, Xid, disk) and the adapter hash check (8 D-107 adapters).
 - **Order:**
-  1. Granite target + own reflector (reflector 0.50 + target 0.40 of the card);
+  1. Granite target + own reflector (reflector 0.45 + target 0.36 of the card; amendment A1);
   2. Qwen target + reflector, then the prompt freeze commit, then the Qwen holdout;
   3. Granite target alone, then the Granite holdout.
 - **Estimated downtime:** about 2 h 45 min (bounded by the watchdog).

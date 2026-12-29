@@ -1,7 +1,7 @@
 {
  "decision": "D-109",
  "kind": "protocol freeze (before any ACL-6 inference)",
- "utc": "2026-12-29T19:44:54Z",
+ "utc": "2026-12-29T19:48:03Z",
  "files": {
   "data/processed/pt/acl6/holdout.jsonl": "4008a836ac80b0499bab812edd213a53bffab2304459fa569c01a0757a80bce3",
   "data/processed/pt/acl6/cal.jsonl": "90952c89573131d57dfd415c5f05a752db92f87765c4b5dd1288fa86b6db2ade",
@@ -29,7 +29,7 @@
   "paper1-post-training/skills/s2_gen.py": "b3ac50545880db835a1714364897403588b59df9fa548e98d344418d87f62bfd",
   "paper1-post-training/skills/prompts/P0.txt": "54d6a648e12511a94661981641ee83cb217ecb38af546f8e243cd8dc7b8e3e69",
   "paper1-post-training/skills/prompts/P3.txt": "9042d64ace617aa31df32bbfac31884d9897ffa0ba5212e7b1191a6c5d0151c5",
-  "scripts/gpu/serve_acl6.sh": "305f4ad23d0e3f502269e5dae4780467f414c2390dab187ee8c9a9389489b33f",
+  "scripts/gpu/serve_acl6.sh": "6e62709057ec8a38c4021474f340708912b2b9207595ac30b2f24e1d5596f282",
   "scripts/gpu/acl5_hashcheck.sh": "8deb6c4ae4b5d8b9a33f45f2928e0681fc786a1854a77e5609d32adf2e1a4728",
   "scripts/gpu/plans/acl6_w1.plan": "4d4c017aff0dc97e2bddf442556a235c8ac496329b3710520f4a821b0638ece9",
   "scripts/gpu/plans/acl6_w1_jobs.txt": "49067da9586addafc68eabf1912a4a83208969321c3329bf7e3ac4c9bccdee94",
@@ -40,7 +40,7 @@
   "paper1-post-training/acl/acl6_contamination.py": "b50358b351c355d4d63eff19ea985372e6e1ecaab6882f05f22164838dcd69e9",
   "paper1-post-training/acl/acl6_gepa_summary.py": "28cad5f96fa887e3b1d7f2af2a954277db909e8231929c742097446400ebcd6a",
   "results/ACL6_contamination.json": "783ccb2e08f96b287dfc3d47b28280c424826586d08169f306a077ac84c32c7c",
-  "reports/ACL6_preregistration.md": "88c22c6dc755b5df546fd063020f12494c21da509f728b4451ce8e986e4d45e1",
+  "reports/ACL6_preregistration.md": "9f6c122e26ee997cb7651d5ab5bf027fe60e6f89d4062af1231f6f7a6f2ddbf0",
   "reports/ACL6_dataset_and_contamination_audit.md": "d004aea90db5da581b97515891b783a0fe2e86b4d6eb508e9bec3b9be0c40935",
   "reports/ACL6_prompt_optimizer_audit.md": "d99d94b332d2eeb91ad27f9ebef7db9b149e347657a51310e9bf717b776a5a0c",
   "tests/test_acl6.py": "357594d9fad5046a9491943f0792a52d8eeb6dbbbee68d592ddd544d849a5f42"
