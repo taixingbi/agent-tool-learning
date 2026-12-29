@@ -2078,3 +2078,62 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
   - **Unchanged:** confirm2 / confirm3 spent, N9 paused, no Paper 2 / 3, no human annotation, no Tier 2 / 3 work.
 
 *Accepted (pending review).*
+
+**D-108 · 2026-12-29 · Paper 1 ACL Tier 2 executed: external benchmark generalization (approved 8-hour autonomous budget; gpu-node-1 only, one authorized inference window; no training, no gpu-node-2, cloud GPU or paid API). Partial external support; hard negatives' external effect is abstention, not better call discrimination; CONDITIONAL GO for Tier 3 with narrowed claims.**
+
+**Audit (before inference)** ([audit](reports/ACL5_public_benchmark_audit.md), [compatibility](reports/ACL5_benchmark_compatibility.md)):
+- **BFCL v4 single-turn** @ `6ea5797`, routing-only on six official categories. Arguments are not scored. Parallel, multi-turn, system-message and confirmatory items are excluded.
+- **When2Call test MCQ**, adapted. `tool_call` → CALL and `cannot_answer` (≥ 1 tool) → NO_CALL. `request_for_info` is kept separate and never scored as NO_CALL.
+- **MetaTool** @ `35e81bb` (MIT), routing-only on Task 2 Subtasks 1 / 3 (with 2 secondary). The awareness and multi-tool tasks are excluded.
+- **None of these is an official score.** When2Call test is derived from BFCL v2 live, so BFCL and When2Call form one source group and MetaTool is the second.
+
+**Contamination** ([audit](reports/ACL5_external_contamination_audit.md)):
+- **Direct exposure** to the D-107 training inputs is negligible (14 / 6 / 8 test items flagged). The primary subset is ckpt_clean.
+- **Project history:** every BFCL item was evaluated before (D-016 split, UTRB-era benches, confirm3), and 2,404 / 2,710 When2Call items match those requests. The history-clean BFCL subset is empty, and the rules were not relaxed.
+- **MetaTool is history-clean** (2,887 / 2,910).
+- **Pre-training exposure** is unknown for all three.
+
+**Preregistration and freeze before inference** (`bacd4fb`; [preregistration](reports/ACL5_preregistration.md), `results/ACL5_freeze.json`, 44 files):
+- **Arms:** E0 base; E1 frozen D-107 threshold; E1b benchmark-dev threshold; E2 / E3 standard / hard-negative SFT seed 42; E4 / E5 seed 43. The 8 D-107 adapters had their full sha256 verified on the node.
+- **Primary contrasts:** ten, Holm-corrected:
+  - T1: E2 − E0 forced choice on BFCL K ≥ 2 and on MetaTool similar;
+  - C1: AUROC E3 − E2 on BFCL, When2Call and MetaTool;
+  - both families.
+- **Statistics:** cluster bootstrap with clusters = function set / source item / query; +3 pp / +3 AUROC points minimum effects; registered H1–H5 and decision rules, implemented and tested.
+
+**Execution** ([window record](results/ACL5_window_acl5_w1.json)):
+- **Downtime:** the shared 7B stopped after an idle preflight at 08:40:35 ET and was healthy again at 09:01:23 ET, **20 min 48 s**.
+- **Restoration verified:** launch argv identical, HTTP 200, model id and max_model_len 4096, test inferences "4" / "Paris", GPU 20,205 MiB, 200 after 60 s, no leftover processes.
+- **Hardware:** peak 75 °C, no Xid.
+- **Checks:** dev gate 30 / 30 and sealed completeness 30 / 30; 101,170 rows; about 0.35 exclusive GPU-h.
+
+**Registered analysis** (run once; freeze and sealed hashes verified) ([results](reports/ACL5_external_benchmark_results.md), [statistics](reports/ACL5_statistical_analysis.md)):
+
+| Contrast | Granite | Qwen |
+|---|---|---|
+| T1 BFCL (forced, E2 − E0) | +2.2 [+1.2, +3.3] | +2.9 [+1.5, +4.4] (both below +3; base at 92–94 %) |
+| T1 MetaTool | **+7.3 [+5.2, +9.5] supported** (seed 43: +0.5) | −2.0 [−4.5, +0.4] |
+| C1 BFCL (AUROC, E3 − E2) | −3.4 | −3.0 |
+| C1 When2Call | +0.5 | −2.1 |
+| C1 MetaTool | +1.9 | +1.5 (both below +3) |
+
+- **Hypotheses:** H1 partially supported; H2 inconclusive; H3 not supported; H4 partially supported (E3 beats the dev-calibrated base on When2Call only); H5 supported (no joint-accuracy regression).
+- **Registered decision: CONDITIONAL GO.**
+- **Amendment A1** (after the run; [amendments](reports/ACL5_preregistration_amendments.md)): the frozen D-106 class function labelled significant negative effects "supported, below +3". Three contrasts are relabelled "not supported (opposite direction)", with no change to any hypothesis class or the decision.
+
+**Main secondary findings** ([call decision](reports/ACL5_call_decision_analysis.md), [tool discrimination](reports/ACL5_tool_discrimination_analysis.md), [thresholds](reports/ACL5_threshold_transfer.md), [cross-model](reports/ACL5_cross_model_comparison.md)):
+1. **Standard SFT raises joint accuracy** on all six family × benchmark cells (+2.3 to +17.3). It beats the dev-calibrated base threshold with CI > 0 in 5 / 6 cells and the matched-rate base by +2.4 to +11.4.
+2. **Standard SFT alone raises external call AUROC** (+1.5 to +11.0), reversing the D-107 in-distribution pattern.
+3. **Hard-negative SFT's external effect is abstention.** It costs −4 to −28 pp of CALL accuracy versus standard SFT, in both families and at both seeds (on MetaTool scenario, Qwen joint accuracy is 22.5 vs base 65.2). This revives, in an external form, the abstention cost that D-107 found not reproducible in-distribution.
+4. **The frozen D-107 threshold transfers in both directions** (Qwen −11.6 on BFCL, +10.2 on MetaTool).
+5. **Exploratory:**
+   - the BFCL gain is a ceiling effect (larger where the base has headroom);
+   - minimal pairs show hard negatives turning "calls both" errors into "abstains both" errors.
+
+**Conditions on Tier 3** ([decision](reports/ACL5_research_decision.md), [plan](reports/ACL_next_phase_plan.md)):
+- narrowed manuscript claims ([evidence update](reports/ACL_manuscript_evidence_update_D108.md));
+- robustness suites carry a CALL-only set, a calibrated-threshold baseline and matched-rate comparisons;
+- new held-out data for any confirmation; the Tier 2 test splits are spent;
+- more seeds for any external tool-selection claim.
+
+Manuscript v1.2 is unchanged. *Accepted (pending review).*

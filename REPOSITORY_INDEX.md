@@ -201,3 +201,29 @@
 | Reports | the ACL-2 / ACL-3 / ACL-4 reports (D-107 text first, D-106 text preserved as an appendix), `reports/ACL_next_phase_plan.md`, `reports/ACL_manuscript_evidence_update_D107.md` |
 | Checkpoints | `ckpt/acl/{g,q}_{m3,m4}_s{42,43}/adapter` on gpu-node-1 (not committed; sha256 in the post-training report) |
 | Data status | ACL-1 eval **spent** (one evaluation, D-107); confirm2 / confirm3 spent; UTRB-v1 development-era |
+
+## D-108: ACL Tier 2, external benchmarks (gpu-node-1; one inference window)
+
+| Kind | Location |
+|---|---|
+| Audits (before inference) | `reports/ACL5_public_benchmark_audit.md`, `reports/ACL5_benchmark_compatibility.md`, `reports/ACL5_external_contamination_audit.md` |
+| Preregistration and freeze | `reports/ACL5_preregistration.md`, `results/ACL5_freeze.json` (44 files); amendment A1 (post-run label direction) `reports/ACL5_preregistration_amendments.md` |
+| Data and manifests | items `data/processed/pt/acl5/{bfcl,w2c,mt}{,_dev,_test}.jsonl` (gitignored; third-party text); `results/ACL5_manifest.json`; `data/manifests/metatool.json` (MetaTool @ 35e81bb, MIT; raw files under gitignored `data/raw/metatool/`); subsets `results/ACL5_contamination.json`; embeddings manifest `results/ACL5_embeddings_manifest.json` |
+| Code | `paper1-post-training/acl/acl5_build.py`, `acl5_embed.py`, `acl5_contamination.py`, `acl5_analyze.py` (registered), `acl5_devgate.py`, `acl5_freeze.py`, `acl5_class_fix.py` (A1), `acl5_exploratory.py`, `acl5_tables.py`; tests `tests/test_acl5.py` |
+| Window | `scripts/acl5_run.sh`, `scripts/gpu/acl5_hashcheck.sh`, `scripts/gpu/plans/acl5_w1.plan`, `acl5_w1_jobs.txt`; record `results/ACL5_window_acl5_w1.json` |
+| Results | registered `results/ACL5_analysis.json` (arms `results/ACL5_arms.json`); corrected labels `results/ACL5_class_correction.json`; exploratory `results/ACL5_exploratory.json`; tables `results/ACL5_tables.md`; sealed-row sha256 `results/ACL5_sealed_hashes.json` (rows gitignored under `results/pt_runs/acl5/`) |
+| Reports | `reports/ACL5_external_benchmark_results.md` (with reproduction commands), `ACL5_cross_model_comparison.md`, `ACL5_call_decision_analysis.md`, `ACL5_tool_discrimination_analysis.md`, `ACL5_threshold_transfer.md`, `ACL5_statistical_analysis.md`, `ACL5_limitations.md`, `ACL5_research_decision.md`, `ACL_manuscript_evidence_update_D108.md`, `ACL_next_phase_plan.md` (D-108 text first, D-107 preserved) |
+| Data status | Tier 2 test splits (BFCL / When2Call / MetaTool, ACL5 mapping) **spent** (one evaluation, D-108); BFCL single-turn items are project-history exposed (D-016 split) |
+
+**Reproduce D-108:**
+
+```bash
+python3 -I paper1-post-training/acl/acl5_build.py
+HF_HUB_OFFLINE=1 .venv-bfcl/bin/python -I paper1-post-training/acl/acl5_embed.py
+.venv/bin/python -I paper1-post-training/acl/acl5_contamination.py
+bash scripts/acl5_run.sh 200                     # gpu-node-1 window; owner authorization required
+.venv/bin/python -I paper1-post-training/acl/acl5_analyze.py --arms results/ACL5_arms.json
+.venv/bin/python -I paper1-post-training/acl/acl5_class_fix.py
+.venv/bin/python -I paper1-post-training/acl/acl5_exploratory.py
+.venv/bin/python -I paper1-post-training/acl/acl5_tables.py
+```

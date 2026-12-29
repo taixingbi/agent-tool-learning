@@ -65,6 +65,16 @@ The focus is training and evaluation, not a new agent framework.
     - **Unseen tools:** the gain transfers in both families (+7.1 / +15.6) ([ACL-3](reports/ACL3_unseen_tool_generalization.md)).
     - **Hard negatives** mainly improve call/no-call discrimination (AUROC 0.54 → 0.81). The D-106 exploratory "abstention on unfamiliar tools" does **not** reproduce across seeds ([ACL-4](reports/ACL4_unified_results.md)).
     - **Decision:** **CONDITIONAL GO** for Tier 2 ([decision](reports/ACL4_research_decision.md)). The shared 7B was restored and verified after 5 h 36 min of downtime.
+  - **D-108: ACL Tier 2 (external benchmarks) executed; inference only, frozen D-107 adapters, one gpu-node-1 window of 20 min 48 s.**
+    - **Benchmarks:** BFCL v4 single-turn and MetaTool Task 2 (routing-only on official items), When2Call test (adapted; RFI kept separate). These are not official scores. When2Call is derived from BFCL live, so the two form one source group ([audit](reports/ACL5_public_benchmark_audit.md), [contamination](reports/ACL5_external_contamination_audit.md)).
+    - **Registered results** ([results](reports/ACL5_external_benchmark_results.md)):
+      - **H1, standard-SFT tool discrimination: partially supported.** BFCL +2.2 / +2.9 is below +3 (ceiling). MetaTool is Granite +7.3 at seed 42 but +0.5 at seed 43, and Qwen −2.0.
+      - **H2, hard negatives beyond standard SFT: inconclusive.** AUROC BFCL −3.4 / −3.0; MetaTool +1.9 / +1.5.
+      - **H3 not supported; H4 partially supported; H5 supported** (joint accuracy).
+    - **Main external findings:**
+      - standard SFT raises joint accuracy on all benchmarks (+2.3 to +17.3) beyond a calibrated threshold;
+      - hard negatives cost 4–28 pp of CALL accuracy versus standard SFT ([call decision](reports/ACL5_call_decision_analysis.md)).
+    - **Decision:** **CONDITIONAL GO** for Tier 3 with narrowed claims ([decision](reports/ACL5_research_decision.md)). The Tier 2 test splits are spent.
 - **Paper 2 (working): continual skill learning in non-stationary agent environments.** Literature and datasets only; not started.
 
 **Earlier status (2026-12-25): one preparatory stage and two papers (D-072).** See [REPOSITORY_INDEX.md](REPOSITORY_INDEX.md) and [MIGRATION_MAP.md](reports/MIGRATION_MAP.md). The table below is the D-072 structure; its "Paper 1" row is the completed post-training study (D-073 to D-095), which is now the post-training half of the skill-first comparison.

@@ -139,3 +139,11 @@ This lists what prevents stronger conclusions from the Paper 1 evidence. Every l
     - **Hard negatives:** the D-106 abstention concern was not reproducible across seeds. Seed variation in missed-call rates (±1–2.5 pp) is as large as the effects.
     - **Not run:** M5 (GRPO).
     - Full list: [ACL4_limitations.md](ACL4_limitations.md).
+62. **D-108 (ACL Tier 2, external benchmarks)** gives only partial external support, and leaves these limits:
+    - **Status:** routing-only (BFCL, MetaTool) or adapted (When2Call) evaluations, not official scores; arguments not scored.
+    - **Independence:** BFCL and When2Call share a source; BFCL items are all project-history exposed; pre-training exposure is unknown.
+    - **Ceiling:** short candidate lists put base forced choice at 92–97 %.
+    - **Seeds:** the only supported tool-selection effect (Granite MetaTool) is not seed-robust.
+    - **Regression rule:** the registered H5 rule used joint accuracy, which hides hard negatives' 4–28 pp CALL-accuracy cost.
+    - **Labels:** amendment A1 corrects a label-direction defect, with no decision change.
+    - Full list: [ACL5_limitations.md](ACL5_limitations.md).

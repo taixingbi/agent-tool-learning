@@ -1,5 +1,56 @@
 # Paper 1 ACL extension — next-phase plan
 
+**Decision:** D-108. **Date:** 2026-12-29 (ET).
+
+**Recommendation:** **CONDITIONAL GO for Tier 3** ([ACL5_research_decision.md](ACL5_research_decision.md)), with narrowed external claims.
+
+Tier 2 (Session C of the D-107 plan) is executed:
+- BFCL v4 single-turn (routing-only), When2Call test (adapted) and MetaTool Task 2 (routing-only);
+- the frozen D-107 adapters of both families at both seeds;
+- one gpu-node-1 window, 20 min 48 s of downtime, restored.
+
+The D-107 plan is kept verbatim in the appendix.
+
+## Session B′: manuscript evidence integration (no compute; before Tier 3)
+
+1. **Apply [ACL_manuscript_evidence_update_D108.md](ACL_manuscript_evidence_update_D108.md):**
+   - external tool discrimination: small near the ceiling, seed-dependent on MetaTool;
+   - hard negatives: no external call-decision gain beyond standard SFT, and a large, seed-stable missed-call cost;
+   - standard SFT: joint gains not explained by a threshold;
+   - two-way threshold transfer.
+2. **Report BFCL and When2Call as one source group,** and label every Tier 2 number as routing-only or adapted.
+3. **Format and compute accounting.** Format work is as in D-107 (SDT framing, ACL LaTeX port, 8-page limit, Responsible NLP checklist). Record compute: D-107 about 5.6 GPU-h; D-108 about 0.35 GPU-h of inference.
+
+## Session D: Tier 3 (needs API approval for strong reflectors; conditions from ACL5_research_decision.md §3)
+
+1. **Corrected GEPA / model-specific prompt optimization** (unchanged scope from D-106 / D-107).
+2. **Robustness suite.** Every Tier 3 robustness evaluation carries:
+   - an external CALL-only set (missed calls);
+   - a benchmark-calibrated threshold baseline;
+   - matched-call-rate comparisons, alongside joint accuracy.
+3. **Distribution shift:**
+   - NO_CALL prevalence sweeps (descriptive on spent outputs; confirmatory only on new held-out data);
+   - candidate-count (K) shift, including K < 5, which never appears in training.
+4. **New held-out data for any confirmatory claim.** ACL-1 and the Tier 2 test splits are spent. An external tool-discrimination test needs headroom (large K or similar distractors).
+
+## Further Tier 1 / Tier 2 follow-ups (optional, only with new sealed data)
+
+- **Seeds 44+ for both families.** MetaTool showed seed disagreement (Granite forced +7.3 vs +0.5).
+- **A missed-call-aware regression rule** in any future preregistration. The D-108 H5 rule used joint accuracy only.
+- **P4 power** (Granite family transfer): a new family-disjoint sealed set of about 500 family requests.
+
+## Out of scope throughout
+
+These are unchanged:
+- Paper 2, Paper 3, N9;
+- human annotation;
+- a third model family, unless separately approved;
+- any reuse of spent test splits for method selection.
+
+## Appendix: D-107 record (preserved verbatim; superseded where the D-108 text above differs)
+
+# Paper 1 ACL extension — next-phase plan
+
 **Decision:** D-107. **Date:** 2026-12-29 (ET).
 
 **Recommendation:** **CONDITIONAL GO for Tier 2** ([ACL4_research_decision.md](ACL4_research_decision.md)). Tier 1 is executed: Session A of the D-106 plan is done, including seed 43 for both families. Only M5 (optional GRPO) was not run. The D-106 plan is kept verbatim in the appendix.
