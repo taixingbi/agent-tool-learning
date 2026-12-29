@@ -1,0 +1,8 @@
+# Paper 1 ACL Tier 2 (D-108; preregistration reports/ACL5_preregistration.md): ONE consolidated gpu-node-1 maintenance
+# window, inference only (no training). The shared 7B is restored by the p2_window.sh EXIT trap (plus the detached watchdog).
+# Order: adapter hash check (frozen D-107 adapters) -> serve Granite base (E0) + 4 adapters (E2 E3 E4 E5) -> serve Qwen
+# base + 4 adapters. A Granite serving failure is not fatal: it writes window/skip_t2_g and the Qwen block still runs.
+# requires: scripts/gpu/serve_lora.sh scripts/gpu/acl5_hashcheck.sh
+t2_hash|120|bash scripts/gpu/acl5_hashcheck.sh
+t2_serve_g|6000|bash scripts/gpu/serve_lora.sh t2_g granite g_m3=ckpt/acl/g_m3_s42/adapter g_m4=ckpt/acl/g_m4_s42/adapter g_m3s43=ckpt/acl/g_m3_s43/adapter g_m4s43=ckpt/acl/g_m4_s43/adapter || touch window/skip_t2_g
+t2_serve_q|4200|bash scripts/gpu/serve_lora.sh t2_q base q_m3=ckpt/acl/q_m3_s42/adapter q_m4=ckpt/acl/q_m4_s42/adapter q_m3s43=ckpt/acl/q_m3_s43/adapter q_m4s43=ckpt/acl/q_m4_s43/adapter
