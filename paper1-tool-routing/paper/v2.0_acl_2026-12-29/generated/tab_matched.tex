@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{l rrr rrr}
+\toprule
+ & \multicolumn{3}{c}{Qwen} & \multicolumn{3}{c}{Granite}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Arm & Joint & CALL & Rate & Joint & CALL & Rate\\
+\midrule
+Base (P0) & 62.0 & 64.2 & 60.5 & 65.3 & 66.7 & 58.2 \\
+Base + GEPA (selected) & 62.4 & 64.6 & 61.2 & 65.3 & 66.6 & 58.1 \\
+Standard SFT & 71.6 & 79.0 & 63.4 & 74.8 & 81.9 & 62.5 \\
+Hard-negative SFT & 70.6 & 77.6 & 65.1 & 71.6 & 79.1 & 64.7 \\
+\midrule
+HN $-$ SFT & \multicolumn{3}{c}{$-$1.0 [$-$2.7, +0.6]} & \multicolumn{3}{c}{$-$3.2 [$-$5.0, $-$1.4]}\\
+GEPA $-$ base & \multicolumn{3}{c}{+0.4 [$-$0.9, +1.8]} & \multicolumn{3}{c}{0.0 [$-$0.2, +0.2]}\\
+SFT $-$ base & \multicolumn{3}{c}{+9.6 [+7.1, +12.2]} & \multicolumn{3}{c}{+9.5 [+7.0, +12.0]}\\
+\bottomrule
+\end{tabular}}
+\caption{Matched call rate (deployable): each arm's threshold is set on the calibration partition so that its call rate equals the calibration CALL share (54.5\%). Joint accuracy at the natural holdout prevalence; differences with 95\% CIs.}
+\label{tab:matched}
+\end{table}

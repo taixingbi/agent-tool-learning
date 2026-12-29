@@ -1,0 +1,15 @@
+\section{Discussion and Recommendations}
+\label{sec:discussion}
+
+\paragraph{What each intervention changes.}
+Across three tiers, only weight updates on ordinary routing data improved how well a small model chooses among tools and how well its call score separates requests that need a tool from those that do not. Every input-side change we tested shifted the call criterion, including a corrected, model-specific GEPA run. So did every threshold. These changes can help or hurt depending on the mix of requests, and a threshold calibrated at the deployment prevalence reproduces them.
+
+Hard negatives sit in between. They teach the model to decline near-miss tools, a genuine discrimination gain on that kind of list. They also move the criterion far enough towards \nocall{} that easy calls are lost. The retrieval literature warns that mined hard negatives contain false negatives \citep{qu2021rocketqa,thakur2025hardneg}. A generative router trained on near-miss distractors may similarly learn that ``a related tool is not enough'' too broadly.
+
+\paragraph{Recommendations for evaluating tool routers.}
+\begin{enumerate}
+\item Report \call-only accuracy (missed calls) and \nocall{} accuracy (false calls) alongside joint accuracy.
+\item Report forced-choice tool accuracy and call-score AUROC to separate the two kinds of discrimination from the criterion.
+\item Compare interventions against a threshold calibrated at the deployment prevalence, and at a matched call rate.
+\item Report joint accuracy (or expected cost) over a range of \nocall{} prevalences, and state how \nocall{} candidate lists were constructed. Random and near-miss lists can reverse conclusions.
+\end{enumerate}

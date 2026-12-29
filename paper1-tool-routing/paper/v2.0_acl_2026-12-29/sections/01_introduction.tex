@@ -1,0 +1,18 @@
+\section{Introduction}
+\label{sec:intro}
+
+An LLM agent that can call tools must make a routing decision before it writes any arguments: call one of the offered tools, or answer without one. Benchmarks such as BFCL \citep{patil2025bfcl}, MetaTool \citep{huang2024metatool} and When2Call \citep{ross2025when2call} measure this decision, and most comparisons of methods report a single joint accuracy: the correct tool for requests that need one, and a correct decline for those that do not.
+
+Joint accuracy conflates three quantities. \emph{Tool discrimination} is the ability to pick the right tool once a call is made. \emph{Call-decision discrimination} is how well the model's call score separates requests that need a tool from those that do not. The \emph{decision criterion} is where on that score the model decides to call. Signal detection theory \citep{green1966sdt} separates the last two, and recent work applies it to LLM abstention and refusal \citep{cacioli2026signal,liu2026agentabstain,gupta2026systemprompts}. We do not claim this decomposition as new. We use it to ask a practical question that, to our knowledge, has not been answered on matched items: \emph{which of the common interventions for tool routing changes which of the three quantities, and does the answer depend on the evaluation distribution?}
+
+We compare four intervention families on the same routing items. They are prompt optimization of agent-owned routing instructions, including a corrected, model-specific GEPA \citep{agrawal2026gepa}; standard LoRA SFT; SFT with hard negative candidates; and threshold calibration of the model's own call score. The comparison spans two model families (Qwen2.5-1.5B and Granite 3.1 2B), two adapter seeds and three evaluation tiers. The tiers are a leakage-controlled sealed holdout from the training distribution, three public benchmarks, and a new sealed holdout built for this study. On the new holdout we preregistered every hypothesis, contrast and decision rule, and evaluated it once.
+
+\paragraph{Findings.}
+\begin{itemize}
+\item \textbf{SFT moves discrimination.} Standard SFT raises forced-choice tool accuracy and call-score AUROC. Its accuracy gain survives a development-calibrated threshold (\val{p.H2q_bal} and \val{p.H2g_bal} points at 50\% \nocall) and a matched call rate (\val{q.mr.R4-R0.joint} and \val{g.mr.R4-R0.joint}).
+\item \textbf{Prompts and thresholds move the criterion.} Twenty-six earlier prompt variants, GEPA on a 7B router, and a corrected, model-specific GEPA on the small routers change call rates. None improves discrimination. The one optimized prompt that passed development selection matches a calibrated threshold.
+\item \textbf{Hard negatives mostly move the criterion, at a cost.} Hard-negative SFT raises missed calls by \val{p.H3q_miss} and \val{p.H3g_miss} points, in both families and at both seeds. It leaves tool selection unchanged. Its call-score gain appears only on candidate lists made of near-miss tools.
+\item \textbf{Joint accuracy hides regressions and flips rankings.} Hard-negative SFT beats the base model on joint accuracy (\val{q.hr.R5-R0.joint_natural} and \val{g.hr.R5-R0.joint_natural}) while losing \val{q.hr.R5-R0.call_acc} and \val{g.hr.R5-R0.call_acc} points on tool-requiring requests. Its ranking against standard SFT reverses between 10\% and 90\% \nocall{} requests.
+\end{itemize}
+
+These results argue for a reporting standard: class-conditional accuracy, forced-choice accuracy, call-score AUROC, a matched-call-rate comparison and a prevalence sweep, not a single joint accuracy.

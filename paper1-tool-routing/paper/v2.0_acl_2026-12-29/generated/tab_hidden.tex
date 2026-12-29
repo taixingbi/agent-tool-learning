@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{llrrrrl}
+\toprule
+Fam. & Comparison & Joint & CALL [95\% CI] & NO\_C. & AUROC & Hidden\\
+\midrule
+Qwen & HN SFT vs base & +4.0 & $-$15.9 [$-$19.6, $-$12.2] & +29.7 & +8.1 & yes \\
+Qwen & HN SFT vs SFT & $-$6.8 & $-$25.6 [$-$28.8, $-$22.5] & +17.5 & +2.2 & no \\
+Qwen & GEPA vs base & +1.6 & $-$2.8 [$-$4.2, $-$1.3] & +7.3 & +1.1 & no \\
+Qwen & frozen $\tau$ vs base & $-$5.0 & $-$31.0 [$-$34.5, $-$27.4] & +28.6 & 0.0 & no \\
+Granite & HN SFT vs base & +1.5 & $-$7.4 [$-$10.9, $-$3.8] & +13.1 & +4.9 & yes \\
+Granite & frozen $\tau$ vs base & $-$0.5 & $-$6.7 [$-$8.3, $-$5.1] & +7.4 & 0.0 & yes \\
+Granite & HN SFT vs SFT & $-$5.0 & $-$19.1 [$-$21.9, $-$16.4] & +13.2 & +0.4 & no \\
+\bottomrule
+\end{tabular}}
+\caption{Joint accuracy at the natural holdout prevalence vs class-conditional changes (points). Registered rule: a regression is \emph{hidden} if joint accuracy changes by $\geq -1$ while CALL accuracy falls by $\geq 5$ with the CI below 0.}
+\label{tab:hidden}
+\end{table}

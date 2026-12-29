@@ -1,0 +1,31 @@
+\section{Interventions}
+\label{sec:interventions}
+
+\paragraph{Models.}
+The base models are Qwen2.5-1.5B-Instruct \citep{qwen2024qwen25} and Granite 3.1 2B Instruct \citep{granite2024}. Inference uses vLLM \citep{kwon2023vllm}.
+
+\paragraph{Post-training.}
+LoRA adapters \citep{hu2022lora} are trained for one epoch on 4{,}000 routing requests: 57\% \call{}, 43\% \nocall{}, with mixed $K$.
+\begin{itemize}
+\item \textbf{Standard SFT} uses random distractors.
+\item \textbf{Hard-negative SFT} uses the same requests and labels. Its distractors are 40\% semantic and 20\% lexical neighbours of the gold, and the rest random.
+\end{itemize}
+Both use seeds 42 and 43. The adapters were frozen before any Tier 2 or Tier 3 evaluation.
+
+\paragraph{Prompt optimization.}
+Earlier phases of this study tested 26 agent-side prompt variants, including frontier-written prompts and self-optimization, and GEPA with a 7B model as both target and reflector. For the small routers we ran a corrected, model-specific GEPA (official implementation, v0.1.4).
+\begin{itemize}
+\item \textbf{The earlier defect and its fix.} The earlier GEPA meta-prompt told the reflection model that ``a fixed final sentence \ldots{} is appended to the instruction''. The model turned this into instructions to append text to the router's answer. We removed the phrase and added a validator that rejects any instruction asking for output beyond one identifier or \nocall. The validator catches all 11 earlier candidates.
+\item \textbf{Optimization runs.} The optimized component is the routing instructions only. The reflector is Qwen2.5-7B-Instruct. Each target model is optimized separately, with two seeds per family and a registered budget of 3{,}000 metric calls per run.
+\item \textbf{Data and selection.} The feedback and Pareto data come from the SFT training pool, so the optimizer sees the same distribution as SFT. Final prompts are selected on the fresh selection partition, under constraints on invalid outputs and missed calls. If no candidate beats the original prompt there, the original prompt is kept.
+\item \textbf{Baselines.} We also evaluate the best existing hand-written prompt.
+\end{itemize}
+
+\paragraph{Thresholds.}
+We use three deployable thresholds on $S_1$:
+\begin{itemize}
+\item the frozen threshold from Tier 1 development data (50\% \nocall);
+\item a threshold fitted on the ACL-6 calibration partition (45\% \nocall), applied to every arm;
+\item the matched-call-rate threshold (\S\ref{sec:task}).
+\end{itemize}
+A prevalence-adjusted threshold \citep{saerens2002adjusting} and an oracle threshold are descriptive only.

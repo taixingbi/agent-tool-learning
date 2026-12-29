@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{l rrrrrr rrrrrr}
+\toprule
+ & \multicolumn{6}{c}{Qwen2.5-1.5B} & \multicolumn{6}{c}{Granite 3.1 2B}\\
+\cmidrule(lr){2-7}\cmidrule(lr){8-13}
+Arm & Joint$_{.5}$ & CALL & NO\_CALL & Forced & AUROC & Call rate & Joint$_{.5}$ & CALL & NO\_CALL & Forced & AUROC & Call rate\\
+\midrule
+Base (P0) & 60.2 & 80.0 & 40.4 & 83.1 & 72.3 & 78.5 & 66.6 & 79.7 & 53.4 & 87.4 & 75.6 & 70.1 \\
+Base + cal.\ $\tau$ & 62.6 & 77.2 & 47.9 & 83.1 & 72.3 & 74.2 & 66.9 & 79.7 & 54.1 & 87.4 & 75.6 & 71.0 \\
+Base + hand-written prompt & 62.1 & 77.2 & 47.1 & 81.9 & 72.2 & 73.4 & 67.2 & 78.4 & 56.1 & 87.3 & 75.8 & 67.9 \\
+Base + GEPA (selected) & 62.5 & 77.2 & 47.8 & 81.9 & 73.3 & 73.9 & 66.5 & 79.7 & 53.3 & 87.4 & 75.6 & 70.0 \\
+Standard SFT & 71.2 & 89.7 & 52.6 & 91.0 & 78.2 & 75.5 & 72.4 & 91.4 & 53.3 & 92.7 & 80.2 & 74.7 \\
+Hard-negative SFT & 67.1 & 64.1 & 70.1 & 91.0 & 80.4 & 52.9 & 69.4 & 72.3 & 66.5 & 93.3 & 80.5 & 58.2 \\
+Standard SFT + cal.\ $\tau$ & 71.6 & 87.3 & 55.8 & 91.0 & 78.2 & 72.5 & 73.3 & 89.6 & 57.0 & 92.7 & 80.2 & 71.8 \\
+Hard-neg.\ SFT + cal.\ $\tau$ & 67.0 & 62.2 & 71.8 & 91.0 & 80.4 & 51.3 & 69.4 & 73.1 & 65.6 & 93.3 & 80.5 & 59.5 \\
+\bottomrule
+\end{tabular}}
+\caption{Sealed holdout (registered primary population, 426 requests, 2,556 items). Joint$_{.5}$: joint accuracy reweighted to 50\% NO\_CALL. CALL / NO\_CALL: class-conditional accuracy (CALL counts only the correct tool). Forced: tool-selection accuracy with a call forced. AUROC: call score $S_1$, CALL vs NO\_CALL items. All in \%; 95\% CIs in Appendix~\ref{app:tables}.}
+\label{tab:main}
+\end{table*}

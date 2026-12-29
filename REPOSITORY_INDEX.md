@@ -253,3 +253,11 @@ SENSITIVE_RE='<operator pattern>' bash scripts/acl6_run.sh 240     # gpu-node-1 
 .venv/bin/python -I paper1-post-training/acl/acl6_analyze.py        # registered; run once
 .venv/bin/python -I paper1-post-training/acl/acl6_tables.py
 ```
+
+## Paper 1 ACL manuscript (versioned)
+
+| Kind | Location |
+|---|---|
+| Version index and conventions | `paper1-tool-routing/paper/README.md` |
+| First ACL draft (review mode) | `paper1-tool-routing/paper/v2.0_acl_2026-12-29/` (`main.tex`, `sections/`, `main.pdf`; numbers and tables generated from `results/ACL6_analysis.json` by `scripts/make_numbers.py`; figures by `scripts/make_figures.py`) |
+| Earlier Typst manuscripts | `paper1-post-training/manuscript/v1.0`–`v1.2` (unchanged) |

@@ -1,0 +1,22 @@
+\section*{Limitations}
+
+\paragraph{Models and seeds.}
+We study two small model families (1.5B and 2B parameters) with two adapter seeds. In Qwen, the hard-negative criterion varies by about five points of \call{} accuracy between seeds, although the missed-call cost is large at both seeds.
+
+\paragraph{Prompt optimization.}
+Our optimizer is one configuration: GEPA with a local, non-thinking 7B reflector (FP8 weights), two seeds per family and 3{,}000 metric calls per run. Between 33\% and 46\% of reflections returned an empty instruction. Only one of four runs produced a prompt that differed from the original after development selection, so optimizer robustness could not be assessed. Stronger reflectors and description-level methods \citep{ghoshal2026jtpro,lee2026patool,guo2026tracefree} are untested, because tool descriptions were held fixed by design.
+
+\paragraph{Data.}
+\begin{itemize}
+\item \call{} requests in Tiers 1 and 3 come from one synthetic source (xLAM).
+\item Tier 2 results are routing-only or adapted evaluations, not official benchmark scores.
+\item The hard \nocall{} lists use each source dataset's own labels and have not been audited by humans. Some items may be genuinely ambiguous, which would affect the size of the hard-list effects.
+\item Many unseen-tool golds in Tier 3 also served as golds in Tier 1, though with different requests.
+\item Foundation-model exposure to every public source is unknown. We claim no dataset is uncontaminated.
+\end{itemize}
+
+\paragraph{Scope.}
+We study only the routing decision. Argument generation, tool execution and multi-turn interaction are out of scope. Prevalence curves reweight fixed class pools and describe pure prevalence shift only. We do not claim that compute was matched between prompt optimization and SFT.
+
+\section*{Ethical Considerations}
+All data are public function-calling and tool-use datasets used under their licences. We release no personal data. Tool-routing errors can cause an agent to take unintended actions (false calls) or to fail users who need an action (missed calls). Our results show that improving one type of error can hide the other, which is a reason to report both.

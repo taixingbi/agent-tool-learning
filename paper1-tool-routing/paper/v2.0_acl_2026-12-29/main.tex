@@ -1,0 +1,42 @@
+% Paper 1, ACL draft v2.0 (2026-12-29). Official ACL style (acl.sty, acl_natbib.bst; unmodified), review mode (anonymous).
+% Every Tier 3 number comes from generated/numbers.tex and generated/tab_*.tex (scripts/make_numbers.py);
+% claims follow reports/ACL_final_claim_matrix.md.
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\input{generated/numbers.tex}
+\newcommand{\nocall}{\textsc{no\_call}}
+\newcommand{\call}{\textsc{call}}
+
+\title{Beyond Joint Accuracy: Disentangling Tool Discrimination\\and Call Decisions in LLM Tool Routing}
+
+\author{Anonymous ACL submission}
+
+\begin{document}
+\maketitle
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_related}
+\input{sections/03_task}
+\input{sections/04_data}
+\input{sections/05_interventions}
+\input{sections/06_results}
+\input{sections/07_discussion}
+\input{sections/08_limitations}
+
+\bibliography{references}
+
+\appendix
+\input{sections/09_appendix}
+
+\end{document}

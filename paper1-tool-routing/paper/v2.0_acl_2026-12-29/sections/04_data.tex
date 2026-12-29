@@ -1,0 +1,34 @@
+\section{Data and Evaluation Protocol}
+\label{sec:data}
+
+\paragraph{Tool registry and partition.}
+Tools come from a registry of 6{,}444 public function definitions, mainly from xLAM-60k \citep{liu2024apigen}. We cluster tool embeddings \citep{chen2024bgem3} into 40 families and hold out 10 families, plus a buffer of near neighbours. A further set of individual tools is held out, with an alias buffer. Training inputs contain only the remaining 1{,}241 tools. \emph{Unseen} therefore means \emph{excluded from this study's training inputs}, not unseen by the foundation model.
+
+\paragraph{Three evaluation tiers.}
+\begin{description}
+\item[Tier 1 (ACL-1).] A sealed holdout of 576 requests: seen-tool, unseen-tool, unseen-family and \nocall{} tracks, each at $K\in\{5,10,20,50,100\}$. It is evaluated once with preregistered contrasts.
+\item[Tier 2 (external).] BFCL v4 single-turn \citep{patil2025bfcl} and MetaTool Task~2 \citep{huang2024metatool}, scored on the routing decision only, and the When2Call test split \citep{ross2025when2call} adapted to call vs.\ cannot-answer. These are \emph{not} official benchmark scores. When2Call is derived from BFCL, so the two count as one source group.
+\item[Tier 3 (ACL-6).] A new holdout built for this study, below.
+\end{description}
+
+\paragraph{The ACL-6 holdout.}
+\begin{itemize}
+\item \textbf{Requests.} The \val{d.hold.req} requests appear in no earlier project file. Their templates match no earlier evaluation request, and they are not lexical near-duplicates (trigram Jaccard $\geq 0.5$ or TF-IDF $\geq 0.80$) of any training or earlier evaluation request.
+\item \textbf{Tracks.} \call{} requests cover seen tools (gold seen in training), unseen tools and unseen families. \nocall{} requests are dataset-labelled irrelevance from When2Call (train split) and xLAM irrelevance.
+\item \textbf{Candidate lists.} Each request appears at $K\in\{5,20,50\}$ with two constructions:
+  \begin{itemize}
+  \item \emph{random}: the gold, if any, plus random tools;
+  \item \emph{hard}: for \call{} items, 40\% semantic and 20\% lexical neighbours of the gold; for \nocall{} items, first the tools the source dataset itself offered with the request (topical near-misses the dataset labels as unable to serve it).
+  \end{itemize}
+\item \textbf{Primary population.} Before any inference, an embedding audit flagged \val{d.excl} requests with cosine $\geq 0.90$ to a training or earlier evaluation request. They are excluded from the registered primary population, which has \val{d.prim.req} requests (\val{d.prim.call} \call{}, \val{d.prim.nc} \nocall{}) and \val{d.prim.items} items. The full holdout is a sensitivity analysis.
+\item \textbf{Development partitions.} Separate fresh partitions serve threshold calibration (\val{d.cal.req} requests) and prompt selection (\val{d.sel.req}).
+\end{itemize}
+
+\paragraph{Statistics.}
+\begin{itemize}
+\item \textbf{Units and resampling.} Requests are the independent units. A paired bootstrap resamples the \call{} and \nocall{} request pools separately, 10{,}000 times.
+\item \textbf{Primary contrasts.} The ten registered primaries are Holm-corrected.
+\item \textbf{Minimum meaningful effect.} It is +3 points, and +5 points for missed calls.
+\item \textbf{What counts as supported.} A significant effect in the direction opposite to the hypothesis is never counted as support.
+\item \textbf{Scope of each tier.} Each tier has its own preregistration and freeze. Results from different tiers are never pooled.
+\end{itemize}

@@ -1,0 +1,31 @@
+\section{Task and Decomposition}
+\label{sec:task}
+
+\paragraph{Routing task.}
+An item is a user request $x$ and a candidate list of $K$ tools, each a name and a description. The router outputs exactly one candidate identifier or the token \nocall. The gold label is either a single tool (a \call{} item) or \nocall. Arguments are not generated, and tools are not executed. The system prompt states this output protocol (Appendix~\ref{app:prompts}). Each model is prompted in its own chat template.
+
+\paragraph{Three quantities.}
+From one greedy decoding with first-token log-probabilities we read three things:
+\begin{itemize}
+\item the native decision;
+\item the call score $S_1 = \log p(\text{first token of a tool}) - \log p(\text{first token of } \nocall)$;
+\item a forced-choice tool, obtained by constraining decoding to the candidate identifiers.
+\end{itemize}
+We then report:
+\begin{enumerate}
+\item \textbf{tool discrimination}: forced-choice accuracy on \call{} items;
+\item \textbf{call-decision discrimination}: the AUROC of $S_1$ between \call{} and \nocall{} items;
+\item \textbf{the criterion}: the call rate.
+\end{enumerate}
+A threshold $\tau$ on $S_1$ changes only the criterion: the router calls if $S_1 \geq \tau$, and a call it would not otherwise have made uses the forced-choice tool.
+
+\paragraph{Accuracy under prevalence shift.}
+Let $a_{\text{call}}$ be the accuracy on \call{} items (the correct tool) and $a_{\text{nc}}$ the accuracy on \nocall{} items. For a deployment where a fraction $p$ of requests need no tool, the joint accuracy is
+\begin{equation}
+\mathrm{Acc}(p) = (1-p)\,a_{\text{call}} + p\,a_{\text{nc}} .
+\label{eq:prev}
+\end{equation}
+Equation~\ref{eq:prev} reweights fixed class-conditional estimates. It describes pure prevalence shift only, and different values of $p$ are not independent experiments. We write Joint$_{.5}$ for $\mathrm{Acc}(0.5)$. Under cost weights for missed calls, wrong tools and false calls, expected cost is linear in $p$ in the same way.
+
+\paragraph{Matched call rate.}
+To compare discrimination at equal propensity, each arm's threshold is set on a calibration partition so that its call rate there equals the calibration set's \call{} share. Holdout labels are not used. Thresholds chosen on holdout scores are reported only as descriptive upper bounds.

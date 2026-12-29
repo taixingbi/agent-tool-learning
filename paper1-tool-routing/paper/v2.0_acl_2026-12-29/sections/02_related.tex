@@ -1,0 +1,28 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{When to call a tool.}
+Tool-use benchmarks separate the decision to call from the choice of tool:
+\begin{itemize}
+\item MetaTool distinguishes tool-usage awareness from tool selection \citep{huang2024metatool};
+\item BFCL scores relevance and irrelevance categories \citep{patil2025bfcl};
+\item When2Call adds follow-up and cannot-answer responses \citep{ross2025when2call}.
+\end{itemize}
+Studies of over-calling and missed calls find that the call decision is largely set early and can be steered \citep{sun2026when2tool,shi2026overcalling,chen2026tunable,ke2026prisms}. SABEval shows that the construction of irrelevant tools drives false calls \citep{liu2026sabeval}. ToolFailBench argues that aggregate scores hide where tool use fails \citep{soni2026toolfailbench}. Abstention in LLMs more broadly is surveyed by \citet{wen2025abstention} and benchmarked by \citet{kirichenko2025abstentionbench}.
+
+\paragraph{Signal detection and prior shift.}
+Separating sensitivity from response bias is classical \citep{green1966sdt}, and has recently been applied to LLMs. \citet{cacioli2026signal} uses it for factual QA. AgentAbstain reports $d'$ and criterion for agent abstention \citep{liu2026agentabstain}. \citet{gupta2026systemprompts} show that system prompts move refusal bias more than discriminability. That a fixed threshold must be adjusted when class priors change, and that metric values and rankings change with prevalence, is also standard \citep{saerens2002adjusting,lipton2018bbse,garg2020labelshift,brabec2020imbalance}. We use these tools. Our contribution is the measured attribution across interventions on matched items and held-out data.
+
+\paragraph{Prompt and description optimization.}
+Reflective and evolutionary prompt optimizers include GEPA \citep{agrawal2026gepa}, DSPy/MIPRO \citep{khattab2024dspy,opsahlong2024mipro} and OPRO \citep{yang2024opro}.
+
+For tool use specifically, several methods report gains by changing inputs:
+\begin{itemize}
+\item JTPRO jointly optimizes instructions and tool descriptions \citep{ghoshal2026jtpro};
+\item Trace-Free+ learns to rewrite descriptions \citep{guo2026tracefree};
+\item PA-Tool adapts tool schemas to small models \citep{lee2026patool}.
+\end{itemize}
+We keep third-party tool names and descriptions fixed and optimize only agent-owned routing instructions. These description-level methods are therefore outside our scope rather than refuted by it.
+
+\paragraph{Post-training for tool use and hard negatives.}
+SFT on synthetic function-calling data \citep{liu2024apigen} and RL with rule-based rewards \citep{qian2025toolrl,zhang2026tooln1} improve tool calling. Hammer reports a trade-off between function selection and irrelevance detection as the share of irrelevance data changes \citep{lin2025hammer}. In dense retrieval, hard negatives sharpen discrimination \citep{karpukhin2020dpr,robinson2021hardneg}. Mined hard negatives often contain false negatives, however, which teach the model to reject valid matches \citep{qu2021rocketqa,zhou2022simans,thakur2025hardneg}. We observe an analogous missed-call cost in a generative router.

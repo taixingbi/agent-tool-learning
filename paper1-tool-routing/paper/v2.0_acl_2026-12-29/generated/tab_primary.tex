@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering\small
+\resizebox{\linewidth}{!}{\begin{tabular}{llllrrl}
+\toprule
+Hyp. & Family & Contrast & Metric & $\Delta$ [95\% CI] & Holm $p$ & Class\\
+\midrule
+H1 & Qwen & GEPA $-$ base & forced & $-$1.1 [$-$2.4, +0.1] & 0.250 & not supported (UB $<$ MME) \\
+H1 & Qwen & GEPA $-$ base & AUROC & +1.1 [0.0, +2.1] & 0.178 & not supported (UB $<$ MME) \\
+H1 & Granite & GEPA $-$ base$^\dagger$ & forced & 0.0 [0.0, 0.0] & 1.000 & not supported (UB $<$ MME) \\
+H1 & Granite & GEPA $-$ base$^\dagger$ & AUROC & 0.0 [0.0, +0.1] & 0.979 & not supported (UB $<$ MME) \\
+H2 & Qwen & SFT+$\tau$ $-$ base+$\tau$ & Joint$_{.5}$ & +9.0 [+7.1, +10.9] & <0.001 & supported \\
+H2 & Granite & SFT+$\tau$ $-$ base+$\tau$ & Joint$_{.5}$ & +6.4 [+4.5, +8.2] & <0.001 & supported \\
+H3 & Qwen & HN $-$ SFT & missed calls & +26.9 [+23.9, +29.9] & <0.001 & supported \\
+H3 & Granite & HN $-$ SFT & missed calls & +19.0 [+16.4, +21.6] & <0.001 & supported \\
+H3 & Qwen & HN $-$ SFT, hard $-$ rand & AUROC & +27.0 [+23.5, +30.5] & <0.001 & supported \\
+H3 & Granite & HN $-$ SFT, hard $-$ rand & AUROC & +24.1 [+20.9, +27.4] & <0.001 & supported \\
+\bottomrule
+\end{tabular}}
+\caption{Registered primary contrasts on the sealed holdout (paired request-clustered bootstrap, 10{,}000 resamples; Holm over ten). Minimum meaningful effect (MME): +3 points (+5 for missed calls). $^\dagger$No Granite GEPA candidate beat the original prompt on development data, so the registered arm is the original prompt. The full holdout gives identical classes.}
+\label{tab:primary}
+\end{table*}

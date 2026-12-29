@@ -1,0 +1,94 @@
+\section{Full Tier 3 Tables}
+\label{app:tables}
+
+Table~\ref{tab:levelsfull} lists every arm on the primary population, and Table~\ref{tab:subsets} the conditional subsets. The sensitivity analysis on the full \val{d.hold.req}-request holdout gives the same class for every registered hypothesis. All registered hypothesis classes are listed in Table~\ref{tab:hyp}.
+
+\input{generated/tab_levels_full}
+\input{generated/tab_subsets}
+
+\begin{table}[t]
+\centering\scriptsize
+\begin{tabular}{lp{4.6cm}l}
+\toprule
+Hyp. & Statement & Class\\
+\midrule
+H1 & Corrected prompt optimization improves discrimination & \val{h.H1}\\
+H2 & SFT helps beyond threshold adjustment & \val{h.H2}\\
+H3 & Hard-negative call effects depend on the distribution & \val{h.H3}\\
+H4 & Aggregate accuracy conceals class regressions & \val{h.H4}\\
+H5 & Rankings change under prevalence / conditional shift & \val{h.H5}\\
+H6 & Findings consistent across families and seeds$^\ast$ & \val{h.H6}\\
+\bottomrule
+\end{tabular}
+\caption{Registered hypotheses (Tier 3). $^\ast$All nine non-degenerate consistency checks agree. The prompt-optimization checks compare near-identical prompts and are not informative.}
+\label{tab:hyp}
+\end{table}
+
+\section{Tier 1 and Tier 2 Summary}
+\label{app:tiers}
+
+Table~\ref{tab:tiers} summarizes the earlier tiers. Their full preregistered analyses are reported separately. The numbers are effects relative to the base model, or between the SFT variants, in points.
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{lll}
+\toprule
+Quantity & Tier 1 (ACL-1) & Tier 2 (external) \\
+\midrule
+SFT forced choice & G +6.5, Q +13.2 & BFCL +2.2 / +2.9; MetaTool G +7.3$^a$, Q $-$2.0\\
+SFT unseen tools (forced) & G +7.1, Q +15.6 & --- \\
+SFT unseen families & Q +10.8; G +3.5$^b$ & --- \\
+SFT joint accuracy & supported & +2.3 to +17.3 (6/6 cells)\\
+HN vs.\ SFT call AUROC & 0.54$\to$0.81, 0.55$\to$0.83 & BFCL $-$3.4/$-$3.0; W2C +0.5/$-$2.1; MT +1.9/+1.5\\
+HN vs.\ SFT \call{} acc. & --- & $-$4 to $-$28\\
+Frozen Tier 1 $\tau$ (Qwen) & --- & BFCL $-$11.6; MetaTool +10.2\\
+\bottomrule
+\end{tabular}}
+\caption{Tiers 1 and 2. G: Granite; Q: Qwen; W2C: When2Call; MT: MetaTool. $^a$Seed 43: +0.5. $^b$95\% CI [$-$0.0, +7.1], not significant. Tier 2 scores are routing-only (BFCL, MetaTool) or adapted (When2Call).}
+\label{tab:tiers}
+\end{table}
+
+\section{Prompt Optimization Details}
+\label{app:gepa}
+
+\paragraph{Configuration.}
+\begin{itemize}
+\item \textbf{Optimizer.} Official GEPA 0.1.4 (\texttt{gepa.optimize}) with Pareto candidate selection, minibatch 6 and strict-improvement acceptance.
+\item \textbf{Score.} $0.9\cdot\mathbb{1}[\text{correct}] + 0.1\cdot P(\text{correct call decision})$, which breaks ties among binary scores.
+\item \textbf{Data.} Feedback set: \val{d.opt.n} items. Pareto set: \val{d.par.n} items. Both are drawn from the SFT training inputs.
+\item \textbf{Reflector.} Qwen2.5-7B-Instruct with an 8{,}192-token context.
+\end{itemize}
+
+\paragraph{Validator.} It rejects any candidate that:
+\begin{itemize}
+\item names a tool;
+\item copies a 5-gram from any request or description;
+\item contains digits or short quoted values;
+\item asks for reasoning or for output beyond one identifier;
+\item falls outside 40--400 tokens.
+\end{itemize}
+
+\paragraph{Runs and selection.}
+\begin{itemize}
+\item The four runs used \val{g.refl} reflections in total, and \val{g.fmtviol} proposals violated the output format.
+\item Selection used a fresh partition (\val{d.sel.req} requests). The eligibility constraints were an invalid-output rate within one point of the original prompt, and \call{} accuracy within five points.
+\item The candidates GEPA itself preferred on its Pareto set scored below the original prompt on the selection partition in both families, and shifted towards calling.
+\end{itemize}
+
+\section{Prompts}
+\label{app:prompts}
+
+\paragraph{Original routing prompt (P0).}
+{\small\ttfamily You are a tool router. You receive a user request and a list of available tools. Decide whether one of the available tools should be called to handle the request. If yes, answer with exactly that tool's name. If none of the tools is appropriate, answer NO\_CALL. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO\_CALL.\par}
+
+\paragraph{Selected GEPA prompt (Qwen, seed 0).} Eight numbered rules, followed by P0's final protocol sentence. The rules include: ``If the user request involves multiple tasks or cannot be handled by any single tool, even if the tools can handle parts of the request, answer NO\_CALL'' and ``If the request is ambiguous or incomplete, and no single tool can fully address it, answer NO\_CALL.'' The full text is released with the code.
+
+\section{Compute and Reproducibility}
+\label{app:compute}
+
+\paragraph{Hardware and compute.} All runs used one NVIDIA RTX 3090. Training the eight adapters took about 5.6 GPU-hours, including their Tier 1 evaluation. Tier 2 inference took 0.35 GPU-hours. Tier 3 (prompt optimization, development evaluation and the holdout) took \val{gpu.hours} GPU-hours.
+
+\paragraph{Release.} Code, preregistrations, freezes (file hashes) and the analysis outputs are released with the paper. Third-party texts are reconstructible from their public sources.
+
+\paragraph{Analysis and use of AI assistance.} Each holdout was evaluated once, after its preregistration and freeze, and every reported Tier 3 number is generated from the registered analysis output. AI assistance was used for code and drafting, and will be disclosed as required.

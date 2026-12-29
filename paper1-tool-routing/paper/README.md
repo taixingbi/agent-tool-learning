@@ -1,0 +1,19 @@
+# Paper 1: ACL-format manuscript
+
+This folder holds the ACL-format manuscript of Paper 1. Each version is a self-contained folder; earlier versions are never edited.
+
+| Version | Date | Status | Basis |
+|---|---|---|---|
+| [v2.0_acl_2026-12-29](v2.0_acl_2026-12-29/) | 2026-12-29 | **first ACL draft** (review mode, anonymous); main text under 8 pages | Tiers 1–3 (D-107, D-108, D-109); claims from `reports/ACL_final_claim_matrix.md` |
+
+**Earlier, non-ACL manuscripts** (Typst, v1.0–v1.2) are in `paper1-post-training/manuscript/` and stay unchanged.
+
+## Conventions for new versions
+
+- **Folder name:** `vMAJOR.MINOR_acl_YYYY-MM-DD/`.
+  - Increment MINOR for revisions of the same evidence base.
+  - Increment MAJOR when new results change the claims.
+- **Start a new version by copying the latest folder.** Then edit the copy and add a row to the table above. Never edit an older version.
+- **Style files:** the official ACL files (`acl.sty`, `acl_natbib.bst`, from github.com/acl-org/acl-style-files), unmodified.
+- **Numbers:** every number comes from registered analysis outputs in `results/` through `scripts/make_numbers.py`. A missing value stops the build, and no number is typed by hand except the labelled Tier 1 / Tier 2 summary.
+- **Claims:** each version records which claim-matrix rows it relies on (its `README.md`).

@@ -1,0 +1,85 @@
+\section{Results}
+\label{sec:results}
+
+\input{generated/tab_main}
+
+Table~\ref{tab:main} gives the holdout levels and Table~\ref{tab:primary} the registered contrasts. Figure~\ref{fig:dims} shows the three quantities for the base model, the optimized prompt and the two SFT variants.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_dimensions.pdf}
+\caption{The three quantities on the sealed holdout (95\% CIs). SFT moves tool selection and the call score. GEPA's prompt and hard-negative SFT mainly move the call rate. For Granite, no GEPA candidate passed development selection, so ``GEPA'' is the original prompt.}
+\label{fig:dims}
+\end{figure*}
+
+\subsection{Standard SFT moves discrimination}
+
+Standard SFT raises forced-choice tool accuracy from \val{q.R0.forced} to \val{q.R4.forced} (Qwen) and from \val{g.R0.forced} to \val{g.R4.forced} (Granite). It raises call-score AUROC from \val{q.R0.auroc} to \val{q.R4.auroc} and from \val{g.R0.auroc} to \val{g.R4.auroc}.
+
+\paragraph{Thresholds do not explain the gain.} Comparing both models at their own calibrated thresholds, SFT gains \val{p.H2q_bal}~\val{p.H2q_bal.ci} and \val{p.H2g_bal}~\val{p.H2g_bal.ci} points of Joint$_{.5}$ (H2, supported in both families). At a matched call rate the gain is \val{q.mr.R4-R0.joint} and \val{g.mr.R4-R0.joint} points (Table~\ref{tab:matched}).
+
+\paragraph{Robustness.} The gain holds on unseen tools and unseen families. On the unseen-family track, Granite's \call{} accuracy rises from \val{g.R0.track_unseen_family.call_acc} to \val{g.R4.track_unseen_family.call_acc}; this is a secondary analysis (Appendix Table~\ref{tab:subsets}). The seed-43 adapters reproduce it within one point (Appendix Table~\ref{tab:levelsfull}).
+
+\paragraph{Earlier tiers agree.} The same pattern held on the Tier 1 holdout (forced-choice +6.5 and +13.2 points) and in joint accuracy on all six Tier 2 family $\times$ benchmark cells (+2.3 to +17.3). On external benchmarks with short candidate lists, the forced-choice gain was small (BFCL +2.2 / +2.9) because base models were near ceiling (Appendix~\ref{app:tiers}).
+
+\subsection{Prompts and thresholds move the criterion}
+
+\paragraph{Development selection.} The corrected GEPA ran to its registered budget in every run (\val{g.calls.min}--\val{g.calls.max} metric calls, \val{g.wall.min}--\val{g.wall.max} minutes). It produced no proposal asking for extra output. GEPA improved its own Pareto score by 3--5 points in every run, but these gains did not carry over to the separate selection partition.
+\begin{itemize}
+\item For \textbf{Granite}, no candidate beat the original prompt, in either seed.
+\item For \textbf{Qwen}, one seed produced a prompt that beat it by 1.1 points, by shifting decisions towards \nocall.
+\end{itemize}
+
+\paragraph{Holdout.} The Qwen prompt changes forced-choice accuracy by \val{p.H1q_forced}~\val{p.H1q_forced.ci} and AUROC by \val{p.H1q_auroc}~\val{p.H1q_auroc.ci}. Both upper bounds are below the +3 minimum meaningful effect (H1, not supported in either family).
+\begin{itemize}
+\item Its joint-accuracy gain comes from \nocall{} (\val{q.hr.R3-R0.nocall_acc}) at the expense of \call{} (\val{q.hr.R3-R0.call_acc}).
+\item The calibrated base threshold reaches the same Joint$_{.5}$ (\val{q.R2.joint@0.5} vs.\ \val{q.R3.joint@0.5}).
+\item At a matched call rate, the prompt adds \val{q.mr.R3-R0.joint}~\val{q.mr.R3-R0.joint.ci}.
+\end{itemize}
+The hand-written prompt behaves the same way. This extends to model-specific optimization of small routers what system-prompt studies report for refusal \citep{gupta2026systemprompts}: input-side changes move the criterion.
+
+\paragraph{Thresholds move only the criterion.} A threshold leaves AUROC and forced choice unchanged by construction. The frozen Tier 1 threshold, fitted at 50\% \nocall, cuts Qwen's \call{} accuracy by \val{q.hr.R1-R0.call_acc} points. A threshold calibrated on fresh development data recovers this loss but adds no discrimination.
+
+\input{generated/tab_primary}
+
+\subsection{Hard negatives: criterion shift plus near-miss discrimination}
+
+\paragraph{Missed calls.} Against standard SFT, hard-negative SFT raises missed calls on \call{} items by \val{p.H3q_miss}~\val{p.H3q_miss.ci} (Qwen) and \val{p.H3g_miss}~\val{p.H3g_miss.ci} (Granite) points (H3). The seed-43 replicates give \val{rep.H3q_miss} and \val{rep.H3g_miss}. Tool selection is unchanged: forced choice is \val{q.R5.forced} vs.\ \val{q.R4.forced}, and \val{g.R5.forced} vs.\ \val{g.R4.forced}. At a matched call rate, most of the cost disappears (\val{q.mr.R5-R4.joint} and \val{g.mr.R5-R4.joint} points; Table~\ref{tab:matched}). The model has mainly moved its criterion towards \nocall.
+
+\paragraph{Where the discrimination gain lives.} The construction of the candidate list decides it (Figure~\ref{fig:construction}).
+\begin{itemize}
+\item \textbf{Hard lists.} On \nocall{} items whose list is led by the dataset's own near-miss tools, the base model and standard SFT are at chance: AUROC \val{q.R0.construction_hard.auroc}/\val{q.R4.construction_hard.auroc} (Qwen) and \val{g.R0.construction_hard.auroc}/\val{g.R4.construction_hard.auroc} (Granite). They decline only \val{q.R4.construction_hard.nocall_acc}\% and \val{g.R4.construction_hard.nocall_acc}\% of these requests. Hard-negative SFT reaches AUROC \val{q.R5.construction_hard.auroc} and \val{g.R5.construction_hard.auroc}.
+\item \textbf{Random lists.} Hard-negative SFT gives up easy calls: \call{} accuracy is \val{q.R5.construction_rand.call_acc}\% and \val{g.R5.construction_rand.call_acc}\%, against \val{q.R4.construction_rand.call_acc}\% and \val{g.R4.construction_rand.call_acc}\% for standard SFT.
+\end{itemize}
+The registered interaction (hard minus random AUROC gain) is \val{p.H3q_int} and \val{p.H3g_int} points.
+
+\paragraph{Consistency with earlier tiers.} This reconciles them. On Tier 1, hard negatives made the call score informative (AUROC 0.54$\to$0.81). On external benchmarks they added no call-score gain but cost 4--28 points of \call{} accuracy (Appendix~\ref{app:tiers}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_construction.pdf}
+\caption{Random vs.\ hard candidate lists (sealed holdout). On hard \nocall{} lists (tools offered by the source dataset), only hard-negative SFT separates \call{} from \nocall. On random lists, it declines requests that standard SFT routes correctly.}
+\label{fig:construction}
+\end{figure*}
+
+\subsection{Joint accuracy hides regressions and flips rankings}
+
+\paragraph{Hidden regressions.} Table~\ref{tab:hidden} applies the registered hidden-regression rule (H4, supported). Hard-negative SFT beats the base model on joint accuracy by \val{q.hr.R5-R0.joint_natural} and \val{g.hr.R5-R0.joint_natural} points while losing \val{q.hr.R5-R0.call_acc} and \val{g.hr.R5-R0.call_acc} points on tool-requiring requests. Qwen's missed-call rate rises from \val{q.R0.miss}\% to \val{q.R5.miss}\%. The frozen threshold in Granite looks neutral on joint accuracy (\val{g.hr.R1-R0.joint_natural}) but costs \val{g.hr.R1-R0.call_acc} points of \call{} accuracy.
+
+\input{generated/tab_hidden}
+
+\paragraph{Rankings across prevalence.} Figure~\ref{fig:prev} reweights the class-conditional accuracies across \nocall{} prevalence.
+\begin{itemize}
+\item \textbf{Standard SFT} is best whenever most requests need a tool.
+\item \textbf{Hard-negative SFT} is best when most do not. Its difference from standard SFT goes from \val{q.rev.R5-R4.p01}~\val{q.rev.R5-R4.p01.ci} at $p{=}0.1$ to \val{q.rev.R5-R4.p09}~\val{q.rev.R5-R4.p09.ci} at $p{=}0.9$ for Qwen, and from \val{g.rev.R5-R4.p01} to \val{g.rev.R5-R4.p09} for Granite; the crossover is at $p\approx0.59$ in both families.
+\end{itemize}
+In total, \val{q.nrev} (Qwen) and \val{g.nrev} (Granite) pairs of arms reverse significantly between $p{=}0.1$ and $0.9$, or between random and hard lists (H5, supported). Tool novelty shifts levels by a few points but reverses no pair. Under a cost vector where a missed call costs three times a false call, standard SFT has the lower expected cost at every $p\leq 0.75$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_prevalence.pdf}
+\caption{Joint accuracy vs.\ \nocall{} prevalence, reweighted from the fixed class pools of the holdout (Eq.~\ref{eq:prev}; bands: 95\% CIs). The method ranking depends on the deployment mix. The optimized prompt (not shown) coincides with the calibrated base.}
+\label{fig:prev}
+\end{figure*}
+
+\input{generated/tab_matched}
