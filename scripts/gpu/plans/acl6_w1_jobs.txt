@@ -1,0 +1,16 @@
+# model|command (workstation): ACL Tier 3 window acl6_w1 (D-109). Granite first (GEPA + selection + calibration), then Qwen
+# (GEPA + selection + calibration), then the prompt freeze is committed and pushed, then the ONE-TIME sealed holdout:
+# Qwen (still served), then Granite (served again, target only, as t3_gh). Dev gates before the holdout.
+t3_g|bash scripts/acl6/gepa_pair.sh g
+t3_g|bash scripts/acl6/eval_stage.sh g sel
+t3_g|bash scripts/acl6/eval_stage.sh g cal
+t3_g|.venv/bin/python -I paper1-post-training/acl/acl2_check.py --dir results/pt_runs/acl6 --items data/processed/pt/acl6/cal.jsonl --tag t3c_sft --models g_m3,g_m4,g_m3s43,g_m4s43 --forced
+t3_q|bash scripts/acl6/gepa_pair.sh q
+t3_q|bash scripts/acl6/eval_stage.sh q sel
+t3_q|bash scripts/acl6/eval_stage.sh q cal
+t3_q|.venv/bin/python -I paper1-post-training/acl/acl2_check.py --dir results/pt_runs/acl6 --items data/processed/pt/acl6/cal.jsonl --tag t3c_sft --models q_m3,q_m4,q_m3s43,q_m4s43 --forced
+t3_q|bash scripts/acl6/freeze_commit.sh
+t3_q|bash scripts/acl6/eval_stage.sh q holdout
+t3_q|.venv/bin/python -I paper1-post-training/acl/acl2_check.py --dir results/pt_runs/acl6 --items data/processed/pt/acl6/holdout.jsonl --tag t3h_sft --models q_m3,q_m4,q_m3s43,q_m4s43 --forced --sealed
+t3_gh|BASE_OVERRIDE=t3_gh bash scripts/acl6/eval_stage.sh g holdout
+t3_gh|.venv/bin/python -I paper1-post-training/acl/acl2_check.py --dir results/pt_runs/acl6 --items data/processed/pt/acl6/holdout.jsonl --tag t3h_sft --models g_m3,g_m4,g_m3s43,g_m4s43 --forced --sealed

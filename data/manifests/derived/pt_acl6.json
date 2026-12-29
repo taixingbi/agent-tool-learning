@@ -1,0 +1,214 @@
+{
+ "decision": "D-109",
+ "builder": "paper1-post-training/acl/acl6_build.py",
+ "builder_sha256": "1bfad3091be1eb55f93a01108b1757167aa3f847bd443f87674a93053dae7331",
+ "seed": 109001,
+ "registry_sha256": "26f1b692fd60a81c4076cf65565d1991d4b516833892767b3ee77d8a01a6f81a",
+ "pool_sha256": "a270a0ce506d828bb869dc4905dd388e84a3b34b3a49c9b549342d8986aa0c0d",
+ "prior_files_checked": 77,
+ "prior_eval_like_pids": 25931,
+ "prior_training_only_pids": 9930,
+ "prior_texts_indexed": 175943,
+ "tool_partition": {
+  "H": 1784,
+  "B": 1275,
+  "U": 692,
+  "BU": 521,
+  "T": 1241
+ },
+ "quota": {
+  "holdout": {
+   "seen_tool": 100,
+   "unseen_tool": 100,
+   "unseen_family": 100,
+   "nocall": 200
+  },
+  "cal": {
+   "seen_tool": 80,
+   "unseen_tool": 40,
+   "nocall": 100
+  },
+  "sel": {
+   "seen_tool": 100,
+   "unseen_tool": 40,
+   "nocall": 80
+  }
+ },
+ "nocall_source_cap": 100,
+ "holdout_nocall_by_source": {
+  "when2call_train": 100,
+  "xlam_irrelevance": 99,
+  "glaive_v2": 1
+ },
+ "files": {
+  "holdout": {
+   "path": "data/processed/pt/acl6/holdout.jsonl",
+   "sha256": "4008a836ac80b0499bab812edd213a53bffab2304459fa569c01a0757a80bce3",
+   "items": 2952,
+   "requests": 492,
+   "by_track": {
+    "seen_tool": 600,
+    "unseen_tool": 600,
+    "unseen_family": 552,
+    "nocall": 1200
+   },
+   "by_label": {
+    "tool": 1752,
+    "no_call": 1200
+   },
+   "by_k": {
+    "5": 984,
+    "20": 984,
+    "50": 984
+   },
+   "by_construction": {
+    "rand": 1476,
+    "hard": 1476
+   },
+   "flagged_ambiguous": 128,
+   "fresh_requests": 454
+  },
+  "cal": {
+   "path": "data/processed/pt/acl6/cal.jsonl",
+   "sha256": "90952c89573131d57dfd415c5f05a752db92f87765c4b5dd1288fa86b6db2ade",
+   "items": 1320,
+   "requests": 220,
+   "by_track": {
+    "seen_tool": 480,
+    "unseen_tool": 240,
+    "nocall": 600
+   },
+   "by_label": {
+    "tool": 720,
+    "no_call": 600
+   },
+   "by_k": {
+    "5": 440,
+    "20": 440,
+    "50": 440
+   },
+   "by_construction": {
+    "rand": 660,
+    "hard": 660
+   },
+   "flagged_ambiguous": 42,
+   "fresh_requests": 142
+  },
+  "sel": {
+   "path": "data/processed/pt/acl6/sel.jsonl",
+   "sha256": "7a394049f5737af637b7e3701bf4a6506bb2d64762d02c411267d4faa647d7f0",
+   "items": 440,
+   "requests": 220,
+   "by_track": {
+    "seen_tool": 200,
+    "unseen_tool": 80,
+    "nocall": 160
+   },
+   "by_label": {
+    "tool": 280,
+    "no_call": 160
+   },
+   "by_k": {
+    "5": 162,
+    "20": 154,
+    "50": 124
+   },
+   "by_construction": {
+    "rand": 220,
+    "hard": 220
+   },
+   "flagged_ambiguous": 24,
+   "fresh_requests": 94
+  },
+  "opt": {
+   "path": "data/processed/pt/acl6/opt.jsonl",
+   "sha256": "fa209acda5e6c3abfc3803457eef80f9c894e958908a4563b226208bf2e4f7cc",
+   "items": 360,
+   "requests": 360,
+   "source": "ACL-1 train_std / train_hn (D-107 SFT training inputs)",
+   "by_label": {
+    "tool": 186,
+    "no_call": 174
+   },
+   "by_k": {
+    "5": 208,
+    "10": 133,
+    "20": 19
+   },
+   "by_construction": {
+    "rand": 168,
+    "hard": 192
+   }
+  },
+  "pareto": {
+   "path": "data/processed/pt/acl6/pareto.jsonl",
+   "sha256": "977b715c626b415e776fa1268c302ad7530f92502d0e86ee03bd31b1526fd544",
+   "items": 107,
+   "requests": 107,
+   "source": "ACL-1 train_std / train_hn (D-107 SFT training inputs)",
+   "by_label": {
+    "tool": 58,
+    "no_call": 49
+   },
+   "by_k": {
+    "5": 64,
+    "10": 38,
+    "20": 5
+   },
+   "by_construction": {
+    "hard": 57,
+    "rand": 50
+   }
+  }
+ },
+ "holdout_gold_exposure": {
+  "seen_tool_requests": 100,
+  "seen_tool_gold_is_acl1_training_gold": 100,
+  "seen_tool_gold_in_acl1_training_or_dev_candidates": 100,
+  "seen_tool_gold_was_acl1_eval_gold": 35,
+  "unseen_tool_requests": 100,
+  "unseen_tool_gold_is_acl1_training_gold": 0,
+  "unseen_tool_gold_in_acl1_training_or_dev_candidates": 0,
+  "unseen_tool_gold_was_acl1_eval_gold": 45,
+  "unseen_family_requests": 92,
+  "unseen_family_gold_is_acl1_training_gold": 0,
+  "unseen_family_gold_in_acl1_training_or_dev_candidates": 0,
+  "unseen_family_gold_was_acl1_eval_gold": 35
+ },
+ "holdout_gold_names": 236,
+ "stats": {
+  "SHORTFALL_holdout_unseen_family": 8,
+  "available_nocall": 1123,
+  "available_nocall_fresh": 704,
+  "available_seen_tool": 1690,
+  "available_seen_tool_fresh": 567,
+  "available_unseen_family": 4489,
+  "available_unseen_family_fresh": 1105,
+  "available_unseen_tool": 608,
+  "available_unseen_tool_fresh": 146,
+  "cal_nocall": 100,
+  "cal_nocall_fresh": 62,
+  "cal_seen_tool": 80,
+  "cal_seen_tool_fresh": 80,
+  "cal_unseen_tool": 40,
+  "cal_unseen_tool_fresh": 0,
+  "holdout_nocall": 200,
+  "holdout_nocall_fresh": 195,
+  "holdout_seen_tool": 100,
+  "holdout_seen_tool_fresh": 100,
+  "holdout_unseen_family": 92,
+  "holdout_unseen_family_fresh": 88,
+  "holdout_unseen_tool": 100,
+  "holdout_unseen_tool_fresh": 71,
+  "opt_pareto_eligible_requests": 467,
+  "reject_near_acl6": 39,
+  "reject_near_prior": 1564,
+  "reject_prior_skeleton": 7998,
+  "sel_nocall": 80,
+  "sel_nocall_fresh": 0,
+  "sel_seen_tool": 100,
+  "sel_seen_tool_fresh": 94,
+  "sel_unseen_tool": 40,
+  "sel_unseen_tool_fresh": 0
+ }
+}

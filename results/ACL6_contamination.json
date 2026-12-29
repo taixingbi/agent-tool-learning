@@ -1,0 +1,241 @@
+{
+ "decision": "D-109",
+ "model": "BAAI/bge-m3",
+ "threshold": 0.9,
+ "embedded_here": 1508,
+ "reused": 11130,
+ "reference_sets": {
+  "checkpoint_training_requests": 5200,
+  "history_eval_requests": 6506
+ },
+ "partitions": {
+  "holdout": {
+   "requests": 492,
+   "vs_checkpoint_training": {
+    "median": 0.7575,
+    "p99": 0.9512,
+    "max": 0.9852,
+    "n_ge_0.9": 51
+   },
+   "vs_history_eval": {
+    "median": 0.6869,
+    "p99": 0.9577,
+    "max": 0.9944,
+    "n_ge_0.9": 23
+   },
+   "vs_other_acl6_partitions": {
+    "median": 0.6426,
+    "p99": 0.9283,
+    "max": 0.957,
+    "n_ge_0.9": 16
+   }
+  },
+  "cal": {
+   "requests": 220,
+   "vs_checkpoint_training": {
+    "median": 0.7504,
+    "p99": 0.9664,
+    "max": 0.9759,
+    "n_ge_0.9": 27
+   },
+   "vs_history_eval": {
+    "median": 0.6703,
+    "p99": 0.901,
+    "max": 0.9164,
+    "n_ge_0.9": 3
+   },
+   "vs_other_acl6_partitions": {
+    "median": 0.6823,
+    "p99": 0.9483,
+    "max": 0.9635,
+    "n_ge_0.9": 12
+   }
+  },
+  "sel": {
+   "requests": 220,
+   "vs_checkpoint_training": {
+    "median": 0.7526,
+    "p99": 0.9465,
+    "max": 0.9603,
+    "n_ge_0.9": 22
+   },
+   "vs_history_eval": {
+    "median": 0.656,
+    "p99": 0.9359,
+    "max": 0.9602,
+    "n_ge_0.9": 6
+   },
+   "vs_other_acl6_partitions": {
+    "median": 0.677,
+    "p99": 0.9476,
+    "max": 0.9635,
+    "n_ge_0.9": 7
+   }
+  },
+  "opt": {
+   "requests": 360,
+   "vs_checkpoint_training": {
+    "median": 1.0,
+    "p99": 1.0001,
+    "max": 1.0001,
+    "n_ge_0.9": 360
+   },
+   "vs_history_eval": {
+    "median": 0.6936,
+    "p99": 0.9443,
+    "max": 0.9874,
+    "n_ge_0.9": 17
+   },
+   "vs_other_acl6_partitions": {
+    "median": 0.6864,
+    "p99": 0.9407,
+    "max": 0.9506,
+    "n_ge_0.9": 19
+   }
+  },
+  "pareto": {
+   "requests": 107,
+   "vs_checkpoint_training": {
+    "median": 1.0,
+    "p99": 1.0001,
+    "max": 1.0001,
+    "n_ge_0.9": 107
+   },
+   "vs_history_eval": {
+    "median": 0.6813,
+    "p99": 0.9058,
+    "max": 0.9223,
+    "n_ge_0.9": 3
+   },
+   "vs_other_acl6_partitions": {
+    "median": 0.7015,
+    "p99": 0.9483,
+    "max": 0.9506,
+    "n_ge_0.9": 8
+   }
+  }
+ },
+ "holdout_tool_exposure": {
+  "seen_tool": {
+   "distinct_golds": 83,
+   "gold_in_checkpoint_training_golds": 83,
+   "gold_in_checkpoint_training_candidates": 83,
+   "gold_in_other_acl6_golds": 0,
+   "gold_in_other_acl6_candidates": 0
+  },
+  "unseen_tool": {
+   "distinct_golds": 77,
+   "gold_in_checkpoint_training_golds": 0,
+   "gold_in_checkpoint_training_candidates": 0,
+   "gold_in_other_acl6_golds": 0,
+   "gold_in_other_acl6_candidates": 0
+  },
+  "unseen_family": {
+   "distinct_golds": 76,
+   "gold_in_checkpoint_training_golds": 0,
+   "gold_in_checkpoint_training_candidates": 0,
+   "gold_in_other_acl6_golds": 0,
+   "gold_in_other_acl6_candidates": 0
+  }
+ },
+ "holdout_semantic_flags": {
+  "ckpt_semantic_ge_0.90": {
+   "requests": 51,
+   "by_track": {
+    "unseen_tool": 11,
+    "seen_tool": 24,
+    "unseen_family": 5,
+    "nocall": 11
+   },
+   "pids_sha256": "619e2046f6fa29e42b4b0fbf5b367b14decd34ed1f1c8c4be1674cbbb10898f0"
+  },
+  "history_semantic_ge_0.90": {
+   "requests": 23,
+   "by_track": {
+    "unseen_tool": 9,
+    "seen_tool": 6,
+    "unseen_family": 3,
+    "nocall": 5
+   },
+   "pids_sha256": "52f01ff68fe46e5f9962e95563d902fad2a64827f1b470949ae9594aaccdeb27"
+  },
+  "pids_ckpt": [
+   "p002984",
+   "p003594",
+   "p004627",
+   "p008497",
+   "p010046",
+   "p010542",
+   "p010871",
+   "p014138",
+   "p016848",
+   "p017078",
+   "p017688",
+   "p017860",
+   "p022035",
+   "p022263",
+   "p025500",
+   "p026186",
+   "p026192",
+   "p027714",
+   "p027992",
+   "p028529",
+   "p028835",
+   "p029836",
+   "p030115",
+   "p031346",
+   "p034503",
+   "p035230",
+   "p036154",
+   "p036299",
+   "p039382",
+   "p039462",
+   "p043166",
+   "p043199",
+   "p043873",
+   "p045164",
+   "p045339",
+   "p047423",
+   "p049536",
+   "p050424",
+   "p051085",
+   "p054939",
+   "p056903",
+   "p059401",
+   "p061215",
+   "p061647",
+   "p065059",
+   "p068032",
+   "p070026",
+   "p070577",
+   "p071325",
+   "p071442",
+   "p074585"
+  ],
+  "pids_history": [
+   "p010871",
+   "p014138",
+   "p016879",
+   "p017688",
+   "p022041",
+   "p022263",
+   "p026192",
+   "p029449",
+   "p035230",
+   "p036906",
+   "p038440",
+   "p042920",
+   "p049383",
+   "p051165",
+   "p051419",
+   "p053027",
+   "p054379",
+   "p054431",
+   "p056903",
+   "p060407",
+   "p062165",
+   "p064227",
+   "p074585"
+  ]
+ }
+}
