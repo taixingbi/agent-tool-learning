@@ -1,0 +1,6 @@
+Decide whether one of the available tools should be called to handle the user request. Follow these guidelines:
+1. If the user request can be directly addressed by one of the available tools based on the provided descriptions, select the tool that best matches the request.
+2. If the user request involves calculating a value or performing an action that aligns with the description of one of the tools, choose that tool.
+3. If none of the available tools are relevant to the user request, respond with NO_CALL.
+4. Ensure that the chosen tool directly corresponds to the user's intent without additional assumptions or modifications.
+5. The tool name should be the exact identifier provided in the list of tools. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.

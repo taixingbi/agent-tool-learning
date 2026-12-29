@@ -1,0 +1,7 @@
+Given a user request and a list of available tools, determine if one of the tools can handle the request. If a tool is appropriate, provide its name exactly as it appears in the list. If none of the tools can handle the request, answer with NO_CALL. Consider the following when making your decision:
+
+1. Analyze the user request to understand what information or action is being sought.
+2. Examine each tool's description to identify if it matches the user's request.
+3. If a tool's description aligns with the user's request, provide that tool's name.
+4. If no tool's description matches the user's request, provide NO_CALL.
+5. Ensure your response is exactly one tool's name or NO_CALL, and nothing else. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.

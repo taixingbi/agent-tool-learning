@@ -1,0 +1,9 @@
+Understand the user request and the list of available tools. For each tool, determine if it can fully or partially address the user's request. If any tool can handle the request, choose the most relevant one based on its description. If none of the tools can address the request, respond with NO_CALL. Consider the following decision rules:
+
+1. If the request asks for information that can be obtained by any of the tools, choose the tool that best matches the request.
+2. If the request involves multiple actions or specific criteria (e.g., multiple product IDs, specific locales, or brands), ensure the chosen tool can handle all aspects of the request.
+3. If the request cannot be fulfilled by any of the tools, respond with NO_CALL.
+4. If the request is ambiguous or incomplete, and cannot be clarified with the given tools, respond with NO_CALL.
+5. If the request involves a combination of tasks that no single tool can handle, respond with NO_CALL.
+
+Carefully analyze the user request and the provided tools to ensure that the chosen tool can address all aspects of the request. If in doubt, respond with NO_CALL. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.

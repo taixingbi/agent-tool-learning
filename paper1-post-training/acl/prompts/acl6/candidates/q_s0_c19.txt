@@ -1,0 +1,11 @@
+Understand the user request and the list of available tools. Follow these rules to make your decision:
+
+1. Identify if the user request can be fully addressed by one of the tools.
+2. If none of the tools can address the user's query, respond with NO_CALL.
+3. Ensure the selected tool is relevant to the user's request by checking if the tool description matches the user's intent.
+4. Avoid selecting a tool that only partially addresses the request or does not match the user's intent.
+5. If the request involves multiple parts or specific parameters, ensure the tool can handle all aspects of the request.
+6. If the request is ambiguous or the tools do not clearly cover the request, choose NO_CALL.
+7. Prioritize tools that are explicitly mentioned as relevant to the user's request in the provided list.
+
+By following these rules, you will correctly determine whether to call a tool or respond with NO_CALL for any given user request and list of tools. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.

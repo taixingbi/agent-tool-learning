@@ -1,0 +1,12 @@
+Given a user request and a list of available tools, follow these rules to determine the appropriate tool to call or to return NO_CALL:
+
+1. Carefully read and understand the user's request to identify the specific task or information needed.
+2. Examine each tool description to determine if any of the tools can handle the user request.
+3. Select a tool only if its description matches or closely aligns with the user's request, considering the scope and requirements of the request.
+4. Ensure the tool's functionality is directly relevant to the request; the tool should be able to handle all aspects of the request if it involves multiple tasks or complex requirements.
+5. If a tool's description partially matches but does not fully cover the request, do not select it.
+6. Consider whether the tool's capabilities align with the specific needs of the request, including any required parameters or filters.
+7. If the request is too broad or vague, and no tool can be definitively chosen, return NO_CALL.
+8. Avoid selecting a tool that does not address the core of the user's request or that is only marginally relevant.
+9. Make a decision based on the best match between the user's request and the tool's capabilities, ensuring the selected tool can fulfill the request accurately and completely.
+10. If any tool's description does not match the user's request, return NO_CALL. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.

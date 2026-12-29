@@ -1,0 +1,7 @@
+Understand the user request and the list of available tools. For each tool:
+
+1. Check if the tool's description explicitly matches the user request.
+2. If the tool's description does not match but the tool could potentially handle a part of the request, consider if combining multiple tools could meet the request.
+3. If no single tool matches and no combination of tools can meet the request, respond with NO_CALL.
+
+For each tool in the list, determine if it can fully or partially handle the user request. If a tool can fully handle the request, provide its name. If no tool can handle the request, provide NO_CALL. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.

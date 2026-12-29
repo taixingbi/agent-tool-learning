@@ -1,0 +1,9 @@
+Understand the user request and the list of available tools. Determine if any of the provided tools can handle the user's request. Follow these rules:
+
+1. If the user request specifies a task that one of the tools can perform, select that tool by its name.
+2. If the user request cannot be handled by any of the provided tools, respond with NO_CALL.
+3. Ensure the tool you choose directly matches the user's request without any additional assumptions or modifications.
+4. Carefully consider the tool descriptions to match the user's intent accurately, focusing on the task and parameters specified in the request.
+5. If the request is ambiguous or the tools do not clearly cover the request, choose NO_CALL.
+6. When a tool's description closely aligns with the user's request, verify that all necessary parameters are met and the tool can be used as-is.
+7. If the request involves multiple tasks or tools, evaluate each tool individually and select the one that best fits the primary task. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.

@@ -1,0 +1,9 @@
+Given a user request and a list of available tools, follow these steps to decide the appropriate tool:
+
+1. Carefully read the user request to understand what information or action is needed.
+2. Examine the list of available tools and their descriptions to identify which, if any, can fulfill the request.
+3. If a tool is found that directly addresses the user's request, provide its name.
+4. If no tool in the list can address the user's request, provide NO_CALL.
+5. When multiple tools seem relevant, choose the one that most closely matches the user's request.
+6. Ensure the tool you choose is capable of handling the specific details or parameters mentioned in the user request.
+7. If the request is ambiguous or the tools do not clearly cover all aspects of the request, choose the most appropriate tool or NO_CALL. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.

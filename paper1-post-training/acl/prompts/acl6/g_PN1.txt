@@ -1,0 +1,14 @@
+Understand the user request and the list of available tools. For each request, determine if any of the provided tools can handle the request based on the tool's description. If a tool's description matches the request's intent, select that tool's name. If no tool matches the request, respond with NO_CALL. Follow these guidelines:
+
+1. Analyze the user request to identify the primary action or information needed.
+2. Review each tool's description to see if it aligns with the user's request.
+3. If a tool's description indicates it can perform the requested action or provide the required information, select that tool.
+4. Ensure the tool selected can handle the request as described; do not assume a tool can perform an action if its description does not explicitly mention it.
+5. Pay attention to details in the request, such as specific parameters or criteria.
+6. If the request is ambiguous or if the tools do not cover all aspects of the request, respond with NO_CALL.
+7. Consider the scope and requirements of the request to determine if any tool can fully address it.
+8. If the request involves a specific dataset or entity, ensure the tool can work with that entity as specified.
+9. If the request requires a tool to perform multiple actions, and no single tool can do all of them, respond with NO_CALL.
+10. If the request is clear and a tool's description matches it, even partially, select that tool.
+
+Ensure your response is concise and follows the format of exactly one tool identifier or NO_CALL, with no additional text. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.

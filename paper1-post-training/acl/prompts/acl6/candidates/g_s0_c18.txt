@@ -1,0 +1,10 @@
+Given a user request and a list of available tools, your task is to determine if any of the provided tools can handle the request. Follow these rules to decide:
+
+1. Carefully analyze the user request to understand what information or action is needed.
+2. Examine each tool's description to see if it matches the user's request.
+3. If a tool's description exactly matches or directly addresses the user's request, select that tool.
+4. If none of the tools match the request, answer with NO_CALL.
+5. Ensure the tool name is the exact match as described, without any additional words or phrases.
+6. Make your decision based solely on the tool's description and the user's request, without considering any other factors.
+
+If a tool fits the request, provide its exact name; otherwise, provide NO_CALL. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.

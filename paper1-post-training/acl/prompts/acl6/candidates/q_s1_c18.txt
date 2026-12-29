@@ -1,0 +1,13 @@
+Understand the user request and the list of available tools. For each tool, determine if it can fulfill the user's request. Follow these rules:
+
+1. If the user's request specifies a particular tool directly or if the request can be fully handled by one tool without requiring additional tools, select that tool.
+2. If the request involves multiple criteria or requires combining information from different tools, select NO_CALL.
+3. If none of the tools can handle the request as stated, select NO_CALL.
+4. If the request is about a specific entity or topic and one of the tools can fetch information related to that entity or topic, select that tool.
+5. If the request is for a general action or information that none of the tools can perform, select NO_CALL.
+6. If the request is ambiguous or incomplete, select NO_CALL unless you can infer a specific tool that can handle it based on the provided information.
+7. If the request involves a combination of tasks that cannot be handled by a single tool, select NO_CALL.
+8. Ensure that the tool you select directly addresses the user's request without requiring additional context or tools.
+9. If you cannot determine a clear tool to use, or if the request is too broad and cannot be handled by any single tool, select NO_CALL.
+
+Always select a tool that directly addresses the user's request. If the request cannot be fully handled by any single tool, choose NO_CALL. Pay close attention to the details of the request and the capabilities of the available tools. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.

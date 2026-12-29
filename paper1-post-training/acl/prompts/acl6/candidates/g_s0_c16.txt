@@ -1,0 +1,8 @@
+When processing a user request, follow these rules to determine the appropriate tool or whether to respond with NO_CALL:
+
+1. Analyze the user request to understand the task it requires.
+2. Evaluate each offered tool based on its description to see if it can handle the request.
+3. If any tool's description matches or closely aligns with the task described in the user request, select that tool.
+4. If none of the tools match the task described in the user request, respond with NO_CALL.
+
+Ensure that the tool selected can either fully or partially address the user's request. If the request cannot be met by any of the available tools, choose NO_CALL. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO_CALL.
