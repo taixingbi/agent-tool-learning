@@ -75,6 +75,16 @@ The focus is training and evaluation, not a new agent framework.
       - standard SFT raises joint accuracy on all benchmarks (+2.3 to +17.3) beyond a calibrated threshold;
       - hard negatives cost 4–28 pp of CALL accuracy versus standard SFT ([call decision](reports/ACL5_call_decision_analysis.md)).
     - **Decision:** **CONDITIONAL GO** for Tier 3 with narrowed claims ([decision](reports/ACL5_research_decision.md)). The Tier 2 test splits are spent.
+  - **D-109: ACL Tier 3 executed: corrected model-specific GEPA, a new sealed holdout, distribution shift and hidden regressions; inference only, one gpu-node-1 window of 1 h 55 min 36 s (restored).**
+    - **Data:** a fresh ACL-6 holdout of 492 requests (unseen tools and families; NO_CALL from dataset irrelevance). The registered primary excludes 66 semantic near-duplicates (426 requests) ([audit](reports/ACL6_dataset_and_contamination_audit.md), [preregistration](reports/ACL6_preregistration.md)).
+    - **Corrected GEPA** (E2 extra-output defect fixed and verified; local 7B reflector; 2 seeds × 2 families): Granite produced no prompt beating P0; Qwen's selected prompt is a criterion shift equal to a calibrated threshold. **H1 not supported** ([results](reports/ACL6_corrected_GEPA_results.md)).
+    - **Supported:**
+      - **H2:** SFT beyond a calibrated threshold, +9.0 / +6.4.
+      - **H3:** hard negatives raise missed calls by +26.9 / +19.0, and their AUROC gain exists only on near-miss lists (+27.0 / +24.1 interaction).
+      - **H4:** joint accuracy hides missed-call regressions.
+      - **H5:** rankings reverse between 10 % and 90 % NO_CALL.
+      - **H6:** consistent across families and adapter seeds ([statistics](reports/ACL6_statistical_analysis.md)).
+    - **Decision:** **GO for ACL manuscript preparation** with a restricted claim set ([decision](reports/ACL6_research_decision.md), [claim matrix](reports/ACL_final_claim_matrix.md)). The ACL-6 holdout is spent.
 - **Paper 2 (working): continual skill learning in non-stationary agent environments.** Literature and datasets only; not started.
 
 **Earlier status (2026-12-25): one preparatory stage and two papers (D-072).** See [REPOSITORY_INDEX.md](REPOSITORY_INDEX.md) and [MIGRATION_MAP.md](reports/MIGRATION_MAP.md). The table below is the D-072 structure; its "Paper 1" row is the completed post-training study (D-073 to D-095), which is now the post-training half of the skill-first comparison.

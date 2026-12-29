@@ -2137,3 +2137,51 @@ A failure on 2 or 3 is NO-GO for GRPO on this environment as built, but not for 
 - more seeds for any external tool-selection claim.
 
 Manuscript v1.2 is unchanged. *Accepted (pending review).*
+
+**D-109 · 2026-12-29 · Paper 1 ACL Tier 3 executed: corrected model-specific GEPA, new sealed holdout, prevalence and conditional distribution shift, hidden regressions (approved 8-hour autonomous budget; gpu-node-1 only, one inference window; no training, no gpu-node-2, cloud GPU, Bedrock or paid API). GEPA improves no discrimination; post-training and evaluation findings supported; GO for ACL manuscript preparation with a restricted claim set.**
+
+**Before inference** ([optimizer audit](reports/ACL6_prompt_optimizer_audit.md), [novelty](reports/ACL6_novelty_update.md), [data](reports/ACL6_dataset_and_contamination_audit.md), [preregistration](reports/ACL6_preregistration.md), `results/ACL6_freeze.json`):
+- **The E2 defect.** It is traced to the replacement meta-prompt phrase "a fixed final sentence saying so is appended to the instruction automatically". A new format validator flags all 11 E2 candidates.
+- **The literature check** re-verified the sources. Separating criterion from discrimination and reweighting prevalence are not contributions (SDT; prior-shift work; AgentAbstain, Gupta 2026).
+- **The new ACL-6 data:**
+  - a sealed holdout of 492 requests (100 seen, 100 unseen-tool, 92 unseen-family, 200 NO_CALL) × K 5 / 20 / 50 × {random, hard} lists;
+  - calibration and selection partitions, also fresh;
+  - GEPA optimization and Pareto sets from the D-107 SFT training inputs.
+- **A semantic rule registered before inference.** The bge-m3 audit flagged 66 holdout requests at cosine ≥ 0.90 to checkpoint-training or earlier evaluation requests. They are excluded from the primary population (426 requests).
+- **Amendment A1 (infrastructure):** the first window start ran out of memory (102 s downtime; no output), so the serving memory shares were changed.
+
+**Execution** ([window record](results/ACL6_window_acl6_w1.json)):
+- **Window:** the shared 7B stopped at 14:48:19 ET and was healthy at 16:42:13 ET.
+  - **Total downtime: 1 h 55 min 36 s**, including the 102 s failed start.
+  - **Restoration verified:** argv, model id, 4096 context, "4" / "Paris", 20,205 MiB, no leftover processes.
+  - **Hardware:** peak 78 °C, 0 Xid.
+- **Corrected GEPA:** official 0.1.4, Qwen2.5-7B FP8 reflector served by this project beside each target.
+  - **Runs:** 2 seeds × 2 families, 3,000 metric calls each, all budget-bound after 4–6 min.
+  - **Smoke gates:** 0 extra-output proposals.
+  - **Empty reflections:** 33–46 %.
+- **Selection** (development data only):
+  - **Granite:** no candidate beat P0 (both seeds).
+  - **Qwen:** seed 0 selected s0 c11 (+1.1 pp on sel; a NO_CALL shift); seed 1 no improvement.
+  - **Prompt freeze** committed before the holdout (`ab8fb6f`).
+- **Holdout:** evaluated once, 20 sealed files, complete; now spent.
+
+**Registered analysis** ([statistics](reports/ACL6_statistical_analysis.md); semantic-clean primary; the full holdout gives identical classes):
+- **H1 not supported.** GEPA vs P0: Qwen forced −1.1 [−2.4, +0.1], AUROC +1.1 [+0.0, +2.1]; Granite 0 (P0). The selected gain equals a calibrated threshold; matched rate +0.4 / 0.0 ([GEPA results](reports/ACL6_corrected_GEPA_results.md)).
+- **H2 supported:** standard SFT + cal τ − base + cal τ at 50 % NO_CALL +9.0 [+7.1, +10.9] (Qwen), +6.4 [+4.5, +8.2] (Granite).
+- **H3 supported:**
+  - hard-negative − standard SFT missed calls +26.9 / +19.0;
+  - AUROC interaction (hard − random lists) +27.0 / +24.1;
+  - at a matched call rate the cost shrinks to −1.0 (n.s.) / −3.2 ([matched rate](reports/ACL6_matched_call_rate_analysis.md)).
+- **H4 supported.** Hard-negative SFT vs base: +4.0 / +1.5 joint with −15.9 / −7.4 CALL; Granite D-107 τ: −0.5 joint, −6.7 CALL ([hidden regressions](reports/ACL6_hidden_regressions.md)).
+- **H5 supported.** Hard-negative − standard SFT −21.3 → +13.2 (Qwen) and −15.9 → +9.9 (Granite) between 10 % and 90 % NO_CALL; crossover p ≈ 0.59 ([distribution shift](reports/ACL6_distribution_shift_analysis.md)).
+- **H6 supported** for the post-training findings (9 / 9 non-degenerate checks); not assessable for GEPA.
+- **Registered decision rule: GO for ACL manuscript preparation.** The novelty clause was considered and not applied. Novelty risk for ACL Main is moderate.
+
+**Synthesis** ([unified](reports/ACL6_unified_results.md), [claim matrix](reports/ACL_final_claim_matrix.md), [evidence update](reports/ACL_manuscript_evidence_update_D109.md), [reviewer gaps](reports/ACL_reviewer_gap_analysis.md), [revision plan](reports/ACL_manuscript_revision_plan.md), [next phase](reports/ACL_next_phase_plan.md)):
+- **Standard SFT** moves discrimination.
+- **Prompts and thresholds** move only the criterion.
+- **Hard-negative SFT** moves the criterion towards NO_CALL, with discrimination gains only on near-miss negative lists.
+- **Joint accuracy at one prevalence** hides the missed-call cost and the sign of the ranking.
+- **Timing:** not the 4 Jan 2027 ARR cycle.
+
+Manuscript v1.2 is unchanged. *Accepted (pending review).*

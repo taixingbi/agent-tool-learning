@@ -147,3 +147,11 @@ This lists what prevents stronger conclusions from the Paper 1 evidence. Every l
     - **Regression rule:** the registered H5 rule used joint accuracy, which hides hard negatives' 4–28 pp CALL-accuracy cost.
     - **Labels:** amendment A1 corrects a label-direction defect, with no decision change.
     - Full list: [ACL5_limitations.md](ACL5_limitations.md).
+63. **D-109 (ACL Tier 3)** supports the post-training and evaluation claims on a new sealed holdout, and leaves these limits:
+    - **Prompt optimization:** one optimizer (official GEPA 0.1.4) with a local non-thinking 7B reflector (FP8). 33–46 % of reflections were empty, the budget was 3,000 metric calls per run, and the optimization data had K ≤ 20. Only 1 of 4 runs produced a prompt that differs from P0, so optimizer robustness is not assessable; description-level optimizers are out of scope.
+    - **Labels:** the hard NO_CALL lists use the source datasets' own offered tools and are not human-audited. This bounds the size, not the direction, of the hard-negative interaction.
+    - **Exposure:** 35–45 % of unseen-tool and unseen-family holdout golds were ACL-1 evaluation golds (new requests); foundation-model exposure is unknown.
+    - **Scope:** CALL requests all come from xLAM; two small model families and two adapter seeds (Qwen hard-negative criterion varies by about 5 pp across seeds).
+    - **Prevalence:** prevalence curves reweight fixed class pools; they are not independent experiments.
+    - **H6:** the consistency score includes degenerate GEPA checks; it is supported for the post-training findings only.
+    - Details: [ACL6_research_decision.md](ACL6_research_decision.md) §4.

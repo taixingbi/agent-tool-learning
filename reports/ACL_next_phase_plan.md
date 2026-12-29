@@ -1,3 +1,40 @@
+# Paper 1 ACL extension: next-phase plan
+
+**Decision:** D-109. **Date:** 2026-12-29 (ET).
+
+**Recommendation:** **GO for ACL manuscript preparation** ([ACL6_research_decision.md](ACL6_research_decision.md)), with the restricted claim set in [ACL_final_claim_matrix.md](ACL_final_claim_matrix.md).
+
+Tier 3 is executed:
+- a corrected, model-specific GEPA, 2 seeds × 2 families;
+- a new sealed holdout, now spent;
+- distribution-shift, matched-rate, threshold and hidden-regression analyses;
+- one gpu-node-1 window of 1 h 55 min 36 s, restored.
+
+The D-108 plan (with D-107 and D-106 inside it) is kept verbatim in the appendix.
+
+## Session E: ACL manuscript preparation (no compute)
+
+1. **Write the ACL version** in a new versioned directory, following [ACL_manuscript_revision_plan.md](ACL_manuscript_revision_plan.md): the narrative, 8-page layout, figures and Limitations.
+2. **Claim audit** against [ACL_final_claim_matrix.md](ACL_final_claim_matrix.md). Apply the "must not claim" list in [ACL_manuscript_evidence_update_D109.md](ACL_manuscript_evidence_update_D109.md) §4.
+3. **ACL LaTeX port and Responsible NLP checklist.** The compute figures are in the evidence update §5.
+4. **Timing:** not the 4 Jan 2027 ARR cycle. Plan against the next announced deadline, 5 Apr 2027 (verify), and leave the Main / Findings choice to the owner.
+
+## Optional strengthening (each needs separate approval; none is needed for the registered claims)
+
+1. **Human audit** of a stratified sample of hard NO_CALL items (ACL-6 hard lists), to bound label noise in the H3 interaction.
+2. **GEPA with a stronger reflector**, on new held-out data only. The ACL-6 holdout is spent.
+3. **A third adapter seed** (seed 44) for both families, for the variance of the hard-negative criterion.
+4. **A description-level optimizer** (JTPRO / PA-Tool style). This requires a decision to unfreeze tool descriptions, which changes the study's scope.
+
+## Out of scope throughout
+
+These are unchanged:
+- Paper 2, Paper 3, N9;
+- new training without approval;
+- reuse of any spent set (ACL-1, Tier 2 test splits, ACL-6 holdout, confirm2, confirm3) for selection or confirmation.
+
+## Appendix: D-108 record (preserved verbatim; superseded where the D-109 text above differs)
+
 # Paper 1 ACL extension — next-phase plan
 
 **Decision:** D-108. **Date:** 2026-12-29 (ET).
