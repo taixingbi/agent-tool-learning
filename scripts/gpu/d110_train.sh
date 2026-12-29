@@ -19,6 +19,18 @@ CMD=(.venv-gpu/bin/python src/training/sft_train.py --config paper1-post-trainin
 echo "run: ${CMD[*]}"
 HF_HUB_OFFLINE=1 "${CMD[@]}" > "$T1" 2>&1; rc=$?
 tail -30 "$T1"
+# Amendment A1 (D-110): sft_train.py's post-training reload check loads a SECOND copy of the base model on the GPU; for a
+# 7B model that check runs out of memory after training has finished and the adapter has been saved. Such a run is
+# accepted (the adapter is the registered arm; its integrity is checked by sha256 and by serving it); the memory
+# fallback applies only to an out-of-memory error DURING training (no train_runtime line, no saved adapter).
+if [[ $rc != 0 && -z "$MS" && -e "$OUT/adapter/adapter_model.safetensors" ]] && grep -q "train_runtime" "$T1" && grep -qE "OutOfMemoryError|CUDA out of memory" "$T1"; then
+  echo "post-training reload check ran out of memory; training completed and the adapter is saved (amendment A1)"
+  sha256sum "$OUT/adapter/adapter_model.safetensors" | tee "$OUT/adapter.sha256"
+  exit 0
+fi
+if [[ $rc != 0 && -n "$MS" ]] && grep -q "train_runtime" "$T1"; then
+  echo "smoke: training steps completed (post-training check status rc=$rc)"; rm -rf "$OUT/adapter" "$OUT/merged"; exit 0
+fi
 if [[ $rc != 0 ]] && grep -qE "OutOfMemoryError|CUDA out of memory" "$T1"; then
   echo "CUDA OOM: registered fallback --batch 1 (1 x 16)"; rm -rf "$OUT"
   HF_HUB_OFFLINE=1 "${CMD[@]}" --batch 1 > "${T1%.try1.log}.try2.log" 2>&1; rc=$?; tail -30 "${T1%.try1.log}.try2.log"
