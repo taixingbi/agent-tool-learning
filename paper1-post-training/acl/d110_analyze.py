@@ -207,7 +207,8 @@ def load_cfg(ds):
             spec["R2"] = (BASE[fam], "_P2")
         obs = {}
         for arm, (model, suf) in spec.items():
-            tpth = RD / "sealed" / f"{tag}{suf}.{model}.R_name.test.jsonl"
+            tmodel = model.replace("t4_", "t6_") if ds == "apibank" else model    # A3: API-Bank test re-evaluated in d110_w3 (base served as t6_*)
+            tpth = RD / "sealed" / f"{tag}{suf}.{tmodel}.R_name.test.jsonl"
             cpth = RD / f"{tag}_cal{suf}.{model}.R_name.dev.jsonl"
             if tpth.exists():
                 tr = A6.rows(tpth)

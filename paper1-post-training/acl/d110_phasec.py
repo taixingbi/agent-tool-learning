@@ -25,7 +25,7 @@ def main():
         clean = {i: e for i, e in items.items() if e["provenance"]["pid"] not in flagged}
 
         def arm(model):
-            t = D.RD / "sealed" / f"{tag}.{model}.R_name.test.jsonl"
+            t = D.RD / "sealed" / f"{tag}.{model.replace('t4_', 't6_') if ds == 'apibank' else model}.R_name.test.jsonl"
             c = D.RD / f"{tag}_cal.{model}.R_name.dev.jsonl"
             if not t.exists():
                 return None

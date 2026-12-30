@@ -1,0 +1,3 @@
+# Paper 1 D-110 amendment A3: OLMo alone, the rebuilt API-Bank test split (inference only; trap restores the shared 7B).
+# requires: scripts/gpu/serve_d110.sh
+w4_serve_o|1800|bash scripts/gpu/serve_d110.sh t6_o olmo o_m3=ckpt/d110/o_m3_s42/adapter o_m4=ckpt/d110/o_m4_s42/adapter

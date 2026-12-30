@@ -1,0 +1,2 @@
+# model|command: D-110 window d110_w4 (A3): OLMo on the rebuilt API-Bank test split.
+t6_o|bash scripts/d110/eval_apibank.sh o

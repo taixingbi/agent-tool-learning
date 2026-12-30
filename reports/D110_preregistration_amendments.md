@@ -19,7 +19,7 @@
 
 The protocol freeze is regenerated with the new wrapper hash. No D-110 row existed for the OLMo arms, and the Qwen evaluations then in progress do not depend on this script.
 
-## A2 (post hoc, after the first analysis run): API-Bank test item identity (22:20 ET)
+## A2 (post hoc, after the first analysis run): API-Bank test item identity (about 22:12 ET)
 
 **The defect.** The API-Bank builder formed item ids from the dataset's own `id` field, which restarts at 0 in every dialogue file. The 1,995 test items therefore carry only 40 distinct ids.
 - **What was intact:** every item was evaluated, and `pt_eval` writes one row per input line, in input order.
@@ -31,7 +31,7 @@ The protocol freeze is regenerated with the new wrapper hash. No D-110 row exist
 - **Not affected:** ACL-7 (1,920 / 1,920 unique ids) and the API-Bank calibration split (800 / 800 unique).
 - **Procedure:** the analysis is re-run once with the fix, and the freeze is regenerated with the new analysis-code hash.
 
-## A3 (supersedes A2): the first API-Bank test evaluation is invalid; rebuilt items, one re-evaluation (22:40 ET)
+## A3 (supersedes A2): the first API-Bank test evaluation is invalid; rebuilt items, one re-evaluation (about 22:17 ET)
 
 **Root cause.** A2 assumed the duplicated ids affected only the analysis. They also affected the evaluation: `pt_eval` renders prompts into a dictionary keyed by item id, so every API-Bank test item whose id repeated was sent **another item's prompt and candidate list**, while being scored against its own gold.
 - **The symptoms:**
@@ -57,3 +57,9 @@ The protocol freeze is regenerated with the new wrapper hash. No D-110 row exist
 4. **Analysis:** the analysis code no longer re-keys (it asserts unique ids). The registered contrasts, metrics and thresholds are unchanged.
 
 **Status.** The API-Bank test set is treated as **re-opened once because of a pipeline defect**, and this is reported in the paper materials.
+
+**A3 addendum (file naming only).** In window `d110_w3` the base models were served as `t6_q` / `t6_g` / `t6_o`, while adapters kept their names. The analysis reads API-Bank **test** rows of the base arms from these names. Calibration rows come from window `d110_w1` (`t4_*`) and are unchanged.
+
+**A3 execution note.** Window `d110_w3` (752 s downtime, restored and verified) re-evaluated Qwen and Granite.
+- **Why OLMo was not evaluated:** the analysis-code re-freeze for the A3 addendum had been regenerated locally but not yet committed when the OLMo job started. `eval_apibank.sh` therefore refused to run, as designed.
+- **What was done:** the freeze was committed, and a short window `d110_w4` serves OLMo alone to evaluate the rebuilt API-Bank test split once.
