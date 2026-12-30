@@ -1,5 +1,5 @@
 [project]
-name = "grpo-tool-calling"
+name = "agent-tool-learning"
 version = "0.0.1"
 description = "Agent tool-calling post-training with SFT and GRPO (research code)"
 requires-python = ">=3.11,<3.12"

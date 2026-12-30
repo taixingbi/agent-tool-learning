@@ -33,3 +33,17 @@ remain valid inside historical documents. Read them through this table.
 - **Path references:** tests, historical commands and the decision records refer to the current paths.
 
 Moving files would have broken reproduction and provenance without adding information. Logical homes are index directories that point to the files.
+
+## Repository rename (D-112, 2026-12-30)
+
+| Item | Old | New |
+|---|---|---|
+| GitHub repository | `taixingbi/grpo-tool-calling` | `taixingbi/agent-tool-learning` |
+| Workstation folder | `platform7-RL/grpo-tool-calling` | `platform7-RL/agent-tool-learning` |
+| Python project name, Docker image tag | `grpo-tool-calling` | `agent-tool-learning` |
+| Folder on gpu-node-1 | `~/grpo-tool-calling` | **unchanged** |
+
+The old name remains on purpose in:
+
+- **Scripts that use the gpu-node-1 folder** (`Makefile` `REMOTE`, `scripts/`, `paper1-post-training/`). Several are pinned by sha256 in freeze files, and the node's virtual environment and checkpoints live under that path.
+- **Historical records:** decisions, reports, run logs and result files, including the `items_file` paths in `results/ACL2_analysis.json` and `results/ACL4_secondary_seed43_registered.json`.

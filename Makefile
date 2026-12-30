@@ -1,4 +1,4 @@
-# grpo-tool-calling. CPU targets by default. GPU targets run on gpu-node-1 only inside an
+# agent-tool-learning. CPU targets by default. GPU targets run on gpu-node-1 only inside an
 # explicitly opened window (gpu-window-open stops the shared vLLM service and needs approval).
 # No target uses a paid API.
 PY ?= .venv/bin/python
@@ -6,6 +6,7 @@ PYI = $(PY) -I
 BFCL_PY = .venv-bfcl/bin/python
 GORILLA = 6ea57973c7a6097fd7c5915698c54c17c5b1b6c8
 GPU_HOST ?= gpu-node-1
+# The GPU host keeps the old folder name: hash-frozen scripts and its venv depend on it (D-112).
 REMOTE = ~/grpo-tool-calling
 
 .PHONY: help setup setup-bfcl test test-unit dataset-download dataset-audit docker-cpu docker-test \
@@ -33,10 +34,10 @@ dataset-audit:      ## writes results/P0_dataset_audit_stats.json
 	$(PYI) scripts/dataset_audit.py
 
 docker-cpu:
-	docker build --target cpu -t grpo-tool-calling:cpu .
+	docker build --target cpu -t agent-tool-learning:cpu .
 
 docker-test: docker-cpu
-	docker run --rm -v "$(CURDIR)/data:/work/data" grpo-tool-calling:cpu
+	docker run --rm -v "$(CURDIR)/data:/work/data" agent-tool-learning:cpu
 
 # ---- Phase 1 (CPU) ------------------------------------------------------------------------
 setup-bfcl:         ## official BFCL scorer in its own venv (bfcl_eval pins numpy 1.26)

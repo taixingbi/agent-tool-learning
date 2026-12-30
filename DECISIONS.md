@@ -2271,3 +2271,10 @@ The v2.0 draft and v1.2 are unchanged. *Accepted (pending review).*
   - **No further GRPO expansion within this reward family.**
 
 The v2.0 draft, v1.2 and every earlier record are unchanged; ACL-8 is now spent. *Accepted (pending review).*
+
+**D-112 · 2026-12-30 · Repository renamed to `agent-tool-learning` (migration check only; the manuscript part of D-112 is recorded separately).**
+- **Verified before editing:** `main` in sync with `origin/main`; D-111 complete at `2714865`.
+- **Updated:** README, ROADMAP, REPOSITORY_INDEX, MIGRATION_MAP, the Python project name and the Docker image tag.
+- **Unchanged:** the gpu-node-1 folder `~/grpo-tool-calling` and every script that uses it (several are hash-frozen), historical records, preregistrations, freezes and all manuscript versions. No repository URL was added to any manuscript.
+- **Research program:** Paper 1 is Offline Tool Routing Optimization; Paper 2 is Online Continual Learning for Tool Routing (not started, outside D-112).
+- See [MIGRATION_MAP.md](reports/MIGRATION_MAP.md). *Accepted.*

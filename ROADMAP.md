@@ -1,5 +1,12 @@
 # Roadmap
 
+**Research program (D-112).** The repository was renamed from `grpo-tool-calling` to `agent-tool-learning` on 2026-12-30 (canonical URL: <https://github.com/taixingbi/agent-tool-learning>). It covers two papers:
+
+- **Paper 1 — Offline Tool Routing Optimization:** prompt optimization, threshold calibration, SFT, GRPO, hidden regression and distribution-dependent rankings. Experiments are complete (D-111); the manuscript is being finalized.
+- **Paper 2 — Online Continual Learning for Tool Routing:** continual feedback learning, prompt and skill adaptation, continual post-training, catastrophic forgetting and regression evaluation. Not started.
+
+The working titles below are the D-096 names and are kept for provenance.
+
 ## Current roadmap (D-096, 2026-12-26): skill-first tool routing
 
 Skill optimization (prompts, tool descriptions, routing skills) is studied **before** further model post-training. Post-training is considered where skill-level optimization reaches measurable limits. All completed SFT, GRPO, retrieval and frontier-model results are preserved as evidence and baselines. Skill optimization is **not** assumed to be superior.
