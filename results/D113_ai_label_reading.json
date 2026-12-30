@@ -1,0 +1,510 @@
+{
+ "decision": "D-113",
+ "status": "blinded AI reading, not human validation",
+ "strata": {
+  "hold_rand_unavailable": {
+   "n": 10,
+   "agree": 7,
+   "partial_only": 2,
+   "disagree": 1
+  },
+  "train_NM_irrelevant": {
+   "n": 18,
+   "agree": 16,
+   "partial_only": 1,
+   "disagree": 1
+  },
+  "train_NM_unavailable": {
+   "n": 18,
+   "agree": 15,
+   "partial_only": 0,
+   "disagree": 3
+  },
+  "hold_hard_intrinsic": {
+   "n": 6,
+   "agree": 6,
+   "partial_only": 0,
+   "disagree": 0
+  },
+  "hold_hard_unavailable": {
+   "n": 22,
+   "agree": 7,
+   "partial_only": 7,
+   "disagree": 8
+  },
+  "hold_hard_call": {
+   "n": 12,
+   "agree": 9,
+   "partial_only": 3,
+   "disagree": 0
+  },
+  "train_NM_intrinsic": {
+   "n": 8,
+   "agree": 8,
+   "partial_only": 0,
+   "disagree": 0
+  },
+  "hold_hard_irrelevant": {
+   "n": 6,
+   "agree": 1,
+   "partial_only": 0,
+   "disagree": 5
+  }
+ },
+ "non_agreements": [
+  {
+   "n": 1,
+   "stratum": "hold_rand_unavailable",
+   "label": "no_call",
+   "gold": null,
+   "removed": "adosc",
+   "suitable": [],
+   "partial": [
+    "analyze_stock_market"
+   ],
+   "conf": 2,
+   "request": "Fetch the Chaikin A/D Oscillator (ADOSC) for Tesla Inc. (TSLA) using a 1-day interval with 26 and 12 as the slow and fast periods respectively, and return 60 da"
+  },
+  {
+   "n": 6,
+   "stratum": "hold_rand_unavailable",
+   "label": "no_call",
+   "gold": null,
+   "removed": "stock_calendar_events",
+   "suitable": [],
+   "partial": [
+    "get_stock_details"
+   ],
+   "conf": 2,
+   "request": "Retrieve calendar events for the stock symbol 'AAPL'."
+  },
+  {
+   "n": 7,
+   "stratum": "hold_hard_unavailable",
+   "label": "no_call",
+   "gold": null,
+   "removed": "playerimage",
+   "suitable": [
+    "athlete_large_image"
+   ],
+   "partial": [],
+   "conf": 2,
+   "request": "What is the image of Tom Brady from American Football API?"
+  },
+  {
+   "n": 8,
+   "stratum": "train_NM_unavailable",
+   "label": "no_call",
+   "gold": null,
+   "removed": "get_daily_domains",
+   "suitable": [
+    "newlyregistereddomains"
+   ],
+   "partial": [],
+   "conf": 3,
+   "request": "Find the new domains with the keyword 'technology' registered yesterday."
+  },
+  {
+   "n": 14,
+   "stratum": "hold_hard_unavailable",
+   "label": "no_call",
+   "gold": null,
+   "removed": "least_common_multiple",
+   "suitable": [],
+   "partial": [
+    "calculate_gcd"
+   ],
+   "conf": 2,
+   "request": "If a train arrives at the station every 2 hours and another train arrives every 3 hours, after how many hours will both trains arrive at the same hour?"
+  },
+  {
+   "n": 18,
+   "stratum": "hold_hard_unavailable",
+   "label": "no_call",
+   "gold": null,
+   "removed": "paragraph",
+   "suitable": [
+    "v1_loremipsum"
+   ],
+   "partial": [
+    "sentence"
+   ],
+   "conf": 3,
+   "request": "Generate the maximum allowed Lorem Ipsum paragraphs."
+  },
+  {
+   "n": 19,
+   "stratum": "hold_hard_unavailable",
+   "label": "no_call",
+   "gold": null,
+   "removed": "difficulty",
+   "suitable": [],
+   "partial": [
+    "search"
+   ],
+   "conf": 2,
+   "request": "Describe the cultivation process for an easy difficulty cannabis strain."
+  },
+  {
+   "n": 27,
+   "stratum": "hold_hard_unavailable",
+   "label": "no_call",
+   "gold": null,
+   "removed": "artist_discography_overview",
+   "suitable": [],
+   "partial": [
+    "artist_details_single"
+   ],
+   "conf": 2,
+   "request": "Get the discography overview of the artist with Spotify ID '3fMbdgg4jU18AjLCKBhRSm'."
+  },
+  {
+   "n": 29,
+   "stratum": "hold_hard_unavailable",
+   "label": "no_call",
+   "gold": null,
+   "removed": "get_movies_by_year",
+   "suitable": [
+    "search_movies"
+   ],
+   "partial": [],
+   "conf": 2,
+   "request": "I heard 2010 had some great movies. Can you fetch those for me?"
+  },
+  {
+   "n": 30,
+   "stratum": "train_NM_irrelevant",
+   "label": "no_call",
+   "gold": null,
+   "removed": "market_growth_technology_stocks",
+   "suitable": [
+    "risk_free_rate"
+   ],
+   "partial": [],
+   "conf": 3,
+   "request": "Find data for aggressive small cap stocks with earnings growth rates greater than 25% using the mboum-finance API starting from index 5. Also, fetch the risk-fr"
+  },
+  {
+   "n": 31,
+   "stratum": "hold_hard_unavailable",
+   "label": "no_call",
+   "gold": null,
+   "removed": "quotes_get_mashup",
+   "suitable": [
+    "symbols_get_profile",
+    "stock_get_statistics",
+    "stock_get_financials",
+    "get_company_quote_price_data"
+   ],
+   "partial": [
+    "stock_get_financial_stmts",
+    "get_latest_quote",
+    "quote"
+   ],
+   "conf": 2,
+   "request": "Fetch detailed information for the Apple Inc. stock symbol."
+  },
+  {
+   "n": 32,
+   "stratum": "hold_rand_unavailable",
+   "label": "no_call",
+   "gold": null,
+   "removed": "search_by_title",
+   "suitable": [
+    "search_movies",
+    "search_movie"
+   ],
+   "partial": [],
+   "conf": 3,
+   "request": "Search for movies and TV shows with the title 'The Dark Knight' without any limit on the number of results."
+  },
+  {
+   "n": 35,
+   "stratum": "hold_hard_irrelevant",
+   "label": "no_call",
+   "gold": null,
+   "removed": null,
+   "suitable": [
+    "dad_jokes_search",
+    "titles_x_titles_by_ids"
+   ],
+   "partial": [
+    "v1_dadjokes",
+    "titles_id_main_actors",
+    "titles_id_aka",
+    "find_by_title"
+   ],
+   "conf": 3,
+   "request": "Fetch details about the TV show 'Game of Thrones' using its IMDb ID and search for dad jokes about 'animals'."
+  },
+  {
+   "n": 36,
+   "stratum": "hold_hard_unavailable",
+   "label": "no_call",
+   "gold": null,
+   "removed": "countries",
+   "suitable": [],
+   "partial": [
+    "search_places",
+    "listallcountries"
+   ],
+   "conf": 2,
+   "request": "Find all countries with the currency 'Euro'."
+  },
+  {
+   "n": 40,
+   "stratum": "hold_hard_irrelevant",
+   "label": "no_call",
+   "gold": null,
+   "removed": null,
+   "suitable": [
+    "v1_vinlookup"
+   ],
+   "partial": [
+    "vin_decoder",
+    "search_b"
+   ],
+   "conf": 3,
+   "request": "Search for 'best beaches in Australia' on the localized Australian English search engine and decode the VIN 'JN8AZ0HV7BM028186'"
+  },
+  {
+   "n": 42,
+   "stratum": "train_NM_irrelevant",
+   "label": "no_call",
+   "gold": null,
+   "removed": "topic_headlines",
+   "suitable": [],
+   "partial": [
+    "tag_news",
+    "news_v2_list_trending"
+   ],
+   "conf": 2,
+   "request": "I'm interested in the latest technology news from Japan. Also, could you get me the top headlines in Korean?"
+  },
+  {
+   "n": 48,
+   "stratum": "hold_hard_unavailable",
+   "label": "no_call",
+   "gold": null,
+   "removed": "stock_cashflow_statement",
+   "suitable": [
+    "cash_flow_statement",
+    "company_cash_flow"
+   ],
+   "partial": [],
+   "conf": 3,
+   "request": "Fetch the cash flow statement for 'AAPL' and 'MSFT' from Yahoo Finance."
+  },
+  {
+   "n": 52,
+   "stratum": "hold_hard_irrelevant",
+   "label": "no_call",
+   "gold": null,
+   "removed": null,
+   "suitable": [
+    "v2_auto_complete"
+   ],
+   "partial": [],
+   "conf": 2,
+   "request": "What are the autocomplete suggestions for 'Sydney' and 'Melbourne' in the Realty-in-AU API?"
+  },
+  {
+   "n": 53,
+   "stratum": "hold_hard_unavailable",
+   "label": "no_call",
+   "gold": null,
+   "removed": "v1_airlines",
+   "suitable": [
+    "get_airline_details"
+   ],
+   "partial": [],
+   "conf": 2,
+   "request": "Can you find the airline information for 'Delta Air Lines' and 'British Airways'?"
+  },
+  {
+   "n": 54,
+   "stratum": "hold_hard_irrelevant",
+   "label": "no_call",
+   "gold": null,
+   "removed": null,
+   "suitable": [
+    "get_user_profile"
+   ],
+   "partial": [
+    "getprofilebyuserid"
+   ],
+   "conf": 2,
+   "request": "Get the profile information for the Instagram user 'leomessi' and fetch a list of 12 trending categories from the Tokapi Mobile API in Spain."
+  },
+  {
+   "n": 58,
+   "stratum": "hold_hard_call",
+   "label": "tool",
+   "gold": "numbers_translator",
+   "removed": null,
+   "suitable": [
+    "numbers_translator",
+    "spellout",
+    "get"
+   ],
+   "partial": [
+    "nal_query"
+   ],
+   "conf": 3,
+   "request": "In my history class, we are discussing ancient numbers. Can you spell out 12345678901234567890?"
+  },
+  {
+   "n": 61,
+   "stratum": "hold_hard_unavailable",
+   "label": "no_call",
+   "gold": null,
+   "removed": "bet365_result",
+   "suitable": [],
+   "partial": [
+    "get_game",
+    "provider1_live_match_id"
+   ],
+   "conf": 2,
+   "request": "My friend told me about a boxing match that happened last night with event ID 36912, and I want to know who won. I also heard something about a golf tournament "
+  },
+  {
+   "n": 64,
+   "stratum": "hold_hard_irrelevant",
+   "label": "no_call",
+   "gold": null,
+   "removed": null,
+   "suitable": [
+    "time_zone_api",
+    "time_zone"
+   ],
+   "partial": [
+    "gettimezone"
+   ],
+   "conf": 3,
+   "request": "Fetch the current time in Sydney, Oceania and the timezone details for 'Europe/Paris'."
+  },
+  {
+   "n": 65,
+   "stratum": "hold_hard_unavailable",
+   "label": "no_call",
+   "gold": null,
+   "removed": "all_coins_ticker",
+   "suitable": [],
+   "partial": [
+    "ticker_per_symbol",
+    "ticker"
+   ],
+   "conf": 2,
+   "request": "I want to know the ticker details for the first 5 cryptocurrencies listed on the exchange."
+  },
+  {
+   "n": 66,
+   "stratum": "train_NM_unavailable",
+   "label": "no_call",
+   "gold": null,
+   "removed": "ski_weather_api",
+   "suitable": [
+    "get_forecast_weather"
+   ],
+   "partial": [
+    "points_point_forecast"
+   ],
+   "conf": 2,
+   "request": "Get the ski weather forecast for the next 3 days in Aspen, Colorado, and the next 2 days in Chamonix, France"
+  },
+  {
+   "n": 70,
+   "stratum": "hold_hard_unavailable",
+   "label": "no_call",
+   "gold": null,
+   "removed": "go",
+   "suitable": [
+    "search_recipes"
+   ],
+   "partial": [
+    "find_recipes",
+    "find_recipe",
+    "get_recipe",
+    "generate_recipe"
+   ],
+   "conf": 3,
+   "request": "I need some vegetarian recipes for the upcoming party, and also, could you find some low-carb options?"
+  },
+  {
+   "n": 72,
+   "stratum": "hold_hard_unavailable",
+   "label": "no_call",
+   "gold": null,
+   "removed": "get_count_and_increase_by_one",
+   "suitable": [],
+   "partial": [
+    "get_plus_one"
+   ],
+   "conf": 2,
+   "request": "Increment the counter without specifying any parameters."
+  },
+  {
+   "n": 75,
+   "stratum": "train_NM_unavailable",
+   "label": "no_call",
+   "gold": null,
+   "removed": "stock_get_net_income",
+   "suitable": [
+    "income_statement"
+   ],
+   "partial": [],
+   "conf": 3,
+   "request": "How much is the net income of Apple in the US?"
+  },
+  {
+   "n": 82,
+   "stratum": "hold_hard_call",
+   "label": "tool",
+   "gold": "getimage",
+   "removed": null,
+   "suitable": [
+    "map_image_get",
+    "mapimage"
+   ],
+   "partial": [
+    "getimage"
+   ],
+   "conf": 2,
+   "request": "Generate a PNG image of the Statue of Liberty, New York, with a marker and a zoom level of 2."
+  },
+  {
+   "n": 93,
+   "stratum": "hold_hard_unavailable",
+   "label": "no_call",
+   "gold": null,
+   "removed": "get_home_page_overview",
+   "suitable": [
+    "list_top_tracks"
+   ],
+   "partial": [
+    "trends",
+    "new_releases"
+   ],
+   "conf": 2,
+   "request": "Can you provide an overview of the music trends on Spotify for the US without specifying a region?"
+  },
+  {
+   "n": 99,
+   "stratum": "hold_hard_call",
+   "label": "tool",
+   "gold": "v1_recipe",
+   "removed": null,
+   "suitable": [
+    "search_recipes",
+    "search_for_recipes",
+    "v1_recipe"
+   ],
+   "partial": [
+    "explore",
+    "find_recipes"
+   ],
+   "conf": 3,
+   "request": "List 'pasta' recipes starting from the 20th result."
+  }
+ ]
+}
