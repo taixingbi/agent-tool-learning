@@ -1,0 +1,8 @@
+# Paper 1 D-110 Phase C (exploratory; preregistration §5): full fine-tuning vs LoRA, Qwen2.5-1.5B-Instruct. Second window,
+# only if window 1 left >= 2 h of budget. Smoke test first (failure skips training); then std, hn; then serve each full model.
+# requires: scripts/gpu/d110_fullft.sh src/training/d110_fullft_train.py scripts/gpu/serve_lora.sh
+c_smoke|1200|bash scripts/gpu/d110_fullft.sh std 3 || touch window/skip_full
+c_train_std|5400|test -f window/skip_full || bash scripts/gpu/d110_fullft.sh std || touch window/skip_full_hn
+c_train_hn|5400|test -f window/skip_full || test -f window/skip_full_hn || bash scripts/gpu/d110_fullft.sh hn || true
+c_serve_f3|2400|test -f ckpt/d110/q_full_m3_s42/model/model.safetensors && bash scripts/gpu/serve_lora.sh t5_f3 ckpt/d110/q_full_m3_s42/model || touch window/skip_t5_f3
+c_serve_f4|2400|test -f ckpt/d110/q_full_m4_s42/model/model.safetensors && bash scripts/gpu/serve_lora.sh t5_f4 ckpt/d110/q_full_m4_s42/model || touch window/skip_t5_f4

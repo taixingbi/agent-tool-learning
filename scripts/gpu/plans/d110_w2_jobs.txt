@@ -1,0 +1,3 @@
+# model|command (workstation): D-110 window d110_w2 (Phase C, exploratory): each full-FT model on both calibration splits and both sealed sets.
+t5_f3|bash scripts/d110/eval_full.sh t5_f3
+t5_f4|bash scripts/d110/eval_full.sh t5_f4
