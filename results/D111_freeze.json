@@ -1,0 +1,32 @@
+{
+ "decision": "D-111",
+ "frozen_utc": "2026-12-30T13:07:19Z",
+ "sealed_rows_present_at_freeze": [],
+ "files": {
+  "reports/D111_preregistration.md": "9a090ee5f167c73b9ce6e71fd4b980bfade3f857992763ca3e371c07574450d0",
+  "paper1-post-training/acl/d111_analyze.py": "152b255c832ca15d2af2480bd9d64df742f46c4d22bbb8487ced291482f24b3e",
+  "paper1-post-training/acl/d110_analyze.py": "777f0a6f226808d20fcac72a1507ec3fa566fbf8c132ecae5c4c3bb40cbb3b1b",
+  "paper1-post-training/acl/acl6_analyze.py": "aef997ad091ea78f050a30d11ccf502326e4d0c28bee4688c63ae9fff075a204",
+  "paper1-post-training/acl/acl2_analyze.py": "1cb6a0c312ee8ad03db8c4b494beacd03180607e4f42507213d4985c418c044a",
+  "paper1-post-training/acl/acl5_analyze.py": "62d5d151e7b53ef5516c7711d148fcb872b42a328e3a87c1127e81ec67039baf",
+  "paper1-post-training/acl/d111_gate.py": "4e03aa0ab6e1e0192a7fffa007f08b4a99146a106c102047574f5c36ab327dfe",
+  "paper1-post-training/acl/d111_acl8_build.py": "acd548cdbaba483bc09581991dff78314c614b7956a48bca0ce9b3ce1f3e3b0b",
+  "paper1-post-training/acl/d111_contamination.py": "56103568f8902fdd1c6da09f7b06fe7a0daa9c315186528962feab4006a220e1",
+  "results/D111_contamination.json": "6ae7308152d1ba8d99625cbe56c8933457b2e377cda7e5f0c24a9a2fa23f2f61",
+  "results/D110_contamination.json": "8cca2407678530d75afeacc2828157490a1f67cca0fcdd88024bd2d5349f288c",
+  "data/processed/pt/acl8/holdout.jsonl": "f1223dafa5a48fd003d34c4557fec6009296648688c46c957b4444bb5cf3fbf8",
+  "data/processed/pt/acl8/cal.jsonl": "e945572b802a2302edbc54c33f92eabcc5b5a3f95231cbe34c83ff01f3e8feb6",
+  "data/processed/pt/acl7/holdout.jsonl": "672c68aae824e561826a40a076efbadeb7e83122b7ad1862cf0257024052c79e",
+  "data/processed/pt/d110/apibank_test.jsonl": "ef77f90dcd551e2ed99609ed40eb2e5d0f399ada10fdcfc0d7fb2352700a2224",
+  "data/processed/pt/acl1/dev.jsonl": "df39495e504abccfe7e54b66d9a6dd0ae9ad3b0912261d301e048d5460fa1a0b",
+  "data/processed/pt/acl1/grpo_pool_hn.jsonl": "cc60643a09367d5b81e29a53969968a508b401eeb2fd738eede7d03cbc200e8e",
+  "data/processed/pt/acl1/inputs/grpo_pool_hn.qwen.jsonl": "1dbcca9e75c435b993cc14c021c273a311936d38cb4505c20bf029c9f955fa96",
+  "paper1-post-training/train/grpo_routing.py": "67974df5e5a535678e318f7d0fa710fd3e2b664372bd0b9d76efb75b1f1d324d",
+  "paper1-post-training/configs/d111_grpo_r0.yaml": "9b40e505f9b9ffea452c6c13f2dba1118466c38ae10dfd9d90f486098b4c4239",
+  "paper1-post-training/configs/d111_grpo_r1.yaml": "70a5029e718be780a4d30182984fcdc72db2ea270f76eae8e144324733ac9863",
+  "paper1-post-training/configs/d111_grpo_r1b.yaml": "cb2a8dba9c119247ebacf93693483740f114e654eddd71f6f185ea393de9b474",
+  "scripts/gpu/plans/d111_w1.plan": "d9c2ca1c1ff7d6b8852c8a8121676a16f58b93a0bbea303f2ad306d82b26655a",
+  "scripts/gpu/d111_grpo.sh": "3f49e6269a486d8a315ac0e4382ef2db0a2859ed18a5eca62bc28ed988076108",
+  "scripts/d111/eval.sh": "76764efe128c13b44643d7054dcc10bdcd1b74ddd282e83c75826898b88f0fab"
+ }
+}

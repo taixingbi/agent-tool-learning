@@ -36,3 +36,13 @@ def test_plan_uses_one_pool_and_node_1_only():
     arms = [l for l in p.splitlines() if l.startswith("d111_g")]
     assert [l.split("|")[0] for l in arms] == ["d111_g5", "d111_g4", "d111_g3", "d111_g5r0", "d111_g5s43"]
     assert all(" chosen" in l for l in arms if not l.startswith("d111_g5r0")) and " r0 " in arms[3]
+
+
+def test_analysis_synthetic_selftest_runs():
+    import json
+    import subprocess
+    import sys
+    r = subprocess.run([sys.executable, "-I", str(ROOT / "paper1-post-training/acl/d111_analyze.py"), "--synthetic"],
+                       capture_output=True, text=True, check=True)
+    out = json.loads(r.stdout)
+    assert out["n_primary"] == 18 and set(out["findings"]) == {"H1", "H2", "H5"}
