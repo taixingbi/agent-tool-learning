@@ -1,0 +1,33 @@
+{
+ "decision": "D-111",
+ "note": "sha256 recorded by pt_eval at collection; verified before the analysis (27 / 27 match)",
+ "files": {
+  "d111h.d111_base.R_name.test.jsonl": "c469260299546bf4b2e9ecb32e005005f8f8f10c52c42ba766b5b1fe83a9c1e2",
+  "d111h.g3.R_name.test.jsonl": "8a497180b240b2907566ca03c3f886454f896df2198b3d8b4043e4a4cf1ca01b",
+  "d111h.q_m3.R_name.test.jsonl": "144f51a8a1eea101223d9c3972c6472911cd671fc372928165f84792eecb5cde",
+  "d111h.q_m4.R_name.test.jsonl": "421bc9592de6845adb5161639e7e4ea40b532f9c0537f9dfa7c3415548dbdd68",
+  "d111h_P2.d111_base.R_name.test.jsonl": "3f92a5cc3f89c9aa5a081dedcd8fabe532453849b04ec2da480a6d8341144d77",
+  "d111_a7.d111_base.R_name.test.jsonl": "9e28eef69f1e67d05a587f82a58d3ca2a7c385653f6262965f861c71d81ff444",
+  "d111_a7.g3.R_name.test.jsonl": "a6899d08c0574b22680837fec240ac9482d069ef0c547c527b2ac49fe66db59d",
+  "d111_ab.d111_base.R_name.test.jsonl": "cab4a69a5a8d03ac59deec84d2f6b6c864459bdf84ba389dfbbbadae0a7171ed",
+  "d111_ab.g3.R_name.test.jsonl": "48b9329c30d9cac4cfb30f00229f8f192bba3944590d9ee6d0e3d23cfcb97e4f",
+  "d111h.d111_std.R_name.test.jsonl": "eb2b0ba41b8a6bcd5e2b9268fc744d6900e0fa5a7c1ba1a0029facf585c443cf",
+  "d111h.g4.R_name.test.jsonl": "5e5128e5bc065783b829fcfd6b72257d99a1e628f3dbaeccdb79be108fdb2238",
+  "d111_a7.d111_std.R_name.test.jsonl": "750b5f674ddf3767a22b759de9699de16d5cc02e339c5f793a65f621f745375a",
+  "d111_a7.g4.R_name.test.jsonl": "ba047818b24f8d965ab421ceacb47d9f95cda6f53ad6113725dd0c0920cffe76",
+  "d111_ab.d111_std.R_name.test.jsonl": "a520baccaeffc3f6bc9b0d1ccea80a072efaf34ef91af38886aa116b929dd3d7",
+  "d111_ab.g4.R_name.test.jsonl": "6e0cb1a86541b0308eabd7b6c5be8fa8b6ded9af7279d67a26dc55a90556271b",
+  "d111h.d111_hnf.R_name.test.jsonl": "69ee0a8b020cbdf9acf01c6466dac6b4a65f8f6dc224736edc5a49fe1d3bf00b",
+  "d111h.g5.R_name.test.jsonl": "a3452d9c03461b5792b490a2cee24b447ed2c04be0cfaab67e5aa56f08dd25de",
+  "d111h.g5r0.R_name.test.jsonl": "9213e5e8cfff684952c94b664ed9fc1daa633193304b0565e225293bc097be6f",
+  "d111h.g5s43.R_name.test.jsonl": "f5df4510bc270f655dbab4eb68fdb8f951fa48fc2993f4f6193bdaf6e7592ba7",
+  "d111_a7.d111_hnf.R_name.test.jsonl": "6b5501ee7212e9bc796797b9bc8923c623f74521d0833fb92912c004bbcd9985",
+  "d111_a7.g5.R_name.test.jsonl": "8b6889d6008b338dde649a4e6ad10a9b32d132d29cbfd216f33b7a3bef7f1165",
+  "d111_a7.g5r0.R_name.test.jsonl": "4a0342f65e326a62d49122cea733b6ee9b4c79d02bfbce90287f7302812270ae",
+  "d111_a7.g5s43.R_name.test.jsonl": "f9d6db455b56904b0d61f120541ffd32b4c3d8832dc464e9795b5f5ecf894589",
+  "d111_ab.d111_hnf.R_name.test.jsonl": "288cefbc4467cb4996f1c89b9936b39237db63f46b536852fa4f1aacc98df607",
+  "d111_ab.g5.R_name.test.jsonl": "176b8bd79cef61530379a6381ea4024a04c6cd44483052b51884315710e819a8",
+  "d111_ab.g5r0.R_name.test.jsonl": "24a33163d140676717d9ffda007592150f53cc31dd5819fa8def4dd146f46898",
+  "d111_ab.g5s43.R_name.test.jsonl": "3f0bb2c99958d7ded4f43748d434115a20a1010cac0af773e71c5e2b374c693b"
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "decision": "D-111",
+ "node": "gpu-node-1 (this project; shared Qwen2.5-7B service); gpu-node-2 not contacted",
+ "training": true,
+ "windows": {
+  "d111_w1": {
+   "preflight_et": "2026-12-30T08:05:38-05:00",
+   "preflight": "health 200, running=0, waiting=0, 0 established client connections, GPU 20205 MiB",
+   "stopped_et": "2026-12-30T08:05:38-05:00",
+   "healthy_et": "2026-12-30T12:32:42-05:00",
+   "downtime_s": 16024,
+   "local_wall_s": 16032,
+   "content": "adapter hash check; merge of q_m3_s42 / q_m4_s42; 30-step R1 pilot; dev gate (R1, S=100); GRPO G5, G4, G3, G5-R0, G5 seed 43 (100 steps each); evaluation of base / std / hn groups",
+   "job_wall_s": {
+    "d111_hash": 2,
+    "d111_merge": 30,
+    "d111_pilot": 810,
+    "d111_serve_pilot": 87,
+    "d111_g5": 2636,
+    "d111_g4": 2639,
+    "d111_g3": 2667,
+    "d111_g5r0": 2632,
+    "d111_g5s43": 2681,
+    "d111_serve_base": 772,
+    "d111_serve_std": 338,
+    "d111_serve_hn": 622
+   },
+   "job_peak_temp_c_gpu_mib": {
+    "d111_pilot": [
+     73,
+     9833
+    ],
+    "d111_g5": [
+     74,
+     10033
+    ],
+    "d111_g4": [
+     74,
+     10033
+    ],
+    "d111_g3": [
+     74,
+     10033
+    ],
+    "d111_g5r0": [
+     74,
+     10033
+    ],
+    "d111_g5s43": [
+     74,
+     9891
+    ],
+    "d111_serve_pilot": [
+     77,
+     21955
+    ],
+    "d111_serve_base": [
+     75,
+     21955
+    ],
+    "d111_serve_std": [
+     76,
+     21955
+    ],
+    "d111_serve_hn": [
+     76,
+     21955
+    ]
+   },
+   "restore": {
+    "health": 200,
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "max_model_len": 4096,
+    "answers": [
+     "4",
+     "Paris"
+    ],
+    "gpu_mib_after": 20205,
+    "gpu_mib_before": 20205,
+    "argv_identical": true,
+    "experimental_processes_after": 0,
+    "xid": 0,
+    "health_after_restart_s": 70
+   },
+   "hardware_guard": {
+    "samples": 477,
+    "peak_temp_c": 77,
+    "stops": 0
+   },
+   "deviations": [
+    "The workstation SSH tunnel (port 18100) died silently during the ~4 h training phase; the base server was up at 12:02:50 ET but not reached until a fresh tunnel (keepalive 15 s) was started at 12:07:16 ET. No job failed; about 4.5 min of extra downtime."
+   ]
+  }
+ }
+}
