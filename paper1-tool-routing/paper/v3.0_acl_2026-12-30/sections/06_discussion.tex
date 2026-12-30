@@ -2,10 +2,10 @@
 \label{sec:discussion}
 
 \paragraph{Why aggregates mislead here.}
-Declining is a single action that is right for every \nocall{} item. An intervention that makes it more likely gains on all of them at once, and the loss on \call{} items shows only if someone looks. Base models that over-call make this easy: there is a lot of \nocall{} accuracy to win. Hard-negative SFT moves in this direction, GRPO from the hard-negative model moves back, and joint accuracy rewards both steps.
+Declining is a single action that is right for every \nocall{} item. An intervention that makes it more likely gains on all of them at once, and the loss on \call{} items shows only if someone looks. Hard-negative SFT moves in this direction, GRPO from the hard-negative model moves back, and joint accuracy rewards both steps.
 
 \paragraph{Choosing an intervention.}
-In our setting the best value came from the simplest combination: standard SFT, then a threshold calibrated on data that resemble the deployment. If most requests cannot be served, a more reluctant router is a sensible choice, but a threshold offers that choice without retraining and can be revised when traffic changes. Thresholds are not free of risk. They inherit the calibration data's mix of list types, and for the hard-negative model on I4 calibration did not help at all.
+In our setting the best value came from the simplest combination: standard SFT, then a threshold calibrated on data that resemble the deployment. If most requests cannot be served, a more reluctant router is sensible, but a threshold offers that without retraining and can be revised when traffic changes. Thresholds carry their own risk: they inherit the calibration data's mix of list types, and for the hard-negative model on I4 calibration did not help at all.
 
 \paragraph{Recommendations.}
 \begin{enumerate}

@@ -295,7 +295,7 @@ for fam, nm in (("qwen", "API-B.\\ Qwen"), ("granite", "API-B.\\ Granite"), ("ol
                 f"{dc(r['shared_rate_match']['joint@0.5'])} & {dc(r['per_construction_rate_match']['joint@0.5'])} \\\\")
 table("tab_construction.tex", "lrrrrrrr", " & \\multicolumn{2}{c}{Missed calls} & \\multicolumn{3}{c}{AUROC} & \\multicolumn{2}{c}{Joint$_{.5}$ at standard SFT's call rate}\\\\\n\\cmidrule(lr){2-3}\\cmidrule(lr){4-6}\\cmidrule(lr){7-8}\n"
       "Set, family & random & hard & random & hard & pooled & one threshold & one per list type", rows,
-      "Hard-negative minus standard SFT by list construction (points; post hoc, exploratory). The matched-rate columns set thresholds from unlabelled test scores and are diagnostics, not deployable rules. "
+      "Hard-negative minus standard SFT by list construction (points; post hoc, exploratory). The matched-rate columns set thresholds from unlabelled test scores and are diagnostics, not deployable rules; they differ from the calibration-based matching in Table~\\ref{tab:main}. Standard SFT's AUROC on random lists is 99.3 to 99.7. "
       "$^\\dagger$API-Bank has only random lists; its two columns are $K{=}5$ and $K{=}10$.", "tab:construction", star=True, size="\\small", sep="5pt")
 
 # ---- appendix
@@ -323,7 +323,7 @@ for ds, nm, lab in (("acl7", "I3 (207 requests, 1{,}656 items)", "tab:levi3"), (
                 m = D10["datasets"][ds]["levels"][fam][arm]
                 rows.append(f"{FN[s]} & {an} & " + " & ".join(f1(m[x]["point"]) for x in ("joint@0.5", "call_acc", "nocall_acc", "miss", "false_call", "forced", "auroc", "call_rate", "invalid"))
                             + f" & {m['joint@0.5']['ci95'][0]:.1f}--{m['joint@0.5']['ci95'][1]:.1f} \\\\")
-    table(f"tab_lev_{ds}.tex", "llrrrrrrrrrr", LH, rows, "All arms on " + nm + ", in \\%.", lab, star=True)
+    table(f"tab_lev_{ds}.tex", "llrrrrrrrrrr", LH, rows, "Prompt, threshold and SFT arms on " + nm + ", in \\%.", lab, star=True)
 rows = []
 for arm, an in (("G0", "Base"), ("G0+t", "Base + cal.\\ $\\tau$"), ("P2", "Base + GEPA"), ("G1", "Standard SFT"), ("G1+t", "Standard SFT + cal.\\ $\\tau$"), ("G2", "Hard-neg.\\ SFT"), ("G2+t", "Hard-neg.\\ SFT + cal.\\ $\\tau$"),
                 ("G3", "Base + GRPO"), ("G4", "Standard SFT + GRPO"), ("G5", "Hard-neg.\\ SFT + GRPO"), ("G5R0", "\\quad 0/1 reward"), ("G5s43", "\\quad seed 43")):
@@ -395,7 +395,7 @@ for e in SPEC:
     nm, f, sub, val = e
     rows.append(f"{nm} & {f1(cue[f][sub]['auroc_call_vs_nocall'])} & " + (" & ".join(val) if val else "& &") + " \\\\")
 table("tab_cue.tex", "lrrrr", " & List cue & \\multicolumn{3}{c}{AUROC, hard-neg.\\ $-$ standard}\\\\\n\\cmidrule(lr){3-5}\nData & AUROC & Qwen & Granite & OLMo", rows,
-      "How well candidate-list homogeneity alone, without the request, separates \\call{} from \\nocall{} items (50 = no cue; stratified by $K$), and the change in call-score AUROC from hard-negative training. Post hoc, exploratory. "
+      "How well candidate-list homogeneity alone, without the request, separates \\call{} from \\nocall{} items (50 = no cue; stratified by $K$), and the change in call-score AUROC from hard-negative training. Post hoc, exploratory. Among \\call{} items of one list type on I3 and I4, homogeneity separates the hard-negative models' missed calls from the rest with AUROC 51 to 63. "
       "BFCL, When2Call and MetaTool changes are from the registered external analysis.", "tab:cue")
 # all registered primaries of I3 / API-Bank
 rows = []
@@ -458,37 +458,56 @@ put("fl.rev.max", str(max(v["missed_on_hard_correct_on_random"] for v in hn_)))
 oth_ = [v for k, v in FL["arms"].items() if not k.endswith((".HN", ".HNb"))]
 put("fl.oth.max", str(max(v["missed_on_random_correct_on_hard"] for v in oth_)))
 rows = []
-for arm, an in (("R0", "Base"), ("SFT", "Standard SFT"), ("HN", "Hard-negative SFT")):
-    v = [FL["arms"][f"{f_}.{arm}"] for f_ in F3.values()]
-    rows.append(an + " & " + " & ".join(f"{x['missed_on_random_correct_on_hard']} / {x['missed_on_hard_correct_on_random']}" for x in v) + " \\\\")
+for arm, an in (("R0", "Base"), ("SFT", "Standard SFT"), ("SFTb", "\\quad seed 43"), ("HN", "Hard-negative SFT"), ("HNb", "\\quad seed 43")):
+    v = [FL["arms"].get(f"{f_}.{arm}") for f_ in F3.values()]
+    rows.append(an + " & " + " & ".join(f"{x['missed_on_random_correct_on_hard']} / {x['missed_on_hard_correct_on_random']}" if x else "---" for x in v) + " \\\\")
 (OUT / "tab_flips.tex").write_text(
     "\\begin{table}[t]\n\\centering\\small\n\\setlength{\\tabcolsep}{4pt}\n\\begin{tabular}{lrrr}\n\\toprule\n & Qwen & Granite & OLMo\\\\\n\\midrule\n" + "\n".join(rows)
     + "\n\\midrule\n\\multicolumn{4}{p{0.93\\linewidth}}{\\footnotesize\\raggedright \\textbf{Example} (Qwen, hard-negative SFT). \\emph{Fetch the real-time stock quotes for Apple, Amazon, and Microsoft.} "
       "Gold: \\texttt{stock\\_quotes}.\\\\ Random list (\\texttt{get\\_balance}, \\texttt{copyright\\_free\\_images\\_api}, \\ldots): answers \\nocall.\\\\ "
       "Hard list (\\texttt{search\\_quotes}, \\texttt{get\\_latest\\_quote}, \\ldots): correct.}\\\\\n\\bottomrule\n\\end{tabular}\n"
-      "\\caption{Same request, same gold tool, different distractors: counts over " + V["fl.pairs"] + " list pairs on I3 (post hoc; seed 42). First number: call missed on the random list but correct on the hard list. Second: the reverse.}\n"
+      "\\caption{Same request, same gold tool, different distractors: counts over " + V["fl.pairs"] + " list pairs on I3 (post hoc). First number: call missed on the random list but correct on the hard list. Second: the reverse.}\n"
       "\\label{tab:flips}\n\\end{table}\n")
 # main table: attribution and hidden regression side by side
-rows, last = [], None
+rows, hrows, last = [], [], None
 for nm, s, j, c, n, m in cells:
     if last not in (None, nm):
         rows.append(MR)
+        hrows.append(MR)
     last = nm
     if nm == "I2":
         g_ = f"{V[f'p.H2{s}_bal']} {V[f'p.H2{s}_bal.ci']}"
-        mr_ = f"{V[f'{s}.mr.R5-R4.joint']} {V[f'{s}.mr.R5-R4.joint.ci']}"
+        mr_, raw, mb = (A["matched_rate"][FAM[s]]["R5-R4_deployable"]["joint"], A["hidden_regressions"][FAM[s]]["R5-R4"]["joint_natural"], A["matched_rate"][FAM[s]]["R5-R0_deployable"]["joint"])
+        s43 = V[f"rep.H3{s}_miss"]
     elif nm == "I4":
         g_ = dc(IV["i4_thresholded"]["G1+t-G0+t"])
-        mr_ = dc(IV["i4_thresholded"]["G2_mr-G1_mr"])
+        mr_, raw, mb = IV["i4_thresholded"]["G2_mr-G1_mr"], PH["BC"]["acl8.qwen.G2-G1"]["native"]["joint@0.5"], IV["i4_thresholded"]["G2_mr-G0_mr"]
+        s43 = "---"
     else:
         ds = {"I3": "acl7", "API-Bank": "apibank"}[nm]
         g_ = dc(D10["primary"][f"{ds}.{s}.H1_bal"])
-        mr_ = dc(D10["datasets"][ds]["matched_rate"][F3[s]]["HN-SFT"]["joint"])
-    rows.append(f"{nm} & {FN[s]} & {g_} & {dc(j)} & {dc(c)} & {sg(n['diff_pp'])} & {dc(m)} & {mr_} \\\\")
-table("tab_main.tex", "llrrrrrr", " & & Std.\\ SFT $-$ base & \\multicolumn{3}{c}{Hard-negative SFT $-$ base} & \\multicolumn{2}{c}{Hard-negative $-$ standard SFT}\\\\\n"
-      "\\cmidrule(lr){3-3}\\cmidrule(lr){4-6}\\cmidrule(lr){7-8}\nSet & Family & Joint$_{.5}$, both $+\\tau$ & Joint & \\call{} acc. & \\nocall{} acc. & Missed calls & Joint, matched rate", rows,
-      "Main results (points, 95\\% CIs; seed 42). \\emph{Both $+\\tau$}: each model at its own calibrated threshold. Joint accuracy uses each set's own class mix. The third and seventh columns are registered primary contrasts on I2, I3 and API-Bank, all supported after Holm correction; "
-      "I4 is descriptive here and reuses the Qwen checkpoints. Table~\\ref{tab:hidden} adds intervals for \\nocall.", "tab:main", star=True, size="\\small", sep="3pt")
+        X = D10["datasets"][ds]
+        mr_, raw, mb = X["matched_rate"][F3[s]]["HN-SFT"]["joint"], X["contrasts"][F3[s]]["HN-SFT"]["joint"], X["matched_rate"][F3[s]]["HN-R0"]["joint"]
+        s43 = sg(X["contrasts"][F3[s]]["HNb-SFTb"]["miss"]["diff_pp"]) if "HNb-SFTb" in X["contrasts"][F3[s]] else "---"
+    rows.append(f"{nm} & {FN[s]} & {g_} & {dc(j)} & {dc(c)} & {dc(m)} & {s43} & {sg(raw['diff_pp'])} & {dc(mr_)} \\\\")
+    hrows.append(f"{nm} & {FN[s]} & {dc(j)} & {dc(c)} & {dc(n)} & {'yes' if hid(j, c) else 'no'} & {dc(mb)} \\\\")
+table("tab_main.tex", "llrrrrrrr", " & & Std.\\ SFT $-$ base & \\multicolumn{2}{c}{Hard-negative SFT $-$ base} & \\multicolumn{4}{c}{Hard-negative $-$ standard SFT}\\\\\n"
+      "\\cmidrule(lr){3-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-9}\nSet & Family & Joint$_{.5}$, both $+\\tau$ & Joint & \\call{} acc. & Missed calls & seed 43 & Joint & Joint, matched", rows,
+      "Main results (points, 95\\% CIs; seed 42 except where marked). \\emph{Both $+\\tau$}: each model at its own calibrated threshold. Columns named Joint use each set's own class mix (44\\% \\nocall{} on I2, 50\\% elsewhere). \\emph{Matched}: at a matched call rate. Joint$_{.5}$ and seed-42 missed calls are registered primary contrasts on I2, I3 and API-Bank, "
+      "all supported after Holm correction. I4 reuses the Qwen checkpoints and is descriptive here.", "tab:main", star=True, size="\\small", sep="3pt")
+table("tab_hidden.tex", "llrrrcr", "Set & Family & Joint & \\call{} accuracy & \\nocall{} accuracy & Hidden? & Joint, matched rate", hrows,
+      "Hard-negative SFT minus base (points, 95\\% CIs). Joint accuracy uses each set's own class mix. \\emph{Hidden}: joint accuracy falls by at most 1 point while \\call{} accuracy falls by at least 5 with its CI below 0. The rule was registered for I2 and is applied descriptively to the other sets.", "tab:hidden", star=True, size="\\small", sep="5pt")
+# GRPO elsewhere and by list type
+rows = []
+for nm, get in (("I4, random lists", lambda g, m: G8["subsets"]["rand"][g][m]), ("I4, hard lists", lambda g, m: G8["subsets"]["hard"][g][m]),
+                ("I3", lambda g, m: D11["datasets"]["acl7"]["primary_like"][f"acl7.{g[:2]}.{ {'miss': 'miss', 'false_call': 'fc', 'auroc': 'auroc', 'forced': 'forced'}[m]}"]),
+                ("API-Bank", lambda g, m: D11["datasets"]["apibank"]["primary_like"][f"apibank.{g[:2]}.{ {'miss': 'miss', 'false_call': 'fc', 'auroc': 'auroc', 'forced': 'forced'}[m]}"])):
+    if rows:
+        rows.append(MR)
+    for g, sn in (("G3-G0", "base"), ("G4-G1", "standard SFT"), ("G5-G2", "hard-neg.\\ SFT")):
+        rows.append(f"{nm} & {sn} & " + " & ".join(dc(get(g, m)) for m in ("miss", "false_call", "forced", "auroc")) + " \\\\")
+table("tab_grpo_other.tex", "llrrrr", "Items & GRPO start & Missed calls & False calls & Forced choice & AUROC", rows,
+      "GRPO minus its start by list type on I4 (secondary) and on two further sets (descriptive; points, 95\\% CIs, Qwen, seed 42, no multiplicity correction).", "tab:grpoother", star=True, size="\\small", sep="5pt")
 (OUT / "numbers.tex").write_text(
     "% generated by scripts/make_numbers.py from results/*.json -- do not edit\n"
     "\\makeatletter\n\\newcommand{\\val}[1]{\\ifcsname v@#1\\endcsname\\csname v@#1\\endcsname\\else\\errmessage{undefined value #1}\\fi}\n"

@@ -311,3 +311,11 @@ bash scripts/d110_run.sh 420        # gpu-node-1 windows; owner authorization re
 .venv/bin/python -I paper1-post-training/acl/d110_phasec.py
 .venv/bin/python -I paper1-tool-routing/paper/d110_materials/make_d110_tables.py
 ```
+
+## D-112: ACL manuscript v3.0 (CPU only)
+
+| Item | Path |
+|---|---|
+| Current ACL draft | `paper1-tool-routing/paper/v3.0_acl_2026-12-30/` (build steps in its `README.md`) |
+| Post hoc analyses | `paper1-post-training/acl/d112_posthoc.py`, `d112_intervals.py`, `d112_flips.py` → `results/D112_posthoc.json`, `D112_intervals.json`, `D112_flips.json` |
+| Reports | `reports/D112_final_report.md`, `D112_claim_evidence_matrix.md`, `D112_literature_review.md`, `D112_novelty_assessment.md`, `D112_mock_peer_review.md`, `D112_submission_readiness.md`, `D112_remaining_issues.md` |

@@ -16,7 +16,7 @@ The focus is training and evaluation, not a new agent framework.
 
 **Research program (D-112).** The repository was renamed from `grpo-tool-calling` to `agent-tool-learning` on 2026-12-30 (canonical URL: <https://github.com/taixingbi/agent-tool-learning>). It covers two papers:
 
-- **Paper 1 — Offline Tool Routing Optimization:** prompt optimization, threshold calibration, SFT, GRPO, hidden regression and distribution-dependent rankings. Experiments are complete (D-111); the manuscript is being finalized.
+- **Paper 1 — Offline Tool Routing Optimization:** prompt optimization, threshold calibration, SFT, GRPO, hidden regression and distribution-dependent rankings. Experiments are complete (D-111). ACL draft v3.0 is complete and frozen for external feedback (D-112, CONDITIONAL GO); it is not submitted. See `reports/D112_final_report.md`.
 - **Paper 2 — Online Continual Learning for Tool Routing:** continual feedback learning, prompt and skill adaptation, continual post-training, catastrophic forgetting and regression evaluation. Not started.
 
 **Roadmap revision (D-096, 2026-12-26): skill-first tool routing.** Skill optimization (tool descriptions and structured routing skills) is now studied before further model post-training. The completed SFT / GRPO / retrieval / frontier work below is preserved as evidence and baselines. Skill optimization is not assumed to be better.

@@ -31,7 +31,7 @@ Table~\ref{tab:sets} lists them. The internal sets I1--I4 were built one after a
 \item \textbf{Threshold}: $\tau$ fitted for accuracy on each set's own calibration split.
 \item \textbf{Prompt}: GEPA rewrites the routing instructions, with a 7B reflector and selection on separate data. Tool descriptions stay fixed.
 \item \textbf{Standard SFT}: LoRA \citep{hu2022lora}, one epoch on 4{,}000 routing examples (57\% \call) with random distractors.
-\item \textbf{Hard-negative SFT}: the same requests, labels and recipe, with hard lists. We follow the usual practice of mining neighbours of the gold tool. \nocall{} training items have no gold, so their lists get lexical matches and random tools only. \S\ref{sec:distribution} returns to this asymmetry.
+\item \textbf{Hard-negative SFT}: the same requests, labels and recipe, with hard lists. Negatives are mined around the gold tool, as in dense retrieval. \nocall{} training items have no gold, so their lists get lexical matches and random tools only. \S\ref{sec:distribution} returns to this asymmetry.
 \item \textbf{GRPO}: 100 steps, 8 rollouts per prompt, from each of the base, standard and hard-negative Qwen models. The main reward is $+1$ for a correct answer, $-0.5$ for a wrong tool or false call, and $-1$ for a missed call or invalid output. A 0/1 reward is an ablation.
 \end{itemize}
 Adapters use seed 42. Seed 43 replicates both SFT variants in Qwen and Granite, and GRPO from the hard-negative start. Recipes are in Appendix~\ref{app:recipes}.

@@ -4,6 +4,7 @@ This folder holds the ACL-format manuscript of Paper 1. Each version is a self-c
 
 | Version | Date | Status | Basis |
 |---|---|---|---|
+| [v3.0_acl_2026-12-30](v3.0_acl_2026-12-30/) | 2026-12-30 | **current ACL draft** (review mode, anonymous); main text 8 pages; not submitted | D-107 to D-112; claims from `reports/D112_claim_evidence_matrix.md`. Withdraws v2.0's near-miss discrimination claim |
 | [v2.0_acl_2026-12-29](v2.0_acl_2026-12-29/) | 2026-12-29 | **first ACL draft** (review mode, anonymous); main text under 8 pages | Tiers 1–3 (D-107, D-108, D-109); claims from `reports/ACL_final_claim_matrix.md` |
 
 **Earlier, non-ACL manuscripts** (Typst, v1.0–v1.2) are in `paper1-post-training/manuscript/` and stay unchanged.

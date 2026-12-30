@@ -2278,3 +2278,11 @@ The v2.0 draft, v1.2 and every earlier record are unchanged; ACL-8 is now spent.
 - **Unchanged:** the gpu-node-1 folder `~/grpo-tool-calling` and every script that uses it (several are hash-frozen), historical records, preregistrations, freezes and all manuscript versions. No repository URL was added to any manuscript.
 - **Research program:** Paper 1 is Offline Tool Routing Optimization; Paper 2 is Online Continual Learning for Tool Routing (not started, outside D-112).
 - See [MIGRATION_MAP.md](reports/MIGRATION_MAP.md). *Accepted.*
+
+**D-112 (manuscript) · 2026-12-30 · Paper 1 ACL draft v3.0 complete; CONDITIONAL GO.**
+- **Scope:** CPU only. No training, inference, paid API or GPU access. v1.2, v2.0 and all frozen records are unchanged.
+- **Main claims:** standard SFT improves discrimination in three families; hard-negative SFT hides a missed-call regression (8 of 9 cells against the base, 9 of 9 against standard SFT); GRPO after it trades missed for false calls (one model).
+- **New, post hoc:** on ACL-7, with request and gold tool fixed, hard-negative models miss the call on the random list and make it on the hard list in 122–148 of 414 pairs, against 1–2 the other way.
+- **Correction:** hard-negative training lists contain embedding neighbours only when a gold tool exists, so list homogeneity predicts the label (AUROC 75.9 against 45.6). v2.0's "genuine discrimination gain" on near-miss lists is withdrawn.
+- **Conditions before submission:** author approval, an anonymous supplementary archive, the ARR form. Target: Findings. Main would need a symmetric-mining experiment, which needs separate approval.
+- See [final report](reports/D112_final_report.md) and [remaining issues](reports/D112_remaining_issues.md). *Accepted (pending review).*

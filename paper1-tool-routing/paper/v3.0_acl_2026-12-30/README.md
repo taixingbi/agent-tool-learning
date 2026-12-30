@@ -12,7 +12,7 @@
 |---|---|
 | `main.tex`, `sections/*.tex` | source |
 | `main.pdf` | compiled draft |
-| `references.bib` | v2.0 bibliography plus 13 entries added on 2026-12-30 |
+| `references.bib` | v2.0 bibliography plus 15 entries added on 2026-12-30 |
 | `generated/` | numbers and tables; do not edit by hand |
 | `figures/` | four generated figures |
 | `scripts/make_numbers.py`, `scripts/make_figures.py` | generators; they read stored analysis outputs only |

@@ -16,15 +16,15 @@ Joint$_{.5}$ denotes $\mathrm{Acc}(0.5)$. Varying $p$ \emph{reweights} fixed cla
 \begin{enumerate}
 \item \emph{Tool-selection discrimination}: forced-choice accuracy, that is, accuracy on \call{} items when decoding is restricted to the listed tools.
 \item \emph{Call-decision discrimination}: the AUROC, between \call{} and \nocall{} items, of the call score $S = \log p(\text{tool}) - \log p(\nocall)$ at the first output token.
-\item \emph{Call propensity}: the call rate.
+\item \emph{Call propensity}: the call rate, set by the model's implicit decision threshold, or \emph{criterion}.
 \end{enumerate}
 A threshold $\tau$ on $S$ calls if $S\geq\tau$, using the forced-choice tool where the model had declined. It changes only the third component.
 
 \paragraph{Matched call rate.}
-To compare two models at equal propensity, we set each threshold on a calibration split so that the model calls as often as that split has \call{} items. No test labels are used. What remains is a difference in discrimination, as far as the calibration transfers.
+To compare two models at equal propensity, we set each threshold on a calibration split so that the model calls as often as that split has \call{} items. No test labels are used. What remains is a difference in discrimination, as far as the calibration transfers to the test set.
 
 \paragraph{What each number can and cannot show.}
 Forced choice says nothing about when to call. AUROC is free of any single threshold, but it pools all items: if a model's scores shift by different amounts on different kinds of list, pooled AUROC and matched-rate accuracy fall even when separation within each kind is intact. We return to this in \S\ref{sec:distribution}. Joint accuracy shows neither component, and a fixed class mix hides who bears the errors.
 
 \paragraph{Hidden regression.}
-We say an intervention hides a regression when joint accuracy falls by at most one point while accuracy on one class falls by at least five, with a 95\% interval below zero.
+We call one model family evaluated on one set a \emph{cell}. In a cell, an intervention hides a regression when joint accuracy falls by at most one point while accuracy on one class falls by at least five, with a 95\% interval below zero.
