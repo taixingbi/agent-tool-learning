@@ -44,9 +44,17 @@ MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
 REVISION = "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
 
 
-def reward_of(text, ex):
+OUTCOMES = ("correct_tool", "correct_no_call", "wrong_tool", "unnecessary_call", "missed_call", "invalid_output")
+R0_WEIGHTS = {"correct_tool": 1.0, "correct_no_call": 1.0, "wrong_tool": 0.0, "unnecessary_call": 0.0, "missed_call": 0.0,
+              "invalid_output": 0.0}
+
+
+def reward_of(text, ex, weights=None):
+    # D-111: `weights` maps each outcome to a reward (config key reward_weights); None = the frozen PT-E reward R0 (1 / 0)
     pred = C.parse_greedy(text, ex, ex["cond"])
     o = outcome(pred, ex)
+    if weights is not None:
+        return float(weights[o]), pred, o
     return (1.0 if o in ("correct_tool", "correct_no_call") else 0.0), pred, o
 
 
@@ -78,6 +86,11 @@ def main() -> int:
         cfg["seed"] = a.seed
     if a.gen_chunk is not None:
         cfg["gen_chunk"] = a.gen_chunk
+    W = cfg.get("reward_weights")              # D-111: cost-sensitive routing reward; absent = R0 (unchanged behaviour)
+    if W is not None:
+        assert set(W) == set(OUTCOMES), W
+        W = {k: float(v) for k, v in W.items()}
+    CORRECT_R = (W or R0_WEIGHTS)["correct_tool"]
     steps = a.steps or cfg["max_steps"]
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -147,7 +160,7 @@ def main() -> int:
             d.update({f"{prefix}{lab}_all_correct": 0, f"{prefix}{lab}_all_wrong": 0, f"{prefix}{lab}_mixed": 0})
         for g in gs:
             rr = [e["r"] for e in g]
-            t = "mixed" if max(rr) != min(rr) else ("all_correct" if rr[0] == 1.0 else "all_wrong")
+            t = "mixed" if max(rr) != min(rr) else ("all_correct" if rr[0] == CORRECT_R else "all_wrong")
             d[f"{prefix}{t}"] += 1
             d[f"{prefix}{g[0]['ex']['label']}_{t}"] += 1
         return d
@@ -182,7 +195,7 @@ def main() -> int:
         eps = []
         for k, c in enumerate(comps):
             ex = exs[k // G]
-            r, pred, o = reward_of(tok.decode(c, skip_special_tokens=True), ex)
+            r, pred, o = reward_of(tok.decode(c, skip_special_tokens=True), ex, W)
             eps.append({"ids": prompts[k // G] + c, "mask": [0] * len(prompts[k // G]) + [1] * len(c), "r": r, "pred": pred, "o": o, "ex": ex, "n": len(c)})
         n_drawn_groups = len(eps) // G
         gt_drawn = gtypes([eps[k:k + G] for k in range(0, len(eps), G)], "drawn_")
@@ -198,13 +211,13 @@ def main() -> int:
         if cfg.get("anchor"):   # N4 (D-085): label anchoring -- an all-wrong group gets the gold decision as its last member
             for k in range(0, len(eps), G):
                 g = eps[k:k + G]
-                if max(e["r"] for e in g) == 0.0:
+                if all(e["o"] not in ("correct_tool", "correct_no_call") for e in g):
                     ex = g[-1]["ex"]
                     gold_ids = tok(TARGET(ex, ex["cond"]), add_special_tokens=False)["input_ids"] + [eot[0]]
                     plen = len(g[-1]["ids"]) - g[-1]["n"]
                     pr = g[-1]["ids"][:plen]
-                    r, pred, o = reward_of(tok.decode(gold_ids, skip_special_tokens=True), ex)
-                    assert r == 1.0, (ex["id"], pred, o)
+                    r, pred, o = reward_of(tok.decode(gold_ids, skip_special_tokens=True), ex, W)
+                    assert o in ("correct_tool", "correct_no_call"), (ex["id"], pred, o)
                     eps[k + G - 1] = {"ids": pr + gold_ids, "mask": [0] * plen + [1] * len(gold_ids), "r": r, "pred": pred, "o": o,
                                       "ex": ex, "n": len(gold_ids), "anchored": True}
                     n_anchor += 1
@@ -265,6 +278,9 @@ def main() -> int:
                "valid_rate": round(sum(e["o"] != "invalid_output" for e in eps) / len(eps), 4),
                "nocall_output_rate": round(sum(e["pred"] == NO_CALL for e in eps) / len(eps), 4),
                "outcomes": {o: sum(e["o"] == o for e in eps) for o in ("correct_tool", "correct_no_call", "unnecessary_call", "missed_call", "wrong_tool", "invalid_output")},
+               # D-111: per trained group, the label and the outcome of every rollout (counterfactual reward diagnostics)
+               "group_outcomes": [[eps[k]["ex"]["label"], [e["o"] for e in eps[k:k + G]]] for k in range(0, len(eps), G)],
+               "reward_weights": W,
                "completion_tokens": n_tok, "mean_completion_len": round(n_tok / len(eps), 2),
                "kl_per_token": round(kl_sum / max(1, n_tok), 6), "entropy_est": round(nll / max(1, n_tok), 4),
                "clip_frac": round(clipped / max(1, n_tok), 4), "grad_norm": round(gnorm, 4), "loss": round(loss_total, 6),
@@ -294,7 +310,7 @@ def main() -> int:
         if over:
             stopped = {"step": step, "reason": f"time limit {a.max_minutes} min"}
             break
-    summary = {"init": init_desc, "model": a.model, "revision": a.revision, "seed_override": a.seed, "config": cfg, "steps_planned": steps, "start_step": start, "stopped_early": stopped,
+    summary = {"reward_weights": W, "init": init_desc, "model": a.model, "revision": a.revision, "seed_override": a.seed, "config": cfg, "steps_planned": steps, "start_step": start, "stopped_early": stopped,
                "load_s": round(load_s, 1), "train_wall_s": round(time.time() - tw, 1), "pool": a.pool,
                "pool_sha256": hashlib.sha256(open(a.pool, "rb").read()).hexdigest(), "gpu": torch.cuda.get_device_name(0) if cuda else "cpu",
                "gpu_max_reserved_gb": round(torch.cuda.max_memory_reserved() / 2**30, 2) if cuda else None,

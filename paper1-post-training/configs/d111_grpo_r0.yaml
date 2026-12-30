@@ -1,0 +1,20 @@
+# Paper 1 D-111 (reports/D111_preregistration.md): routing GRPO, reward R0 = the frozen PT-E correctness reward
+# (1 = correct tool or correct NO_CALL; 0 = wrong tool, false call, missed call, invalid output). Derived from
+# pt_n4_grpo_uni.yaml (the N4-G uniform arm) with no change except the comment; the step budget S is set by the
+# registered pilot rule (window/d111_steps.txt, --steps) and is the same for every registered arm.
+method: grpo
+lora_rank: 16
+lora_alpha: 32
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+learning_rate: 0.00001
+group_size: 8
+prompts_per_step: 8          # 64 rollouts per optimizer step
+max_steps: 100               # overridden by --steps S (registered pilot rule)
+save_every: 25
+clip_eps: 0.2
+kl_beta: 0.04                # k3 KL to the starting checkpoint (adapter disabled)
+max_grad_norm: 1.0
+max_new_tokens: 32
+gen_chunk: 16
+gradient_checkpointing: true
+seed: 42

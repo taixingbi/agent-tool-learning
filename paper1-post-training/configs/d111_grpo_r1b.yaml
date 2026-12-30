@@ -1,0 +1,26 @@
+# Paper 1 D-111 (reports/D111_preregistration.md): routing GRPO, reward R1b = the registered fallback of R1 (false call penalised like a missed call).
+# Used for the registered arms only if the R1 dev pilot fails the registered gate (reports/D111_preregistration.md §5).
+# Everything else identical to d111_grpo_r0.yaml.
+method: grpo
+lora_rank: 16
+lora_alpha: 32
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+learning_rate: 0.00001
+group_size: 8
+prompts_per_step: 8          # 64 rollouts per optimizer step
+max_steps: 100               # overridden by --steps S (registered pilot rule)
+save_every: 25
+clip_eps: 0.2
+kl_beta: 0.04                # k3 KL to the starting checkpoint (adapter disabled)
+max_grad_norm: 1.0
+max_new_tokens: 32
+gen_chunk: 16
+gradient_checkpointing: true
+seed: 42
+reward_weights:              # outcome -> reward
+  correct_tool: 1.0
+  correct_no_call: 1.0
+  wrong_tool: -0.5
+  unnecessary_call: -1.0     # false call (R1b: = missed call)
+  missed_call: -1.0
+  invalid_output: -1.0

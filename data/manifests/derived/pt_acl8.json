@@ -1,0 +1,128 @@
+{
+ "decision": "D-111",
+ "builder": "paper1-post-training/acl/d111_acl8_build.py",
+ "builder_sha256": "acd548cdbaba483bc09581991dff78314c614b7956a48bca0ce9b3ce1f3e3b0b",
+ "seed": 111001,
+ "registry_sha256": "26f1b692fd60a81c4076cf65565d1991d4b516833892767b3ee77d8a01a6f81a",
+ "pool_sha256": "a270a0ce506d828bb869dc4905dd388e84a3b34b3a49c9b549342d8986aa0c0d",
+ "prior_files_checked": 86,
+ "prior_eval_like_pids": 27576,
+ "prior_training_only_pids": 9509,
+ "prior_texts_indexed": 186325,
+ "tool_partition": {
+  "H": 1784,
+  "B": 1275,
+  "U": 692,
+  "BU": 521,
+  "T": 1241
+ },
+ "quota": {
+  "holdout": {
+   "seen_tool": 80,
+   "unseen_tool": 80,
+   "unseen_family": 80,
+   "nocall": 0
+  },
+  "cal": {
+   "seen_tool": 40,
+   "unseen_family": 40,
+   "nocall": 0
+  }
+ },
+ "nocall_source_cap": 100,
+ "holdout_nocall_by_source": {},
+ "files": {
+  "holdout": {
+   "path": "data/processed/pt/acl8/holdout.jsonl",
+   "sha256": "f1223dafa5a48fd003d34c4557fec6009296648688c46c957b4444bb5cf3fbf8",
+   "items": 1728,
+   "requests": 216,
+   "by_track": {
+    "seen_tool": 640,
+    "unseen_tool": 448,
+    "unseen_family": 640
+   },
+   "by_label": {
+    "tool": 864,
+    "no_call": 864
+   },
+   "by_k": {
+    "5": 864,
+    "20": 864
+   },
+   "by_construction": {
+    "rand": 864,
+    "hard": 864
+   },
+   "flagged_ambiguous": 169,
+   "fresh_requests": 74
+  },
+  "cal": {
+   "path": "data/processed/pt/acl8/cal.jsonl",
+   "sha256": "e945572b802a2302edbc54c33f92eabcc5b5a3f95231cbe34c83ff01f3e8feb6",
+   "items": 640,
+   "requests": 80,
+   "by_track": {
+    "seen_tool": 320,
+    "unseen_family": 320
+   },
+   "by_label": {
+    "tool": 320,
+    "no_call": 320
+   },
+   "by_k": {
+    "5": 320,
+    "20": 320
+   },
+   "by_construction": {
+    "rand": 320,
+    "hard": 320
+   },
+   "flagged_ambiguous": 28,
+   "fresh_requests": 40
+  }
+ },
+ "holdout_gold_exposure": {
+  "seen_tool_requests": 80,
+  "seen_tool_gold_is_acl1_training_gold": 80,
+  "seen_tool_gold_in_acl1_training_or_dev_candidates": 80,
+  "seen_tool_gold_was_acl1_eval_gold": 17,
+  "unseen_tool_requests": 56,
+  "unseen_tool_gold_is_acl1_training_gold": 0,
+  "unseen_tool_gold_in_acl1_training_or_dev_candidates": 0,
+  "unseen_tool_gold_was_acl1_eval_gold": 35,
+  "unseen_family_requests": 80,
+  "unseen_family_gold_is_acl1_training_gold": 0,
+  "unseen_family_gold_in_acl1_training_or_dev_candidates": 0,
+  "unseen_family_gold_was_acl1_eval_gold": 31
+ },
+ "holdout_gold_names": 177,
+ "stats": {
+  "SHORTFALL_holdout_unseen_tool": 24,
+  "available_nocall": 515,
+  "available_nocall_fresh": 376,
+  "available_seen_tool": 1015,
+  "available_seen_tool_fresh": 209,
+  "available_unseen_family": 4049,
+  "available_unseen_family_fresh": 839,
+  "available_unseen_tool": 306,
+  "available_unseen_tool_fresh": 65,
+  "cal_nocall": 0,
+  "cal_nocall_fresh": 0,
+  "cal_seen_tool": 40,
+  "cal_seen_tool_fresh": 0,
+  "cal_unseen_family": 40,
+  "cal_unseen_family_fresh": 40,
+  "holdout_nocall": 0,
+  "holdout_nocall_fresh": 0,
+  "holdout_seen_tool": 80,
+  "holdout_seen_tool_fresh": 5,
+  "holdout_unseen_family": 80,
+  "holdout_unseen_family_fresh": 64,
+  "holdout_unseen_tool": 56,
+  "holdout_unseen_tool_fresh": 5,
+  "reject_near_acl6": 2,
+  "reject_near_prior": 597,
+  "reject_prior_skeleton": 8858
+ }
+}

@@ -1,0 +1,6 @@
+# model|command (workstation): D-111 window d111_w1.
+d111_hn|bash scripts/d111/eval.sh pilot
+d111_hn|.venv/bin/python -I paper1-post-training/acl/d111_gate.py
+d111_base|bash scripts/d111/eval.sh base
+d111_std|bash scripts/d111/eval.sh std
+d111_hnf|bash scripts/d111/eval.sh hn

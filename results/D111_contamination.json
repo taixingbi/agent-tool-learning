@@ -1,0 +1,59 @@
+{
+ "decision": "D-111",
+ "model": "BAAI/bge-m3",
+ "threshold": 0.9,
+ "reference": {
+  "checkpoint_training_requests": 5200,
+  "history_eval_requests": 8328,
+  "all_prior_normalised_requests": 37951
+ },
+ "sets": {
+  "acl8": {
+   "requests": 216,
+   "clusters": 216,
+   "exact_normalised_overlap_with_any_prior_request": 147,
+   "max_cos_checkpoint_training": {
+    "median": 0.7424,
+    "max": 0.9808,
+    "n_ge": 14
+   },
+   "max_cos_history_eval": {
+    "median": 0.748,
+    "max": 0.9557,
+    "n_ge": 16
+   },
+   "excluded_pids": [
+    "p000783",
+    "p003986",
+    "p010576",
+    "p013221",
+    "p014453",
+    "p015577",
+    "p016271",
+    "p018314",
+    "p018777",
+    "p023826",
+    "p024914",
+    "p026112",
+    "p027706",
+    "p029536",
+    "p031359",
+    "p035187",
+    "p036592",
+    "p037205",
+    "p037757",
+    "p039860",
+    "p040818",
+    "p041269",
+    "p041391",
+    "p043910",
+    "p045604",
+    "p048941"
+   ],
+   "excluded_pids_sha256": "25a3629e76fd3cacf35d567922b1e8d386b181327bbf65cb402c9436f19320d3",
+   "gold_tools": 177,
+   "gold_in_checkpoint_training_candidates": 73,
+   "gold_in_any_prior_candidate_list": 177
+  }
+ }
+}

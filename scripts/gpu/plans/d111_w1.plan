@@ -1,0 +1,22 @@
+# Paper 1 D-111 (reports/D111_preregistration.md): ONE gpu-node-1 maintenance window for the GRPO intervention study.
+# Order: D-107 adapter hash check -> merge the Qwen seed-42 standard / hard-negative SFT adapters (GRPO start points) ->
+# 30-step R1 reward pilot from the hard-negative start (not an arm) -> serve it; the workstation runs the registered dev gate,
+# which writes window/d111_reward.txt and window/d111_steps.txt -> registered GRPO arms in priority order (G5 HN+GRPO,
+# G4 STD+GRPO, G3 base+GRPO, then the R0 reward ablation G5-R0) -> serve base / std / hn groups for evaluation.
+# Training arms never abort the plan (|| true); a missing adapter is skipped by serve_lora.sh. window/skip_g3 and
+# window/skip_g5r0 (operator markers, set only for the time budget) skip those arms; any skip is recorded as a deviation.
+# The seed-43 replication of G5 (brief priority 4) runs only if the operator sets window/run_g5s43 (time permitting).
+# The shared 7B is restored by the EXIT trap of p2_window.sh.
+# requires: scripts/gpu/acl5_hashcheck.sh scripts/gpu/d111_merge.sh scripts/gpu/d111_grpo.sh scripts/gpu/merge_lora.py scripts/gpu/serve_lora.sh paper1-post-training/train/grpo_routing.py paper1-post-training/train/pt_make_sft.py paper1-post-training/configs/d111_grpo_r0.yaml paper1-post-training/configs/d111_grpo_r1.yaml paper1-post-training/configs/d111_grpo_r1b.yaml data/processed/pt/acl1/inputs/grpo_pool_hn.qwen.jsonl
+d111_hash|120|bash scripts/gpu/acl5_hashcheck.sh
+d111_merge|900|bash scripts/gpu/d111_merge.sh
+d111_pilot|1500|rm -f window/d111_reward.txt window/d111_steps.txt && bash scripts/gpu/d111_grpo.sh pilot_r1 ckpt/d111/hn_merged r1 pilot
+d111_serve_pilot|1500|bash scripts/gpu/serve_lora.sh d111_hn ckpt/d111/hn_merged pilot=ckpt/d111/pilot_r1/step030
+d111_g5|4500|bash scripts/gpu/d111_grpo.sh g5_s42 ckpt/d111/hn_merged chosen || true
+d111_g4|4500|bash scripts/gpu/d111_grpo.sh g4_s42 ckpt/d111/std_merged chosen || true
+d111_g3|4500|test -f window/skip_g3 || bash scripts/gpu/d111_grpo.sh g3_s42 base chosen || true
+d111_g5r0|4500|test -f window/skip_g5r0 || bash scripts/gpu/d111_grpo.sh g5r0_s42 ckpt/d111/hn_merged r0 || true
+d111_g5s43|4500|test -f window/run_g5s43 && SEED=43 bash scripts/gpu/d111_grpo.sh g5_s43 ckpt/d111/hn_merged chosen || true
+d111_serve_base|2400|bash scripts/gpu/serve_lora.sh d111_base base q_m3=ckpt/acl/q_m3_s42/adapter q_m4=ckpt/acl/q_m4_s42/adapter g3=ckpt/d111/g3_s42/final g3_inc=ckpt/d111/g3_s42/inc
+d111_serve_std|2400|bash scripts/gpu/serve_lora.sh d111_std ckpt/d111/std_merged g4=ckpt/d111/g4_s42/final g4_inc=ckpt/d111/g4_s42/inc
+d111_serve_hn|2400|bash scripts/gpu/serve_lora.sh d111_hnf ckpt/d111/hn_merged g5=ckpt/d111/g5_s42/final g5_inc=ckpt/d111/g5_s42/inc g5r0=ckpt/d111/g5r0_s42/final g5r0_inc=ckpt/d111/g5r0_s42/inc g5s43=ckpt/d111/g5_s43/final g5s43_inc=ckpt/d111/g5_s43/inc
