@@ -1,0 +1,17 @@
+# Paper 1 D-113 (reports/D113_preregistration.md): ONE gpu-node-1 maintenance window for the candidate-list intervention.
+# Order: D-107 adapter hash check -> 5-step pilot -> Qwen S4 / S3 (seed 42) -> S4 / S3 (seed 43) -> S5 ablation (42, 43) -> serve Qwen
+# -> Granite S4 / S3 (seed 42) -> serve Granite. A failed training run does not abort the plan: its adapter is missing and is skipped at
+# serving. The shared 7B is restored by the EXIT trap of p2_window.sh. No GRPO.
+# requires: src/training/sft_train.py scripts/gpu/acl5_hashcheck.sh scripts/gpu/d113_train.sh scripts/gpu/serve_lora.sh paper1-post-training/configs/acl1_sft_granite.yaml paper1-post-training/configs/acl1_sft_qwen.yaml data/processed/pt/d113/inputs/sft_s3.qwen.jsonl.gz data/processed/pt/d113/inputs/sft_s4.qwen.jsonl.gz data/processed/pt/d113/inputs/sft_s5.qwen.jsonl.gz data/processed/pt/d113/inputs/sft_s3.granite.jsonl.gz data/processed/pt/d113/inputs/sft_s4.granite.jsonl.gz data/processed/pt/acl1/inputs/val_granite/val_dev.granite.jsonl.gz data/processed/pt/acl1/inputs/val_qwen/val_dev.qwen.jsonl.gz
+d113_hash|120|bash scripts/gpu/acl5_hashcheck.sh
+d113_pilot|900|bash scripts/gpu/d113_train.sh qwen s4 42 pilot
+d113_q_s4_s42|3600|bash scripts/gpu/d113_train.sh qwen s4 42 || true
+d113_q_s3_s42|3600|bash scripts/gpu/d113_train.sh qwen s3 42 || true
+d113_q_s4_s43|3600|bash scripts/gpu/d113_train.sh qwen s4 43 || true
+d113_q_s3_s43|3600|bash scripts/gpu/d113_train.sh qwen s3 43 || true
+d113_q_s5_s42|3600|test -f window/skip_s5 || bash scripts/gpu/d113_train.sh qwen s5 42 || true
+d113_q_s5_s43|3600|test -f window/skip_s5 || bash scripts/gpu/d113_train.sh qwen s5 43 || true
+d113_serve_q|5400|bash scripts/gpu/serve_lora.sh d113_q base q_m3=ckpt/acl/q_m3_s42/adapter q_m4=ckpt/acl/q_m4_s42/adapter q_m3s43=ckpt/acl/q_m3_s43/adapter q_m4s43=ckpt/acl/q_m4_s43/adapter q_s3=ckpt/d113/q_s3_s42/adapter q_s4=ckpt/d113/q_s4_s42/adapter q_s5=ckpt/d113/q_s5_s42/adapter q_s3s43=ckpt/d113/q_s3_s43/adapter q_s4s43=ckpt/d113/q_s4_s43/adapter q_s5s43=ckpt/d113/q_s5_s43/adapter
+d113_g_s4_s42|5400|test -f window/skip_d113_g || bash scripts/gpu/d113_train.sh granite s4 42 || true
+d113_g_s3_s42|5400|test -f window/skip_d113_g || bash scripts/gpu/d113_train.sh granite s3 42 || true
+d113_serve_g|5400|test -f window/skip_d113_g || bash scripts/gpu/serve_lora.sh d113_g granite g_m3=ckpt/acl/g_m3_s42/adapter g_m4=ckpt/acl/g_m4_s42/adapter g_s3=ckpt/d113/g_s3_s42/adapter g_s4=ckpt/d113/g_s4_s42/adapter

@@ -1,0 +1,64 @@
+{
+ "decision": "D-113",
+ "files": {
+  "s3.qwen": {
+   "rows": 4000,
+   "tokens_total": 2886633,
+   "mean_len": 721.7,
+   "max_len": 2653,
+   "sha256": "08b4d85a23756abc89da0ee0f8aed34f587f39562f7db8345834958401cfeb5a",
+   "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+   "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+  },
+  "s4.qwen": {
+   "rows": 4000,
+   "tokens_total": 2897334,
+   "mean_len": 724.3,
+   "max_len": 2660,
+   "sha256": "3b4541010a66f60d035935596bf3c0e4877175d2d73519225b27c197acf085e6",
+   "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+   "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+  },
+  "s5.qwen": {
+   "rows": 4000,
+   "tokens_total": 2925053,
+   "mean_len": 731.3,
+   "max_len": 2660,
+   "sha256": "365bb2b22cb839a3ac459e553c480fe7f43ebcdecd666a6163cfbc9aa0c65de5",
+   "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+   "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+  },
+  "s3.granite": {
+   "rows": 4000,
+   "tokens_total": 3318588,
+   "mean_len": 829.6,
+   "max_len": 3069,
+   "sha256": "ae79ec0574dbfa3ca189f45c249ae6d1e940ed4ac6e622729bc571a7286d0abc",
+   "repo": "ibm-granite/granite-3.1-2b-instruct",
+   "revision": "bbc2aed595bd38bd770263dc3ab831db9794441d"
+  },
+  "s4.granite": {
+   "rows": 4000,
+   "tokens_total": 3330637,
+   "mean_len": 832.7,
+   "max_len": 3078,
+   "sha256": "b159e6389abb93364f574dd2a61511aa38acc730d7277ba260d2ad72bc28983b",
+   "repo": "ibm-granite/granite-3.1-2b-instruct",
+   "revision": "bbc2aed595bd38bd770263dc3ab831db9794441d"
+  },
+  "s5.granite": {
+   "rows": 4000,
+   "tokens_total": 3367992,
+   "mean_len": 842.0,
+   "max_len": 3078,
+   "sha256": "9bf64fde39c1d52b6d354bdcfe5d144dcef99791d1228003557ca6ccc4564b4e",
+   "repo": "ibm-granite/granite-3.1-2b-instruct",
+   "revision": "bbc2aed595bd38bd770263dc3ab831db9794441d"
+  }
+ },
+ "neutral": {
+  "items": 640,
+  "request": "Please help me with this.",
+  "sha256": "47b1fd9bc5083879c300125966ba4256a9b86e2a20ae677e9dcbf99b9c097567"
+ }
+}

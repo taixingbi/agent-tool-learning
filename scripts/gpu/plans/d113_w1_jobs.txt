@@ -1,0 +1,3 @@
+# model|command (workstation): D-113 window d113_w1.
+d113_q|bash scripts/d113/eval.sh qwen
+d113_g|bash scripts/d113/eval.sh granite

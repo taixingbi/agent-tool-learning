@@ -1,0 +1,75 @@
+{
+ "decision": "D-113",
+ "model": "BAAI/bge-m3",
+ "threshold": 0.9,
+ "reference": {
+  "checkpoint_training_requests": 5436,
+  "history_eval_requests": 8624,
+  "all_prior_normalised_requests": 38292
+ },
+ "sets": {
+  "acl9": {
+   "requests": 412,
+   "clusters": 412,
+   "exact_normalised_overlap_with_any_prior_request": 265,
+   "max_cos_checkpoint_training": {
+    "median": 0.6979,
+    "max": 0.9745,
+    "n_ge": 20
+   },
+   "max_cos_history_eval": {
+    "median": 0.6909,
+    "max": 0.9794,
+    "n_ge": 26
+   },
+   "excluded_pids": [
+    "glaive_nf_76991",
+    "p001035",
+    "p003966",
+    "p003985",
+    "p004175",
+    "p004442",
+    "p004698",
+    "p007377",
+    "p010263",
+    "p012317",
+    "p012685",
+    "p012708",
+    "p015085",
+    "p016205",
+    "p018347",
+    "p019053",
+    "p020186",
+    "p022662",
+    "p023126",
+    "p024772",
+    "p028664",
+    "p028983",
+    "p032551",
+    "p033817",
+    "p035061",
+    "p037134",
+    "p037883",
+    "p039249",
+    "p039974",
+    "p040136",
+    "p041481",
+    "p041652",
+    "p045649",
+    "p047737",
+    "p049025",
+    "p049085",
+    "p049364",
+    "p053416",
+    "p054024",
+    "p055105",
+    "p058286",
+    "p071450"
+   ],
+   "excluded_pids_sha256": "90a6e00a39f84a2741af7be839ea50b0f999c04988208376000c231c7ce6d4db",
+   "gold_tools": 241,
+   "gold_in_checkpoint_training_candidates": 107,
+   "gold_in_any_prior_candidate_list": 241
+  }
+ }
+}

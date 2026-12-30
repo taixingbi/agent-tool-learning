@@ -1,0 +1,101 @@
+{
+ "decision": "D-113",
+ "builder": "paper1-post-training/acl/d113_acl9_build.py",
+ "builder_sha256": "7dc35ddfb722d1c824cec0fe7fa1065a6ead36c22cd6ed4835380e41049ebed6",
+ "seed": 113001,
+ "registry_sha256": "26f1b692fd60a81c4076cf65565d1991d4b516833892767b3ee77d8a01a6f81a",
+ "pool_sha256": "a270a0ce506d828bb869dc4905dd388e84a3b34b3a49c9b549342d8986aa0c0d",
+ "prior_files_checked": 88,
+ "prior_eval_like_pids": 27872,
+ "prior_training_only_pids": 9327,
+ "prior_texts_indexed": 188693,
+ "tool_partition": {
+  "H": 1784,
+  "B": 1275,
+  "U": 692,
+  "BU": 521,
+  "T": 1241
+ },
+ "quota": {
+  "holdout": {
+   "seen_tool": 120,
+   "unseen_tool": 40,
+   "unseen_family": 180,
+   "nocall": 60
+  }
+ },
+ "nocall_source_cap": 100,
+ "holdout_nocall_by_source": {
+  "when2call_train": 15,
+  "xlam_irrelevance": 24
+ },
+ "files": {
+  "holdout": {
+   "path": "data/processed/pt/acl9/holdout.jsonl",
+   "sha256": "b15505cdb487d6a69076ad9ecbea32dd97bb8cd59ddcc6823c0fe69ef15f022f",
+   "items": 2820,
+   "requests": 412,
+   "by_track": {
+    "seen_tool": 960,
+    "unseen_tool": 216,
+    "unseen_family": 1168,
+    "irrelevant": 156,
+    "intrinsic": 320
+   },
+   "by_label": {
+    "tool": 1172,
+    "no_call": 1648
+   },
+   "by_k": {
+    "5": 1410,
+    "20": 1410
+   },
+   "by_construction": {
+    "rand": 1410,
+    "hard": 1410
+   },
+   "flagged_ambiguous": 282,
+   "fresh_requests": 156
+  }
+ },
+ "holdout_gold_exposure": {
+  "seen_tool_requests": 120,
+  "seen_tool_gold_is_acl1_training_gold": 120,
+  "seen_tool_gold_in_acl1_training_or_dev_candidates": 120,
+  "seen_tool_gold_was_acl1_eval_gold": 21,
+  "unseen_tool_requests": 27,
+  "unseen_tool_gold_is_acl1_training_gold": 0,
+  "unseen_tool_gold_in_acl1_training_or_dev_candidates": 0,
+  "unseen_tool_gold_was_acl1_eval_gold": 20,
+  "unseen_family_requests": 146,
+  "unseen_family_gold_is_acl1_training_gold": 0,
+  "unseen_family_gold_in_acl1_training_or_dev_candidates": 0,
+  "unseen_family_gold_was_acl1_eval_gold": 44
+ },
+ "holdout_gold_names": 241,
+ "stats": {
+  "SHORTFALL_holdout_nocall": 21,
+  "SHORTFALL_holdout_unseen_family": 34,
+  "SHORTFALL_holdout_unseen_tool": 13,
+  "available_nocall": 514,
+  "available_nocall_fresh": 376,
+  "available_seen_tool": 893,
+  "available_seen_tool_fresh": 204,
+  "available_unseen_family": 3785,
+  "available_unseen_family_fresh": 680,
+  "available_unseen_tool": 249,
+  "available_unseen_tool_fresh": 60,
+  "holdout_intrinsic": 80,
+  "holdout_nocall": 39,
+  "holdout_nocall_fresh": 0,
+  "holdout_seen_tool": 120,
+  "holdout_seen_tool_fresh": 1,
+  "holdout_unseen_family": 146,
+  "holdout_unseen_family_fresh": 71,
+  "holdout_unseen_tool": 27,
+  "holdout_unseen_tool_fresh": 4,
+  "reject_near_acl6": 2,
+  "reject_near_prior": 888,
+  "reject_prior_skeleton": 9006
+ }
+}
