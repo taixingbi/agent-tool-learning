@@ -1,6 +1,6 @@
 # D-111 final report: GRPO intervention and hidden-regression study (Paper 1)
 
-**Date:** 2026-12-30. The session ran from 07:49 to about 13:15 ET (about 5.5 h of the 8 h budget).
+**Date:** 2026-12-30. The session ran from 07:49 to 12:45 ET (about 4 h 55 min of the 8 h budget).
 
 **Model and node:** Qwen2.5-1.5B-Instruct, LoRA, on gpu-node-1 only (RTX 3090). gpu-node-2 was not contacted. There was no paid API, cloud or Bedrock use.
 
@@ -153,9 +153,9 @@ The registered decision rule returns **GO**.
 |---|---|
 | `165d6c9` | preregistration, audit, ACL-8, code |
 | `f650761` | analysis freeze |
-| gate commit | registered dev gate |
+| `b180e6e` | registered dev gate |
 | `d566a0c` | results, tables, figures |
-| final commit | reports and documentation |
+| `d731a46` | reports and documentation |
 
 ## 8. Restoration verification (12:32–12:34 ET)
 
