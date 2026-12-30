@@ -1,0 +1,497 @@
+"""Generate the numbers and tables of the ACL draft v3.0 from the stored analysis outputs (no new statistics).
+
+  .venv/bin/python -I paper1-tool-routing/paper/v3.0_acl_2026-12-30/scripts/make_numbers.py
+
+Reads   results/D110_analysis.json, D110_phasec.json, D111_analysis.json, D112_posthoc.json, D112_intervals.json, D112_flips.json,
+        results/ACL6_analysis.json, results/ACL6_gepa_runs.json, results/ACL6_window_acl6_w1.json,
+        data/manifests/derived/pt_acl6.json, results/ACL6_contamination.json
+Writes  generated/numbers.tex  (\\val{key} lookups; an undefined key stops the build)
+        generated/tab_*.tex    (tables included by the sections)
+"""
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[4]
+A = json.loads((ROOT / "results/ACL6_analysis.json").read_text())
+G = json.loads((ROOT / "results/ACL6_gepa_runs.json").read_text())
+W = json.loads((ROOT / "results/ACL6_window_acl6_w1.json").read_text())
+M = json.loads((ROOT / "data/manifests/derived/pt_acl6.json").read_text())
+C = json.loads((ROOT / "results/ACL6_contamination.json").read_text())
+OUT = HERE / "generated"
+OUT.mkdir(exist_ok=True)
+FAM = {"q": "qwen", "g": "granite"}
+V = {}
+
+
+def f1(x):
+    return f"{x:.1f}"
+
+
+def sg(x):
+    """signed, one decimal; values that round to zero print as 0.0 (no sign)"""
+    if round(x, 1) == 0:
+        return "0.0"
+    return f"+{x:.1f}" if x > 0 else f"$-${abs(x):.1f}"
+
+
+def put(k, v):
+    assert k not in V, k
+    V[k] = v
+
+
+# levels
+for s, fam in FAM.items():
+    for arm, m in A["levels"][fam].items():
+        for met, val in m.items():
+            if isinstance(val, dict):
+                put(f"{s}.{arm}.{met}", f1(val["point"]))
+                put(f"{s}.{arm}.{met}.ci", f"[{f1(val['ci95'][0])}, {f1(val['ci95'][1])}]")
+# primary contrasts
+for k, c in A["primary"].items():
+    put(f"p.{k}", sg(c["diff_pp"]))
+    put(f"p.{k}.ci", f"[{sg(c['ci95'][0])}, {sg(c['ci95'][1])}]")
+    put(f"p.{k}.holm", "<0.001" if c["p_holm"] < 0.001 else f"{c['p_holm']:.3f}")
+    put(f"p.{k}.cls", c["class"])
+# prevalence
+for s, fam in FAM.items():
+    for arm, pv in A["prevalence"][fam].items():
+        for p, d in pv.items():
+            put(f"{s}.{arm}.prev{p}", f1(d["joint"]["point"]))
+            put(f"{s}.{arm}.costB{p}", f1(d["cost_B_missed_call_x3"]["point"]))
+# matched rate
+for s, fam in FAM.items():
+    mr = A["matched_rate"][fam]
+    for arm, d in mr["deployable"].items():
+        for met in ("joint", "call_acc", "nocall_acc", "call_rate", "joint@0.5"):
+            put(f"{s}.{arm}.mr.{met}", f1(d[met]["point"]))
+    for k, d in mr.items():
+        if k.endswith("_deployable") and "-" in k:
+            for met, c in d.items():
+                put(f"{s}.mr.{k.replace('_deployable', '')}.{met}", sg(c["diff_pp"]))
+                put(f"{s}.mr.{k.replace('_deployable', '')}.{met}.ci", f"[{sg(c['ci95'][0])}, {sg(c['ci95'][1])}]")
+# hidden regressions
+for s, fam in FAM.items():
+    for pair, d in A["hidden_regressions"][fam].items():
+        for met in ("joint_natural", "joint@0.5", "call_acc", "nocall_acc", "auroc"):
+            put(f"{s}.hr.{pair}.{met}", sg(d[met]["diff_pp"]))
+        put(f"{s}.hr.{pair}.call_acc.ci", f"[{sg(d['call_acc']['ci95'][0])}, {sg(d['call_acc']['ci95'][1])}]")
+        put(f"{s}.hr.{pair}.hidden", "yes" if d["hidden_missed_call_regression"] else "no")
+# subsets
+for s, fam in FAM.items():
+    for arm, sb in A["subsets"][fam].items():
+        for sub, d in sb.items():
+            for met, val in d.items():
+                put(f"{s}.{arm}.{sub}.{met}", f1(val["point"]))
+# threshold robustness
+for s, fam in FAM.items():
+    for arm, d in A["threshold_robustness"][fam].items():
+        for p, v in d.items():
+            for k2 in ("native", "d107_tau", "cal_tau", "prevalence_adjusted_tau_descriptive", "oracle_tau_descriptive_upper_bound"):
+                put(f"{s}.{arm}.tr{p}.{k2.split('_')[0]}", f1(v[k2]))
+# reversals, consistency, hypotheses
+for s, fam in FAM.items():
+    put(f"{s}.nrev", str(len(A["rank_reversals"][fam])))
+    for r in A["rank_reversals"][fam]:
+        if r["pair"] == "R5-R4" and r["shift"].startswith("prevalence"):
+            put(f"{s}.rev.R5-R4.p01", sg(r["first"]["diff_pp"]))
+            put(f"{s}.rev.R5-R4.p01.ci", f"[{sg(r['first']['ci95'][0])}, {sg(r['first']['ci95'][1])}]")
+            put(f"{s}.rev.R5-R4.p09", sg(r["second"]["diff_pp"]))
+            put(f"{s}.rev.R5-R4.p09.ci", f"[{sg(r['second']['ci95'][0])}, {sg(r['second']['ci95'][1])}]")
+for h, v in A["hypotheses"].items():
+    put(f"h.{h}", str(v))
+# seed replicates
+for ch in A["consistency"]["checks"]:
+    if "replicate" in ch:
+        put(f"rep.{ch['check'].split()[0]}", sg(ch["replicate"]["diff_pp"]))
+# data, GEPA, window
+hf = M["files"]["holdout"]
+put("d.hold.req", str(hf["requests"]))
+put("d.hold.items", f"{hf['items']:,}")
+put("d.prim.req", str(A["bootstrap"]["call_requests"] + A["bootstrap"]["nocall_requests"]))
+put("d.prim.call", str(A["bootstrap"]["call_requests"]))
+put("d.prim.nc", str(A["bootstrap"]["nocall_requests"]))
+put("d.prim.items", f"{A['holdout_items']:,}")
+put("d.excl", str(A["primary_population"]["excluded_requests"]))
+put("d.cal.req", str(M["files"]["cal"]["requests"]))
+put("d.sel.req", str(M["files"]["sel"]["requests"]))
+put("d.opt.n", str(M["files"]["opt"]["items"]))
+put("d.par.n", str(M["files"]["pareto"]["items"]))
+sf = C["holdout_semantic_flags"]
+put("d.flag.ckpt", str(sf["ckpt_semantic_ge_0.90"]["requests"]))
+put("d.flag.hist", str(sf["history_semantic_ge_0.90"]["requests"]))
+runs = {k: v for k, v in G["runs"].items() if not k.endswith("smoke")}
+put("g.calls.min", f"{min(v['total_metric_calls'] for v in runs.values()):,}")
+put("g.calls.max", f"{max(v['total_metric_calls'] for v in runs.values()):,}")
+put("g.wall.min", f"{min(v['wall_s'] for v in runs.values()) / 60:.0f}")
+put("g.wall.max", f"{max(v['wall_s'] for v in runs.values()) / 60:.0f}")
+put("g.refl", str(sum(v["reflection_calls"] for v in runs.values())))
+put("g.fmtviol", str(sum(v["proposals_format_violation"] for v in runs.values())))
+put("gpu.hours", f"{W['gpu_hours_exclusive']:.1f}")
+
+# ------------------------------------------------------------------ D-110 / D-111 / D-112
+R = ROOT / "results"
+D10 = json.loads((R / "D110_analysis.json").read_text())
+PC = json.loads((R / "D110_phasec.json").read_text())
+D11 = json.loads((R / "D111_analysis.json").read_text())
+PH = json.loads((R / "D112_posthoc.json").read_text())
+IV = json.loads((R / "D112_intervals.json").read_text())
+G8 = D11["datasets"]["acl8"]
+F3 = {"q": "qwen", "g": "granite", "o": "olmo"}
+FN = {"q": "Qwen", "g": "Granite", "o": "OLMo"}
+
+
+def ci(c):
+    return f"[{sg(c['ci95'][0])}, {sg(c['ci95'][1])}]"
+
+
+def dc(c):
+    return f"{sg(c['diff_pp'])} {ci(c)}"
+
+
+def pc(k, c):
+    put(k, sg(c["diff_pp"]))
+    put(k + ".ci", ci(c))
+
+
+for ds, t in (("apibank", "ab"), ("acl7", "i3")):
+    X = D10["datasets"][ds]
+    for s, fam in F3.items():
+        for arm, m in X["levels"][fam].items():
+            for met, v in m.items():
+                put(f"{t}.{s}.{arm}.{met}", f1(v["point"]))
+        for pair, m in X["contrasts"][fam].items():
+            for met, c in m.items():
+                pc(f"{t}.{s}.{pair}.{met}", c)
+        for pair, m in X["matched_rate"][fam].items():
+            for met, c in m.items():
+                pc(f"{t}.{s}.mr.{pair}.{met}", c)
+for k, c in D10["primary"].items():
+    pc("d110." + k, c)
+for arm, m in G8["levels"].items():
+    for met, v in m.items():
+        put(f"i4.{arm}.{met}", f1(v["point"]))
+for k, c in D11["primary"].items():
+    pc("d111." + k, c)
+for pair, m in G8["hidden_regression"].items():
+    for met, c in m.items():
+        if isinstance(c, dict) and "diff_pp" in c:
+            pc(f"i4.hr.{pair}.{met}", c)
+for pair, m in G8["secondary"].items():
+    if isinstance(m, dict):
+        for met, c in m.items():
+            if isinstance(c, dict) and "diff_pp" in c:
+                pc(f"i4.sec.{pair}.{met}", c)
+for sub, m in G8["subsets"].items():
+    for pair, mm in m.items():
+        if isinstance(mm, dict):
+            for met, c in mm.items():
+                if isinstance(c, dict) and "diff_pp" in c:
+                    pc(f"i4.sub.{sub}.{pair}.{met}", c)
+for e in ("joint@0.1", "joint@0.9"):
+    pc(f"i4.ends.G5-G2.{e}", G8["ends"]["G5-G2"][e])
+put("i4.ends.G5-G2.cross", f"{100 * G8['ends']['G5-G2']['crossover_prevalence'][0]:.0f}")
+for k, r in PH["BC"].items():
+    for blk in ("shared_rate_match", "per_construction_rate_match", "native"):
+        for met, c in r[blk].items():
+            pc(f"ph.{k}.{blk}.{met}", c)
+    for con, b in r["by_construction"].items():
+        for met in ("miss", "false_call", "auroc", "forced"):
+            pc(f"ph.{k}.{con}.{met}", b[met])
+for f, g in PH["A_training_list_cue"].items():
+    for sub, v in g.items():
+        put(f"cue.{f}.{sub}", f1(v["auroc_call_vs_nocall"]))
+
+
+# hidden-regression cells: (set, family, joint at the set's own mix, CALL, NO_CALL vs base; missed vs standard SFT)
+cells = []
+for s in ("q", "g"):
+    h = A["hidden_regressions"][FAM[s]]["R5-R0"]
+    cells.append(("I2", s, h["joint_natural"], h["call_acc"], h["nocall_acc"], A["primary"][f"H3{s}_miss"]))
+for ds, nm in (("acl7", "I3"), ("apibank", "API-Bank")):
+    for s, fam in F3.items():
+        h = D10["datasets"][ds]["contrasts"][fam]["HN-R0"]
+        cells.append((nm, s, h["joint"], h["call_acc"], h["nocall_acc"], D10["primary"][f"{ds}.{s}.H2_miss"]))
+h = G8["hidden_regression"]["G2-G0"]
+cells.append(("I4", "q", h["joint"], h["call_acc"], h["nocall_acc"], PH["BC"]["acl8.qwen.G2-G1"]["native"]["miss"]))
+
+
+def hid(j, c):
+    return j["diff_pp"] >= -1 and c["diff_pp"] <= -5 and c["ci95"][1] < 0
+
+
+put("n.cells", str(len(cells)))
+put("n.hidden", str(sum(hid(c[2], c[3]) for c in cells)))
+put("n.jointup", str(sum(hid(c[2], c[3]) and c[2]["ci95"][0] > 0 for c in cells)))
+HC = [c for c in cells if hid(c[2], c[3])]
+put("n.calldrop.min", f"{min(-c[3]['diff_pp'] for c in HC):.0f}")
+put("n.calldrop.max", f"{max(-c[3]['diff_pp'] for c in HC):.0f}")
+put("n.miss.min", f"{min(c[5]['diff_pp'] for c in cells):.0f}")
+put("n.miss.max", f"{max(c[5]['diff_pp'] for c in cells):.0f}")
+bal = [A["primary"]["H2q_bal"], A["primary"]["H2g_bal"]] + [D10["primary"][f"{d}.{s}.H1_bal"] for d in ("acl7", "apibank") for s in F3]
+put("n.sft.min", f"{min(c['diff_pp'] for c in bal):.1f}")
+put("n.sft.max", f"{max(c['diff_pp'] for c in bal):.1f}")
+
+
+def table(name, spec, head, rows, cap, label, star=False, size="\\scriptsize", sep="3pt"):
+    env = "table*" if star else "table"
+    (OUT / name).write_text(
+        f"\\begin{{{env}}}[t]\n\\centering{size}\n\\setlength{{\\tabcolsep}}{{{sep}}}\n\\resizebox{{\\linewidth}}{{!}}{{\\begin{{tabular}}{{{spec}}}\n\\toprule\n"
+        + head + "\\\\\n\\midrule\n" + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}}\n\\caption{" + cap + "}\n\\label{" + label + f"}}\n\\end{{{env}}}\n")
+
+
+MR = "\\midrule"
+# T: SFT attribution
+rows = []
+for s in ("q", "g"):
+    fr = A["levels"][FAM[s]]
+    rows.append(f"I2 & {FN[s]} & {dc(A['primary'][f'H2{s}_bal'])} & {V[f'{s}.mr.R4-R0.joint']} {V[f'{s}.mr.R4-R0.joint.ci']} & "
+                f"{sg(fr['R4']['forced']['point'] - fr['R0']['forced']['point'])} & {sg(fr['R4']['auroc']['point'] - fr['R0']['auroc']['point'])} \\\\")
+for ds, nm in (("acl7", "I3"), ("apibank", "API-B.")):
+    rows.append(MR)
+    for s, fam in F3.items():
+        X = D10["datasets"][ds]
+        rows.append(f"{nm} & {FN[s]} & {dc(D10['primary'][f'{ds}.{s}.H1_bal'])} & {dc(X['matched_rate'][fam]['SFT-R0']['joint'])} & "
+                    f"{sg(X['contrasts'][fam]['SFT-R0']['forced']['diff_pp'])} & {sg(X['contrasts'][fam]['SFT-R0']['auroc']['diff_pp'])} \\\\")
+table("tab_sft.tex", "llrrrr", "Set & Family & Both at own cal.\\ $\\tau$ & Matched call rate & Forced & AUROC", rows,
+      "Standard SFT minus base (points, 95\\% CIs). First column: registered primary contrast on Joint$_{.5}$, each model at its own calibrated threshold; all eight are supported after Holm correction within their study. "
+      "Matched call rate: joint accuracy. Forced and AUROC changes are unaffected by any threshold.", "tab:sft")
+# T: hidden regression
+rows, last = [], None
+for nm, s, j, c, n, m in cells:
+    if last not in (None, nm):
+        rows.append(MR)
+    last = nm
+    rows.append(f"{nm} & {FN[s]} & {dc(j)} & {dc(c)} & {dc(n)} & {'yes' if hid(j, c) else 'no'} & {dc(m)} \\\\")
+table("tab_hidden.tex", "llrrrcr", " & & \\multicolumn{4}{c}{Hard-negative SFT $-$ base} & Hard-neg.\\ $-$ standard SFT\\\\\n\\cmidrule(lr){3-6}\\cmidrule(lr){7-7}\n"
+      "Set & Family & Joint & \\call{} accuracy & \\nocall{} accuracy & Hidden? & Missed calls", rows,
+      "Hidden regressions of hard-negative SFT (points, 95\\% CIs). Joint accuracy uses each set's own class mix. \\emph{Hidden}: joint accuracy falls by at most 1 point while \\call{} accuracy falls by at least 5 with its CI below 0. "
+      "The last column is a registered primary contrast on I2, I3 and API-Bank (all supported) and descriptive on I4, which reuses the Qwen checkpoints.", "tab:hidden", star=True, size="\\small", sep="5pt")
+# T: GRPO
+PR = D11["primary"]
+rows = []
+for nm, key, met in (("Missed calls $\\downarrow$", "miss", 0), ("False calls $\\downarrow$", "fc", 0), ("Forced choice", "forced", 0), ("Call AUROC", "auroc", 0),
+                     ("Joint, matched rate", "mr", 0), ("Joint vs.\\ start${}+\\tau$", "vt", 0)):
+    rows.append(nm + " & " + " & ".join(dc(PR[f"acl8.{g}.{key}"]) for g in ("G3", "G4", "G5")) + " \\\\")
+rows.append(MR)
+HR = G8["hidden_regression"]
+for nm, met in (("Joint", "joint"), ("\\call{} accuracy", "call_acc"), ("\\nocall{} accuracy", "nocall_acc")):
+    rows.append(nm + " & " + " & ".join(dc(HR[p][met]) for p in ("G3-G0", "G4-G1", "G5-G2")) + " \\\\")
+table("tab_grpo.tex", "lrrr", "GRPO minus its start & from base & from standard SFT & from hard-neg.\\ SFT", rows,
+      "GRPO on I4 (Qwen2.5-1.5B, 190 requests, seed 42; points, 95\\% CIs). Top: the 18 registered primary contrasts. Bottom: joint and class-conditional accuracy.", "tab:grpo", star=True, size="\\small", sep="5pt")
+# T: list construction (post hoc)
+rows = []
+for k, nm, cons in (("acl6.qwen.HN-SFT", "I2 Qwen", ("rand", "hard")), ("acl6.granite.HN-SFT", "I2 Granite", ("rand", "hard")), ("acl7.qwen.HN-SFT", "I3 Qwen", ("rand", "hard")), ("acl7.granite.HN-SFT", "I3 Granite", ("rand", "hard")), ("acl7.olmo.HN-SFT", "I3 OLMo", ("rand", "hard")),
+                    ("acl8.qwen.G2-G1", "I4 Qwen", ("rand", "hard"))):
+    r = IV["studies"].get(k) or PH["BC"][k]
+    b = r["by_construction"]
+    rows.append(f"{nm} & {sg(b['rand']['miss']['diff_pp'])} & {sg(b['hard']['miss']['diff_pp'])} & {sg(b['rand']['auroc']['diff_pp'])} & {sg(b['hard']['auroc']['diff_pp'])} & {sg(r['native']['auroc']['diff_pp'])} & "
+                f"{dc(r['shared_rate_match']['joint@0.5'])} & {dc(r['per_construction_rate_match']['joint@0.5'])} \\\\")
+rows.append(MR)
+for fam, nm in (("qwen", "API-B.\\ Qwen"), ("granite", "API-B.\\ Granite"), ("olmo", "API-B.\\ OLMo")):
+    r = PH["BC"][f"apibank.{fam}.HN-SFT"]
+    b = r["by_construction"]
+    rows.append(f"{nm}$^\\dagger$ & {sg(b['k5']['miss']['diff_pp'])} & {sg(b['k10']['miss']['diff_pp'])} & {sg(b['k5']['auroc']['diff_pp'])} & {sg(b['k10']['auroc']['diff_pp'])} & {sg(r['native']['auroc']['diff_pp'])} & "
+                f"{dc(r['shared_rate_match']['joint@0.5'])} & {dc(r['per_construction_rate_match']['joint@0.5'])} \\\\")
+table("tab_construction.tex", "lrrrrrrr", " & \\multicolumn{2}{c}{Missed calls} & \\multicolumn{3}{c}{AUROC} & \\multicolumn{2}{c}{Joint$_{.5}$ at standard SFT's call rate}\\\\\n\\cmidrule(lr){2-3}\\cmidrule(lr){4-6}\\cmidrule(lr){7-8}\n"
+      "Set, family & random & hard & random & hard & pooled & one threshold & one per list type", rows,
+      "Hard-negative minus standard SFT by list construction (points; post hoc, exploratory). The matched-rate columns set thresholds from unlabelled test scores and are diagnostics, not deployable rules. "
+      "$^\\dagger$API-Bank has only random lists; its two columns are $K{=}5$ and $K{=}10$.", "tab:construction", star=True, size="\\small", sep="5pt")
+
+# ---- appendix
+rows = []
+for s, fam in FAM.items():
+    if s == "g":
+        rows.append(MR)
+    for arm, nm in (("R0", "Base"), ("R1", "Base + earlier $\\tau$"), ("R2", "Base + cal.\\ $\\tau$"), ("P1", "Base + hand-written prompt"), ("R3", "Base + GEPA (selected)"), ("PN0", "GEPA's own choice, seed 0"), ("PN1", "GEPA's own choice, seed 1"),
+                    ("R4", "Standard SFT"), ("R6", "Standard SFT + cal.\\ $\\tau$"), ("R4b", "Standard SFT, seed 43"), ("R5", "Hard-neg.\\ SFT"), ("R7", "Hard-neg.\\ SFT + cal.\\ $\\tau$"), ("R5b", "Hard-neg.\\ SFT, seed 43")):
+        if arm in A["levels"][fam]:
+            m = A["levels"][fam][arm]
+            rows.append(f"{FN[s]} & {nm} & " + " & ".join(f1(m[x]["point"]) for x in ("joint@0.5", "call_acc", "nocall_acc", "miss", "false_call", "forced", "auroc", "call_rate", "invalid"))
+                        + f" & {m['joint@0.5']['ci95'][0]:.1f}--{m['joint@0.5']['ci95'][1]:.1f} \\\\")
+LH = "Family & Arm & Joint$_{.5}$ & \\call{} & \\nocall{} & Missed & False & Forced & AUROC & Rate & Invalid & Joint$_{.5}$ 95\\% CI"
+table("tab_lev_i2.tex", "llrrrrrrrrrr", LH, rows, "All arms on I2 (\\%; " + V["d.prim.req"] + " requests, " + V["d.prim.items"] + " items). No Granite GEPA candidate passed development selection, so Granite's selected prompt is the original.", "tab:levi2", star=True)
+AN = {"R0": "Base", "R1": "Base + cal.\\ $\\tau$", "R2": "Base + GEPA", "SFT": "Standard SFT", "SFTt": "Standard SFT + cal.\\ $\\tau$", "SFTb": "Standard SFT, seed 43",
+      "HN": "Hard-neg.\\ SFT", "HNt": "Hard-neg.\\ SFT + cal.\\ $\\tau$", "HNb": "Hard-neg.\\ SFT, seed 43"}
+for ds, nm, lab in (("acl7", "I3 (207 requests, 1{,}656 items)", "tab:levi3"), ("apibank", "API-Bank (212 dialogues, 1{,}596 items; routing-only adaptation, not official scores)", "tab:levab")):
+    rows = []
+    for s, fam in F3.items():
+        if s != "q":
+            rows.append(MR)
+        for arm, an in AN.items():
+            if arm in D10["datasets"][ds]["levels"][fam]:
+                m = D10["datasets"][ds]["levels"][fam][arm]
+                rows.append(f"{FN[s]} & {an} & " + " & ".join(f1(m[x]["point"]) for x in ("joint@0.5", "call_acc", "nocall_acc", "miss", "false_call", "forced", "auroc", "call_rate", "invalid"))
+                            + f" & {m['joint@0.5']['ci95'][0]:.1f}--{m['joint@0.5']['ci95'][1]:.1f} \\\\")
+    table(f"tab_lev_{ds}.tex", "llrrrrrrrrrr", LH, rows, "All arms on " + nm + ", in \\%.", lab, star=True)
+rows = []
+for arm, an in (("G0", "Base"), ("G0+t", "Base + cal.\\ $\\tau$"), ("P2", "Base + GEPA"), ("G1", "Standard SFT"), ("G1+t", "Standard SFT + cal.\\ $\\tau$"), ("G2", "Hard-neg.\\ SFT"), ("G2+t", "Hard-neg.\\ SFT + cal.\\ $\\tau$"),
+                ("G3", "Base + GRPO"), ("G4", "Standard SFT + GRPO"), ("G5", "Hard-neg.\\ SFT + GRPO"), ("G5R0", "\\quad 0/1 reward"), ("G5s43", "\\quad seed 43")):
+    m = G8["levels"][arm]
+    rows.append(f"{an} & " + " & ".join(f1(m[x]["point"]) for x in ("joint", "call_acc", "nocall_acc", "miss", "false_call", "forced", "auroc", "call_rate", "invalid"))
+                + f" & {m['joint']['ci95'][0]:.1f}--{m['joint']['ci95'][1]:.1f} \\\\")
+table("tab_lev_i4.tex", "lrrrrrrrrrr", "Arm & Joint & \\call{} & \\nocall{} & Missed & False & Forced & AUROC & Rate & Invalid & Joint 95\\% CI", rows,
+      "All arms on I4 (Qwen2.5-1.5B; 190 requests, 1{,}520 items, 50\\% \\nocall), in \\%.", "tab:levi4", star=True)
+# reversal table
+rows = []
+for s in ("q", "g"):
+    for r in A["rank_reversals"][FAM[s]]:
+        if r["pair"] == "R5-R4" and r["shift"].startswith("prevalence"):
+            rows.append(f"I2 & {FN[s]} & {dc(r['first'])} & {dc(r['second'])} & yes \\\\")
+for ds, nm in (("acl7", "I3"), ("apibank", "API-Bank")):
+    rows.append(MR)
+    for s in F3:
+        a, b = D10["primary"][f"{ds}.{s}.H3_p01"], D10["primary"][f"{ds}.{s}.H3_p09"]
+        lo = {"diff_pp": -a["diff_pp"], "ci95": [-a["ci95"][1], -a["ci95"][0]]}
+        rows.append(f"{nm} & {FN[s]} & {dc(lo)} & {dc(b)} & {'yes' if b['class'] == 'supported' else ('no (opposite)' if 'opposite' in b['class'] else 'inconclusive')} \\\\")
+table("tab_reversal.tex", "llrrl", "Set & Family & at 10\\% \\nocall & at 90\\% \\nocall & Reversal", rows,
+      "Hard-negative minus standard SFT in joint accuracy at the two ends of the prevalence range (points, 95\\% CIs).", "tab:reversal")
+# list-cue table (post hoc)
+cue = PH["A_training_list_cue"]
+
+
+def hna(k, con):
+    return sg(PH["BC"][k]["by_construction"][con]["auroc"]["diff_pp"])
+
+
+def i2a(s, con):
+    d = A["subsets"][FAM[s]]
+    return sg(d["R5"][con]["auroc"]["point"] - d["R4"][con]["auroc"]["point"])
+
+
+def three(ds, con=None):
+    return [hna(f"{ds}.{f_}.HN-SFT", con) if con else sg(PH["BC"][f"{ds}.{f_}.HN-SFT"]["native"]["auroc"]["diff_pp"]) for f_ in F3.values()]
+
+
+A2 = json.loads((R / "ACL2_analysis.json").read_text())      # I1
+T1 = {}
+for line in (R / "ACL4_tables.md").read_text().splitlines():
+    c = [x.strip() for x in line.strip("|").split("|")]
+    if len(c) == 14 and c[0].startswith(("granite:M", "qwen:M")) and c[0] not in T1:
+        T1[c[0]] = {"joint": float(c[1]), "forced": float(c[5]), "false_call": float(c[9]), "miss": float(c[10]), "auroc": 100 * float(c[13])}
+for k, m in T1.items():
+    for met, v in m.items():
+        put(f"i1.{k}.{met}", f1(v))
+i1d = {s: {m: T1[f"{fam}:M4"][m] - T1[f"{fam}:M3"][m] for m in ("joint", "auroc", "miss")} for s, fam in FAM.items()}
+for s in FAM:
+    for m, v in i1d[s].items():
+        put(f"i1.{s}.HN-SFT.{m}", sg(v))
+M_ = "$-$"
+SPEC = [("Training, standard SFT", "acl1/train_std", "all", None), ("Training, hard-negative SFT", "acl1/train_hn", "all", None), ("GRPO prompt pool", "acl1/grpo_pool_hn", "all", None), None,
+        ("I1", "acl1/eval", "all", [sg(i1d["q"]["auroc"]), sg(i1d["g"]["auroc"]), "---"]),
+        ("I2, hard lists", "acl6/holdout", "hard", [i2a("q", "construction_hard"), i2a("g", "construction_hard"), "---"]),
+        ("I2, random lists", "acl6/holdout", "rand", [i2a("q", "construction_rand"), i2a("g", "construction_rand"), "---"]),
+        ("I3, hard lists", "acl7/holdout", "hard", three("acl7", "hard")), ("I3, random lists", "acl7/holdout", "rand", three("acl7", "rand")),
+        ("I4, hard lists", "acl8/holdout", "hard", [hna("acl8.qwen.G2-G1", "hard"), "---", "---"]),
+        ("I4, random lists", "acl8/holdout", "rand", [hna("acl8.qwen.G2-G1", "rand"), "---", "---"]), None,
+        ("API-Bank", "d110/apibank_test", "all", three("apibank")),
+        ("BFCL", "acl5/bfcl_test", "all", [M_ + "3.0", M_ + "3.4", "---"]), ("When2Call", "acl5/w2c_test", "all", [M_ + "2.1", "+0.5", "---"]),
+        ("MetaTool", "acl5/mt_test", "all", ["+1.5", "+1.9", "---"])]
+rows = []
+for e in SPEC:
+    if e is None:
+        rows.append(MR)
+        continue
+    nm, f, sub, val = e
+    rows.append(f"{nm} & {f1(cue[f][sub]['auroc_call_vs_nocall'])} & " + (" & ".join(val) if val else "& &") + " \\\\")
+table("tab_cue.tex", "lrrrr", " & List cue & \\multicolumn{3}{c}{AUROC, hard-neg.\\ $-$ standard}\\\\\n\\cmidrule(lr){3-5}\nData & AUROC & Qwen & Granite & OLMo", rows,
+      "How well candidate-list homogeneity alone, without the request, separates \\call{} from \\nocall{} items (50 = no cue; stratified by $K$), and the change in call-score AUROC from hard-negative training. Post hoc, exploratory. "
+      "BFCL, When2Call and MetaTool changes are from the registered external analysis.", "tab:cue")
+# all registered primaries of I3 / API-Bank
+rows = []
+for ds, nm in (("apibank", "API-Bank"), ("acl7", "I3")):
+    for s in F3:
+        rows.append(f"{nm} & {FN[s]} & " + " & ".join(dc(D10["primary"][f"{ds}.{s}.{k}"]) for k in ("H1_bal", "H2_miss", "H3_p01", "H3_p09")) + " \\\\")
+    if ds == "apibank":
+        rows.append(MR)
+table("tab_prim_d110.tex", "llrrrr", "Set & Family & SFT${}+\\tau$ $-$ base${}+\\tau$ & Hard $-$ std.: missed calls & Std.\\ $-$ hard at 10\\% \\nocall & Hard $-$ std.\\ at 90\\% \\nocall", rows,
+      "All 24 registered primary contrasts on API-Bank and I3 (points, 95\\% CIs; Holm correction over 24). All are significant at Holm $p<0.05$ except the last OLMo contrast on I3; Granite at 90\\% on API-Bank is significant in the opposite direction.", "tab:primd110", star=True)
+lab = {"H1q_forced": ("Qwen", "GEPA $-$ base", "forced"), "H1q_auroc": ("Qwen", "GEPA $-$ base", "AUROC"), "H1g_forced": ("Granite", "GEPA $-$ base$^\\dagger$", "forced"), "H1g_auroc": ("Granite", "GEPA $-$ base$^\\dagger$", "AUROC"),
+       "H2q_bal": ("Qwen", "SFT${}+\\tau$ $-$ base${}+\\tau$", "Joint$_{.5}$"), "H2g_bal": ("Granite", "SFT${}+\\tau$ $-$ base${}+\\tau$", "Joint$_{.5}$"),
+       "H3q_miss": ("Qwen", "hard-neg.\\ $-$ standard", "missed calls"), "H3g_miss": ("Granite", "hard-neg.\\ $-$ standard", "missed calls"),
+       "H3q_int": ("Qwen", "hard-neg.\\ $-$ standard, hard $-$ random lists", "AUROC"), "H3g_int": ("Granite", "hard-neg.\\ $-$ standard, hard $-$ random lists", "AUROC")}
+rows = [f"{a_} & {b_} & {c_} & {V['p.'+k]} {V['p.'+k+'.ci']} & {V['p.'+k+'.holm']} \\\\" for k, (a_, b_, c_) in lab.items()]
+PRIMI2 = rows
+table("tab_prim_i2.tex", "lllrr", "Family & Contrast & Metric & $\\Delta$ [95\\% CI] & Holm $p$", rows,
+      "The ten registered primary contrasts on I2. $^\\dagger$The selected Granite prompt is the original prompt, so these contrasts are zero by construction.", "tab:primi2", star=True, size="\\small", sep="5pt")
+# full FT
+rows = []
+for ds, nm in (("apibank", "API-Bank"), ("acl7", "I3")):
+    for meth, mn in (("lora", "LoRA"), ("full", "Full")):
+        L_ = PC["datasets"][ds]["levels"][meth]
+        rows.append(f"{nm} & {mn} & " + " & ".join(f"{f1(L_['SFT'][m]['point'])} / {f1(L_['HN'][m]['point'])}" for m in ("joint@0.5", "call_acc", "nocall_acc", "miss", "forced", "auroc")) + " \\\\")
+        put(f"pc.{ds}.{meth}.dcall", sg(L_["HN"]["call_acc"]["point"] - L_["SFT"]["call_acc"]["point"]))
+        put(f"pc.{ds}.{meth}.dmiss", sg(L_["HN"]["miss"]["point"] - L_["SFT"]["miss"]["point"]))
+        put(f"pc.{ds}.{meth}.djbase", sg(L_["HN"]["joint"]["point"] - PC["datasets"][ds]["levels"]["lora"]["R0"]["joint"]["point"]))
+        put(f"pc.{ds}.{meth}.dcbase", sg(L_["HN"]["call_acc"]["point"] - PC["datasets"][ds]["levels"]["lora"]["R0"]["call_acc"]["point"]))
+table("tab_fullft.tex", "llrrrrrr", "Set & Update & Joint$_{.5}$ & \\call & \\nocall & Missed & Forced & AUROC", rows,
+      "Standard / hard-negative SFT of Qwen2.5-1.5B under LoRA and full fine-tuning (\\%; exploratory, one seed, untuned learning rate).", "tab:fullft")
+# list types: seed 43 and against the base (post hoc)
+rows = []
+LT = [("I2", "acl6", "q"), ("I2", "acl6", "g"), ("I3", "acl7", "q"), ("I3", "acl7", "g"), ("I3", "acl7", "o"), None, ("API-Bank", "apibank", "q"), ("API-Bank", "apibank", "g"), ("API-Bank", "apibank", "o")]
+for e in LT:
+    if e is None:
+        rows.append(MR)
+        continue
+    nm, ds, s = e
+    a, b = ("k5", "k10") if ds == "apibank" else ("rand", "hard")
+    cols = []
+    for pair in ("HNb-SFTb", "HN-R0"):
+        r = IV["studies"].get(f"{ds}.{F3[s]}.{pair}")
+        if r is None:
+            cols += ["---"] * 5
+            continue
+        B_ = r["by_construction"]
+        cols += [sg(B_[c][m]["diff_pp"]) for m in ("miss", "auroc") for c in (a, b)] + [dc(r["per_construction_rate_match"]["joint@0.5"])]
+    rows.append(f"{nm}{'$^' + chr(92) + 'dagger$' if ds == 'apibank' else ''} & {FN[s]} & " + " & ".join(cols) + " \\\\")
+table("tab_listtypes.tex", "llrrrrrrrrrr", " & & \\multicolumn{5}{c}{Hard-neg.\\ $-$ standard SFT, seed 43} & \\multicolumn{5}{c}{Hard-neg.\\ SFT $-$ base, seed 42}\\\\\n\\cmidrule(lr){3-7}\\cmidrule(lr){8-12}\n"
+      " & & \\multicolumn{2}{c}{Missed} & \\multicolumn{2}{c}{AUROC} & Joint$_{.5}$, rate & \\multicolumn{2}{c}{Missed} & \\multicolumn{2}{c}{AUROC} & Joint$_{.5}$, rate\\\\\n"
+      "Set & Family & rand. & hard & rand. & hard & per list type & rand. & hard & rand. & hard & per list type", rows,
+      "The list-type analysis of Table~\\ref{tab:construction} for seed 43, and against the base model (points; post hoc, exploratory). $^\\dagger$Columns are $K{=}5$ and $K{=}10$.", "tab:listtypes", star=True, size="\\small", sep="4pt")
+# paired list flips (post hoc)
+FL = json.loads((R / "D112_flips.json").read_text())
+put("fl.pairs", str(FL["pairs"]))
+hn_ = [v for k, v in FL["arms"].items() if k.endswith((".HN", ".HNb"))]
+put("fl.hn.min", str(min(v["missed_on_random_correct_on_hard"] for v in hn_)))
+put("fl.hn.max", str(max(v["missed_on_random_correct_on_hard"] for v in hn_)))
+put("fl.rev.max", str(max(v["missed_on_hard_correct_on_random"] for v in hn_)))
+oth_ = [v for k, v in FL["arms"].items() if not k.endswith((".HN", ".HNb"))]
+put("fl.oth.max", str(max(v["missed_on_random_correct_on_hard"] for v in oth_)))
+rows = []
+for arm, an in (("R0", "Base"), ("SFT", "Standard SFT"), ("HN", "Hard-negative SFT")):
+    v = [FL["arms"][f"{f_}.{arm}"] for f_ in F3.values()]
+    rows.append(an + " & " + " & ".join(f"{x['missed_on_random_correct_on_hard']} / {x['missed_on_hard_correct_on_random']}" for x in v) + " \\\\")
+(OUT / "tab_flips.tex").write_text(
+    "\\begin{table}[t]\n\\centering\\small\n\\setlength{\\tabcolsep}{4pt}\n\\begin{tabular}{lrrr}\n\\toprule\n & Qwen & Granite & OLMo\\\\\n\\midrule\n" + "\n".join(rows)
+    + "\n\\midrule\n\\multicolumn{4}{p{0.93\\linewidth}}{\\footnotesize\\raggedright \\textbf{Example} (Qwen, hard-negative SFT). \\emph{Fetch the real-time stock quotes for Apple, Amazon, and Microsoft.} "
+      "Gold: \\texttt{stock\\_quotes}.\\\\ Random list (\\texttt{get\\_balance}, \\texttt{copyright\\_free\\_images\\_api}, \\ldots): answers \\nocall.\\\\ "
+      "Hard list (\\texttt{search\\_quotes}, \\texttt{get\\_latest\\_quote}, \\ldots): correct.}\\\\\n\\bottomrule\n\\end{tabular}\n"
+      "\\caption{Same request, same gold tool, different distractors: counts over " + V["fl.pairs"] + " list pairs on I3 (post hoc; seed 42). First number: call missed on the random list but correct on the hard list. Second: the reverse.}\n"
+      "\\label{tab:flips}\n\\end{table}\n")
+# main table: attribution and hidden regression side by side
+rows, last = [], None
+for nm, s, j, c, n, m in cells:
+    if last not in (None, nm):
+        rows.append(MR)
+    last = nm
+    if nm == "I2":
+        g_ = f"{V[f'p.H2{s}_bal']} {V[f'p.H2{s}_bal.ci']}"
+        mr_ = f"{V[f'{s}.mr.R5-R4.joint']} {V[f'{s}.mr.R5-R4.joint.ci']}"
+    elif nm == "I4":
+        g_ = dc(IV["i4_thresholded"]["G1+t-G0+t"])
+        mr_ = dc(IV["i4_thresholded"]["G2_mr-G1_mr"])
+    else:
+        ds = {"I3": "acl7", "API-Bank": "apibank"}[nm]
+        g_ = dc(D10["primary"][f"{ds}.{s}.H1_bal"])
+        mr_ = dc(D10["datasets"][ds]["matched_rate"][F3[s]]["HN-SFT"]["joint"])
+    rows.append(f"{nm} & {FN[s]} & {g_} & {dc(j)} & {dc(c)} & {sg(n['diff_pp'])} & {dc(m)} & {mr_} \\\\")
+table("tab_main.tex", "llrrrrrr", " & & Std.\\ SFT $-$ base & \\multicolumn{3}{c}{Hard-negative SFT $-$ base} & \\multicolumn{2}{c}{Hard-negative $-$ standard SFT}\\\\\n"
+      "\\cmidrule(lr){3-3}\\cmidrule(lr){4-6}\\cmidrule(lr){7-8}\nSet & Family & Joint$_{.5}$, both $+\\tau$ & Joint & \\call{} acc. & \\nocall{} acc. & Missed calls & Joint, matched rate", rows,
+      "Main results (points, 95\\% CIs; seed 42). \\emph{Both $+\\tau$}: each model at its own calibrated threshold. Joint accuracy uses each set's own class mix. The third and seventh columns are registered primary contrasts on I2, I3 and API-Bank, all supported after Holm correction; "
+      "I4 is descriptive here and reuses the Qwen checkpoints. Table~\\ref{tab:hidden} adds intervals for \\nocall.", "tab:main", star=True, size="\\small", sep="3pt")
+(OUT / "numbers.tex").write_text(
+    "% generated by scripts/make_numbers.py from results/*.json -- do not edit\n"
+    "\\makeatletter\n\\newcommand{\\val}[1]{\\ifcsname v@#1\\endcsname\\csname v@#1\\endcsname\\else\\errmessage{undefined value #1}\\fi}\n"
+    + "".join(f"\\expandafter\\def\\csname v@{k}\\endcsname{{{v}}}\n" for k, v in sorted(V.items())) + "\\makeatother\n")
+print(f"wrote {len(V)} values and {len(list(OUT.glob('tab_*.tex')))} tables; cells {V['n.cells']}, hidden {V['n.hidden']}, joint up {V['n.jointup']}, "
+      f"CALL drop {V['n.calldrop.min']}-{V['n.calldrop.max']}, missed {V['n.miss.min']}-{V['n.miss.max']}, SFT {V['n.sft.min']}-{V['n.sft.max']}")

@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{lrrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Missed calls} & \multicolumn{3}{c}{AUROC} & \multicolumn{2}{c}{Joint$_{.5}$ at standard SFT's call rate}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){7-8}
+Set, family & random & hard & random & hard & pooled & one threshold & one per list type\\
+\midrule
+I2 Qwen & +49.7 & +4.0 & $-$0.6 & +26.5 & +2.2 & $-$1.0 [$-$2.2, +0.1] & +0.2 [$-$1.0, +1.4] \\
+I2 Granite & +39.3 & $-$1.4 & $-$0.4 & +23.7 & +0.4 & $-$0.3 [$-$1.3, +0.6] & +1.9 [+0.7, +3.1] \\
+I3 Qwen & +47.3 & +3.1 & $-$0.6 & +2.0 & $-$7.4 & $-$6.5 [$-$8.3, $-$4.7] & $-$0.5 [$-$1.9, +1.0] \\
+I3 Granite & +39.6 & +0.7 & $-$0.3 & +4.5 & $-$6.1 & $-$7.5 [$-$9.4, $-$5.7] & +0.2 [$-$1.6, +2.0] \\
+I3 OLMo & +44.9 & +0.5 & $-$0.5 & +1.1 & $-$7.7 & $-$8.0 [$-$9.9, $-$6.1] & $-$1.0 [$-$2.8, +0.7] \\
+I4 Qwen & +50.3 & +3.7 & $-$0.6 & +3.3 & $-$7.6 & $-$6.8 [$-$8.6, $-$5.0] & $-$0.5 [$-$1.9, +1.0] \\
+\midrule
+API-B.\ Qwen$^\dagger$ & +32.1 & +33.6 & $-$7.0 & $-$8.0 & $-$7.6 & $-$7.6 [$-$9.7, $-$5.5] & $-$8.0 [$-$10.1, $-$5.9] \\
+API-B.\ Granite$^\dagger$ & +10.8 & +7.0 & $-$2.6 & $-$5.2 & $-$3.9 & $-$6.0 [$-$7.8, $-$4.2] & $-$5.5 [$-$7.4, $-$3.6] \\
+API-B.\ OLMo$^\dagger$ & +25.6 & +22.1 & $-$3.1 & $-$4.3 & $-$3.7 & $-$4.6 [$-$6.5, $-$2.6] & $-$4.1 [$-$5.9, $-$2.2] \\
+\bottomrule
+\end{tabular}}
+\caption{Hard-negative minus standard SFT by list construction (points; post hoc, exploratory). The matched-rate columns set thresholds from unlabelled test scores and are diagnostics, not deployable rules. $^\dagger$API-Bank has only random lists; its two columns are $K{=}5$ and $K{=}10$.}
+\label{tab:construction}
+\end{table*}

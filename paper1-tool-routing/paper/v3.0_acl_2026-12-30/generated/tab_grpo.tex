@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{lrrr}
+\toprule
+GRPO minus its start & from base & from standard SFT & from hard-neg.\ SFT\\
+\midrule
+Missed calls $\downarrow$ & +2.4 [+0.8, +3.9] & +0.8 [$-$0.1, +1.8] & $-$13.4 [$-$15.9, $-$11.1] \\
+False calls $\downarrow$ & $-$9.6 [$-$12.1, $-$7.2] & $-$3.3 [$-$4.9, $-$1.8] & +8.6 [+6.6, +10.7] \\
+Forced choice & +3.2 [+1.7, +4.7] & +0.5 [$-$0.1, +1.3] & +0.7 [0.0, +1.4] \\
+Call AUROC & +2.1 [+1.3, +2.8] & +0.2 [$-$0.2, +0.6] & $-$0.1 [$-$0.5, +0.4] \\
+Joint, matched rate & +2.2 [+0.8, +3.6] & +0.3 [$-$0.5, +1.1] & +0.7 [$-$0.5, +1.8] \\
+Joint vs.\ start${}+\tau$ & +1.4 [$-$0.2, +3.1] & $-$2.6 [$-$4.2, $-$0.9] & +3.0 [+1.2, +4.7] \\
+\midrule
+Joint & +5.7 [+4.2, +7.2] & +1.4 [+0.5, +2.4] & +2.2 [+0.6, +3.8] \\
+\call{} accuracy & +0.9 [$-$1.3, +3.0] & $-$0.4 [$-$1.3, +0.5] & +13.2 [+10.7, +15.7] \\
+\nocall{} accuracy & +10.5 [+8.2, +13.2] & +3.3 [+1.8, +4.9] & $-$8.8 [$-$10.9, $-$6.8] \\
+\bottomrule
+\end{tabular}}
+\caption{GRPO on I4 (Qwen2.5-1.5B, 190 requests, seed 42; points, 95\% CIs). Top: the 18 registered primary contrasts. Bottom: joint and class-conditional accuracy.}
+\label{tab:grpo}
+\end{table*}

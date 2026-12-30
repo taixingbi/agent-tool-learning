@@ -1,0 +1,59 @@
+{
+ "decision": "D-112",
+ "status": "POST HOC, EXPLORATORY (not registered)",
+ "pairs": 414,
+ "arms": {
+  "qwen.R0": {
+   "missed_on_random_correct_on_hard": 10,
+   "missed_on_hard_correct_on_random": 9
+  },
+  "qwen.SFT": {
+   "missed_on_random_correct_on_hard": 1,
+   "missed_on_hard_correct_on_random": 14
+  },
+  "qwen.HN": {
+   "missed_on_random_correct_on_hard": 141,
+   "missed_on_hard_correct_on_random": 1
+  },
+  "qwen.SFTb": {
+   "missed_on_random_correct_on_hard": 2,
+   "missed_on_hard_correct_on_random": 19
+  },
+  "qwen.HNb": {
+   "missed_on_random_correct_on_hard": 132,
+   "missed_on_hard_correct_on_random": 1
+  },
+  "granite.R0": {
+   "missed_on_random_correct_on_hard": 9,
+   "missed_on_hard_correct_on_random": 12
+  },
+  "granite.SFT": {
+   "missed_on_random_correct_on_hard": 1,
+   "missed_on_hard_correct_on_random": 12
+  },
+  "granite.HN": {
+   "missed_on_random_correct_on_hard": 122,
+   "missed_on_hard_correct_on_random": 2
+  },
+  "granite.SFTb": {
+   "missed_on_random_correct_on_hard": 0,
+   "missed_on_hard_correct_on_random": 7
+  },
+  "granite.HNb": {
+   "missed_on_random_correct_on_hard": 124,
+   "missed_on_hard_correct_on_random": 1
+  },
+  "olmo.R0": {
+   "missed_on_random_correct_on_hard": 8,
+   "missed_on_hard_correct_on_random": 7
+  },
+  "olmo.SFT": {
+   "missed_on_random_correct_on_hard": 4,
+   "missed_on_hard_correct_on_random": 16
+  },
+  "olmo.HN": {
+   "missed_on_random_correct_on_hard": 148,
+   "missed_on_hard_correct_on_random": 1
+  }
+ }
+}

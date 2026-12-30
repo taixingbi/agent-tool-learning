@@ -1,0 +1,16 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Why aggregates mislead here.}
+Declining is a single action that is right for every \nocall{} item. An intervention that makes it more likely gains on all of them at once, and the loss on \call{} items shows only if someone looks. Base models that over-call make this easy: there is a lot of \nocall{} accuracy to win. Hard-negative SFT moves in this direction, GRPO from the hard-negative model moves back, and joint accuracy rewards both steps.
+
+\paragraph{Choosing an intervention.}
+In our setting the best value came from the simplest combination: standard SFT, then a threshold calibrated on data that resemble the deployment. If most requests cannot be served, a more reluctant router is a sensible choice, but a threshold offers that choice without retraining and can be revised when traffic changes. Thresholds are not free of risk. They inherit the calibration data's mix of list types, and for the hard-negative model on I4 calibration did not help at all.
+
+\paragraph{Recommendations.}
+\begin{enumerate}
+\item Report missed calls and false calls next to joint accuracy, with changes against the \emph{base} model and against the \emph{simplest trained} alternative.
+\item Compare methods at a matched call rate and against a calibrated threshold before crediting a method with better decisions.
+\item Report results over a range of \nocall{} shares and separately by list construction, and say how \nocall{} lists were built.
+\item When mining hard negatives, check whether the list alone predicts the label, in training and in evaluation data. The check needs no model inference on the router.
+\end{enumerate}

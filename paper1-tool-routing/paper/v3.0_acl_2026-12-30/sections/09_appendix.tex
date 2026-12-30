@@ -1,0 +1,127 @@
+\section{Additional Results}
+\label{app:results}
+
+Tables~\ref{tab:levi2}--\ref{tab:levi4} give every arm on each set. Tables~\ref{tab:primi2} and \ref{tab:primd110} list the registered contrasts for I2 and for I3 with API-Bank, and Table~\ref{tab:grpo} those for GRPO on I4. Table~\ref{tab:listtypes} extends the list-type analysis. Table~\ref{tab:hidden} gives the values behind Figure~\ref{fig:hidden}, and Table~\ref{tab:reversal} the two ends of the prevalence range.
+
+
+\section{Earlier Evidence}
+\label{app:earlier}
+
+% Hand-copied summary; sources: reports/ACL4_unified_results.md and reports/ACL5_external_benchmark_results.md.
+Table~\ref{tab:tiers} summarizes I1 and three public benchmarks, each evaluated once under its own registered plan. BFCL and MetaTool are scored on routing only, and When2Call is adapted to call vs.\ cannot-answer, so none of these are official scores. When2Call derives from BFCL, and the two count as one source.
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{lll}
+\toprule
+Contrast & I1 & External \\
+\midrule
+SFT $-$ base, forced & G +6.5, Q +13.2 & BFCL G +2.2, Q +2.9; MT G +7.3$^a$, Q $-$2.0\\
+\quad unseen tools & G +7.1, Q +15.6 & --- \\
+\quad unseen families & G +3.5$^b$, Q +10.8 & --- \\
+SFT $-$ base, joint & supported & +2.3 to +17.3 (6 of 6 cells)\\
+HN $-$ SFT, AUROC & G 54$\to$81, Q 55$\to$83 & BFCL G $-$3.4, Q $-$3.0; W2C G +0.5, Q $-$2.1;\\
+ & & MT G +1.9, Q +1.5\\
+HN $-$ SFT, \call{} acc. & --- & $-$4 to $-$28\\
+\bottomrule
+\end{tabular}}
+\caption{Earlier evidence (points). G: Granite; Q: Qwen; MT: MetaTool; W2C: When2Call; HN: hard-negative SFT. $^a$Seed 43: +0.5. $^b$95\% CI [0.0, +7.1], not significant.}
+\label{tab:tiers}
+\end{table}
+
+\section{Data}
+\label{app:data}
+
+\paragraph{Sources and licences.}
+Internal requests and tools come from public function-calling data: xLAM/APIGen (CC BY 4.0), When2Call (CC BY 4.0) and Glaive (Apache-2.0). External sets are BFCL v4 (Apache-2.0), MetaTool (MIT) and API-Bank (MIT). We redistribute no third-party text; released scripts rebuild every set from its source and check file hashes.
+
+\paragraph{Tool partition.}
+Tools come from a registry of 6{,}444 public function definitions, clustered by description embedding into 40 families. Ten families, with a buffer of near neighbours, and a further set of individual tools are held out. Training inputs contain only the remaining 1{,}241 tools. \emph{Unseen} means absent from our training inputs, not from pretraining.
+
+\paragraph{List construction.}
+A hard list for a \call{} item fills 40\% of its distractor slots with nearest neighbours of the gold tool by embedding, 20\% with BM25 matches of the request, and the rest at random. A distractor is rejected if its embedding, name or description is too close to the gold's, to avoid a second valid answer. In the training data and I1, \nocall{} items have no gold, so the first group is empty and random tools take its place. In I2, hard \nocall{} lists start from the tools the source dataset offered. In I3 and I4, the gold-removed twin uses the same rules as its \call{} item, which weakens the list cue but does not remove it (Table~\ref{tab:cue}). List sizes are $K\in\{5,10,20,50,100\}$ in training and I1, $\{5,20,50\}$ in I2, $\{5,20\}$ in I3 and I4, and $\{5,10\}$ in API-Bank.
+
+\paragraph{List cue.}
+The homogeneity score of a list is the mean, over its tools, of the word-set Jaccard overlap between a tool's name and description and those of its most similar other tool. AUROCs are computed within each $K$ and averaged with pair weights.
+
+\paragraph{Exposure control.}
+Before inference on each of I2--I4 and API-Bank, we compared every request with all training and earlier evaluation requests, lexically and by embedding. Requests with cosine similarity of at least 0.90 were excluded from the registered population: \val{d.excl} in I2, 33 in I3, 26 in I4 and none in API-Bank. None of API-Bank's 49 gold APIs occurs in our training lists. Exact matches with training files of earlier, discontinued models number 127 (I3) and 147 (I4), and those files trained no model reported here.
+
+\section{Training and Inference}
+\label{app:recipes}
+
+\paragraph{Models.}
+Qwen2.5-1.5B-Instruct (revision \texttt{989aa798}), Granite 3.1 2B Instruct (\texttt{bbc2aed5}), and OLMo 2 1124 7B Instruct (\texttt{470b1fba}). Inference uses vLLM \citep{kwon2023vllm} with greedy decoding and each model's own chat template.
+
+\paragraph{SFT.}
+LoRA with rank 16, $\alpha=32$ and dropout 0.05 on all seven projection matrices; learning rate $10^{-4}$, cosine schedule, 3\% warm-up, no weight decay, gradient clipping at 1.0; batch 16; 250 steps, one epoch over 4{,}000 examples (2{,}280 \call, 1{,}720 \nocall); loss on the completion only. The final checkpoint is used. Both variants and all families share this recipe. The full fine-tuning check updates all 1.54B parameters with Adafactor at learning rate $10^{-5}$.
+
+\paragraph{GRPO.}
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Outcome & Main reward & 0/1 reward\\
+\midrule
+Correct tool or decline & $+1.0$ & 1\\
+Wrong tool & $-0.5$ & 0\\
+False call & $-0.5$ & 0\\
+Missed call & $-1.0$ & 0\\
+Invalid output & $-1.0$ & 0\\
+\bottomrule
+\end{tabular}
+\caption{Rewards. The main weights were fixed before training, without a search.}
+\label{tab:reward}
+\end{table}
+A new LoRA adapter is trained on the merged starting model: learning rate $10^{-5}$, 8 prompts per step and 8 rollouts per prompt, 100 steps, clip range 0.2, KL penalty 0.04 to the start, at most 32 new tokens. The advantage is the reward minus its group mean, without scaling. Prompts are 1{,}200 requests with hard lists that no SFT model was trained on; these lists carry the same cue as the hard-negative training data (Table~\ref{tab:cue}). Rewards are in Table~\ref{tab:reward}. A 30-step pilot was checked on development data for invalid outputs and reward hacking before the runs. In most rollout groups all eight answers earned the same reward (60--85\% of groups when starting from an SFT model), so the learning signal was sparse.
+
+\paragraph{Prompt optimization.}
+GEPA 0.1.4 with Pareto selection and minibatches of 6, optimizing the routing instructions only, on data from the SFT training pool (\val{d.opt.n} feedback and \val{d.par.n} Pareto items). The reflector is Qwen2.5-7B-Instruct. We ran two seeds for each of two model families, with \val{g.calls.min}--\val{g.calls.max} metric calls per run. A validator rejects prompts that name tools, copy requests or ask for output beyond one identifier. Between 33\% and 46\% of reflections were empty. Candidates were selected on \val{d.sel.req} separate requests. One of the four runs beat the original prompt, for Qwen, and that prompt is used throughout.
+
+\paragraph{Thresholds.}
+$\tau$ maximizes joint accuracy on the calibration split of each set (\val{d.cal.req} requests for I2, 61 for I3, 80 for I4, and 200 dialogues of API-Bank's training split, whose APIs do not occur in its test split).
+
+\paragraph{Compute.}
+Everything ran on one NVIDIA RTX 3090. An SFT run of Qwen takes 24 minutes and one of OLMo 83; a GRPO run takes 44 minutes on top of its start. The comparison is not matched in compute.
+
+\section{Statistics and Deviations}
+\label{app:deviations}
+
+\paragraph{Registered contrasts.}
+Each plan was committed with file hashes of its data and analysis code before evaluation. A significant effect opposite to the registered direction is never counted as support. For GRPO, the 18 contrasts cover missed calls, false calls (tolerance 5 points), forced choice, AUROC, matched-rate accuracy, and accuracy against the calibrated start.
+
+\paragraph{Deviations.}
+\begin{itemize}
+\item \textbf{API-Bank evaluated twice.} Item identifiers restarted in every dialogue file, so most items were sent another item's prompt. The symptoms were a base \call{} accuracy near 6\% and 65\% invalid outputs. We set the outputs aside, rebuilt the items with unique identifiers and evaluated once more with the same models, contrasts and thresholds. Nothing was tuned on the invalid outputs.
+\item \textbf{OLMo reload check.} The trainer's final comparison of saved and in-memory weights did not fit in memory for the 7B model and was skipped. The adapters were verified by hash and by serving them.
+\item \textbf{I4 unseen tools.} Only 56 of 80 planned unseen-tool requests were available. The gap was not filled from other tracks.
+\end{itemize}
+
+\paragraph{Negative and null results.}
+We report these in full: the prompt improved neither kind of discrimination; GRPO's forced-choice gain from the base model did not carry over to API-Bank; GRPO after SFT gave no measurable discrimination gain; the prevalence reversal failed in Granite on API-Bank and was inconclusive in OLMo on I3; the label cue does not explain MetaTool; and I2's registered interaction, which we first read as better discrimination of near-miss tools, is confounded with the list cue.
+
+\paragraph{Reproduction.}
+The supplementary code contains the builders, configurations, plans, stored model outputs and analysis scripts. Three commands regenerate the paper's numbers from stored outputs without a GPU: the registered analyses, the post hoc list analysis (about 20 seconds), and the script that writes the tables and figures.
+
+\section{Routing Prompt}
+\label{app:prompts}
+
+{\small\ttfamily You are a tool router. You receive a user request and a list of available tools. Decide whether one of the available tools should be called to handle the request. If yes, answer with exactly that tool's name. If none of the tools is appropriate, answer NO\_CALL. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO\_CALL.\par}
+
+\medskip
+The optimized Qwen prompt places eight rules before the final output instruction. Two of them favour declining: ``If the user request involves multiple tasks or cannot be handled by any single tool, even if the tools can handle parts of the request, answer NO\_CALL'' and ``If the request is ambiguous or incomplete, and no single tool can fully address it, answer NO\_CALL.''
+
+\input{generated/tab_sft}
+\input{generated/tab_reversal}
+\input{generated/tab_cue}
+\input{generated/tab_fullft}
+\input{generated/tab_hidden}
+\input{generated/tab_grpo}
+\input{generated/tab_listtypes}
+\input{generated/tab_prim_i2}
+\input{generated/tab_prim_d110}
+\input{generated/tab_lev_i2}
+\input{generated/tab_lev_acl7}
+\input{generated/tab_lev_apibank}
+\input{generated/tab_lev_i4}

@@ -1,0 +1,19 @@
+\section*{Limitations}
+
+\paragraph{Models and seeds.}
+All models have 1.5B--7B parameters. OLMo has one seed and differs in family and size at once. GRPO covers one model, with a second seed for one of three starts. The full fine-tuning check has one seed and an untuned learning rate. Repeated sets reuse the same adapters, so the number of cells overstates the number of independent trainings.
+
+\paragraph{Data.}
+\call{} requests in the internal sets come largely from one synthetic source. \nocall{} items in I3, I4 and API-Bank are requests with their tool removed, not requests that need no tool, and results may differ for the latter. No labels were checked by human annotators, and some hard lists may contain a tool that could serve the request. I4 has few unseen-tool requests (56 of a planned 80, before exclusions). Production traffic, with its own mixture of requests and lists, was not studied.
+
+\paragraph{Exposure.}
+What the base models saw in pretraining is unknown. Some I3 and I4 requests (127 and 147 before exclusions) also occur in training files of earlier, discontinued models. None occurs in the training data of any model evaluated here. We removed near-duplicates by embedding similarity, which can miss paraphrases. API-Bank was evaluated twice because of the defect in \S\ref{sec:setup}.
+
+\paragraph{Interventions.}
+We tested one prompt optimizer with a 7B reflector that often returned empty proposals, one family of outcome rewards, one step budget and one hard-negative recipe. Compute was not matched across interventions.
+
+\paragraph{Interpretation.}
+The list-type and label-cue analyses were designed after we saw the results. Swapping the distractors shows that the list affects the decision, but the link to the training cue is correlational. MetaTool and API-Bank show that the cue is not a complete account. Prevalence curves reweight fixed estimates and assume that nothing but the class mix changes.
+
+\section*{Ethical Considerations}
+We use public datasets under their licences and collect no personal data. A false call can trigger an unintended action, and a missed call can deny a user help they need. Improving one can worsen the other without any change in the aggregate, which is the main reason we ask for both to be reported.
