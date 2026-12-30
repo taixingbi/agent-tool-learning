@@ -1,7 +1,7 @@
 {
  "decision": "D-110",
  "builder": "paper1-post-training/acl/d110_apibank_build.py",
- "builder_sha256": "ba876122bf6ad03b9e2a34146f71e89f1b9289cb80ec9f89b28bbb04c8ad40f5",
+ "builder_sha256": "b8c70432e5cac277975f3419a604623caa946e4c7dcb4a2e84fecee7ea812331",
  "source": "API-Bank (liminghao1630/API-Bank on the Hugging Face Hub; MIT licence)",
  "raw_sha256": {
   "level-1-api.json": "0d3155c5495399836b5b1f1cc4eb6d5d50efa16b2734af50a016a158e9dd79bb",
@@ -71,7 +71,7 @@
  "files": {
   "apibank_test": {
    "path": "data/processed/pt/d110/apibank_test.jsonl",
-   "sha256": "2158d9557dea7ce40202c22dc2246450f6b19fec580bbfd1ae64b7f8508dd653",
+   "sha256": "ef77f90dcd551e2ed99609ed40eb2e5d0f399ada10fdcfc0d7fb2352700a2224",
    "items": 1995,
    "by_kind_label": {
     "native:tool": 399,
@@ -94,5 +94,6 @@
    },
    "stats": {}
   }
- }
+ },
+ "note_A3": "apibank_cal.jsonl is the file evaluated in window d110_w1 (unchanged by A3; the rebuild only added an empty provenance field, reverted)"
 }

@@ -1,7 +1,7 @@
 {
  "decision": "D-110",
  "phase": "C (exploratory)",
- "utc": "2026-12-30T01:18:11Z",
+ "utc": "2026-12-30T03:19:55Z",
  "files": {
   "src/training/d110_fullft_train.py": "dd7fab4d3db562f5091b2365aa2a5616270bf6e934fefa69be85b6910f41ba19",
   "src/training/sft_train.py": "ec3fb6f497f884cc9f01930cdfa68f144f3f3cdc8902a1b8fef140b2a913eb5f",
@@ -11,7 +11,7 @@
   "scripts/d110/eval_full.sh": "32b107d51809dfd4642ce89281368e26c58bf8497b9f84727234efb4a5d0d270",
   "scripts/d110_run_w2.sh": "ffb0627eac3b24a85753b1442915519d18ad39d8ae74e81fbf89cde026cc2dad",
   "scripts/gpu/serve_lora.sh": "3923361df93381bba6a315bf47c5ba4ad88cd7d6bc52761662a3572171945425",
-  "paper1-post-training/acl/d110_phasec.py": "ebbbb4f233870af80cad622624eaff1b556e3fd22c140cf5dc1ff0d9da54ba76",
+  "paper1-post-training/acl/d110_phasec.py": "6cb5b75a3423bad6ff1817f0789aa8b5f22e7c5f2d5df94eb3d207b7259f9bc5",
   "reports/D110_preregistration.md": "b18ec9a5954134f15eb584319ebc9a6af7e73a4862e95f258918cf21ee8f7c52"
  }
 }

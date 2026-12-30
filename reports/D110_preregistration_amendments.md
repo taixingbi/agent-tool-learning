@@ -18,3 +18,42 @@
 **Unchanged:** the training data, hyperparameters, steps, seed and evaluation.
 
 The protocol freeze is regenerated with the new wrapper hash. No D-110 row existed for the OLMo arms, and the Qwen evaluations then in progress do not depend on this script.
+
+## A2 (post hoc, after the first analysis run): API-Bank test item identity (22:20 ET)
+
+**The defect.** The API-Bank builder formed item ids from the dataset's own `id` field, which restarts at 0 in every dialogue file. The 1,995 test items therefore carry only 40 distinct ids.
+- **What was intact:** every item was evaluated, and `pt_eval` writes one row per input line, in input order.
+- **What broke:** the analysis keyed items and rows by id, so the first run collapsed API-Bank to 32 items in 5 dialogues. That run's API-Bank numbers are invalid and are not reported.
+
+**The fix:**
+- **Keying:** API-Bank test items and their output rows are keyed by line position. `d110_analyze.rekey` asserts that ids and labels agree line by line for every rows file.
+- **Unchanged:** the data, the model outputs, the clusters (dialogue files), the contrasts, the metrics and the thresholds.
+- **Not affected:** ACL-7 (1,920 / 1,920 unique ids) and the API-Bank calibration split (800 / 800 unique).
+- **Procedure:** the analysis is re-run once with the fix, and the freeze is regenerated with the new analysis-code hash.
+
+## A3 (supersedes A2): the first API-Bank test evaluation is invalid; rebuilt items, one re-evaluation (22:40 ET)
+
+**Root cause.** A2 assumed the duplicated ids affected only the analysis. They also affected the evaluation: `pt_eval` renders prompts into a dictionary keyed by item id, so every API-Bank test item whose id repeated was sent **another item's prompt and candidate list**, while being scored against its own gold.
+- **The symptoms:**
+  - base CALL accuracy of about 6 %;
+  - 65 % invalid outputs;
+  - forced-choice accuracy below chance at K = 5.
+- **What is affected:** all window-1 API-Bank **test** rows, which are invalid.
+- **What is not affected:**
+  - API-Bank calibration (800 unique ids);
+  - ACL-7 holdout and calibration (unique ids).
+
+**What models saw.** They saw at most the 40 prompts that happened to be stored last per id. Most API-Bank test items were never shown. Nothing was tuned on the invalid outputs. The first-run API-Bank numbers are not reported anywhere as results.
+
+**Correction:**
+1. **Rebuild:** `d110_apibank_build.py` now sets uid = position in the dataset file, so all 1,995 ids are unique. The dataset's own id is kept in provenance. Candidate draws are re-sampled with the same rules, because the RNG is keyed by uid. The calibration file is byte-identical to the evaluated one (restored; sha256 `2111d127…`).
+2. **Quarantine:** the invalid rows are moved to `results/pt_runs/d110/sealed/invalid_A3/`, kept as evidence and excluded from analysis.
+3. **Re-evaluation:** the rebuilt API-Bank test split is evaluated **once**, in window `d110_w3`:
+   - the same frozen adapters;
+   - inference only;
+   - the API-Bank test split only.
+
+   The Phase C full-FT models, evaluated in window `d110_w2` after this amendment is committed, read the rebuilt file.
+4. **Analysis:** the analysis code no longer re-keys (it asserts unique ids). The registered contrasts, metrics and thresholds are unchanged.
+
+**Status.** The API-Bank test set is treated as **re-opened once because of a pipeline defect**, and this is reported in the paper materials.

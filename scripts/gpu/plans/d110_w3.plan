@@ -1,0 +1,7 @@
+# Paper 1 D-110 amendment A3: ONE short gpu-node-1 window to re-evaluate the rebuilt API-Bank test split (unique ids) with
+# the frozen adapters (Qwen, Granite: D-107; OLMo: D-110). Inference only. The shared 7B is restored by the EXIT trap.
+# requires: scripts/gpu/serve_d110.sh scripts/gpu/acl5_hashcheck.sh
+w3_hash|120|bash scripts/gpu/acl5_hashcheck.sh
+w3_serve_q|1800|bash scripts/gpu/serve_d110.sh t6_q qwen q_m3=ckpt/acl/q_m3_s42/adapter q_m4=ckpt/acl/q_m4_s42/adapter q_m3s43=ckpt/acl/q_m3_s43/adapter q_m4s43=ckpt/acl/q_m4_s43/adapter
+w3_serve_g|1800|bash scripts/gpu/serve_d110.sh t6_g granite g_m3=ckpt/acl/g_m3_s42/adapter g_m4=ckpt/acl/g_m4_s42/adapter g_m3s43=ckpt/acl/g_m3_s43/adapter g_m4s43=ckpt/acl/g_m4_s43/adapter
+w3_serve_o|1800|bash scripts/gpu/serve_d110.sh t6_o olmo o_m3=ckpt/d110/o_m3_s42/adapter o_m4=ckpt/d110/o_m4_s42/adapter

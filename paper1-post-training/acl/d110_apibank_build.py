@@ -49,7 +49,7 @@ def sha(p):
 def parse_test():
     d = json.loads((RAW / "level-1-api.json").read_text())
     pool, rows = {}, []
-    for e in d:
+    for idx, e in enumerate(d):                       # A3: uid = position in the file (the dataset's own 'id' restarts per dialogue)
         own = []
         for line in e["instruction"].split("API descriptions:\n", 1)[1].splitlines():
             line = line.strip()
@@ -59,7 +59,7 @@ def parse_test():
                 own.append(a["name"])
         m = re.match(r"API-Request: \[(\w+)\(", e["expected_output"])
         req = re.sub(r"\n?Generate API Request:\s*$", "", e["input"].strip()).strip()
-        rows.append({"pid": "apibank:" + e["file"], "uid": f"t{e['id']}", "request": req, "gold": m.group(1), "own": own})
+        rows.append({"pid": "apibank:" + e["file"], "uid": f"t{idx:03d}", "dataset_id": e["id"], "request": req, "gold": m.group(1), "own": own})
     return pool, rows
 
 
@@ -111,7 +111,8 @@ def build_items(pool, rows, split, natives, rng_tag):
         return {"id": f"d110.apibank.{split}.{kind}.{label}.{r['uid']}", "request": r["request"], "split": split, "track": "apibank",
                 "subtype": kind, "label": label, "candidates": out, "gold": gold, "gold_name": r["gold"] if label == "tool" else None,
                 "k": len(out), "provenance": {"pid": r["pid"], "source": f"api_bank_{'test' if split == 'test' else 'train'}",
-                                              "removed_gold": r["gold"] if label == "no_call" else None, "uid": r["uid"]}}
+                                              "removed_gold": r["gold"] if label == "no_call" else None, "uid": r["uid"],
+                                              "dataset_id": r.get("dataset_id")}}
     for r in rows:
         g = r["gold"]
         elig = [n for n in names if ok(n, g)]

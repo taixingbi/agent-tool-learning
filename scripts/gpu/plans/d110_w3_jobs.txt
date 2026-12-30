@@ -1,0 +1,4 @@
+# model|command (workstation): D-110 window d110_w3 (amendment A3): the rebuilt API-Bank test split, each family once.
+t6_q|bash scripts/d110/eval_apibank.sh q
+t6_g|bash scripts/d110/eval_apibank.sh g
+t6_o|bash scripts/d110/eval_apibank.sh o

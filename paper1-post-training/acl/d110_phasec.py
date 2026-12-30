@@ -18,7 +18,8 @@ import d110_analyze as D  # noqa: E402
 def main():
     out = {"decision": "D-110", "phase": "C", "status": "exploratory (one seed, lr fixed a priori, no tuning)", "datasets": {}}
     for ds, (tag, tp, cp) in D.DS.items():
-        items = {e["id"]: e for e in D.A6.rows(tp) if e["subtype"] != "native"}
+        allitems, ref = D.test_items(ds)
+        items = {e["id"]: e for e in allitems if e["subtype"] != "native"}
         cal = {e["id"]: e for e in D.A6.rows(cp)}
         flagged = set(json.loads((ROOT / "results/D110_contamination.json").read_text())["sets"][ds]["excluded_pids"])
         clean = {i: e for i, e in items.items() if e["provenance"]["pid"] not in flagged}
@@ -26,7 +27,10 @@ def main():
         def arm(model):
             t = D.RD / "sealed" / f"{tag}.{model}.R_name.test.jsonl"
             c = D.RD / f"{tag}_cal.{model}.R_name.dev.jsonl"
-            return {"test": D.A6.rows(t), "cal": D.A6.rows(c) if c.exists() else None} if t.exists() else None
+            if not t.exists():
+                return None
+            tr = D.A6.rows(t)
+            return {"test": tr, "cal": D.A6.rows(c) if c.exists() else None}
         cfg = {"lora": {k: v for k, v in (("R0", arm("t4_q")), ("SFT", arm("q_m3")), ("HN", arm("q_m4"))) if v},
                "full": {k: v for k, v in (("R0", arm("t4_q")), ("SFT", arm("t5_f3")), ("HN", arm("t5_f4"))) if v}}
         cfg = {k: v for k, v in cfg.items() if len(v) == 3}

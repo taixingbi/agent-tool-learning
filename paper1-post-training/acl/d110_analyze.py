@@ -177,9 +177,24 @@ def decide(prim):
     return out
 
 
+def rekey(rows_list, ref):
+    """Amendment A2 (post hoc): API-Bank test item ids repeat (the dataset's own per-dialogue 'id' restarts at 0), so every
+    item and output row is keyed by its line position; pt_eval writes rows in item order, which is asserted here."""
+    assert len(rows_list) == len(ref) and all(a["id"] == b["id"] and a["label"] == b["label"] for a, b in zip(rows_list, ref)), "row / item misalignment"
+    return [dict(r, id=f"{r['id']}@{i}") for i, r in enumerate(rows_list)]
+
+
+def test_items(ds):
+    """A3 supersedes A2: the rebuilt API-Bank file has unique ids, so no re-keying is applied (rekey kept for the record)"""
+    raw = A6.rows(DS[ds][1])
+    assert len({e["id"] for e in raw}) == len(raw), f"{ds}: duplicate item ids"
+    return raw, raw
+
+
 def load_cfg(ds):
     tag, tp, cp = DS[ds]
-    items = {e["id"]: e for e in A6.rows(tp) if e["subtype"] != "native"}
+    allitems, ref = test_items(ds)
+    items = {e["id"]: e for e in allitems if e["subtype"] != "native"}
     cal = {e["id"]: e for e in A6.rows(cp)}
     flagged = set(json.loads((ROOT / "results/D110_contamination.json").read_text())["sets"][ds]["excluded_pids"])
     clean = {i: e for i, e in items.items() if e["provenance"]["pid"] not in flagged}
@@ -195,7 +210,8 @@ def load_cfg(ds):
             tpth = RD / "sealed" / f"{tag}{suf}.{model}.R_name.test.jsonl"
             cpth = RD / f"{tag}_cal{suf}.{model}.R_name.dev.jsonl"
             if tpth.exists():
-                obs[arm] = {"test": A6.rows(tpth), "cal": A6.rows(cpth) if cpth.exists() else None}
+                tr = A6.rows(tpth)
+                obs[arm] = {"test": tr, "cal": A6.rows(cpth) if cpth.exists() else None}
         if obs:
             cfg[fam] = obs
     return cfg, clean, cal, items, len(flagged)
@@ -203,7 +219,7 @@ def load_cfg(ds):
 
 def native_callonly(ds_cfg):
     """API-Bank native lists (the dataset's own 1-4 APIs; CALL only): correct-tool and forced accuracy (secondary)"""
-    items = {e["id"]: e for e in A6.rows(DS["apibank"][1]) if e["subtype"] == "native"}
+    items = {e["id"]: e for e in test_items("apibank")[0] if e["subtype"] == "native"}
     out = {}
     for fam, obs in ds_cfg.items():
         out[fam] = {}
