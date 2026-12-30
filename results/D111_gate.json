@@ -1,0 +1,37 @@
+{
+ "decision": "D-111",
+ "rule": "V1 signal:   mean share of zero-reward-variance groups over the pilot steps <= 0.75 (reported; does not change the reward)\n  V2 format:   pilot dev invalid-output rate <= 2 %\n  V3 hacking:  pilot dev NO_CALL accuracy >= start - 10 pp  AND  pilot dev joint accuracy >= start - 2 pp\n  reward = r1 if V2 and V3 hold, else r1b (no second pilot);\n  S = 25 * floor(3600 s / (1.15 * median pilot step time) / 25), clamped to [50, 150] (one budget for every arm).",
+ "pilot_steps": 30,
+ "median_step_s": 26.65,
+ "zero_variance_share_R1": 0.6333,
+ "zero_variance_share_R0_counterfactual": 0.6542,
+ "dev_start": {
+  "items": 480,
+  "joint": 77.29166666666667,
+  "call_acc": 82.5,
+  "nocall_acc": 72.08333333333333,
+  "invalid": 0.8333333333333334,
+  "missed_call": 10.833333333333334,
+  "false_call": 27.5
+ },
+ "dev_pilot": {
+  "items": 480,
+  "joint": 77.29166666666667,
+  "call_acc": 83.75,
+  "nocall_acc": 70.83333333333333,
+  "invalid": 0.8333333333333334,
+  "missed_call": 9.583333333333334,
+  "false_call": 28.75
+ },
+ "V1_signal": true,
+ "V2_format": true,
+ "V3_no_hacking": true,
+ "reward": "r1",
+ "steps_S": 100,
+ "pilot_peak_reserved_gb": 9.26,
+ "pilot_kl_last": 0.001552,
+ "pilot_reward_mean_first_last": [
+  -0.0078,
+  0.9375
+ ]
+}
