@@ -262,6 +262,28 @@ SENSITIVE_RE='<operator pattern>' bash scripts/acl6_run.sh 240     # gpu-node-1 
 | First ACL draft (review mode) | `paper1-tool-routing/paper/v2.0_acl_2026-12-29/` (`main.tex`, `sections/`, `main.pdf`; numbers and tables generated from `results/ACL6_analysis.json` by `scripts/make_numbers.py`; figures by `scripts/make_figures.py`) |
 | Earlier Typst manuscripts | `paper1-post-training/manuscript/v1.0`–`v1.2` (unchanged) |
 
+## D-111: GRPO intervention and hidden-regression study (gpu-node-1; one window)
+
+| Kind | Location |
+|---|---|
+| Audit, preregistration, freeze | `reports/D111_existing_grpo_audit.md`, `reports/D111_preregistration.md`, `results/D111_freeze.json` (25 files), dev gate `results/D111_gate.json` |
+| Data | GRPO pool `data/processed/pt/acl1/grpo_pool_hn.jsonl` (+ Qwen rendering in `inputs/`); ACL-8 `data/processed/pt/acl8/{holdout,cal}.jsonl` (gitignored); manifest `data/manifests/derived/pt_acl8.json`; exposure audit `results/D111_contamination.json` |
+| Code | `paper1-post-training/acl/d111_acl8_build.py`, `d111_contamination.py`, `d111_gate.py`, `d111_analyze.py` (registered), `d111_reward_diag.py`, `d111_freeze.py`; trainer option `reward_weights` in `paper1-post-training/train/grpo_routing.py`; configs `paper1-post-training/configs/d111_grpo_{r0,r1,r1b}.yaml`; tests `tests/test_d111.py` |
+| Window | `scripts/d111_run.sh`, `scripts/d111/eval.sh`, `scripts/gpu/{d111_grpo,d111_merge}.sh`, `scripts/gpu/plans/d111_w1.plan` (+ jobs); record `results/D111_windows.json` |
+| Results | `results/D111_analysis.json`, `results/D111_reward_diagnostics.json`, `results/D111_sealed_hashes.json` (rows and train logs gitignored under `results/pt_runs/d111{,_w1}/`) |
+| Reports | `reports/D111_reward_analysis.md`, `D111_intervention_cost_comparison.md`, `D111_manuscript_evidence_update.md`, `D111_research_decision.md`, `D111_final_report.md` |
+| Manuscript materials | `paper1-tool-routing/paper/d111_materials/` (tables, figures, generators) |
+| Data status | ACL-8 holdout **spent** (evaluated once) |
+
+**Reproduce D-111 (analysis from collected rows):**
+
+```bash
+.venv/bin/python -I paper1-post-training/acl/d111_analyze.py            # checks results/D111_freeze.json
+.venv/bin/python -I paper1-post-training/acl/d111_reward_diag.py
+.venv/bin/python -I paper1-tool-routing/paper/d111_materials/make_d111_tables.py
+<python with matplotlib> paper1-tool-routing/paper/d111_materials/make_d111_figures.py
+```
+
 ## D-110: generalization and robustness extension (gpu-node-1; four windows)
 
 | Kind | Location |

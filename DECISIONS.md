@@ -2228,3 +2228,46 @@ Manuscript v1.2 is unchanged. *Accepted (pending review).*
 - **Venue:** Findings is the realistic target; Main is possible with a hidden-regression-led framing.
 
 The v2.0 draft and v1.2 are unchanged. *Accepted (pending review).*
+
+**D-111 · 2026-12-30 · Paper 1 GRPO intervention and hidden-regression study (approved 8-hour autonomous budget; gpu-node-1 only, one window; no gpu-node-2, cloud, paid API or Bedrock). GRPO after SFT is a call-threshold shift with no discrimination gain; after hard-negative SFT it trades missed calls for false calls (a mirror-image hidden regression); from base it adds a small forced-choice gain. GO to finalize Paper 1; no further GRPO expansion within this reward family.**
+- **Phase A** ([audit](reports/D111_existing_grpo_audit.md)):
+  - earlier routing GRPO used only the 0/1 reward R0;
+  - from SFT starts it was saturated (PT-E S3 fail, PT-R equivalence);
+  - from hard-negative SFT it was a threshold effect (N4-G, N7).
+  - **Reused:** the D-107 Qwen adapters (start points, merged in bf16) and the never-used ACL-1 GRPO pool (1,200 prompts).
+- **Preregistration before any training or inference** ([preregistration](reports/D111_preregistration.md), commit `165d6c9`):
+  - **Arms:** G0 base, G1 / G2 merged standard / hard-negative SFT, G3 / G4 / G5 GRPO from them, plus G5-R0 (reward ablation) and G5 seed 43 (opt-in).
+  - **Primaries:** 18, Holm-corrected; MME 3 pp; false-call tolerance +5 pp.
+  - **Fresh holdout ACL-8:** 216 requests / 1,728 items; 26 near-duplicates excluded, so **190 primary requests**. The 147 exact overlaps are all with discontinued pre-ACL training files.
+  - **Analysis freeze:** committed before any sealed row existed (`f650761`).
+- **Reward:**
+  - R1 (cost-sensitive: missed −1, false call −0.5, wrong tool −0.5, invalid −1) was kept by the registered dev gate (30-step pilot: V1–V3 pass). R1b was not used.
+  - Step budget S = 100 per arm ([reward analysis](reports/D111_reward_analysis.md)).
+- **Window `d111_w1`:**
+  - **Downtime:** 16,024 s (4 h 27 min); idle preflight.
+  - **Training:** five complete 100-step GRPO runs (43.8–44.7 min each, 9.46 GB peak, ≤ 77 °C, 0 Xid).
+  - **Restore:** verified (health 200, Qwen2.5-7B-Instruct, max_model_len 4096, "4" / "Paris", 20,205 MiB, argv identical, 0 leftover processes).
+  - **Deviation:** the workstation SSH tunnel died silently during training. It was replaced, adding about 4.5 min; no job failed.
+- **Registered results** (ACL-8; [final report](reports/D111_final_report.md)):
+
+  | Contrast | Result | Class |
+  |---|---|---|
+  | G5 − G2 missed calls | −13.4 [−15.9, −11.1] | supported |
+  | G5 − G2 false calls | +8.6 [+6.6, +10.7] | regression |
+  | G5 − G2 forced / AUROC / matched rate | +0.7 / −0.1 / +0.7 | all bounded below the MME |
+  | G4 − G1 | all discrimination and matched-rate contrasts bounded; −2.6 vs G1 + calibrated threshold | — |
+  | G3 − G0 forced | +3.2 [+1.7, +4.7] | supported |
+  | G3 − G0 AUROC / matched rate | +2.1 / +2.2 | significant, below the MME |
+
+  - **H1:** partially supported (G3 only).
+  - **H2:** recovery with a false-call cost, threshold-like.
+  - **H3:** a GRPO hidden regression for G5 (joint +2.2 while NO_CALL −8.8), replicated by seed 43 and R0.
+  - **H4:** G5 vs G2 reverses at 59 % NO_CALL; the false-call cost sits in hard lists (+16.6 vs +0.5 on random lists).
+  - **H5:** not supported for G4 or G5.
+  - **R1 vs R0:** −3.2 missed, +2.2 false calls, no discrimination change.
+- **Cost** ([comparison](reports/D111_intervention_cost_comparison.md)): GRPO 44 GPU-min per arm, against 24 GPU-min for SFT and 0 for a threshold.
+- **Decision** ([decision](reports/D111_research_decision.md), [evidence update](reports/D111_manuscript_evidence_update.md)):
+  - **GO: finalize Paper 1.** The registered rule output is GO.
+  - **No further GRPO expansion within this reward family.**
+
+The v2.0 draft, v1.2 and every earlier record are unchanged; ACL-8 is now spent. *Accepted (pending review).*

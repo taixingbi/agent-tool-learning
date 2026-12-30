@@ -20,4 +20,5 @@ This folder holds the ACL-format manuscript of Paper 1. Each version is a self-c
 
 ## Additional evidence materials (not a manuscript version)
 
+- [`d111_materials/`](d111_materials/): manuscript-ready D-111 (GRPO) tables (`tables.md`) and figures (`fig_d111_prevalence.pdf`, `fig_d111_tradeoff.pdf`, `fig_d111_training.pdf`) with their generators. Claim revisions: `reports/D111_manuscript_evidence_update.md`.
 - [`d110_materials/`](d110_materials/): manuscript-ready D-110 tables (`tables.md`) and figures (`fig_d110_prevalence.pdf`, `fig_d110_tradeoff.pdf`) with their generators. Claim revisions: `reports/D110_manuscript_evidence_update.md`. A revised draft should be a new version folder.

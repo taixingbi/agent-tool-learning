@@ -169,3 +169,11 @@ This lists what prevents stronger conclusions from the Paper 1 evidence. Every l
     - **Exposure:** foundation-model exposure is unknown; 118 of 240 ACL-7 requests were training inputs of discontinued pre-ACL checkpoints.
     - **Labels:** no human label audit.
     - Details: [D110_research_decision.md](D110_research_decision.md).
+65. **D-111 (GRPO)** leaves these limits:
+    - **Scope:** one model (Qwen2.5-1.5B); one reward family (group-relative advantages with per-outcome weights, R0 / R1); a fixed 100-step budget from a throughput rule; no checkpoint selection.
+    - **Seeds:** G3 and G4 have one seed; only G5 is replicated (seed 43).
+    - **Construction mismatch:** GRPO pool NO_CALL items are dataset-irrelevance requests; every evaluation NO_CALL item is a gold-removed twin.
+    - **ACL-8:** the unseen-tool track is short (56 / 80); 147 requests were training inputs of discontinued pre-ACL checkpoints (none of D-107 / D-111); 26 near-duplicates excluded.
+    - **G3's forced-choice gain** is single-seed and absent on the spent API-Bank set.
+    - **Labels:** automatic; no human label audit.
+    - Details: [D111_research_decision.md](D111_research_decision.md).

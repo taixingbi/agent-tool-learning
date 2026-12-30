@@ -97,6 +97,13 @@ The focus is training and evaluation, not a new agent framework.
       - **The hard-negative pattern also appears under full fine-tuning** (exploratory).
     - **Integrity:** the first API-Bank evaluation was invalid (duplicate ids) and was re-run once; this is disclosed.
     - **Decision:** **GO for manuscript preparation with narrowed claims** ([decision](reports/D110_research_decision.md), [final report](reports/D110_final_report.md)).
+  - **D-111: GRPO intervention and hidden-regression study.** One gpu-node-1 window, 4 h 27 min of downtime (restored).
+    - **What was added:** routing GRPO (LoRA, Qwen2.5-1.5B) from base, standard SFT and hard-negative SFT, with a cost-sensitive reward (R1) selected by a dev-only gate; an R0 reward ablation; a seed-43 replication; a fresh sealed holdout (ACL-8, 190 primary requests).
+    - **Results:**
+      - **From the hard-negative start,** GRPO cuts missed calls by 13.4 pp but adds 8.6 pp of false calls (beyond tolerance), with no forced-choice, AUROC or matched-rate gain. It is a threshold shift and a new, mirror-image hidden regression, replicated by seed 43 and by R0.
+      - **From standard SFT,** GRPO changes nothing beyond a small abstention shift, and a calibrated threshold does better.
+      - **From base,** forced choice rises by +3.2 pp (single seed), about half of SFT's gain at about twice its GPU time.
+    - **Decision:** **GO to finalize Paper 1; no further GRPO expansion within this reward family** ([decision](reports/D111_research_decision.md), [final report](reports/D111_final_report.md)).
 - **Paper 2 (working): continual skill learning in non-stationary agent environments.** Literature and datasets only; not started.
 
 **Earlier status (2026-12-25): one preparatory stage and two papers (D-072).** See [REPOSITORY_INDEX.md](REPOSITORY_INDEX.md) and [MIGRATION_MAP.md](reports/MIGRATION_MAP.md). The table below is the D-072 structure; its "Paper 1" row is the completed post-training study (D-073 to D-095), which is now the post-training half of the skill-first comparison.
