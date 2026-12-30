@@ -2185,3 +2185,46 @@ Manuscript v1.2 is unchanged. *Accepted (pending review).*
 - **Timing:** not the 4 Jan 2027 ARR cycle.
 
 Manuscript v1.2 is unchanged. *Accepted (pending review).*
+
+**D-110 · 2026-12-29 · Paper 1 ACL generalization and robustness extension (approved 8-hour autonomous budget; gpu-node-1 only; no gpu-node-2, cloud, paid API or Bedrock). An independent benchmark (API-Bank), a fresh internal holdout (ACL-7), a third model family at 7B (OLMo 2) and an exploratory full-FT vs LoRA ablation. H1 and H2 replicate across datasets and families; H3 is partially replicated and construction-dependent. GO for ACL manuscript preparation with narrowed claims.**
+
+**Preregistration and freeze** ([preregistration](reports/D110_preregistration.md), [amendments](reports/D110_preregistration_amendments.md), `results/D110_freeze.json`; pushed before any D-110 inference or training).
+
+**Benchmark** ([audit](reports/D110_independent_benchmark_audit.md)):
+- **API-Bank level-1** (MIT; independent provenance), routing-only, with gold-removed NO_CALL.
+- **Rejected:** ToolBench (RapidAPI, the source of xLAM) and Gorilla APIBench (ambiguous gold).
+
+**Fresh internal holdout:** ACL-7, 240 requests; the primary population is 207 after the semantic-duplicate rule.
+
+**Third family:** OLMo 2 7B Instruct (Llama 3.1 gated), with the D-107 BF16 LoRA recipe unchanged.
+
+**Amendments:**
+- **A1:** the OLMo wrapper accepts a run whose only failure is the trainer's post-training reload check (the 7B is loaded twice).
+- **A2 → A3:**
+  - **The defect:** duplicate API-Bank item ids made `pt_eval` render other items' prompts, so the first API-Bank test evaluation is invalid.
+  - **The handling:** quarantined; rebuilt; re-evaluated once; disclosed.
+
+**Execution** ([windows](results/D110_windows.json)):
+- **Windows:** four gpu-node-1 windows, total downtime **4 h 55 min 4 s**, each restored and verified.
+- **Training:** OLMo LoRA standard and hard-negative SFT, 83 min each; Phase C full fine-tuning of Qwen 1.5B (all 1.54 B parameters, Adafactor, lr 1e-5), 19 min each.
+- **Hardware:** peak 76 °C, 0 Xid.
+
+**Registered analysis** ([statistics](reports/D110_statistical_analysis.md), [cross-model](reports/D110_cross_model_generalization.md); Holm over 24):
+
+| Finding | API-Bank | ACL-7 |
+|---|---|---|
+| **H1** (SFT + τ − base + τ) | **supported** in all three families (+11.8 to +12.5) | **supported** in all three (+8.9 to +13.8) |
+| **H2** (HN − SFT missed calls) | **supported** in all three (+8.9 to +32.8) | **supported** in all three (+20.2 to +25.2) |
+| **H3** (reversal) | **partially supported**: Granite has no reversal on API-Bank | **partially supported**: OLMo's 90 % end is inconclusive on ACL-7 |
+
+**Secondary:**
+- the hard-negative gap persists at a matched call rate (−4.6 to −11.9) and pooled AUROC falls on gold-removed lists, which narrows the D-109 "criterion shift" mechanism;
+- the reversal arises on hard candidate lists only.
+
+**Phase C (exploratory;** [report](reports/D110_full_finetuning_vs_lora.md)**):** the same hard-negative pattern appears under full fine-tuning, so it is not LoRA-specific.
+
+**Decision** ([decision](reports/D110_research_decision.md), [evidence update](reports/D110_manuscript_evidence_update.md), [final report](reports/D110_final_report.md)):
+- **GO for ACL manuscript preparation, with narrowed claims.**
+- **Venue:** Findings is the realistic target; Main is possible with a hidden-regression-led framing.
+
+The v2.0 draft and v1.2 are unchanged. *Accepted (pending review).*

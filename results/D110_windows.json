@@ -1,0 +1,58 @@
+{
+ "decision": "D-110",
+ "node": "gpu-node-1 (this project; shared Qwen2.5-7B service)",
+ "training": true,
+ "windows": {
+  "d110_w1": {
+   "stopped_et": "2026-12-29T18:19:41-05:00",
+   "healthy_et": "2026-12-29T22:04:29-05:00",
+   "downtime_s": 13488,
+   "content": "adapter hash check; OLMo smoke (6 steps); Qwen + Granite evaluation (cal + sealed; API-Bank rows later invalidated by A3); OLMo LoRA standard (4,969 s) and hard-negative (4,967 s) training; OLMo evaluation"
+  },
+  "d110_w2": {
+   "stopped_et": "2026-12-29T22:05:45-05:00",
+   "healthy_et": "2026-12-29T22:51:41-05:00",
+   "downtime_s": 2756,
+   "content": "Phase C: full-FT smoke, two full-FT runs (1,167 s each), evaluation of both full models"
+  },
+  "d110_w3": {
+   "downtime_s": 752,
+   "healthy_et": "2026-12-29T23:05:37-05:00",
+   "content": "A3: rebuilt API-Bank test, Qwen + Granite re-evaluation (OLMo job refused: freeze not yet committed)"
+  },
+  "d110_w4": {
+   "stopped_et": "2026-12-29T23:06:47-05:00",
+   "healthy_et": "2026-12-29T23:18:35-05:00",
+   "downtime_s": 708,
+   "content": "A3: OLMo on the rebuilt API-Bank test"
+  }
+ },
+ "downtime_total_s": 17704,
+ "downtime_total": "4 h 55 min 4 s",
+ "preflight_each_window": "health 200, 0 running, 0 waiting, 0 client connections; launch argv identical to scripts/gpu/vllm_original_launch.sh",
+ "restore_verification_final": {
+  "health": 200,
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "max_model_len": 4096,
+  "test_inference": [
+   "4",
+   "Paris"
+  ],
+  "gpu_mem_mib": 20205,
+  "xid": 0,
+  "leftover_processes": 0,
+  "launch_argv": "identical"
+ },
+ "gpu_hours_exclusive": 4.92,
+ "models_downloaded": "allenai/OLMo-2-1124-7B-Instruct @ 470b1fba1ae01581f270116362ee4aa1b97f4c84 (Apache-2.0; 14 GB, node HF cache; weights not committed)",
+ "adapters_trained": {
+  "o_m3_s42": "8026d784e3e7a66d8fc10df1490c78818a085f0d9dc928a5fb5a2eabf70dc13c",
+  "o_m4_s42": "ea2aeb2eedd24a01e45b71af13f9a43326a6f8d786ce782226829a37a2cabd4c"
+ },
+ "hardware_guard": {
+  "samples": 569,
+  "peak_temp_c": 76,
+  "new_xid": 0,
+  "hardware_stop": false
+ }
+}

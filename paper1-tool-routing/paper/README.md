@@ -17,3 +17,7 @@ This folder holds the ACL-format manuscript of Paper 1. Each version is a self-c
 - **Style files:** the official ACL files (`acl.sty`, `acl_natbib.bst`, from github.com/acl-org/acl-style-files), unmodified.
 - **Numbers:** every number comes from registered analysis outputs in `results/` through `scripts/make_numbers.py`. A missing value stops the build, and no number is typed by hand except the labelled Tier 1 / Tier 2 summary.
 - **Claims:** each version records which claim-matrix rows it relies on (its `README.md`).
+
+## Additional evidence materials (not a manuscript version)
+
+- [`d110_materials/`](d110_materials/): manuscript-ready D-110 tables (`tables.md`) and figures (`fig_d110_prevalence.pdf`, `fig_d110_tradeoff.pdf`) with their generators. Claim revisions: `reports/D110_manuscript_evidence_update.md`. A revised draft should be a new version folder.

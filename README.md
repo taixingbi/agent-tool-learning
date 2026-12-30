@@ -85,6 +85,18 @@ The focus is training and evaluation, not a new agent framework.
       - **H5:** rankings reverse between 10 % and 90 % NO_CALL.
       - **H6:** consistent across families and adapter seeds ([statistics](reports/ACL6_statistical_analysis.md)).
     - **Decision:** **GO for ACL manuscript preparation** with a restricted claim set ([decision](reports/ACL6_research_decision.md), [claim matrix](reports/ACL_final_claim_matrix.md)). The ACL-6 holdout is spent.
+  - **D-110: generalization and robustness extension.** Four gpu-node-1 windows, 4 h 55 min of downtime (restored).
+    - **What was added:**
+      - an independent benchmark (API-Bank, routing-only);
+      - a fresh internal holdout (ACL-7);
+      - a third model family at 7B (OLMo 2, the D-107 LoRA recipe);
+      - an exploratory full fine-tuning vs LoRA ablation.
+    - **Results:**
+      - **SFT beyond a calibrated threshold (H1)** and the **hard-negative missed-call cost (H2)** replicate in all three families on both new sets.
+      - **The ranking reversal (H3)** is partially replicated and depends on how NO_CALL lists are constructed.
+      - **The hard-negative pattern also appears under full fine-tuning** (exploratory).
+    - **Integrity:** the first API-Bank evaluation was invalid (duplicate ids) and was re-run once; this is disclosed.
+    - **Decision:** **GO for manuscript preparation with narrowed claims** ([decision](reports/D110_research_decision.md), [final report](reports/D110_final_report.md)).
 - **Paper 2 (working): continual skill learning in non-stationary agent environments.** Literature and datasets only; not started.
 
 **Earlier status (2026-12-25): one preparatory stage and two papers (D-072).** See [REPOSITORY_INDEX.md](REPOSITORY_INDEX.md) and [MIGRATION_MAP.md](reports/MIGRATION_MAP.md). The table below is the D-072 structure; its "Paper 1" row is the completed post-training study (D-073 to D-095), which is now the post-training half of the skill-first comparison.

@@ -261,3 +261,29 @@ SENSITIVE_RE='<operator pattern>' bash scripts/acl6_run.sh 240     # gpu-node-1 
 | Version index and conventions | `paper1-tool-routing/paper/README.md` |
 | First ACL draft (review mode) | `paper1-tool-routing/paper/v2.0_acl_2026-12-29/` (`main.tex`, `sections/`, `main.pdf`; numbers and tables generated from `results/ACL6_analysis.json` by `scripts/make_numbers.py`; figures by `scripts/make_figures.py`) |
 | Earlier Typst manuscripts | `paper1-post-training/manuscript/v1.0`–`v1.2` (unchanged) |
+
+## D-110: generalization and robustness extension (gpu-node-1; four windows)
+
+| Kind | Location |
+|---|---|
+| Preregistration, amendments, freezes | `reports/D110_preregistration.md`, `reports/D110_preregistration_amendments.md` (A1–A3), `results/D110_freeze.json`, `results/D110_phasec_freeze.json` |
+| Data | API-Bank raw (gitignored) `data/raw/d110/apibank/`; items `data/processed/pt/d110/apibank_{test,cal}.jsonl`; ACL-7 `data/processed/pt/acl7/{holdout,cal}.jsonl`; OLMo inputs `data/processed/pt/d110/inputs/` (all gitignored); manifests `data/manifests/derived/pt_d110_apibank.json`, `pt_acl7.json`, `pt_d110_inputs.json`; exposure audit `results/D110_contamination.json` |
+| Code | `paper1-post-training/acl/d110_apibank_build.py`, `d110_acl7_build.py`, `d110_make_inputs.py`, `d110_contamination.py`, `d110_analyze.py` (registered), `d110_phasec.py` (exploratory), `d110_freeze.py`, `d110_phasec_freeze.py`; `src/training/d110_fullft_train.py`; config `paper1-post-training/configs/d110_sft_olmo.yaml`; tests `tests/test_d110.py` |
+| Windows | `scripts/d110_run{,_w2,_w3,_w4}.sh`, `scripts/d110/{eval,eval_full,eval_apibank}.sh`, `scripts/gpu/{serve_d110,d110_train,d110_fullft}.sh`, `scripts/gpu/plans/d110_w{1,2,3,4}.plan` (+ jobs); record `results/D110_windows.json` |
+| Results | `results/D110_analysis.json`, `results/D110_phasec.json`, `results/D110_sealed_hashes.json` (rows gitignored under `results/pt_runs/d110/`; invalid first-run API-Bank rows quarantined in `sealed/invalid_A3/`) |
+| Reports | `reports/D110_independent_benchmark_audit.md`, `D110_cross_model_generalization.md`, `D110_full_finetuning_vs_lora.md`, `D110_statistical_analysis.md`, `D110_manuscript_evidence_update.md`, `D110_research_decision.md`, `D110_final_report.md` |
+| Manuscript materials | `paper1-tool-routing/paper/d110_materials/` (tables, figures, generators) |
+| Data status | API-Bank test split and ACL-7 holdout **spent** (API-Bank evaluated twice: invalid first run + one valid run, A3) |
+
+**Reproduce D-110:**
+
+```bash
+.venv/bin/python -I paper1-post-training/acl/d110_apibank_build.py
+PYTHONHASHSEED=0 .venv/bin/python -I paper1-post-training/acl/d110_acl7_build.py
+HF_HUB_OFFLINE=1 .venv/bin/python -I paper1-post-training/acl/d110_make_inputs.py
+HF_HUB_OFFLINE=1 .venv-bfcl/bin/python -I paper1-post-training/acl/d110_contamination.py
+bash scripts/d110_run.sh 420        # gpu-node-1 windows; owner authorization required (then _w2, _w3, _w4)
+.venv/bin/python -I paper1-post-training/acl/d110_analyze.py
+.venv/bin/python -I paper1-post-training/acl/d110_phasec.py
+.venv/bin/python -I paper1-tool-routing/paper/d110_materials/make_d110_tables.py
+```

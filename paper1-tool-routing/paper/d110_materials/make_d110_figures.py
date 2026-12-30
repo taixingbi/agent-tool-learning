@@ -57,11 +57,12 @@ for r, (ds, dname) in enumerate(DSN):
     for c, (fam, fname) in enumerate(FAMS):
         ax = axs[r, c]
         lv = A["datasets"][ds]["levels"].get(fam, {})
+        OFF = {"R0": (-24, 4), "R1": (5, -9), "SFT": (5, 4), "HN": (-30, -10)}
         for arm, lab, col, mk in (("R0", "Base", INK2, "o"), ("R1", "Base + $\\tau$", C1, "s"), ("SFT", "SFT", C2, "o"), ("HN", "HN SFT", C3, "D")):
             if arm in lv:
                 x, y = lv[arm]["nocall_acc"]["point"], lv[arm]["call_acc"]["point"]
                 ax.plot([x], [y], mk, color=col, ms=5, markeredgecolor="white", markeredgewidth=0.6)
-                ax.annotate(lab, (x, y), textcoords="offset points", xytext=(4, 3), fontsize=5.5, color=INK)
+                ax.annotate(lab, (x, y), textcoords="offset points", xytext=OFF[arm], fontsize=5.5, color=INK)
         ax.set_xlim(0, 105)
         ax.set_ylim(0, 105)
         if r == 0:

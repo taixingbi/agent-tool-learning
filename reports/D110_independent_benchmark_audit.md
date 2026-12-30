@@ -75,3 +75,23 @@
 - large candidate sets (native K ≤ 4; constructed K ≤ 10).
 
 **Size:** 212 dialogues give wide intervals for small effects. The registered thresholds are 3 pp, and 5 pp for missed calls.
+
+## 5. Execution note and outcome (added after evaluation)
+
+**Pipeline defect (amendment A3).** The first build keyed items by the dataset's per-dialogue `id`, which restarts at 0 in every dialogue file. The evaluator then served many items another item's prompt.
+- **First evaluation:** invalid, quarantined (`results/pt_runs/d110/sealed/invalid_A3/`) and not reported.
+- **Fix:** the items were rebuilt with position-based ids (the calibration split is byte-identical to the evaluated one).
+- **Re-evaluation:** the API-Bank test split was evaluated **once more**, in windows `d110_w3` / `d110_w4`.
+- **Disclosure:** the set is reported as re-opened once because of a pipeline defect.
+
+**Phase A decision gate A4** (registered; Holm over 24; `reports/D110_statistical_analysis.md`):
+
+| Finding | API-Bank | Per family (Qwen / Granite / OLMo) |
+|---|---|---|
+| H1: SFT + τ − base + τ at 50 % NO_CALL | **supported** | +11.8 / +12.5 / +11.8 |
+| H2: HN − SFT missed calls | **supported** | +32.8 / +8.9 / +23.8 |
+| H3: ranking reversal | **partially supported** | reversal / no (SFT ahead at 90 %, −4.0) / reversal |
+
+**Native lists** (the dataset's own 1–4 APIs, CALL only, secondary):
+- standard SFT raises correct-tool accuracy for Qwen (81.2 → 88.0) and Granite (58.9 → 73.2), and not for OLMo (76.9 → 74.7);
+- hard-negative SFT lowers it against standard SFT in all three (65.9, 70.7, 64.2).

@@ -155,3 +155,17 @@ This lists what prevents stronger conclusions from the Paper 1 evidence. Every l
     - **Prevalence:** prevalence curves reweight fixed class pools; they are not independent experiments.
     - **H6:** the consistency score includes degenerate GEPA checks; it is supported for the post-training findings only.
     - Details: [ACL6_research_decision.md](ACL6_research_decision.md) §4.
+64. **D-110 (generalization and robustness)** leaves these limits:
+    - **NO_CALL construction:** NO_CALL items in both new sets are gold-removed lists. The hard-negative mechanism differs from the dataset-offered lists of ACL-6.
+    - **API-Bank:**
+      - routing-only, not the official metric;
+      - native K ≤ 4;
+      - its test split was evaluated twice because of a duplicate-id pipeline defect; the first run is invalid and disclosed.
+    - **OLMo:**
+      - one seed;
+      - family and size are confounded;
+      - the in-process adapter reload check was not run (amendment A1).
+    - **Phase C:** exploratory (one seed; untuned full-FT learning rate; Adafactor).
+    - **Exposure:** foundation-model exposure is unknown; 118 of 240 ACL-7 requests were training inputs of discontinued pre-ACL checkpoints.
+    - **Labels:** no human label audit.
+    - Details: [D110_research_decision.md](D110_research_decision.md).
