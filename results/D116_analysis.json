@@ -8996,5 +8996,76 @@
     }
    }
   }
+ },
+ "definitions": {
+  "original_hn_vs_base": {
+   "cells": 9,
+   "count_by_cutoff": {
+    "joint_tolerance_0_class_drop_3": 8,
+    "joint_tolerance_0_class_drop_5": 8,
+    "joint_tolerance_0_class_drop_8": 7,
+    "joint_tolerance_0_class_drop_10": 7,
+    "joint_tolerance_1_class_drop_3": 8,
+    "joint_tolerance_1_class_drop_5": 8,
+    "joint_tolerance_1_class_drop_8": 7,
+    "joint_tolerance_1_class_drop_10": 7,
+    "joint_tolerance_2_class_drop_3": 8,
+    "joint_tolerance_2_class_drop_5": 8,
+    "joint_tolerance_2_class_drop_8": 7,
+    "joint_tolerance_2_class_drop_10": 7
+   },
+   "count_by_alternative_definition": {
+    "joint_not_significantly_lower_and_call_significantly_lower": 8,
+    "joint_noninferior_within_1_point_by_interval_and_call_drop_5_by_interval": 6,
+    "joint_significantly_higher_and_call_drop_5_by_interval": 6
+   },
+   "values": {
+    "I2.q": [
+     3.991,
+     -15.903,
+     29.659
+    ],
+    "I2.g": [
+     1.526,
+     -7.431,
+     13.082
+    ],
+    "I3.q": [
+     3.623,
+     -18.237,
+     25.483
+    ],
+    "I3.g": [
+     0.06,
+     -12.198,
+     12.319
+    ],
+    "I3.o": [
+     7.367,
+     -13.406,
+     28.14
+    ],
+    "API-Bank.q": [
+     12.155,
+     -29.323,
+     53.634
+    ],
+    "API-Bank.g": [
+     5.89,
+     15.789,
+     -4.01
+    ],
+    "API-Bank.o": [
+     14.035,
+     -20.927,
+     48.997
+    ],
+    "I4.q": [
+     4.079,
+     -17.368,
+     25.526
+    ]
+   }
+  }
  }
 }
