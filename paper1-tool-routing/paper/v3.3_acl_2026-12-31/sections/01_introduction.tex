@@ -1,0 +1,17 @@
+\section{Introduction}
+\label{sec:intro}
+
+Before an LLM agent writes any arguments, it makes a routing decision: call one of the offered tools, or call none. Benchmarks such as BFCL \citep{patil2025bfcl}, MetaTool \citep{huang2024metatool} and When2Call \citep{ross2025when2call} test this decision, and methods are often compared by one aggregate score that counts a correct tool and a correct decline alike. We call it \emph{joint accuracy}.
+
+A common way to improve a router is to fine-tune it on hard candidate lists, whose distractors are mined around the correct tool, as in dense retrieval \citep{karpukhin2020dpr}. This paper is about a side effect. Mining needs a correct tool. A request that no tool can serve has none, so in data built this way near-miss tools appear only when the answer is a call. The candidate list then gives away the label, and a model can learn to decide from the list instead of the request.
+
+We find that models do so, and that the usual metric does not show it. After hard-negative fine-tuning, a router that is asked for real-time stock quotes answers correctly if the other tools are also about stocks, and declines if they are unrelated, although the right tool is listed both times (Table~\ref{tab:flips}). The model declines more often in general, which helps on requests that cannot be served, so joint accuracy holds or rises.
+
+To describe such effects we report three quantities separately: how well a model picks among tools, how well its call score separates serviceable from unserviceable requests, and how often it calls. Separating sensitivity from response bias is the classical concern of signal detection theory \citep{green1966sdt} and has been applied to LLM answers \citep{cacioli2026signal}, agent abstention \citep{liu2026agentabstain} and the decision to act \citep{dong2026criterion}. We use it as an instrument and do not claim it as new. Our contributions are:
+
+\begin{itemize}
+\item \textbf{A shortcut in candidate lists.} Mining negatives around the gold tool makes the list alone predict the label (AUROC \val{sh.S2.auroc}). Models trained on such lists miss calls when the listed tools are unrelated, even for the same request and gold tool (\S\ref{sec:distribution}).
+\item \textbf{A controlled intervention.} Breaking the association, with requests, labels and list counts fixed, lowers missed calls by \val{c.miss.min}--\val{c.miss.max} points in four training runs from two model families, without more false calls. Within one kind of list the models separate requests about as well as before: the shortcut moved the decision criterion (\S\ref{sec:causal}).
+\item \textbf{A regression that joint accuracy hides.} In \val{n.hidden} of \val{n.cells} model--dataset cells, hard-negative fine-tuning looks as good as or better than the base model while losing \val{n.calldrop.min}--\val{n.calldrop.max} points on requests that need a tool (\S\ref{sec:hidden}).
+\item \textbf{The limits of the repair.} Balanced lists do not beat standard fine-tuning at one matched call rate, still miss more calls, and leave a gap on API-Bank that the shortcut does not explain (\S\ref{sec:causal}). Thresholds, an optimized prompt and GRPO \citep{shao2024deepseekmath} mostly move errors from one class to the other (\S\ref{sec:attribution}).
+\end{itemize}

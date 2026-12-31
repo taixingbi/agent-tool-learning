@@ -133,8 +133,8 @@ def main():
         return s[o][min(j, len(o) - 1)]
     out["matched_rate"] = {}
     joint = lambda ok, w: 50 * ((w * ok)[call].sum() / w[call].sum() + (w * ok)[~call].sum() / w[~call].sum())  # noqa: E731
-    for run in RUNS:
-        a, b, res = V[run, "cue"], V[run, "bal"], collections.defaultdict(list)
+    for run, ref in [(r, z) for z in ("cue", "std") for r in RUNS]:
+        a, b, res = V[run, ref], V[run, "bal"], collections.defaultdict(list)
         for w in [np.ones(len(ids))] + list(W["request"][:2000].astype(float)):
             jb = joint(b["ok"], w)
             t = thr_for(a["s"], w, (w * b["called"]).sum() / w.sum())
@@ -145,7 +145,7 @@ def main():
             res["per_list_type"].append(jb - joint(native_ok(a, tt), w))
             for n, h in (("auroc_pooled", np.ones(len(ids), bool)), ("auroc_random", ~hard), ("auroc_hard", hard)):
                 res[n].append(100 * (auroc(b["s"][h], call[h], w[h]) - auroc(a["s"][h], call[h], w[h])))
-        out["matched_rate"][run] = {m: {"diff": round(x[0], 2), "ci_threshold_refitted": ci(x[1:])} for m, x in res.items()}
+        out["matched_rate"][run if ref == "cue" else run + "_vs_standard"] = {m: {"diff": round(x[0], 2), "ci_threshold_refitted": ci(x[1:])} for m, x in res.items()}
 
     # 5. training runs as the unit. Four paired runs in two families: exact sign test, and a t interval with within-family variance (2 df)
     d = np.array([[out["contrasts"][f"{f}_{s}"]["miss"]["diff"] for s in (42, 43)] for f in ("qwen", "granite")])

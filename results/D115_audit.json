@@ -656,6 +656,154 @@
      1.39
     ]
    }
+  },
+  "qwen_42_vs_standard": {
+   "one_threshold": {
+    "diff": 0.89,
+    "ci_threshold_refitted": [
+     -0.54,
+     2.17
+    ]
+   },
+   "per_list_type": {
+    "diff": 1.48,
+    "ci_threshold_refitted": [
+     0.2,
+     2.56
+    ]
+   },
+   "auroc_pooled": {
+    "diff": 1.35,
+    "ci_threshold_refitted": [
+     0.67,
+     2.04
+    ]
+   },
+   "auroc_random": {
+    "diff": 0.17,
+    "ci_threshold_refitted": [
+     -0.28,
+     0.74
+    ]
+   },
+   "auroc_hard": {
+    "diff": 4.99,
+    "ci_threshold_refitted": [
+     3.62,
+     6.48
+    ]
+   }
+  },
+  "qwen_43_vs_standard": {
+   "one_threshold": {
+    "diff": 1.13,
+    "ci_threshold_refitted": [
+     -0.1,
+     2.31
+    ]
+   },
+   "per_list_type": {
+    "diff": 1.62,
+    "ci_threshold_refitted": [
+     0.69,
+     2.71
+    ]
+   },
+   "auroc_pooled": {
+    "diff": 0.8,
+    "ci_threshold_refitted": [
+     0.17,
+     1.43
+    ]
+   },
+   "auroc_random": {
+    "diff": 0.03,
+    "ci_threshold_refitted": [
+     -0.37,
+     0.47
+    ]
+   },
+   "auroc_hard": {
+    "diff": 4.17,
+    "ci_threshold_refitted": [
+     2.67,
+     5.69
+    ]
+   }
+  },
+  "granite_42_vs_standard": {
+   "one_threshold": {
+    "diff": 0.69,
+    "ci_threshold_refitted": [
+     -0.94,
+     1.97
+    ]
+   },
+   "per_list_type": {
+    "diff": 1.13,
+    "ci_threshold_refitted": [
+     0.0,
+     2.41
+    ]
+   },
+   "auroc_pooled": {
+    "diff": 1.12,
+    "ci_threshold_refitted": [
+     0.46,
+     1.77
+    ]
+   },
+   "auroc_random": {
+    "diff": -0.23,
+    "ci_threshold_refitted": [
+     -0.7,
+     0.12
+    ]
+   },
+   "auroc_hard": {
+    "diff": 5.24,
+    "ci_threshold_refitted": [
+     3.74,
+     6.87
+    ]
+   }
+  },
+  "granite_43_vs_standard": {
+   "one_threshold": {
+    "diff": -0.2,
+    "ci_threshold_refitted": [
+     -1.57,
+     1.28
+    ]
+   },
+   "per_list_type": {
+    "diff": 1.48,
+    "ci_threshold_refitted": [
+     0.2,
+     2.41
+    ]
+   },
+   "auroc_pooled": {
+    "diff": 0.56,
+    "ci_threshold_refitted": [
+     -0.13,
+     1.25
+    ]
+   },
+   "auroc_random": {
+    "diff": -0.3,
+    "ci_threshold_refitted": [
+     -0.74,
+     0.01
+    ]
+   },
+   "auroc_hard": {
+    "diff": 4.65,
+    "ci_threshold_refitted": [
+     3.16,
+     6.22
+    ]
+   }
   }
  },
  "training_runs": {

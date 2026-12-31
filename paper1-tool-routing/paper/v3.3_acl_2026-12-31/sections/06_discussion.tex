@@ -1,0 +1,8 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{For training data.}
+The shortcut needs no mistake in any single item: it arises when distractors are built from the answer and only one class has an answer. The check is cheap: train a small classifier on the lists alone. If it predicts the label, assign near-misses independently of the label or leave them out. In our setting the simplest combination served best: standard SFT, then a threshold calibrated on data that resemble the deployment.
+
+\paragraph{For evaluation.}
+Report missed and false calls next to joint accuracy, by list construction and over a range of \nocall{} shares, against the base model and the simplest trained alternative. Match call rates before crediting a method with better decisions. Test evaluation lists for the same cue.

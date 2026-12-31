@@ -1,0 +1,42 @@
+\section{Experimental Setup}
+\label{sec:setup}
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{1.4pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Set & Requests & \nocall{} items & Lists & Families\\
+\midrule
+I1 & 576 & irrelevant & hard & Q, G\\
+I2 & 426 & irrelevant & random, hard & Q, G\\
+I3 & 207 & gold removed & random, hard & Q, G, O\\
+I4 & 190 & gold removed & random, hard & Q\\
+I5 & 370 & gold removed, & random, hard & Q, G\\
+ & & irrelevant, chat\\
+API-Bank & 212 dial. & gold removed & random & Q, G, O\\
+External & 3 sets & as published & as published & Q, G\\
+\bottomrule
+\end{tabular}
+\caption{Evaluation sets. Q: Qwen2.5-1.5B; G: Granite 3.1 2B; O: OLMo 2 7B. Thresholds and both SFT variants ran on every set, the optimized prompt on I2--I4 and API-Bank (Qwen; Granite on I2 only), and GRPO on I4 (also, descriptively, on I3 and API-Bank). I5 was built for the intervention in \S\ref{sec:causal}; one later training seed was tested on the same items. I1 and the external sets (BFCL, MetaTool, When2Call) are earlier evidence (Appendix~\ref{app:earlier}).}
+\label{tab:sets}
+\end{table}
+
+\paragraph{Models.}
+Qwen2.5-1.5B-Instruct \citep{qwen2024qwen25}, Granite 3.1 2B Instruct \citep{granite2024} and OLMo 2 7B Instruct \citep{olmo2024furious}. OLMo differs from the others in both family and size, so it tests replication, not scale.
+
+\paragraph{Evaluation sets.}
+Table~\ref{tab:sets} lists them. The internal sets I1--I5 were built one after another from public function-calling data, mainly xLAM \citep{liu2024apigen}, each excluding the requests of the earlier ones. They include tools and tool families absent from our training inputs. \emph{Random} lists hold unrelated tools. \emph{Hard} lists hold 40\% nearest neighbours of the gold tool by embedding \citep{chen2024bgem3}, 20\% lexical matches of the request, and random tools. In I3--I5 every \call{} request also appears with its gold tool removed, under the same distractor rules. I2 instead uses requests that their source labels irrelevant, with the near-miss tools the source offered. API-Bank \citep{li2023apibank} has hand-written APIs and dialogues unrelated to our training source. It has no \nocall{} requests, so we create them by removing the gold. Our scores measure routing only and are \emph{not} official benchmark results.
+
+\paragraph{Interventions.}
+\begin{itemize}
+\item \textbf{Threshold}: $\tau$ fitted for accuracy on each set's own calibration split.
+\item \textbf{Prompt}: GEPA \citep{agrawal2026gepa} rewrites the routing instructions, with a 7B reflector and selection on separate data. Tool descriptions stay fixed.
+\item \textbf{Standard SFT}: LoRA \citep{hu2022lora}, one epoch on 4{,}000 routing examples (57\% \call) with random distractors.
+\item \textbf{Hard-negative SFT}: the same requests, labels and recipe, with hard lists. Negatives are mined around the gold tool, as in dense retrieval. \nocall{} training items have no gold, so their lists get lexical matches and random tools only. \S\ref{sec:distribution} returns to this asymmetry.
+\item \textbf{GRPO}: 100 steps, 8 rollouts per prompt, from each of the base, standard and hard-negative Qwen models. The main reward is $+1$ for a correct answer, $-0.5$ for a wrong tool or false call, and $-1$ for a missed call or invalid output. A 0/1 reward is an ablation.
+\end{itemize}
+Adapters use seed 42. Seed 43 replicates both SFT variants in Qwen and Granite, and GRPO from the hard-negative start. Recipes are in Appendix~\ref{app:recipes}.
+
+\paragraph{Statistics.}
+We resample requests (dialogues for API-Bank) in a paired bootstrap with 10{,}000 draws. The intervals reflect the choice of test items for fixed trained models. They do not cover training randomness, for which we have only the second seed. No label has been checked by a human annotator (Limitations). Hypotheses, contrasts and exclusions for I2, for I3 with API-Bank, for I4 and for I5 were registered in four separate plans before evaluation, with Holm correction within each plan (10, 24, 18 and 4 tests). The smallest effect we treat as meaningful is 3 points, or 5 for missed calls. Results outside these plans are labelled secondary, or exploratory if designed after seeing results. One deviation matters: the first API-Bank run was invalid because duplicate item identifiers paired prompts with the wrong labels. We rebuilt the items and evaluated once more, so API-Bank was opened twice (Appendix~\ref{app:deviations}).

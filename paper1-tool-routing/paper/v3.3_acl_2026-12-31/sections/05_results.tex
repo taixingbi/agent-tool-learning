@@ -1,0 +1,104 @@
+\section{Results}
+\label{sec:results}
+
+\input{generated/tab_main}
+
+\subsection{A hidden regression from hard negatives}
+\label{sec:hidden}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_hidden.pdf}
+\caption{Hard-negative SFT against the base model (95\% CIs). Joint accuracy sits near or above zero in every row, while \call{} accuracy falls in all but one.}
+\label{fig:hidden}
+\end{figure}
+
+\paragraph{Joint accuracy approves; tool-requiring requests pay.}
+Compared with the base model, hard-negative SFT meets our definition of a hidden regression in \val{n.hidden} of \val{n.cells} model--dataset cells (Figure~\ref{fig:hidden}). In \val{n.jointup} of these, joint accuracy is significantly \emph{higher}. For Qwen on API-Bank, a \val{ab.q.HN-R0.joint}-point gain in joint accuracy combines \val{ab.q.HN-R0.nocall_acc} on \nocall{} items with \val{ab.q.HN-R0.call_acc} on \call{} items. Requests that need a tool are served correctly \val{ab.q.HN.call_acc}\% of the time, down from \val{ab.q.R0.call_acc}\%.
+
+\paragraph{The exception.}
+Granite on API-Bank gains on \call{} items (\val{ab.g.HN-R0.call_acc}). Its base model already under-calls there, missing \val{ab.g.R0.miss}\% of calls. A regression against the base thus depends on where the base starts.
+
+\paragraph{Against standard SFT the cost is general.}
+Hard-negative SFT adds missed calls in every cell, by \val{n.miss.min}--\val{n.miss.max} points (Table~\ref{tab:main}), and all eight registered contrasts are supported. API-Bank's 212 dialogues share 49 APIs, however. If we resample APIs instead, Granite's result there becomes inconclusive (Holm $p=0.058$); the other seven stand (Appendix Table~\ref{tab:toolclusters}). Seed 43 gives \val{rep.H3q_miss} and \val{rep.H3g_miss} on I2 (Qwen, Granite), and +20 to +23 points on I3 and API-Bank. The nine cells are not nine independent trainings: they come from three adapters per method, evaluated on several sets. Updating all of Qwen's weights instead of a LoRA adapter gives the same pattern (one seed, exploratory; Appendix Table~\ref{tab:fullft}).
+
+\paragraph{Not only a threshold.}
+If hard negatives had only made the model reluctant, matching call rates would remove its joint-accuracy gap to standard SFT. On I2 the gap does shrink, but on I3, I4 and API-Bank it remains at 5 to 13 points (Table~\ref{tab:main}, last two columns). On internal sets forced-choice accuracy is about the same, so the loss is in the call decision, not in choosing the tool. On API-Bank forced choice also falls, by 9.1 points for Qwen (1.0 with seed 43) and by 1 to 7 for the others. Seeds matter in size too: Granite's extra missed calls there are 8.9 points with one seed and 23.3 with the other.
+
+\subsection{The regression depends on the distribution}
+\label{sec:distribution}
+
+\input{generated/tab_flips}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_distribution.pdf}
+\caption{Hard-negative minus standard SFT. Left, middle: joint accuracy as the \nocall{} share is reweighted; bars are 95\% CIs of the registered contrasts at 10\% and 90\%. Right: extra missed calls by candidate-list type (post hoc; Q, G, O as in Table~\ref{tab:sets}).}
+\label{fig:distribution}
+\end{figure*}
+
+\paragraph{Class mix.}
+At 10\% \nocall, standard SFT wins in all eight registered-set cells, by 10--26 points. At 90\%, hard-negative SFT wins in six (one of them, OLMo on API-Bank, not when APIs are resampled), the OLMo result on I3 is inconclusive, and Granite on API-Bank goes the other way. A benchmark's class mix can therefore decide which training method looks better, though not in every model (Figure~\ref{fig:distribution}; Appendix Table~\ref{tab:reversal}).
+
+\paragraph{List construction.}
+On I2, I3 and I4 the extra missed calls fall almost entirely on random lists: +39 to +50 points, against $-$1 to +4 on hard lists. The effect is visible within single requests (Table~\ref{tab:flips}). With the request and gold tool held fixed, the hard-negative models miss the call on the random list and get it right on the hard list in \val{fl.hn.min}--\val{fl.hn.max} of \val{fl.pairs} pairs, across families and seeds; the reverse happens at most \val{fl.rev.max} times. For the base and standard SFT models the first count is at most \val{fl.oth.max}. Yet random lists are the easy case: standard SFT nearly solves them (AUROC above 99), and the hard-negative model \emph{separates} the classes there about as well, within 0.6 points (Appendix Table~\ref{tab:construction}). It has moved its operating point: when the listed tools are unrelated to one another, it declines. Seed 43 shows the same split in both families (Appendix Table~\ref{tab:listtypes}).
+
+\paragraph{A list-dependent criterion on internal sets.}
+One shared threshold cannot undo shifts that differ by list type. In an exploratory analysis we match standard SFT's call rate on the test items themselves, first overall and then separately on random and hard lists. The deficit of 6.5 to 8.0 points on I3 and I4 shrinks to between $-1.0$ and $+0.2$, with every interval including zero. What looks like lost discrimination on internal sets is thus mostly a criterion that depends on the kind of list.
+
+\paragraph{API-Bank is different.}
+API-Bank has only random lists. Here AUROC is lower than after standard SFT within each list length (by 2.6 to 8.0 points), and matching rates per length leaves 4 to 8 points. So on API-Bank hard-negative SFT does discriminate less well than standard SFT. Resampling APIs does not change this. We do not know why.
+
+\subsection{Intervening on the training lists}
+\label{sec:causal}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_causal.pdf}
+\caption{The intervention (I5; 95\% CIs). Left: share of near-miss lists by label in the matched training sets, and how well the list alone predicts the label. Middle: missed calls by list type; the original hard-negative (HN) and standard models are references. Right: balanced minus cue-kept training.}
+\label{fig:causal}
+\end{figure*}
+
+\input{generated/tab_missed}
+
+\paragraph{The cue.}
+Our negatives are neighbours of the gold tool, so near-miss lists occur in training only when the answer is a call. A classifier that sees list features but neither the request nor the gold tool separates \call{} from \nocall{} training items with AUROC \val{sh.S2.auroc} for hard-negative data and \val{sh.S1.auroc} for standard data (50 means no cue). The cue comes from the mining step, not from tool-calling data in general: in two public training sources, similarity within the list predicts the label only weakly at equal list length (\val{pa.x} for xLAM with its irrelevance set) or not at all (\val{pa.w} for When2Call; Appendix~\ref{app:causal}).
+
+\paragraph{Design.}
+We registered a test before training. Three new sets share the same 4{,}000 requests, labels, list sizes and gold positions; unlike the original data, they include requests whose gold tool was removed and requests that need no tool (Appendix~\ref{app:causal}). The \emph{cue-kept} set gives near-miss lists to \call{} items only, as before. The \emph{balanced} set contains equally many near-miss lists but assigns them independently of the label, which lowers the list-only AUROC from \val{sh.S4.auroc} to \val{sh.S3.auroc}. A third set, trained for Qwen only, has no near-miss lists (\val{sh.S5.auroc}). We train Qwen and Granite with two seeds each and evaluate on I5. Granite's second seed was added after the other results were known, under its own frozen plan. All seeds are tested on the same requests, so the second seed replicates the training run, not the test.
+
+\paragraph{Removing the cue removes most of the control's extra misses.}
+The cue-kept models reproduce the behaviour: they miss \val{c.q.S4.rand.miss}\% (Qwen) and \val{c.g.S4.rand.miss}\% (Granite) of calls on random lists and under 3\% on hard lists. Balanced training lowers missed calls by \val{c.q.dm} points~\val{c.q.S3-S4.core.miss.ci} for Qwen and \val{c.g.dm}~\val{c.g.S3-S4.core.miss.ci} for Granite (Figure~\ref{fig:causal}), and call flips between the two lists of the same request by \val{c.q.S3-S4.fliprel}\% and \val{c.g.S3-S4.fliprel}\%. All four registered tests are supported. Seed 43 agrees in sign: \val{c.q.S3b-S4b.core.miss}~\val{c.q.S3b-S4b.core.miss.ci} for Qwen and \val{c.g.S3b-S4b.core.miss}~\val{c.g.S3b-S4b.core.miss.ci} for Granite. False calls fall by 3 to 6 points and forced choice changes by less than one. The false-call part depends on labels that no human has checked: without items for which an AI reader found a suitable tool, Qwen's drop shrinks from 4.0 to 1.9 points. Missed calls do not depend on these labels. One cost is visible: on \emph{hard} lists, missed calls rise by \val{c.hard.min} to \val{c.hard.max} points.
+
+\paragraph{How precise is this?}
+The intervals above cover the choice of test requests for fixed trained models. Training adds variation that they do not show: the two seeds differ by \val{au.q.sd} points in Qwen and \val{au.g.sd} in Granite, more than request sampling explains. The direction is the same in all four runs; the size is uncertain. A rough interval that treats runs as the unit is \val{au.mean}~\val{au.t} (post hoc, 2 degrees of freedom).
+
+\paragraph{On I5, what was repaired is the criterion.}
+At one matched call rate, balanced training is still \val{c.m1.min} to \val{c.m1.max} points better in joint accuracy than cue-kept training. Matched separately on random and hard lists, the difference is between \val{au.cue.per_list_type.min} and \val{au.cue.per_list_type.max}, and every interval lies within $\pm$2 points, also when thresholds are refitted in each draw. The matching uses test scores and is a diagnostic, not a deployable method. The cue had taught a list-dependent criterion, as \S\ref{sec:distribution} suggested, with no sizeable loss of discrimination within a kind.
+
+\paragraph{How much of the original regression does the cue explain?}
+Balanced training removes \val{de.ctl.min} to \val{de.ctl.max}\% of the missed calls that the cue-kept control makes beyond standard SFT (Table~\ref{tab:missed}). Measured against the \emph{original} hard-negative models the step is smaller, especially for Qwen: \val{de.cue.min} to \val{de.cue.qwen_42}\% of their extra misses, and \val{de.cue.granite_43} to \val{de.cue.granite_42}\% for Granite. In Qwen, half of the extra misses are already gone in the control, which keeps the cue but has a wider mix of \nocall{} requests. That mix was not varied by itself, so we cannot attribute this part.
+
+\paragraph{Balancing is a repair, not a better method.}
+In Qwen, training without near-misses lowers missed calls about as much (\val{c.q.S5-S4.core.miss}~\val{c.q.S5-S4.core.miss.ci}) and is within one point of balanced training in joint accuracy, so harder refusals are not needed for the gain. Against standard SFT, balanced training misses \val{c.s1m.min} to \val{c.s1m.max} points more calls on I5 and makes fewer false calls. At one matched call rate the joint difference is between \val{au.std.one_threshold.min} and \val{au.std.one_threshold.max} points, with every interval including zero. On hard lists alone its AUROC is \val{au.std.auroc_hard.min} to \val{au.std.auroc_hard.max} points higher, but the cue-kept models share most of that gain, the hard lists of I5 carry a cue of their own (Appendix~\ref{app:causal}), and standard SFT saw a different mix of \nocall{} requests.
+
+\paragraph{API-Bank: a benefit, and a gap the cue does not explain.}
+On this descriptive re-use, balanced training misses 8 to 12 points fewer calls than cue-kept training. Here discrimination improves as well: AUROC rises by 3 to 6 points and joint accuracy at a matched call rate by 5 to 8 (Appendix Table~\ref{tab:apibankcausal}). So the criterion is not the whole story here. Yet balanced Qwen still misses \val{ab.d13.q} and \val{ab.d13.qb} points more calls than standard SFT, and the model trained without near-misses does no better. It also still meets our definition of a hidden regression against the base model (with one of two seeds if APIs are resampled), which it does not on I3 or I5. For Granite the two seeds disagree: the gap is \val{ab.d14.g} with one and \val{ab.d14.gb}~\val{tc.granite_43.S3-S1.miss.ci} with the other, where joint accuracy is also \val{tc.granite_43.S3-S1.joint@0.5} points. Most of that swing comes from standard SFT, whose missed calls drop from 21.8\% to 9.3\% between seeds.
+
+\paragraph{What is and is not identified.}
+The association in the training data causes the behaviour for this recipe. In the control the association is total: no \call{} item has a random list. ``The model reads the list as a cue'' and ``the model never saw a call on such a list'' therefore predict the same result. We tested no weaker association, and which list property the models use is open. Nor is this the only route to missed calls: near-misses placed in \emph{refusals} can lower live calls too \citep{liang2026toolsinsideout}.
+
+\subsection{Other interventions, same measurements}
+\label{sec:attribution}
+
+Appendix Figure~\ref{fig:decomposition} applies the same measurements to other interventions.
+
+\paragraph{Standard SFT improves discrimination.}
+With both models at their own calibrated thresholds, standard SFT beats the base by \val{n.sft.min}--\val{n.sft.max} points of Joint$_{.5}$ in all eight registered contrasts (Table~\ref{tab:main}, third column). On I3 and API-Bank, forced choice rises by 3.6--8.3 points and AUROC by 8.1--11.6; the joint gain persists at a matched call rate (Appendix Table~\ref{tab:sft}).
+
+\paragraph{Thresholds and the optimized prompt change propensity.}
+A threshold cannot change discrimination. The GEPA prompt \citep{agrawal2026gepa} behaves much the same: on I2 it changes Qwen's forced-choice accuracy by \val{p.H1q_forced}~\val{p.H1q_forced.ci} and AUROC by \val{p.H1q_auroc}~\val{p.H1q_auroc.ci}, below our 3-point margin. For Granite, no candidate beat the original prompt in development. One optimizer with a small reflector shows no general limit of prompting.
+
+\paragraph{GRPO trades one error for the other.}
+\phantomsection\label{sec:grpo}%
+Started from the hard-negative Qwen model, GRPO lowers missed calls on I4 by 13.4 points~\val{d111.acl8.G5.miss.ci} and raises joint accuracy by \val{i4.hr.G5-G2.joint}~\val{i4.hr.G5-G2.joint.ci}. But false calls rise by 8.6~\val{d111.acl8.G5.fc.ci}, above the 5-point tolerance we had registered, while forced choice, AUROC and matched-rate accuracy (\val{d111.acl8.G5.mr}~\val{d111.acl8.G5.mr.ci}) barely move (Appendix Figure~\ref{fig:grpo}). Seed 43 repeats this ($-$14.2 missed, +9.5 false), as does a 0/1 reward. The false calls appear on hard lists (+16.6), whose labels are the least certain. After standard SFT, GRPO changes discrimination by less than one point; from the base model it adds less than half of what standard SFT adds. This is one 1.5B model, one reward family and 100 steps in which most rollout groups gave no signal, not a claim about RL.

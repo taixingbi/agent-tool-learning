@@ -1,0 +1,202 @@
+{
+ "decision": "D-115",
+ "status": "post hoc, data only",
+ "sources": {
+  "xlam_plus_irrelevance": {
+   "rows_as_distributed": {
+    "no_call_under2_tools": 3274,
+    "no_call_2plus_tools": 4226,
+    "call_under2_tools": 15410,
+    "call_2plus_tools": 44590
+   },
+   "used": {
+    "call": 7500,
+    "no_call": 4226
+   },
+   "mean_list_length": {
+    "call": 3.43,
+    "no_call": 2.99
+   },
+   "list_length_only": {
+    "auroc": 64.6,
+    "auroc_ci95": [
+     63.7,
+     65.5
+    ],
+    "permuted": 43.1
+   },
+   "similarity": {
+    "auroc": 67.8,
+    "auroc_ci95": [
+     67.1,
+     68.8
+    ],
+    "permuted": 50.4,
+    "within_equal_length": 57.0,
+    "within_equal_length_ci95": [
+     55.8,
+     58.3
+    ]
+   },
+   "similarity_and_description_length": {
+    "auroc": 70.2,
+    "auroc_ci95": [
+     69.3,
+     71.3
+    ],
+    "permuted": 50.8,
+    "within_equal_length": 61.9,
+    "within_equal_length_ci95": [
+     60.7,
+     63.2
+    ]
+   }
+  },
+  "when2call_pref": {
+   "rows_as_distributed": {
+    "no_call_under2_tools": 2269,
+    "no_call_2plus_tools": 3731,
+    "call_under2_tools": 928,
+    "call_2plus_tools": 2072
+   },
+   "used": {
+    "call": 2072,
+    "no_call": 3731
+   },
+   "mean_list_length": {
+    "call": 3.55,
+    "no_call": 3.33
+   },
+   "list_length_only": {
+    "auroc": 56.7,
+    "auroc_ci95": [
+     55.3,
+     58.2
+    ],
+    "permuted": 49.2
+   },
+   "similarity": {
+    "auroc": 53.1,
+    "auroc_ci95": [
+     51.7,
+     54.7
+    ],
+    "permuted": 49.4,
+    "within_equal_length": 48.5,
+    "within_equal_length_ci95": [
+     47.2,
+     50.2
+    ]
+   },
+   "similarity_and_description_length": {
+    "auroc": 53.2,
+    "auroc_ci95": [
+     51.6,
+     54.9
+    ],
+    "permuted": 49.7,
+    "within_equal_length": 48.6,
+    "within_equal_length_ci95": [
+     46.8,
+     50.3
+    ]
+   }
+  },
+  "train_std": {
+   "rows_as_distributed": {
+    "no_call_2plus_tools": 1720,
+    "call_2plus_tools": 2280
+   },
+   "used": {
+    "call": 2280,
+    "no_call": 1720
+   },
+   "mean_list_length": {
+    "call": 26.23,
+    "no_call": 24.51
+   },
+   "list_length_only": {
+    "auroc": 50.5,
+    "auroc_ci95": [
+     48.8,
+     52.1
+    ],
+    "permuted": 49.7
+   },
+   "similarity": {
+    "auroc": 52.3,
+    "auroc_ci95": [
+     50.5,
+     53.9
+    ],
+    "permuted": 49.9,
+    "within_equal_length": 52.0,
+    "within_equal_length_ci95": [
+     50.0,
+     53.7
+    ]
+   },
+   "similarity_and_description_length": {
+    "auroc": 52.4,
+    "auroc_ci95": [
+     50.4,
+     54.3
+    ],
+    "permuted": 50.1,
+    "within_equal_length": 51.7,
+    "within_equal_length_ci95": [
+     49.6,
+     53.5
+    ]
+   }
+  },
+  "train_hn": {
+   "rows_as_distributed": {
+    "no_call_2plus_tools": 1720,
+    "call_2plus_tools": 2280
+   },
+   "used": {
+    "call": 2280,
+    "no_call": 1720
+   },
+   "mean_list_length": {
+    "call": 26.23,
+    "no_call": 24.51
+   },
+   "list_length_only": {
+    "auroc": 50.5,
+    "auroc_ci95": [
+     48.8,
+     52.1
+    ],
+    "permuted": 49.7
+   },
+   "similarity": {
+    "auroc": 92.3,
+    "auroc_ci95": [
+     91.4,
+     93.1
+    ],
+    "permuted": 48.6,
+    "within_equal_length": 92.1,
+    "within_equal_length_ci95": [
+     91.2,
+     92.9
+    ]
+   },
+   "similarity_and_description_length": {
+    "auroc": 92.6,
+    "auroc_ci95": [
+     91.7,
+     93.4
+    ],
+    "permuted": 51.0,
+    "within_equal_length": 92.5,
+    "within_equal_length_ci95": [
+     91.6,
+     93.4
+    ]
+   }
+  }
+ }
+}
