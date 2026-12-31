@@ -15,3 +15,7 @@
 | A9 | How many items does the audit need? | AUROC of the list-only classifier against sample size | – | – |
 
 Uncertainty: bootstrap over requests; for API-Bank over gold APIs. No correction for multiple tests; no p-value will be called confirmatory. All results are reported, including null ones.
+
+## Addition after A6, before it was run
+
+A6 showed that one API, `GetUserToken`, carries about half of the API-Bank gap. It is a prerequisite call: the user asks for something else, and logging in must come first. **A10 (new hypothesis):** the balanced, cue-kept and no-near-miss sets contain requests whose tool was removed; standard SFT data do not. This may teach stricter matching between request and tool. *Prediction:* balanced minus standard SFT missed calls concentrate where the gold tool is weakly similar to the request, on I5, I3 and API-Bank, and the same holds for the no-near-miss set. *Weakened if* there is no such gradient.

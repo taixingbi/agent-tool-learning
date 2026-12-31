@@ -64,7 +64,7 @@ def main():
                  "len_mean": np.mean([len(t) for t in T]), "req_max": qs[0], "req_second": qs[1], "req_mean": q.mean(), "req_n_near": int((q > 0.5).sum()), "req_jac_max": max(jac(wq, t) for t in tk), "req_centre_cos": q[hub]}
             row = {k: round(float(v), 5) for k, v in f.items()}
             row.update(id=r["id"], label=int(r["label"] == "tool"), type=str(r.get("subtype")), track=str(r.get("track")), pid=str(r["provenance"].get("pid") or r["id"]), tool=r.get("gold_name") or r["provenance"].get("removed_gold"),
-                       gold_req_rank=None if g is None else int((q > q[g]).sum()), gold_pos=None if g is None else round(g / (K - 1), 3), gold_nn=None if g is None else round(float(np.nanmax(S[g])), 5), family=r["provenance"].get("family"))
+                       gold_req_cos=None if g is None else round(float(q[g]), 5), gold_req_rank=None if g is None else int((q > q[g]).sum()), gold_pos=None if g is None else round(g / (K - 1), 3), gold_nn=None if g is None else round(float(np.nanmax(S[g])), 5), family=r["provenance"].get("family"))
             rows.append(row)
         out[n] = rows
         print(n, len(rows), flush=True)

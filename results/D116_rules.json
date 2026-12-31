@@ -1,0 +1,245 @@
+{
+ "decision": "D-116",
+ "status": "exploratory",
+ "requests": 4000,
+ "rules": {
+  "gold_mined_all": {
+   "auroc": 98.8,
+   "ci95": [
+    98.5,
+    99.0
+   ],
+   "single_feature_centre_similarity": 97.7,
+   "call_against": {
+    "intrinsic": 98.6,
+    "irrelevant": 98.8,
+    "unavailable": 98.7
+   },
+   "by_sample_size": {
+    "50": {
+     "median": 94.4,
+     "p05": 88.8,
+     "p95": 96.7
+    },
+    "100": {
+     "median": 95.8,
+     "p05": 91.9,
+     "p95": 97.4
+    },
+    "200": {
+     "median": 96.1,
+     "p05": 94.3,
+     "p95": 97.9
+    },
+    "400": {
+     "median": 97.2,
+     "p05": 96.4,
+     "p95": 98.3
+    },
+    "800": {
+     "median": 97.7,
+     "p05": 97.1,
+     "p95": 98.3
+    }
+   }
+  },
+  "gold_mined_20": {
+   "auroc": 92.1,
+   "ci95": [
+    91.2,
+    92.9
+   ],
+   "single_feature_centre_similarity": 86.8,
+   "call_against": {
+    "intrinsic": 91.8,
+    "irrelevant": 92.1,
+    "unavailable": 92.1
+   }
+  },
+  "gold_mined_10": {
+   "auroc": 77.0,
+   "ci95": [
+    75.4,
+    78.3
+   ],
+   "single_feature_centre_similarity": 63.1,
+   "call_against": {
+    "intrinsic": 77.0,
+    "irrelevant": 77.1,
+    "unavailable": 76.9
+   },
+   "by_sample_size": {
+    "50": {
+     "median": 60.9,
+     "p05": 45.4,
+     "p95": 76.0
+    },
+    "100": {
+     "median": 64.9,
+     "p05": 49.4,
+     "p95": 77.0
+    },
+    "200": {
+     "median": 68.1,
+     "p05": 61.9,
+     "p95": 76.2
+    },
+    "400": {
+     "median": 70.3,
+     "p05": 66.8,
+     "p95": 75.7
+    },
+    "800": {
+     "median": 73.0,
+     "p05": 70.4,
+     "p95": 76.7
+    }
+   }
+  },
+  "gold_mined_half_of_calls": {
+   "auroc": 73.9,
+   "ci95": [
+    72.2,
+    75.4
+   ],
+   "single_feature_centre_similarity": 73.3,
+   "call_against": {
+    "intrinsic": 74.7,
+    "irrelevant": 73.7,
+    "unavailable": 73.9
+   }
+  },
+  "gold_mined_plus_removed": {
+   "auroc": 81.5,
+   "ci95": [
+    80.0,
+    82.8
+   ],
+   "single_feature_centre_similarity": 72.0,
+   "call_against": {
+    "intrinsic": 86.3,
+    "irrelevant": 83.2,
+    "unavailable": 77.8
+   },
+   "by_sample_size": {
+    "50": {
+     "median": 61.5,
+     "p05": 51.8,
+     "p95": 76.7
+    },
+    "100": {
+     "median": 67.5,
+     "p05": 52.3,
+     "p95": 77.8
+    },
+    "200": {
+     "median": 68.0,
+     "p05": 63.3,
+     "p95": 76.1
+    },
+    "400": {
+     "median": 73.9,
+     "p05": 71.1,
+     "p95": 77.1
+    },
+    "800": {
+     "median": 75.3,
+     "p05": 73.7,
+     "p95": 78.9
+    }
+   }
+  },
+  "gold_mined_stand_in": {
+   "auroc": 71.0,
+   "ci95": [
+    69.5,
+    72.5
+   ],
+   "single_feature_centre_similarity": 41.6,
+   "call_against": {
+    "intrinsic": 80.8,
+    "irrelevant": 71.1,
+    "unavailable": 67.4
+   }
+  },
+  "independent_of_label": {
+   "auroc": 59.2,
+   "ci95": [
+    57.4,
+    61.1
+   ],
+   "single_feature_centre_similarity": 48.1,
+   "call_against": {
+    "intrinsic": 63.7,
+    "irrelevant": 60.0,
+    "unavailable": 56.8
+   }
+  },
+  "request_mined": {
+   "auroc": 68.7,
+   "ci95": [
+    67.1,
+    70.2
+   ],
+   "single_feature_centre_similarity": 69.0,
+   "call_against": {
+    "intrinsic": 78.9,
+    "irrelevant": 69.4,
+    "unavailable": 64.3
+   }
+  },
+  "retriever_top_k": {
+   "auroc": 61.6,
+   "ci95": [
+    59.9,
+    63.3
+   ],
+   "single_feature_centre_similarity": 59.6,
+   "call_against": {
+    "intrinsic": 78.4,
+    "irrelevant": 62.2,
+    "unavailable": 55.2
+   }
+  },
+  "random": {
+   "auroc": 49.8,
+   "ci95": [
+    48.2,
+    51.5
+   ],
+   "single_feature_centre_similarity": 50.1,
+   "call_against": {
+    "intrinsic": 51.5,
+    "irrelevant": 50.0,
+    "unavailable": 48.9
+   },
+   "by_sample_size": {
+    "50": {
+     "median": 45.5,
+     "p05": 34.4,
+     "p95": 63.6
+    },
+    "100": {
+     "median": 45.4,
+     "p05": 39.4,
+     "p95": 56.9
+    },
+    "200": {
+     "median": 49.1,
+     "p05": 42.9,
+     "p95": 58.6
+    },
+    "400": {
+     "median": 49.1,
+     "p05": 44.5,
+     "p95": 56.3
+    },
+    "800": {
+     "median": 49.2,
+     "p05": 46.4,
+     "p95": 53.9
+    }
+   }
+  }
+ }
+}
