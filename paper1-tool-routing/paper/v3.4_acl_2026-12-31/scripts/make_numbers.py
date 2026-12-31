@@ -3,7 +3,7 @@
   .venv/bin/python -I paper1-tool-routing/paper/v3.4_acl_2026-12-31/scripts/make_numbers.py
 
 Reads   results/D110_analysis.json, D110_phasec.json, D111_analysis.json, D112_posthoc.json, D112_intervals.json, D112_flips.json,
-        D113_analysis.json, D113_clean_analysis.json, D113_shortcut_audit.json, D114_analysis.json, D115_audit.json, D115_tool_clusters.json, D115_public_audit.json, D116_analysis.json, D116_kind.json, D116_rules.json,
+        D113_analysis.json, D113_clean_analysis.json, D113_shortcut_audit.json, D114_analysis.json, D115_audit.json, D115_tool_clusters.json, D115_public_audit.json, D116_analysis.json, D116_kind.json, D116_rules.json, D116_toolgrad.json,
         results/ACL6_analysis.json, results/ACL6_gepa_runs.json, results/ACL6_window_acl6_w1.json,
         data/manifests/derived/pt_acl6.json, results/ACL6_contamination.json
 Writes  generated/numbers.tex  (\\val{key} lookups; an undefined key stops the build)
@@ -714,6 +714,11 @@ for a_, nm_ in (("cue_kept", "Cue kept"), ("original_hn", "Original hard-neg."),
         rows.append(f"{nm_ if j_ == 0 else ''} & {d_} & " + " & ".join(f"{sg(c_['diff'])} {iv_(c_['ci95'])}" for c_ in (kd_(r_, a_, d_, "joint_per_kind_minus_one") for r_ in RR)) + " \\\\")
     rows.append(MR)
 table("tab_kind.tex", "llrrrr", "Training & Set & Qwen & Qwen, seed 43 & Granite & Granite, seed 43", rows[:-1], "Correction with one threshold per detected kind of list, against one threshold for all (change in Joint$_{.5}$, points, 95\\% CIs; exploratory). The kind is detected from the similarity among the listed tools, and all cut-offs and thresholds come from the calibration split of I4. API-Bank intervals resample APIs.", "tab:kind", star=True, size="\\small", sep="4pt")
+TG = json.loads((ROOT / "results/D116_toolgrad.json").read_text())
+for k_, n_ in (("similarity", "all"), ("without_correct_tools", "rest")):
+    put(f"x.tg.{n_}", f1(TG[k_]["auroc"]))
+    put(f"x.tg.{n_}.ci", i2_(TG[k_]["ci95"]))
+put("x.tg.gold", f1(TG["correct_tools_per_call_item_mean"]))
 PC = {r_: D16["apibank"][r_]["prerequisite_call"] for r_ in RR}
 G3 = ("qwen_42", "qwen_43", "granite_43")                         # the three runs with a gap
 rng_("x.tok.share", [100 * PC[r_]["balanced_minus_standard"]["share_of_gap_from_token"] for r_ in G3], lambda v: f"{v:.0f}")

@@ -87,3 +87,11 @@ def test_archive_wrapper_adds_only_public_material():
 @pytest.mark.parametrize("v", ["v2.0_acl_2026-12-29", "v3.0_acl_2026-12-30", "v3.1_acl_2026-12-30", "v3.2_acl_2026-12-31", "v3.3_acl_2026-12-31"])
 def test_earlier_versions_are_kept(v):
     assert (ROOT / "paper1-tool-routing/paper" / v / "main.tex").exists()
+
+
+def test_failed_public_data_prediction_is_reported():
+    t = load("D116_toolgrad.json")
+    lo, hi = t["without_correct_tools"]["ci95"]
+    assert lo < 50 < hi and t["similarity"]["auroc"] < 75
+    app = " ".join((PAPER / "sections/09_appendix.tex").read_text().split())
+    assert "against our prediction" in app and "We had predicted more than 75" in app

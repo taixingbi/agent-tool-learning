@@ -17,6 +17,7 @@
 | A7 | Definition of hidden regression | 7 or 8 of 9 cells under all 12 cut-offs; 6 to 8 under three other definitions | robust |
 | A8 | Which construction rules leak? | Any that mines around the gold for CALL. Adding tool-removed lists does not fix it | held |
 | A9 | Size of audit | About 100 items find a severe leak | – |
+| A12 | Does a published recipe leak? | ToolGrad: 67.9, and 49.2 without the correct tools | **failed** |
 | A11 | One threshold per detected kind of list? | **+5.7 to +8.7 points on Paired and Removed-A**, better than the linear correction; **+0.3 to −6.6 on API-Bank** | **partly failed** (not always within 3 points of balanced) |
 | A10 | Stricter matching as the cause of the API-Bank gap? | **Inconclusive** | mixed |
 
@@ -145,9 +146,21 @@ It beats the linear correction of A4 in all 16 comparisons (14 intervals above 0
 
 **What failed.** We predicted a remaining gap of at most 3 points and a control gain of at most 1.5. The gap reaches 6.6 for the original hard-negative models, and balanced models gain up to 2.5.
 
+## A12. A published recipe has the asymmetry, but leaks little through it
+
+ToolGrad (Zhou et al., Findings of ACL 2026) mines neighbours of the correct tools for call items and gives no-call items unrelated tools. Public sample, train split: 500 call and 100 no-call items, 10 tools each, 3.37 correct tools per call item. Script `d116_toolgrad.py`, output `results/D116_toolgrad.json`.
+
+| List-only classifier | AUROC | Predicted |
+|---|---|---|
+| All tools | 67.9 [62.6, 73.2] | above 75 |
+| Correct tools removed (and as many random tools from no-call lists) | 49.2 [42.8, 55.7] | above 65 |
+
+**Both predictions failed.** The cue comes from several correct tools that belong together. With 100 no-call items a weak cue from the distractors could be missed. Consequence: the construction rule alone does not say how much a data set leaks, so it must be measured. We still lack a public data set with a strong leak of our kind.
+
 ## What this changes in the paper
 
 1. The API-Bank gap is no longer wholly unexplained; about half sits in one kind of call.
 2. New evidence that the list, not the request, drives the effect, and that balancing removes it at the score level.
 3. Practical advice with numbers: which rules leak, and how many items to audit.
-4. The effect is a contrast between two kinds of list. No dose-response is claimed.
+4. A caution: the one published recipe with our asymmetry leaks moderately and for another reason (A12).
+5. The effect is a contrast between two kinds of list. No dose-response is claimed.

@@ -1,0 +1,73 @@
+{
+ "source": "zhongyi-zhou/toolgrad-500, train split",
+ "call_items": 500,
+ "no_call_items": 100,
+ "distinct_tools": 4542,
+ "list_sizes": [
+  10
+ ],
+ "correct_tools_per_call_item_mean": 3.37,
+ "call_items_without_a_matched_correct_tool": 0,
+ "no_call_items_that_reuse_a_call_query": 100,
+ "tools_shared_with_that_call_list": 0,
+ "similarity": {
+  "n": 600,
+  "auroc": 67.9,
+  "ci95": [
+   62.6,
+   73.2
+  ],
+  "permuted": 51.8,
+  "single_feature": {
+   "cos_mean": 68.4,
+   "cos_max": 66.8,
+   "nn_mean": 71.2,
+   "nn_sd": 60.7,
+   "nn_min": 61.8,
+   "hub_mean": 68.2,
+   "hub_top40": 68.8,
+   "hub_margin": 59.2
+  }
+ },
+ "similarity_and_description_length": {
+  "n": 600,
+  "auroc": 69.6,
+  "ci95": [
+   64.5,
+   74.8
+  ],
+  "permuted": 41.0,
+  "single_feature": {
+   "cos_mean": 68.4,
+   "cos_max": 66.8,
+   "nn_mean": 71.2,
+   "nn_sd": 60.7,
+   "nn_min": 61.8,
+   "hub_mean": 68.2,
+   "hub_top40": 68.8,
+   "hub_margin": 59.2,
+   "len_mean": 48.4,
+   "len_sd": 45.2,
+   "len_max": 46.9
+  }
+ },
+ "without_correct_tools": {
+  "n": 594,
+  "auroc": 49.2,
+  "ci95": [
+   42.8,
+   55.7
+  ],
+  "permuted": 47.8,
+  "single_feature": {
+   "cos_mean": 54.4,
+   "cos_max": 56.2,
+   "nn_mean": 56.7,
+   "nn_sd": 52.8,
+   "nn_min": 55.6,
+   "hub_mean": 52.6,
+   "hub_top40": 55.6,
+   "hub_margin": 54.7
+  }
+ }
+}
