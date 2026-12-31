@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{llrrrcr}
+\toprule
+Set & Family & Joint & \call{} accuracy & \nocall{} accuracy & Hidden? & Joint, matched rate\\
+\midrule
+Irrelevant & Qwen & +4.0 [+1.5, +6.5] & $-$15.9 [$-$19.6, $-$12.2] & +29.7 [+26.3, +33.2] & yes & +8.6 [+6.1, +11.2] \\
+Irrelevant & Granite & +1.5 [$-$0.7, +3.9] & $-$7.4 [$-$10.9, $-$3.8] & +13.1 [+10.6, +15.8] & yes & +6.2 [+3.7, +8.8] \\
+\midrule
+Removed-A & Qwen & +3.6 [+1.3, +5.9] & $-$18.2 [$-$22.2, $-$14.3] & +25.5 [+21.6, +29.5] & yes & +0.4 [$-$1.9, +2.9] \\
+Removed-A & Granite & +0.1 [$-$2.1, +2.4] & $-$12.2 [$-$15.9, $-$8.5] & +12.3 [+9.3, +15.3] & yes & $-$1.4 [$-$3.6, +0.7] \\
+Removed-A & OLMo & +7.4 [+4.8, +10.0] & $-$13.4 [$-$17.4, $-$9.3] & +28.1 [+24.0, +32.2] & yes & +2.5 [+0.3, +4.6] \\
+\midrule
+API-Bank & Qwen & +12.2 [+9.3, +15.0] & $-$29.3 [$-$33.9, $-$24.8] & +53.6 [+49.9, +57.4] & yes & +2.1 [$-$0.2, +4.4] \\
+API-Bank & Granite & +5.9 [+3.5, +8.1] & +15.8 [+11.3, +20.1] & $-$4.0 [$-$6.6, $-$1.4] & no & +5.8 [+3.6, +7.9] \\
+API-Bank & OLMo & +14.0 [+10.6, +17.5] & $-$20.9 [$-$25.4, $-$16.6] & +49.0 [+44.6, +53.4] & yes & +8.3 [+5.9, +10.7] \\
+\midrule
+Removed-B & Qwen & +4.1 [+1.6, +6.6] & $-$17.4 [$-$21.8, $-$12.8] & +25.5 [+21.7, +29.3] & yes & $-$0.2 [$-$2.7, +2.3] \\
+\bottomrule
+\end{tabular}}
+\caption{Hard-negative SFT minus base (points, 95\% CIs). Joint accuracy uses each set's own class mix. \emph{Hidden}: joint accuracy falls by at most 1 point while \call{} accuracy falls by at least 5 with its CI below 0. The rule was registered for Irrelevant and is applied descriptively to the other sets.}
+\label{tab:hidden}
+\end{table*}

@@ -1,0 +1,30 @@
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{lrrrr}
+\toprule
+ & List cue & \multicolumn{3}{c}{AUROC, hard-neg.\ $-$ standard}\\
+\cmidrule(lr){3-5}
+Data & AUROC & Qwen & Granite & OLMo\\
+\midrule
+Training, standard SFT & 45.6 & & & \\
+Training, hard-negative SFT & 75.9 & & & \\
+GRPO prompt pool & 75.6 & & & \\
+\midrule
+Pilot & 84.4 & +27.3 & +26.7 & --- \\
+Irrelevant, near-miss lists & 82.2 & +26.5 & +23.7 & --- \\
+Irrelevant, random lists & 46.4 & $-$0.6 & $-$0.4 & --- \\
+Removed-A, near-miss lists & 59.0 & +2.0 & +4.5 & +1.1 \\
+Removed-A, random lists & 43.9 & $-$0.6 & $-$0.3 & $-$0.5 \\
+Removed-B, near-miss lists & 59.2 & +3.3 & --- & --- \\
+Removed-B, random lists & 50.5 & $-$0.6 & --- & --- \\
+\midrule
+API-Bank & 41.4 & $-$7.6 & $-$3.9 & $-$3.7 \\
+BFCL & 46.0 & $-$3.0 & $-$3.4 & --- \\
+When2Call & 51.3 & $-$2.1 & +0.5 & --- \\
+MetaTool & 93.1 & +1.5 & +1.9 & --- \\
+\bottomrule
+\end{tabular}}
+\caption{How well candidate-list homogeneity alone, without the request, separates \call{} from \nocall{} items (50 = no cue; stratified by $K$), and the change in call-score AUROC from hard-negative training. Post hoc, exploratory. Among \call{} items of one list type on Removed-A and Removed-B, homogeneity separates the hard-negative models' missed calls from the rest with AUROC 51 to 63. BFCL, When2Call and MetaTool changes are from the registered external analysis.}
+\label{tab:cue}
+\end{table}

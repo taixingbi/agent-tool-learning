@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{llrrrr}
+\toprule
+Set & Family & Both at own cal.\ $\tau$ & Matched call rate & Forced & AUROC\\
+\midrule
+Irrelevant & Qwen & +9.0 [+7.1, +10.9] & +9.6 [+7.1, +12.2] & +7.9 & +6.0 \\
+Irrelevant & Granite & +6.4 [+4.5, +8.2] & +9.5 [+7.0, +12.0] & +5.3 & +4.5 \\
+\midrule
+Removed-A & Qwen & +8.9 [+6.7, +11.1] & +11.0 [+8.9, +13.2] & +4.0 & +9.9 \\
+Removed-A & Granite & +10.0 [+8.1, +12.0] & +9.1 [+7.1, +11.1] & +4.0 & +8.1 \\
+Removed-A & OLMo & +13.8 [+11.9, +15.7] & +14.4 [+12.4, +16.2] & +6.9 & +10.9 \\
+\midrule
+API-B. & Qwen & +11.8 [+9.8, +14.0] & +11.0 [+9.1, +13.1] & +7.9 & +11.4 \\
+API-B. & Granite & +12.5 [+10.2, +14.9] & +12.0 [+10.0, +14.0] & +3.6 & +8.9 \\
+API-B. & OLMo & +11.8 [+9.8, +13.8] & +12.9 [+10.9, +14.8] & +8.3 & +11.6 \\
+\bottomrule
+\end{tabular}}
+\caption{Standard SFT minus base (points, 95\% CIs). First column: registered primary contrast on Joint$_{.5}$, each model at its own calibrated threshold; all eight are supported after Holm correction within their study. Matched call rate: joint accuracy. Forced and AUROC changes are unaffected by any threshold.}
+\label{tab:sft}
+\end{table}

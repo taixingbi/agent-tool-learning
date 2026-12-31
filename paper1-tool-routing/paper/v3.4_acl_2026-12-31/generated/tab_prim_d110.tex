@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{llrrrr}
+\toprule
+Set & Family & SFT${}+\tau$ $-$ base${}+\tau$ & Hard $-$ std.: missed calls & Std.\ $-$ hard at 10\% \nocall & Hard $-$ std.\ at 90\% \nocall\\
+\midrule
+API-Bank & Qwen & +11.8 [+9.8, +14.0] & +32.8 [+28.7, +37.2] & +25.8 [+22.2, +29.6] & +10.1 [+7.5, +12.7] \\
+API-Bank & Granite & +12.5 [+10.2, +14.9] & +8.9 [+5.2, +12.8] & +9.8 [+6.6, +13.1] & $-$4.0 [$-$5.7, $-$2.4] \\
+API-Bank & OLMo & +11.8 [+9.8, +13.8] & +23.8 [+19.6, +28.2] & +19.3 [+15.4, +23.3] & +4.8 [+2.5, +7.1] \\
+\midrule
+Removed-A & Qwen & +8.9 [+6.7, +11.1] & +25.2 [+21.9, +28.6] & +21.4 [+18.2, +24.6] & +5.7 [+3.5, +7.9] \\
+Removed-A & Granite & +10.0 [+8.1, +12.0] & +20.2 [+17.0, +23.4] & +18.1 [+15.0, +21.2] & +3.7 [+1.2, +6.1] \\
+Removed-A & OLMo & +13.8 [+11.9, +15.7] & +22.7 [+19.4, +26.1] & +19.9 [+17.0, +23.0] & +1.8 [$-$0.7, +4.3] \\
+\bottomrule
+\end{tabular}}
+\caption{All 24 registered primary contrasts on API-Bank and Removed-A (points, 95\% CIs; Holm correction over 24). All are significant at Holm $p<0.05$ except the last OLMo contrast on Removed-A; Granite at 90\% on API-Bank is significant in the opposite direction.}
+\label{tab:primd110}
+\end{table*}

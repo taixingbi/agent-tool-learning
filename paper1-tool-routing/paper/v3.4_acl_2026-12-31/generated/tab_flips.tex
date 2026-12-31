@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\toprule
+ & Qwen & Granite & OLMo\\
+\midrule
+Base & 10 / 9 & 9 / 12 & 8 / 7 \\
+Standard SFT & 1 / 14 & 1 / 12 & 4 / 16 \\
+\quad seed 43 & 2 / 19 & 0 / 7 & --- \\
+Hard-negative SFT & 141 / 1 & 122 / 2 & 148 / 1 \\
+\quad seed 43 & 132 / 1 & 124 / 1 & --- \\
+\bottomrule
+\end{tabular}
+\caption{Same request, same gold tool, different distractors: counts over 414 list pairs on Removed-A (post hoc). First number: call missed on the random list but correct on the near-miss list. Second: the reverse.}
+\label{tab:flips}
+\end{table}

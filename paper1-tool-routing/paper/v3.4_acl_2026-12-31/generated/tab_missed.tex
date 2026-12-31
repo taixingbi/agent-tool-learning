@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{Paired} & \multicolumn{4}{c}{API-Bank}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+ & Std. & HN & Cue & Bal. & Std. & HN & Cue & Bal.\\
+\midrule
+Qwen & 4.7 & 30.3 & 17.0 & 8.3 & 15.3 & 48.1 & 33.7 & 25.7 \\
+\quad seed 43 & 5.3 & 25.7 & 15.7 & 9.5 & 16.8 & 39.0 & 41.6 & 29.7 \\
+\midrule
+Granite & 3.8 & 23.5 & 22.1 & 6.5 & 21.8 & 30.7 & 29.8 & 21.1 \\
+\quad seed 43 & 3.1 & 24.6 & 19.8 & 9.2 & 9.3 & 32.6 & 37.0 & 25.1 \\
+\bottomrule
+\end{tabular}}
+\caption{Missed calls (\%) after each kind of SFT: standard (Std.), original hard-negative (HN), cue-kept (Cue) and balanced (Bal.). Only cue-kept and balanced are matched; HN and cue-kept share the cue but differ in their \nocall{} requests. API-Bank is a descriptive re-use.}
+\label{tab:missed}
+\end{table}

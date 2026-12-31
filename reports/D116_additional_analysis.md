@@ -49,7 +49,7 @@ Shift of S between the near-miss and the random list of the **same request**, CA
 
 This is the clearest single signature in the project. The cue-kept and balanced values of two runs (Qwen 42, Granite 43) were recomputed with separate code and agree.
 
-**What failed.** A pure criterion shift would move CALL and NO_CALL scores equally. It does not: the class difference is −2.8, −0.5, +1.7 and +1.4 nats, with no common sign. So "criterion" describes the decisions (thresholds per list type close the gap), not a constant added to every score.
+**What failed.** A pure criterion shift would move CALL and NO_CALL scores equally. It does not: the class difference is −2.8, −0.5, +1.6 and +1.4 nats, with no common sign. So "criterion" describes the decisions (thresholds per list type close the gap), not a constant added to every score.
 
 ## A4. A correction without retraining recovers part of the loss
 

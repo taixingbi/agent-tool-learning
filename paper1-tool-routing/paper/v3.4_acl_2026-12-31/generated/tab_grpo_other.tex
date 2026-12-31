@@ -1,0 +1,27 @@
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{llrrrr}
+\toprule
+Items & GRPO start & Missed calls & False calls & Forced choice & AUROC\\
+\midrule
+Removed-B, random lists & base & +4.2 [+1.3, +7.4] & $-$10.5 [$-$13.7, $-$7.6] & +1.3 [0.0, +2.6] & +2.7 [+1.9, +3.5] \\
+Removed-B, random lists & standard SFT & +1.6 [+0.3, +3.2] & $-$1.1 [$-$2.1, $-$0.3] & $-$0.3 [$-$0.8, 0.0] & +0.1 [$-$0.1, +0.2] \\
+Removed-B, random lists & hard-neg.\ SFT & $-$21.1 [$-$25.3, $-$16.8] & +0.5 [0.0, +1.3] & $-$0.3 [$-$0.8, 0.0] & +0.1 [$-$0.1, +0.3] \\
+\midrule
+Removed-B, near-miss lists & base & +0.5 [$-$0.8, +2.1] & $-$8.7 [$-$12.4, $-$5.3] & +5.0 [+2.4, +7.6] & +3.5 [+2.2, +4.7] \\
+Removed-B, near-miss lists & standard SFT & 0.0 [$-$1.1, +1.1] & $-$5.5 [$-$8.2, $-$2.9] & +1.3 [0.0, +2.6] & +1.6 [+0.8, +2.4] \\
+Removed-B, near-miss lists & hard-neg.\ SFT & $-$5.8 [$-$8.4, $-$3.4] & +16.6 [+12.6, +20.8] & +1.6 [+0.3, +3.2] & $-$0.2 [$-$1.2, +0.9] \\
+\midrule
+Removed-A & base & +0.5 [$-$0.8, +1.9] & $-$10.4 [$-$13.0, $-$7.8] & +1.1 [+0.1, +2.2] & +2.4 [+1.7, +3.0] \\
+Removed-A & standard SFT & +0.7 [0.0, +1.6] & $-$2.4 [$-$3.6, $-$1.3] & +0.4 [$-$0.1, +1.0] & +0.1 [$-$0.1, +0.4] \\
+Removed-A & hard-neg.\ SFT & $-$12.3 [$-$14.6, $-$10.0] & +6.8 [+5.0, +8.7] & +0.6 [$-$0.2, +1.3] & $-$0.1 [$-$0.5, +0.3] \\
+\midrule
+API-Bank & base & +7.0 [+5.4, +8.7] & $-$20.6 [$-$23.5, $-$17.6] & $-$0.5 [$-$1.5, +0.5] & +2.4 [+1.8, +3.0] \\
+API-Bank & standard SFT & +1.6 [+0.4, +2.9] & $-$6.3 [$-$8.1, $-$4.6] & +0.3 [$-$0.4, +1.0] & +0.7 [+0.5, +1.0] \\
+API-Bank & hard-neg.\ SFT & $-$16.9 [$-$19.8, $-$14.1] & +8.4 [+6.2, +10.8] & +1.1 [+0.3, +2.0] & +1.1 [+0.8, +1.4] \\
+\bottomrule
+\end{tabular}}
+\caption{GRPO minus its start by list type on Removed-B (secondary) and on two further sets (descriptive; points, 95\% CIs, Qwen, seed 42, no multiplicity correction).}
+\label{tab:grpoother}
+\end{table*}

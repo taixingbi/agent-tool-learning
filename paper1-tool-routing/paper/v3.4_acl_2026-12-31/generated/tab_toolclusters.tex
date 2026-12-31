@@ -1,0 +1,27 @@
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{llrrrrl}
+\toprule
+Registered contrast on API-Bank & Family & Points & by dialogue (registered) & by gold API & Holm $p$ & by API\\
+\midrule
+Std.\ SFT $-$ base, Joint$_{.5}$ both $+\tau$ & Qwen & +11.8 & [+9.8, +14.0] & [+8.5, +16.3] & $<$0.001 & supported \\
+ & Granite & +12.5 & [+10.2, +14.9] & [+9.2, +16.8] & $<$0.001 & supported \\
+ & OLMo & +11.8 & [+9.8, +13.8] & [+8.1, +16.6] & $<$0.001 & supported \\
+\midrule
+Hard-neg.\ $-$ std., missed calls & Qwen & +32.8 & [+28.7, +37.2] & [+26.6, +40.1] & $<$0.001 & supported \\
+ & Granite & +8.9 & [+5.2, +12.8] & [+1.0, +17.3] & 0.058 & inconclusive \\
+ & OLMo & +23.8 & [+19.6, +28.2] & [+16.5, +32.4] & $<$0.001 & supported \\
+\midrule
+Std.\ $-$ hard-neg., 10\% \nocall & Qwen & +25.8 & [+22.2, +29.6] & [+19.9, +33.3] & $<$0.001 & supported \\
+ & Granite & +9.8 & [+6.6, +13.1] & [+2.0, +17.2] & 0.035 & supported \\
+ & OLMo & +19.3 & [+15.4, +23.3] & [+12.9, +28.0] & $<$0.001 & supported \\
+\midrule
+Hard-neg.\ $-$ std., 90\% \nocall & Qwen & +10.1 & [+7.5, +12.7] & [+5.0, +14.4] & $<$0.001 & supported \\
+ & Granite & $-$4.0 & [$-$5.7, $-$2.4] & [$-$6.5, $-$2.1] & $<$0.001 & opposite \\
+ & OLMo & +4.8 & [+2.5, +7.1] & [+0.6, +8.2] & 0.058 & inconclusive \\
+\bottomrule
+\end{tabular}}
+\caption{Post hoc sensitivity of the twelve registered API-Bank tests to the resampling unit. The 212 dialogues use 49 gold APIs, and the most frequent API supplies 21\% of the items. Holm correction again covers all 24 tests of that plan. With dialogues as the unit, all are significant and one is opposite to the registered direction.}
+\label{tab:toolclusters}
+\end{table*}

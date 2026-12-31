@@ -1,0 +1,210 @@
+\section{Additional Results}
+\label{app:results}
+
+Tables~\ref{tab:levi2}--\ref{tab:levi4} give the levels of each arm, and Table~\ref{tab:grpoother} the GRPO contrasts on Removed-A and API-Bank. Tables~\ref{tab:primi2} and \ref{tab:primd110} list the registered contrasts for Irrelevant and for Removed-A with API-Bank, and Table~\ref{tab:grpo} those for GRPO on Removed-B. Table~\ref{tab:listtypes} extends the list-type analysis. Table~\ref{tab:hidden} gives the values behind Figure~\ref{fig:hidden} and the matched-rate comparison with the base, and Table~\ref{tab:reversal} the two ends of the prevalence range. Table~\ref{tab:toolclusters} repeats the registered API-Bank tests with gold APIs as the resampling unit, and Table~\ref{tab:apibankcausal} gives the intervention contrasts there.
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_hidden.pdf}
+\caption{Hard-negative SFT against the base model (95\% CIs). Joint accuracy sits near or above zero in every row, while \call{} accuracy falls in all but one.}
+\label{fig:hidden}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_distribution.pdf}
+\caption{Hard-negative minus standard SFT. Left, middle: joint accuracy as the \nocall{} share is reweighted; bars are 95\% CIs of the registered contrasts at 10\% and 90\%. Right: extra missed calls by kind of list (exploratory; Q, G, O as in Table~\ref{tab:sets}; Irr.: Irrelevant; R-A, R-B: Removed-A, Removed-B).}
+\label{fig:distribution}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_decomposition.pdf}
+\caption{Every intervention on the same items (Removed-B, Qwen2.5-1.5B; 95\% CIs; dashed line: base model). Several arms reach similar joint accuracy by different routes. Thresholds move only the call rate, and for the prompt we detect no other change here. Standard SFT moves both kinds of discrimination.}
+\label{fig:decomposition}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig_grpo.pdf}
+\caption{GRPO on Removed-B (Qwen, seed 42; 95\% CIs). Left: missed and false calls before and after. Right: change by component. From the hard-negative start (green), both error rates move by large amounts while the discrimination and matched-rate changes stay near zero.}
+\label{fig:grpo}
+\end{figure*}
+
+\section{The List-Cue Intervention}
+\label{app:causal}
+
+\paragraph{Training sets.}
+All three new sets share 4{,}000 requests, their order, labels, list sizes, \nocall{} kinds and the position of the gold tool. There are 2{,}280 \call{} items, 684 requests whose gold tool is removed, 800 that the source labels irrelevant, and 236 that need no tool. A near-miss list fills 40\% of its slots with semantic neighbours of an anchor tool and 20\% with lexical matches; a random list has the lexical matches only. For a \call{} item the anchor is the gold tool. For a \nocall{} item it is the closest valid neighbour of the missing tool or, if no tool is missing, of the tool nearest to the request, so that the list has a similar shape. The \emph{cue-kept} and \emph{balanced} sets contain the same number of lists of each type (2{,}280 near-miss, 1{,}720 random) and differ in who receives them. In the balanced set 57\% of lists are near-miss in every combination of label, \nocall{} kind and list size. Token counts differ by about 1.3\%.
+
+\paragraph{List-only classifier.}
+Gradient-boosted trees see 5-fold splits grouped by request and gold tool, with features of the list alone: similarities among its tools, its size, and description lengths. Neither the request nor the identity of the gold is used. With permuted labels the AUROC is 50--52. Table~\ref{tab:audit} gives the results. The residual signal in the balanced set (\val{sh.S3.auroc}) is not explained: a stand-in anchor may not be exchangeable with a real gold tool, but the set without near-misses, which has no stand-ins, keeps a similar residue (\val{sh.S5.auroc}). In training, random lists also contain 20\% lexical matches of the request; the random lists of Paired do not.
+
+\paragraph{Public training data.}
+We asked whether the cue exists outside our recipe. The sources are xLAM calls mixed with the xLAM irrelevance set, the sources used for Hammer \citep{lin2025hammer}, and the When2Call preference split, both as distributed and restricted to lists of at least two tools. Features are lexical similarities among the listed tools, scored between lists of equal length. AUROC is \val{pa.x}~\val{pa.x.ci} for the xLAM mixture and \val{pa.w}~\val{pa.w.ci} for When2Call, against \val{pa.hn} for our hard-negative data and \val{pa.std} for our standard data under the same features. In the xLAM mixture, list length alone gives \val{pa.x.len}, and adding description lengths raises \val{pa.x} to \val{pa.x.all}. These sources do not mine distractors around the gold tool, so a weak cue is what our account predicts. We did not search systematically for public training data with gold-mined lists. Among benchmarks, the mixture of MetaTool tasks we use carries a strong cue (Table~\ref{tab:cue}).
+
+\paragraph{The Paired set.}
+It uses the list rules of Removed-A and Removed-B, not those of the new training sets. The core population has 254 requests in 2{,}032 items: each request appears with and without its gold tool, at $K=5$ and $20$, with a random and a near-miss list, and the gold position is the same in both lists of a pair. In Removed-A the position was the same in only 55 of the 414 pairs of Table~\ref{tab:flips}; the asymmetry there holds at every position we checked. The set is not free of list cues. A classifier fitted to Paired itself, with the features of Table~\ref{tab:audit}, predicts the label with AUROC \val{sh.I5.rand} on random and \val{sh.I5.hard} on near-miss lists, because removing the gold tool also removes the centre of a near-miss list. Missed calls and forced choice use \call{} items only and compare the same items across models, so this cue does not enter the registered contrasts. It may inflate AUROC and false-call results on near-miss lists for every model. A further 37 irrelevant requests and 79 that need no tool are reported separately. Of 412 requests, 42 were excluded for similarity to training or earlier evaluation requests; 265 occur in training files of discontinued models, none in those of a model compared here.
+
+\paragraph{Label check.}
+An AI reader who saw neither labels nor model outputs listed the tools that could serve each request. This is not human validation. On near-miss lists with the gold removed it found a suitable tool in 43\% of items at $K=20$ and 28\% at $K=5$; on random lists in at most 1\%. Part of what we count as false calls on near-miss lists, here and in Removed-A and Removed-B with their identical list rules, is therefore probably correct behaviour. Before any inference on Paired we registered a repeat of the analysis without these items; it was not run for Granite's second seed.
+
+\paragraph{Second Granite seed.}
+Balanced and cue-kept Granite were trained again with seed 43 after the results in the other columns of Table~\ref{tab:causal} were known. Data, recipe, tests, thresholds and code were fixed beforehand and nothing was tuned. The registered replication rule is met. The missed-call effect differs between the seeds by \val{c.g.sd.abs} points (95\% CI of the difference \val{c.g.sd.ci}), so its size, unlike its sign, depends on the training run. This seed also contradicts seed 42 on API-Bank (\S\ref{sec:limits}).
+
+\paragraph{Independent recomputation.}
+After the experiments we rescored all 24{,}384 Paired generations of the cue-kept, balanced and standard models from their raw text and recomputed the main contrasts with separate code and another random seed. No outcome changed and interval ends moved by at most 0.2 points. The 254 core requests have 217 distinct gold tools; resampling tools instead of requests moves interval ends by at most 0.3 points. With four runs of one sign, an exact sign test over runs gives $p=0.125$, the smallest value four runs can give. The interval over runs in \S\ref{sec:causal} treats the two families as fixed and pools their between-seed variance.
+
+\section{Exploratory Analyses}
+\label{app:exploratory}
+
+These analyses reuse stored outputs of models and sets whose results we already knew. We wrote the analyses and our predictions down before running them, but this does not make them confirmatory. No model was trained or run for them.
+
+\paragraph{Similarity among the listed tools.}
+\emph{Homogeneity} is the mean embedding similarity between the most central tool of a list and its nearest 40\% of tools. It is the feature behind Figure~\ref{fig:mechanism} and Tables~\ref{tab:fix} and \ref{tab:external}. (Table~\ref{tab:cue} uses an earlier, lexical score.) Per standard deviation of homogeneity, the call score of cue-kept models rises by \val{x.dose.all.min} to \val{x.dose.all.max} nats more than that of balanced models. Among random lists alone the slope is \val{x.dose.random.min} to \val{x.dose.random.max}, with every interval including zero, and among near-miss lists \val{x.dose.near.min} to \val{x.dose.near.max}. We had predicted a graded effect within both kinds. Kind of list alone explains \val{x.r2.type.min}--\val{x.r2.type.max}\% of the variance, more than any continuous feature. The training data had two kinds of list and nothing between them, so this says little about intermediate lists.
+
+\paragraph{List or request.}
+Near-miss lists also hold more tools that resemble the request. With the similarity between the request and its second-best tool in the same model, homogeneity keeps \val{x.keep.min}--\val{x.keep.max}\% of its slope, and request features add \val{x.r2.req.min}--\val{x.r2.req.max} to $R^2$. The two features correlate at 0.60, so the separation is not complete.
+
+\paragraph{Correction without retraining (Table~\ref{tab:fix}).}
+We regress the call score on homogeneity within each label on the calibration split of Removed-B, subtract the slope and fit one threshold. We had predicted that this would close most of the gap to balanced training; it does not.
+
+\paragraph{Login call (Table~\ref{tab:token}).}
+We found the role of \texttt{GetUserToken} by listing missed calls per API. That stricter matching of request and tool after balanced training causes the rest of the API-Bank gap is a natural guess; our test of it was inconclusive.
+
+\paragraph{Hidden regression.}
+Over twelve combinations of cut-offs (joint tolerance 0, 1 or 2 points; class drop 3, 5, 8 or 10) the count is \val{x.def.min} or \val{x.def.max} of 9 cells. Three other definitions give \val{x.alt.min} to \val{x.alt.max}.
+
+\section{Earlier Evidence}
+\label{app:earlier}
+
+% Hand-copied summary; sources: reports/ACL4_unified_results.md and reports/ACL5_external_benchmark_results.md.
+Table~\ref{tab:tiers} summarizes Pilot and three public benchmarks, each evaluated once under its own registered plan. BFCL and MetaTool are scored on routing only, and When2Call is adapted to call vs.\ cannot-answer, so none of these are official scores. When2Call derives from BFCL, and the two count as one source.
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{lll}
+\toprule
+Contrast & Pilot & External \\
+\midrule
+SFT $-$ base, forced & G +6.5, Q +13.2 & BFCL G +2.2, Q +2.9; MT G +7.3$^a$, Q $-$2.0\\
+\quad unseen tools & G +7.1, Q +15.6 & --- \\
+\quad unseen families & G +3.5$^b$, Q +10.8 & --- \\
+SFT $-$ base, joint & supported & +2.3 to +17.3 (6 of 6 cells)\\
+HN $-$ SFT, AUROC & G 54$\to$81, Q 55$\to$83 & BFCL G $-$3.4, Q $-$3.0; W2C G +0.5, Q $-$2.1;\\
+ & & MT G +1.9, Q +1.5\\
+HN $-$ SFT, \call{} acc. & --- & $-$4 to $-$28\\
+\bottomrule
+\end{tabular}}
+\caption{Earlier evidence (points). G: Granite; Q: Qwen; MT: MetaTool; W2C: When2Call; HN: hard-negative SFT. $^a$Seed 43: +0.5. $^b$95\% CI [0.0, +7.1], not significant.}
+\label{tab:tiers}
+\end{table}
+
+\section{Data}
+\label{app:data}
+
+\paragraph{Sources and licences.}
+Internal requests and tools come from public function-calling data: xLAM/APIGen (CC BY 4.0), When2Call (CC BY 4.0) and Glaive (Apache-2.0). External sets are BFCL v4 (Apache-2.0), MetaTool (MIT) and API-Bank (MIT). We redistribute no third-party text; the archive described in Appendix~\ref{app:deviations} gives item identifiers and the construction scripts instead.
+
+\paragraph{Tool partition.}
+Tools come from a registry of 6{,}444 public function definitions, clustered by description embedding into 40 families. Ten families, with a buffer of near neighbours, and a further set of individual tools are held out. Training inputs contain only the remaining 1{,}241 tools. \emph{Unseen} means absent from our training inputs, not from pretraining.
+
+\paragraph{List construction.}
+A near-miss list for a \call{} item fills 40\% of its distractor slots with nearest neighbours of the gold tool by embedding, 20\% with BM25 matches of the request, and the rest at random. A distractor is rejected if its embedding, name or description is too close to the gold's, to avoid a second valid answer. In the training data and Pilot, \nocall{} items have no gold, so the first group is empty and random tools take its place. In Irrelevant, near-miss \nocall{} lists start from the tools the source dataset offered. In Removed-A and Removed-B, the gold-removed twin uses the same rules as its \call{} item, which weakens the list cue but does not remove it (Table~\ref{tab:cue}). List sizes are $K\in\{5,10,20,50,100\}$ in training and Pilot, $\{5,20,50\}$ in Irrelevant, $\{5,20\}$ in Removed-A and Removed-B, and $\{5,10\}$ in API-Bank.
+
+\paragraph{List cue.}
+The homogeneity score of a list is the mean, over its tools, of the word-set Jaccard overlap between a tool's name and description and those of its most similar other tool. AUROCs are computed within each $K$ and averaged with pair weights.
+
+\paragraph{Exposure control.}
+Before inference on each of Irrelevant, Removed-A and Removed-B and API-Bank, we compared every request with all training and earlier evaluation requests, lexically and by embedding. Requests with cosine similarity of at least 0.90 were excluded from the registered population: \val{d.excl} in Irrelevant, 33 in Removed-A, 26 in Removed-B and none in API-Bank. None of API-Bank's 49 gold APIs occurs in our training lists. Exact matches with training files of earlier, discontinued models number 127 (Removed-A) and 147 (Removed-B), and those files trained no model reported here.
+
+\section{Training and Inference}
+\label{app:recipes}
+
+\paragraph{Models.}
+Qwen2.5-1.5B-Instruct (revision \texttt{989aa798}), Granite 3.1 2B Instruct (\texttt{bbc2aed5}), and OLMo 2 1124 7B Instruct (\texttt{470b1fba}). Inference uses vLLM \citep{kwon2023vllm} with greedy decoding and each model's own chat template.
+
+\paragraph{SFT.}
+LoRA with rank 16, $\alpha=32$ and dropout 0.05 on all seven projection matrices; learning rate $10^{-4}$, cosine schedule, 3\% warm-up, no weight decay, gradient clipping at 1.0; batch 16; 250 steps, one epoch over 4{,}000 examples (2{,}280 \call, 1{,}720 \nocall); loss on the completion only. The final checkpoint is used. Both variants and all families share this recipe. The full fine-tuning check updates all 1.54B parameters with Adafactor at learning rate $10^{-5}$.
+
+\paragraph{GRPO.}
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Outcome & Main reward & 0/1 reward\\
+\midrule
+Correct tool or decline & $+1.0$ & 1\\
+Wrong tool & $-0.5$ & 0\\
+False call & $-0.5$ & 0\\
+Missed call & $-1.0$ & 0\\
+Invalid output & $-1.0$ & 0\\
+\bottomrule
+\end{tabular}
+\caption{Rewards. The main weights were fixed before training, without a search.}
+\label{tab:reward}
+\end{table}
+A new LoRA adapter is trained on the merged starting model: learning rate $10^{-5}$, 8 prompts per step and 8 rollouts per prompt, 100 steps, clip range 0.2, KL penalty 0.04 to the start, at most 32 new tokens. The advantage is the reward minus its group mean, without scaling. Prompts are 1{,}200 requests with near-miss lists that no SFT model was trained on; these lists carry the same cue as the hard-negative training data (Table~\ref{tab:cue}). Rewards are in Table~\ref{tab:reward}. A 30-step pilot was checked on development data for invalid outputs and reward hacking before the runs. In most rollout groups all eight answers earned the same reward (60--85\% of groups when starting from an SFT model), so the learning signal was sparse.
+
+\paragraph{Prompt optimization.}
+GEPA 0.1.4 with Pareto selection and minibatches of 6, optimizing the routing instructions only, on data from the SFT training pool (\val{d.opt.n} feedback and \val{d.par.n} Pareto items). The reflector is Qwen2.5-7B-Instruct. We ran two seeds for each of two model families, with \val{g.calls.min}--\val{g.calls.max} metric calls per run. A validator rejects prompts that name tools, copy requests or ask for output beyond one identifier. Between 33\% and 46\% of reflections were empty. Candidates were selected on \val{d.sel.req} separate requests. One of the four runs beat the original prompt, for Qwen, and that prompt is used throughout.
+
+\paragraph{Thresholds.}
+$\tau$ maximizes joint accuracy on the calibration split of each set (\val{d.cal.req} requests for Irrelevant, 61 for Removed-A, 80 for Removed-B, and 200 dialogues of API-Bank's training split, whose APIs do not occur in its test split).
+
+\paragraph{Compute.}
+Everything ran on one NVIDIA RTX 3090. An SFT run of Qwen takes 24 minutes and one of OLMo 83; a GRPO run takes 44 minutes on top of its start. The comparison is not matched in compute.
+
+\section{Statistics and Deviations}
+\label{app:deviations}
+
+\paragraph{Registered contrasts.}
+Each plan was committed with file hashes of its data and analysis code before evaluation. A significant effect opposite to the registered direction is never counted as support. For GRPO, the 18 contrasts cover missed calls, false calls (tolerance 5 points), forced choice, AUROC, matched-rate accuracy, and accuracy against the calibrated start.
+
+\paragraph{Deviations.} Four departures from the plans or their expected execution:
+\begin{itemize}
+\item \textbf{API-Bank evaluated twice.} Item identifiers restarted in every dialogue file, so most items were sent another item's prompt. The symptoms were a base \call{} accuracy near 6\% and 65\% invalid outputs. We set the outputs aside, rebuilt the items with unique identifiers and evaluated once more with the same models, contrasts and thresholds. Nothing was tuned on the invalid outputs.
+\item \textbf{OLMo reload check.} The trainer's final comparison of saved and in-memory weights did not fit in memory for the 7B model and was skipped. The adapters were verified by hash and by serving them.
+\item \textbf{Label cleaning in Paired.} The repeat without items that an AI reader found servable was added after training had begun and before any inference on Paired. It changes no registered test. Paired also falls short of its planned size by 13 unseen-tool, 34 unseen-family and 21 irrelevant requests.
+\item \textbf{Unseen tools in Removed-B.} Only 56 of 80 planned unseen-tool requests were available. The gap was not filled from other tracks.
+\end{itemize}
+
+\paragraph{Negative and null results.}
+We report these in full: the prompt improved neither kind of discrimination; GRPO's forced-choice gain from the base model did not carry over to API-Bank; GRPO after SFT gave no measurable discrimination gain; the prevalence reversal failed in Granite on API-Bank and was inconclusive in OLMo on Removed-A; the label cue does not explain MetaTool; balanced training did not beat standard SFT at one matched call rate on Paired, nor training without near-misses; on API-Bank it removed neither Qwen's extra missed calls nor its hidden regression, and with Granite's second seed it was worse than standard SFT; two registered API-Bank results are inconclusive when APIs are resampled; Irrelevant's registered interaction, which we first read as better discrimination of near-miss tools, is confounded with the list cue; and among the exploratory analyses, a graded effect of similarity within random lists, an equal score shift in both classes, and a full repair by score correction were predicted and not found.
+
+\paragraph{Reproduction.}
+We prepared an anonymized archive. It holds the construction, training, evaluation and analysis code, configurations, registered plans, stored analysis results, and, for the intervention of \S\ref{sec:causal} with both seeds and both families, the items without request or tool text and the scored model outputs. One command regenerates every table and generated number from the stored results and recomputes every contrast of the intervention on a CPU in a few minutes. Three things cannot be recomputed from it: the contrasts of the earlier studies (Pilot, Irrelevant, Removed-B, GRPO), whose outputs are not included; the exploratory analyses of Appendix~\ref{app:exploratory}, which need tool texts; and the repeat without doubtful labels, because the AI labels are withheld until the human check is done.
+
+\section{Routing Prompt}
+\label{app:prompts}
+
+{\small\ttfamily You are a tool router. You receive a user request and a list of available tools. Decide whether one of the available tools should be called to handle the request. If yes, answer with exactly that tool's name. If none of the tools is appropriate, answer NO\_CALL. Do not answer the request, do not explain, and do not write arguments: output only one tool name or NO\_CALL.\par}
+
+\medskip
+The optimized Qwen prompt places eight rules before the final output instruction. Two of them favour declining: ``If the user request involves multiple tasks or cannot be handled by any single tool, even if the tools can handle parts of the request, answer NO\_CALL'' and ``If the request is ambiguous or incomplete, and no single tool can fully address it, answer NO\_CALL.''
+
+\input{generated/tab_audit}
+\input{generated/tab_fix}
+\input{generated/tab_token}
+\input{generated/tab_external}
+\input{generated/tab_apibank_causal}
+\input{generated/tab_toolclusters}
+\input{generated/tab_causal_contrasts}
+\input{generated/tab_causal_levels}
+\input{generated/tab_construction}
+\input{generated/tab_sft}
+\input{generated/tab_reversal}
+\input{generated/tab_cue}
+\input{generated/tab_fullft}
+\input{generated/tab_hidden}
+\input{generated/tab_grpo}
+\input{generated/tab_grpo_other}
+\input{generated/tab_listtypes}
+\input{generated/tab_prim_i2}
+\input{generated/tab_prim_d110}
+\input{generated/tab_lev_i2}
+\input{generated/tab_lev_acl7}
+\input{generated/tab_lev_apibank}
+\input{generated/tab_lev_i4}

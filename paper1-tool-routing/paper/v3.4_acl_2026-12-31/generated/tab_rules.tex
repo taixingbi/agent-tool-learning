@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{lrr}
+\toprule
+How distractors are chosen & \multicolumn{2}{c}{List-only AUROC}\\
+\midrule
+Random tools for both labels & 49.8 & [48.2, 51.5] \\
+Near-misses independent of the label & 59.2 & [57.4, 61.1] \\
+Nearest tools to the request, both labels & 61.6 & [59.9, 63.3] \\
+40\% nearest to the request, both labels & 68.7 & [67.1, 70.2] \\
+Gold-mined; stand-in for every \nocall{} & 71.0 & [69.5, 72.5] \\
+Gold-mined, 10\% of slots & 77.0 & [75.4, 78.3] \\
+Gold-mined, 40\%, plus lists with gold removed & 81.5 & [80.0, 82.8] \\
+Gold-mined, 20\% of slots & 92.1 & [91.2, 92.9] \\
+Gold-mined, 40\% of slots & 98.8 & [98.5, 99.0] \\
+\bottomrule
+\end{tabular}}
+\caption{How much different construction rules give away, on the same 4{,}000 requests (50 = nothing; 95\% CIs; exploratory). \emph{Gold-mined}: near-misses are neighbours of the correct tool. No router was trained on these variants.}
+\label{tab:rules}
+\end{table}

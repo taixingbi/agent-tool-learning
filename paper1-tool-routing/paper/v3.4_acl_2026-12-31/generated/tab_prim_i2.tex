@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{lllrr}
+\toprule
+Family & Contrast & Metric & $\Delta$ [95\% CI] & Holm $p$\\
+\midrule
+Qwen & GEPA $-$ base & forced & $-$1.1 [$-$2.4, +0.1] & 0.250 \\
+Qwen & GEPA $-$ base & AUROC & +1.1 [0.0, +2.1] & 0.178 \\
+Granite & GEPA $-$ base$^\dagger$ & forced & 0.0 [0.0, 0.0] & 1.000 \\
+Granite & GEPA $-$ base$^\dagger$ & AUROC & 0.0 [0.0, +0.1] & 0.979 \\
+Qwen & SFT${}+\tau$ $-$ base${}+\tau$ & Joint$_{.5}$ & +9.0 [+7.1, +10.9] & <0.001 \\
+Granite & SFT${}+\tau$ $-$ base${}+\tau$ & Joint$_{.5}$ & +6.4 [+4.5, +8.2] & <0.001 \\
+Qwen & hard-neg.\ $-$ standard & missed calls & +26.9 [+23.9, +29.9] & <0.001 \\
+Granite & hard-neg.\ $-$ standard & missed calls & +19.0 [+16.4, +21.6] & <0.001 \\
+Qwen & hard-neg.\ $-$ standard, near-miss $-$ random lists & AUROC & +27.0 [+23.5, +30.5] & <0.001 \\
+Granite & hard-neg.\ $-$ standard, near-miss $-$ random lists & AUROC & +24.1 [+20.9, +27.4] & <0.001 \\
+\bottomrule
+\end{tabular}}
+\caption{The ten registered primary contrasts on Irrelevant. $^\dagger$The selected Granite prompt is the original prompt, so these contrasts are zero by construction.}
+\label{tab:primi2}
+\end{table*}

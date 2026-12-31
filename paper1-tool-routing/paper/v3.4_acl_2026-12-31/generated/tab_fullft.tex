@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{llrrrrrr}
+\toprule
+Set & Update & Joint$_{.5}$ & \call & \nocall & Missed & Forced & AUROC\\
+\midrule
+API-Bank & LoRA & 77.6 / 69.7 & 77.8 / 47.5 & 77.3 / 91.9 & 15.3 / 48.1 & 89.1 / 80.0 & 90.8 / 83.3 \\
+API-Bank & Full & 79.3 / 69.8 & 70.8 / 45.4 & 87.8 / 94.2 & 25.2 / 52.8 & 92.6 / 84.2 & 91.8 / 84.3 \\
+Removed-A & LoRA & 82.1 / 74.2 & 91.8 / 67.0 & 72.3 / 81.4 & 2.5 / 27.8 & 92.8 / 93.4 & 95.0 / 87.6 \\
+Removed-A & Full & 81.3 / 75.1 & 91.1 / 68.5 & 71.5 / 81.6 & 1.8 / 26.4 & 92.4 / 93.6 & 93.3 / 88.0 \\
+\bottomrule
+\end{tabular}}
+\caption{Standard / hard-negative SFT of Qwen2.5-1.5B under LoRA and full fine-tuning (\%; exploratory, one seed, untuned learning rate).}
+\label{tab:fullft}
+\end{table}

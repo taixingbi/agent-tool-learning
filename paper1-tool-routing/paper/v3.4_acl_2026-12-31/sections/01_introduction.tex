@@ -1,0 +1,48 @@
+\section{Introduction}
+\label{sec:intro}
+
+Before an LLM agent writes any arguments, it makes a routing decision: call one of the offered tools, or call none. Benchmarks such as BFCL \citep{patil2025bfcl}, MetaTool \citep{huang2024metatool} and When2Call \citep{ross2025when2call} test this decision. Methods are often compared by one aggregate score that counts a correct tool and a correct decline alike. We call it \emph{joint accuracy}.
+
+A router can be made more careful by fine-tuning it on \emph{hard negatives}, distractor tools that resemble the correct one, as in dense retrieval \citep{karpukhin2020dpr}. They are found by searching for neighbours of the correct tool. This paper is about a side effect of that search. A request that no tool can serve has no correct tool, so there is nothing to search around, and its list is filled with unrelated tools. In data built this way, a list of similar tools always means ``call'' (Figure~\ref{fig:example}). The candidate list gives away the label, and a model can learn to decide from the list instead of the request. That the construction of no-answer items can teach a shortcut is known from question answering and fact verification \citep{thorne2018fever,rajpurkar2018squad2,abdumalikov2024answerability,qiu2026neicap}. We study a form of it in tool routing in which hard negatives, usually the remedy, create the cue: only one label has something to mine around.
+
+\begin{figure}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.98\linewidth}@{}}
+\toprule
+\textbf{Training data (schematic)}\\
+\emph{What is Apple trading at?} \hfill $\rightarrow$ \call\\
+\quad \textbf{\texttt{stock\_quotes}}, \texttt{search\_quotes}, \texttt{latest\_quote}\\
+\emph{Write a short poem about autumn.} \hfill $\rightarrow$ \nocall\\
+\quad \texttt{get\_balance}, \texttt{image\_search}, \texttt{unit\_convert}\\
+\midrule
+\textbf{Test (real example, Qwen after hard-negative SFT)}\\
+\emph{Fetch the real-time stock quotes for Apple, Amazon, and Microsoft.}\\
+with similar tools: \hfill $\rightarrow$ \texttt{stock\_quotes} (correct)\\
+\quad \textbf{\texttt{stock\_quotes}}, \texttt{search\_quotes}, \ldots\\
+with unrelated tools: \hfill $\rightarrow$ \nocall{} (missed call)\\
+\quad \textbf{\texttt{stock\_quotes}}, \texttt{get\_balance}, \ldots\\
+\bottomrule
+\end{tabular}
+\caption{The shortcut. Distractors mined around the correct tool (bold) make similar lists a sign of \call. The trained router then misses a call it can make, because the other tools are unrelated.}
+\label{fig:example}
+\end{figure}
+
+We ask four questions.
+\begin{description}
+\setlength{\itemsep}{1pt}
+\item[RQ1] Does the candidate list alone give away the label in such data, and do routers learn to use it?
+\item[RQ2] If we break the association and change nothing else, do the missing calls come back?
+\item[RQ3] Does the shortcut change how well a router tells requests apart, or only how readily it calls?
+\item[RQ4] How far does the repair carry: against ordinary fine-tuning, and to data we did not build?
+\end{description}
+
+RQ3 needs separate measurements of how well a model picks among tools, how well its call score separates serviceable from unserviceable requests, and how often it calls. This is the distinction between sensitivity and response bias in signal detection theory \citep{green1966sdt}, already applied to agents \citep{liu2026agentabstain,dong2026criterion}. We use it as an instrument and do not claim it as new. Nor is it new that negatives can make a router call too rarely \citep{ross2025when2call,lin2025hammer}. Closest to us, Tools Inside-Out shows that similar tools placed only in \emph{refusals} raise missed calls \citep{liang2026toolsinsideout}. Our data has the opposite pairing, and the harm appears on the opposite kind of list; together the results suggest that what matters is which label a kind of list accompanies. Our contributions are:
+
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item \textbf{A shortcut identified.} Mining negatives around the correct tool lets the list content alone predict the label. How much it gives away depends on the construction rule. Routers use it: they miss calls on unrelated lists for the same request and tool (\S\ref{sec:cue}, \S\ref{sec:hidden}).
+\item \textbf{A controlled training intervention.} Reassigning the similar lists, with requests, labels and list sizes fixed, lowers missed calls in all four training runs (\S\ref{sec:causal}).
+\item \textbf{A diagnosis.} On our main test set the shortcut moved the decision criterion, with no sizeable loss of discrimination within a kind of list, as accounts of spurious correlation as label shift predict (\S\ref{sec:criterion}).
+\item \textbf{The limits.} Balanced lists do not beat ordinary fine-tuning, and part of the gap on API-Bank is not explained by the shortcut (\S\ref{sec:limits}).
+\end{itemize}

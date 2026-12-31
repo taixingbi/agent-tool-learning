@@ -1,0 +1,41 @@
+\section{Experimental Setup}
+\label{sec:setup}
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{1.4pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Set & Requests & \nocall{} items & Lists & Models\\
+\midrule
+Pilot & 576 & irrelevant & near-miss & Q, G\\
+Irrelevant & 426 & irrelevant & both & Q, G\\
+Removed-A & 207 & gold removed & both & Q, G, O\\
+Removed-B & 190 & gold removed & both & Q\\
+Paired & 370 & gold removed, & both & Q, G\\
+ & & irrelevant, chat\\
+API-Bank & 212 dial. & gold removed & random & Q, G, O\\
+Public & 3 sets & as published & as publ. & Q, G\\
+\bottomrule
+\end{tabular}
+\caption{Evaluation sets. Q: Qwen2.5-1.5B; G: Granite 3.1 2B; O: OLMo 2 7B. The first five are ours. \emph{Paired} was built for the intervention in \S\ref{sec:causal}. \emph{Pilot} and the public sets (BFCL, MetaTool, When2Call) were evaluated earlier (Appendix~\ref{app:earlier}).}
+\label{tab:sets}
+\end{table}
+
+\paragraph{Models.}
+Qwen2.5-1.5B-Instruct \citep{qwen2024qwen25}, Granite 3.1 2B Instruct \citep{granite2024} and OLMo 2 7B Instruct \citep{olmo2024furious}. OLMo differs from the others in both family and size, so it tests replication, not scale.
+
+\paragraph{Evaluation sets.}
+Table~\ref{tab:sets} lists them. Ours were built one after another from public function-calling data, mainly xLAM \citep{liu2024apigen}, each excluding the requests of the earlier ones. They include tools and tool families absent from our training inputs. Near-miss lists hold 40\% nearest neighbours of the gold tool by embedding \citep{chen2024bgem3}, 20\% lexical matches of the request, and random tools. In Removed-A, Removed-B and Paired, every \call{} request also appears with its gold tool removed, under the same distractor rules. Irrelevant instead uses requests that their source labels irrelevant, with the near-miss tools the source offered. API-Bank \citep{li2023apibank} has hand-written APIs and dialogues unrelated to our training source. It has no \nocall{} requests, so we create them by removing the gold. Our scores measure routing only and are \emph{not} official benchmark results.
+
+\paragraph{Training.}
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item \textbf{Standard SFT}: LoRA \citep{hu2022lora}, one epoch on 4{,}000 routing examples (57\% \call) with random distractors.
+\item \textbf{Hard-negative SFT}: the same requests, labels and recipe, with near-miss lists mined around the gold tool. \nocall{} training items have no gold, so their lists get lexical matches and random tools only.
+\item \textbf{Cue-kept} and \textbf{balanced SFT}: the matched pair of the intervention (\S\ref{sec:causal}).
+\end{itemize}
+For comparison we apply the same measurements to three other ways of changing a router: a calibrated threshold $\tau$, an optimized prompt (GEPA; \citealp{agrawal2026gepa}) and GRPO \citep{shao2024deepseekmath}. Adapters use seed 42; seed 43 repeats the four SFT variants in Qwen and Granite. Recipes are in Appendix~\ref{app:recipes}.
+
+\paragraph{Statistics.}
+We resample requests (dialogues for API-Bank) in a paired bootstrap with 10{,}000 draws. The intervals reflect the choice of test items for fixed trained models. They do not cover training randomness, for which we have only the second seed. No label has been checked by a human annotator (Limitations). Hypotheses, contrasts and exclusions were registered in four plans before evaluation (one each for Irrelevant, for Removed-A with API-Bank, for Removed-B and for Paired), with Holm correction within each plan (10, 24, 18 and 4 tests). The smallest effect we treat as meaningful is 3 points, or 5 for missed calls. We call an analysis \emph{exploratory} if we designed it after seeing results. One deviation matters: the first API-Bank run was invalid because duplicate item identifiers paired prompts with the wrong labels. We rebuilt the items and evaluated once more, so API-Bank was opened twice (Appendix~\ref{app:deviations}).
