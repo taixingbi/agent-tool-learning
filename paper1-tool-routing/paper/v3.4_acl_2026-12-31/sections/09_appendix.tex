@@ -67,8 +67,8 @@ These analyses reuse stored outputs of models and sets whose results we already 
 \paragraph{List or request.}
 Near-miss lists also hold more tools that resemble the request. With the similarity between the request and its second-best tool in the same model, homogeneity keeps \val{x.keep.min}--\val{x.keep.max}\% of its slope, and request features add \val{x.r2.req.min}--\val{x.r2.req.max} to $R^2$. The two features correlate at 0.60, so the separation is not complete.
 
-\paragraph{Correction without retraining (Table~\ref{tab:fix}).}
-We regress the call score on homogeneity within each label on the calibration split of Removed-B, subtract the slope and fit one threshold. We had predicted that this would close most of the gap to balanced training; it does not.
+\paragraph{Correction without retraining (Tables~\ref{tab:fix} and \ref{tab:kind}).}
+First we regress the call score on homogeneity within each label on the calibration split of Removed-B, subtract the slope and fit one threshold. We had predicted that this would close most of the gap to balanced training; it closes about half. Since the effect is closer to a step than to a slope, we then planned a second correction: split lists at a homogeneity cut found without labels, and fit one threshold per side. The cut agrees with the true kind for \val{x.kind.right.min}--\val{x.kind.right.max}\% of test lists. This recovers more than the linear correction in all 16 comparisons on Paired and Removed-A, but not always to within the 3 points of balanced training that we had predicted. Standard and balanced models, the control for the label cue in the test lists themselves, change by \val{x.kind.ctl.min} to \val{x.kind.ctl.max} points.
 
 \paragraph{Login call (Table~\ref{tab:token}).}
 We found the role of \texttt{GetUserToken} by listing missed calls per API. That stricter matching of request and tool after balanced training causes the rest of the API-Bank gap is a natural guess; our test of it was inconclusive.
@@ -187,6 +187,7 @@ The optimized Qwen prompt places eight rules before the final output instruction
 
 \input{generated/tab_audit}
 \input{generated/tab_fix}
+\input{generated/tab_kind}
 \input{generated/tab_token}
 \input{generated/tab_external}
 \input{generated/tab_apibank_causal}

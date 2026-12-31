@@ -17,6 +17,7 @@
 | A7 | Definition of hidden regression | 7 or 8 of 9 cells under all 12 cut-offs; 6 to 8 under three other definitions | robust |
 | A8 | Which construction rules leak? | Any that mines around the gold for CALL. Adding tool-removed lists does not fix it | held |
 | A9 | Size of audit | About 100 items find a severe leak | – |
+| A11 | One threshold per detected kind of list? | **+5.7 to +8.7 points on Paired and Removed-A**, better than the linear correction; **+0.3 to −6.6 on API-Bank** | **partly failed** (not always within 3 points of balanced) |
 | A10 | Stricter matching as the cause of the API-Bank gap? | **Inconclusive** | mixed |
 
 ## A1. The effect is a step, not a slope
@@ -128,6 +129,21 @@ With 100 items, the median AUROC over 20 draws was 95.8 (5th percentile 91.9) fo
 ## A10. Stricter matching: inconclusive
 
 *Idea:* the new sets contain requests whose tool was removed, which may teach models to demand a closer match. Extra misses against standard SFT do concentrate on weakly matching tools on API-Bank in the three runs with a gap (low minus high third: +7.9, +11.3, +18.0). They do not in Granite 42 (−5.3). But **scores** shift almost evenly (slopes −0.25 to −0.11 nats per SD on API-Bank, −0.23 to +0.03 on I5). The simpler reading: a general shift towards declining, which tips items that were already near the threshold. Prerequisite calls are such items. Separating the two needs new training.
+
+## A11. A threshold per kind of list repairs our sets and not API-Bank
+
+Planned after A1 and A4, before it was run (`results/D116_kind.json`, script `d116_kind.py`). The kind of list is detected from homogeneity with a cut found without labels on the Removed-B (I4) calibration split; it is right for 91 to 92 % of lists on Paired (I5) and Removed-A (I3) and 85 % on API-Bank. One threshold is fitted per detected kind.
+
+| Joint accuracy, change against one threshold | Paired and Removed-A | API-Bank |
+|---|---|---|
+| Cue kept, original hard-negative | +5.7 to +8.7; all 16 intervals above 0 | +0.3 to −6.6 |
+| Standard SFT, balanced (control) | −1.3 to +2.5 | −4.3 to −0.7 |
+
+It beats the linear correction of A4 in all 16 comparisons (14 intervals above 0) and ends 0.3 to 6.6 points below balanced training with one threshold.
+
+**Reading.** This supports two claims: the effect is a step between kinds of list, and most of the damage on our sets is a list-dependent threshold. It also shows a limit: a threshold repair depends on calibration lists that look like the deployed ones. Balanced training helps on API-Bank and this repair does not.
+
+**What failed.** We predicted a remaining gap of at most 3 points and a control gain of at most 1.5. The gap reaches 6.6 for the original hard-negative models, and balanced models gain up to 2.5.
 
 ## What this changes in the paper
 

@@ -3,7 +3,7 @@
   .venv/bin/python -I paper1-tool-routing/paper/v3.4_acl_2026-12-31/scripts/make_numbers.py
 
 Reads   results/D110_analysis.json, D110_phasec.json, D111_analysis.json, D112_posthoc.json, D112_intervals.json, D112_flips.json,
-        D113_analysis.json, D113_clean_analysis.json, D113_shortcut_audit.json, D114_analysis.json, D115_audit.json, D115_tool_clusters.json, D115_public_audit.json, D116_analysis.json, D116_rules.json,
+        D113_analysis.json, D113_clean_analysis.json, D113_shortcut_audit.json, D114_analysis.json, D115_audit.json, D115_tool_clusters.json, D115_public_audit.json, D116_analysis.json, D116_kind.json, D116_rules.json,
         results/ACL6_analysis.json, results/ACL6_gepa_runs.json, results/ACL6_window_acl6_w1.json,
         data/manifests/derived/pt_acl6.json, results/ACL6_contamination.json
 Writes  generated/numbers.tex  (\\val{key} lookups; an undefined key stops the build)
@@ -699,6 +699,21 @@ for a_ in ("cue_kept", "original_hn", "standard"):
     rng_(f"x.fix.{a_}", [D16["repair"][r_][a_][d_]["corrected_minus_one_threshold"]["joint"]["diff"] for r_ in RR for d_ in ("I5", "I3")])
 assert all(D16["repair"][r_][a_][d_]["corrected_minus_one_threshold"]["joint"]["ci95"][0] > 0 for r_ in RR for d_ in ("I5", "I3") for a_ in ("cue_kept", "original_hn"))
 rng_("x.fix.short", [-D16["repair"][r_][a_][d_]["joint_minus_balanced_one_threshold"]["cue_corrected"]["diff"] for r_ in RR for d_ in ("I5", "I3") for a_ in ("cue_kept", "original_hn")], f1)
+KD = json.loads((ROOT / "results/D116_kind.json").read_text())
+own_ = [(r_, a_, d_) for r_ in RR for a_ in ("cue_kept", "original_hn") for d_ in ("I5", "I3")]
+kd_ = lambda r_, a_, d_, k: KD[r_]["arms"][a_][d_][k]  # noqa: E731
+rng_("x.kind", [kd_(*q, "joint_per_kind_minus_one")["diff"] for q in own_])
+assert all(kd_(*q, "joint_per_kind_minus_one")["ci95"][0] > 0 and kd_(*q, "joint_per_kind_minus_linear")["diff"] > 0 for q in own_)
+rng_("x.kind.short", [-kd_(*q, "joint_per_kind_minus_balanced_one")["diff"] for q in own_], f1)
+rng_("x.kind.ab", [kd_(r_, a_, "API-Bank", "joint_per_kind_minus_one")["diff"] for r_ in RR for a_ in ("cue_kept", "original_hn")])
+rng_("x.kind.ctl", [kd_(r_, a_, d_, "joint_per_kind_minus_one")["diff"] for r_ in RR for a_ in ("balanced", "standard") for d_ in ("I5", "I3")])
+rng_("x.kind.right", [v for r_ in RR for d_, v in KD[r_]["kind_detected_correctly"].items() if d_ != "I4cal"], lambda v: f"{v:.0f}")
+rows = []
+for a_, nm_ in (("cue_kept", "Cue kept"), ("original_hn", "Original hard-neg."), ("standard", "Standard SFT"), ("balanced", "Balanced")):
+    for j_, d_ in enumerate(("I5", "I3", "API-Bank")):
+        rows.append(f"{nm_ if j_ == 0 else ''} & {d_} & " + " & ".join(f"{sg(c_['diff'])} {iv_(c_['ci95'])}" for c_ in (kd_(r_, a_, d_, "joint_per_kind_minus_one") for r_ in RR)) + " \\\\")
+    rows.append(MR)
+table("tab_kind.tex", "llrrrr", "Training & Set & Qwen & Qwen, seed 43 & Granite & Granite, seed 43", rows[:-1], "Correction with one threshold per detected kind of list, against one threshold for all (change in Joint$_{.5}$, points, 95\\% CIs; exploratory). The kind is detected from the similarity among the listed tools, and all cut-offs and thresholds come from the calibration split of I4. API-Bank intervals resample APIs.", "tab:kind", star=True, size="\\small", sep="4pt")
 PC = {r_: D16["apibank"][r_]["prerequisite_call"] for r_ in RR}
 G3 = ("qwen_42", "qwen_43", "granite_43")                         # the three runs with a gap
 rng_("x.tok.share", [100 * PC[r_]["balanced_minus_standard"]["share_of_gap_from_token"] for r_ in G3], lambda v: f"{v:.0f}")

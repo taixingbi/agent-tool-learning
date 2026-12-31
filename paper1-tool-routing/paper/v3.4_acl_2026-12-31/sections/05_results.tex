@@ -72,8 +72,8 @@ For the same \call{} request and tool, a near-miss list instead of a random one 
 \paragraph{Within one kind of list, separation is intact.}
 At one matched call rate, balanced training is \val{c.m1.min} to \val{c.m1.max} points better in joint accuracy than cue-kept training, which looks like better discrimination. Matched separately on random and near-miss lists, the difference is between \val{au.cue.per_list_type.min} and \val{au.cue.per_list_type.max}, and every interval lies within $\pm$2 points. One threshold cannot undo shifts that differ by list, and pooled scores mistake this for lost discrimination. The original models show the same on Removed-A and Removed-B: a deficit of 6.5 to 8.0 points shrinks to between $-1.0$ and $+0.2$. Matching here uses test scores; it is a diagnostic, not a deployable method.
 
-\paragraph{A correction without retraining.}
-If the list shifts the score, subtracting its effect should help. We estimate the slope of the score on list similarity on separate calibration data and correct for it. Joint accuracy rises by \val{x.fix.cue_kept.min} to \val{x.fix.original_hn.max} points for models trained with the cue and not for standard SFT, on both Paired and Removed-A, but stays \val{x.fix.short.min} to \val{x.fix.short.max} points below balanced training. On API-Bank it brings nothing reliable (exploratory; Appendix~\ref{app:exploratory}).
+\paragraph{Correcting the threshold instead of the data.}
+If only the criterion depends on the kind of list, a threshold per kind should repair most of the damage. We detect the kind from the similarity of the listed tools and fit both thresholds on separate calibration data. Joint accuracy then rises by \val{x.kind.min} to \val{x.kind.max} points for models trained with the cue, on Paired and Removed-A, and ends \val{x.kind.short.min} to \val{x.kind.short.max} points below balanced training. On API-Bank, whose lists look different, the same thresholds change it by \val{x.kind.ab.max} to \val{x.kind.ab.min} points. Fixing the training data transfers better (exploratory; Appendix~\ref{app:exploratory}).
 
 \subsection{RQ4: A repair, not a better method}
 \label{sec:limits}

@@ -1,0 +1,27 @@
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{llrrrr}
+\toprule
+Training & Set & Qwen & Qwen, seed 43 & Granite & Granite, seed 43\\
+\midrule
+Cue kept & Paired & +8.2 [+6.6, +9.8] & +6.6 [+5.0, +8.1] & +8.0 [+6.4, +9.6] & +8.1 [+6.4, +9.6] \\
+ & Removed-A & +7.3 [+5.4, +9.2] & +6.6 [+5.0, +8.4] & +7.2 [+5.3, +9.1] & +7.4 [+5.4, +9.3] \\
+ & API-Bank & +0.3 [$-$1.2, +2.1] & $-$1.8 [$-$3.9, $-$0.1] & $-$4.6 [$-$12.4, +1.2] & $-$4.3 [$-$9.7, +0.7] \\
+\midrule
+Original hard-neg. & Paired & +8.7 [+6.7, +10.5] & +8.4 [+6.3, +10.4] & +8.1 [+6.2, +9.8] & +6.7 [+5.1, +8.3] \\
+ & Removed-A & +8.3 [+6.2, +10.6] & +7.8 [+5.5, +10.0] & +7.9 [+5.8, +10.0] & +5.7 [+4.0, +7.4] \\
+ & API-Bank & $-$4.6 [$-$8.1, $-$1.7] & $-$6.5 [$-$10.7, $-$2.9] & $-$6.6 [$-$15.0, +0.6] & $-$4.9 [$-$10.9, $-$0.3] \\
+\midrule
+Standard SFT & Paired & +0.1 [$-$1.1, +1.4] & +0.7 [0.0, +1.4] & 0.0 [$-$0.5, +0.6] & +0.7 [$-$0.2, +1.7] \\
+ & Removed-A & +1.0 [$-$0.2, +2.2] & 0.0 [$-$0.8, +0.8] & $-$1.3 [$-$2.2, $-$0.5] & +0.5 [$-$0.6, +1.6] \\
+ & API-Bank & $-$4.3 [$-$8.1, $-$1.4] & $-$0.8 [$-$2.5, +0.5] & $-$1.6 [$-$2.2, $-$0.9] & $-$2.9 [$-$4.3, $-$1.8] \\
+\midrule
+Balanced & Paired & +1.1 [+0.1, +2.0] & +2.0 [+1.0, +2.8] & +1.3 [+0.4, +2.3] & +2.5 [+1.5, +3.5] \\
+ & Removed-A & +0.4 [$-$0.8, +1.4] & +1.1 [+0.2, +2.2] & +1.5 [+0.4, +2.5] & +1.6 [+0.5, +2.7] \\
+ & API-Bank & $-$2.9 [$-$5.3, $-$1.1] & $-$1.6 [$-$3.5, $-$0.3] & $-$0.7 [$-$1.6, 0.0] & $-$1.6 [$-$4.2, +0.4] \\
+\bottomrule
+\end{tabular}}
+\caption{Correction with one threshold per detected kind of list, against one threshold for all (change in Joint$_{.5}$, points, 95\% CIs; exploratory). The kind is detected from the similarity among the listed tools, and all cut-offs and thresholds come from the calibration split of Removed-B. API-Bank intervals resample APIs.}
+\label{tab:kind}
+\end{table*}
