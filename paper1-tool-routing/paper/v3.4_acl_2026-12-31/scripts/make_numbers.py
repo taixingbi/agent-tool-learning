@@ -680,6 +680,10 @@ for ref_, sfx in (("cue", ""), ("std", "_vs_standard")):
         put(f"au.{ref_}.{m}.lo", sg(min(x["ci_threshold_refitted"][0] for x in xs)))
         put(f"au.{ref_}.{m}.hi", sg(max(x["ci_threshold_refitted"][1] for x in xs)))
 hh_ = [D13["acl9"][f_]["contrasts"][c_]["hard"]["miss"]["diff_pp"] for f_, c_ in (("qwen", "S3-S4"), ("qwen", "S3b-S4b"), ("granite", "S3-S4"), ("granite", "S3b-S4b"))]
+pt_ = [D13["acl9"][f_]["matched"][c_]["one_threshold_per_list_type"]["joint@0.5"] for f_, c_ in (("qwen", "S3-S4"), ("qwen", "S3b-S4b"), ("granite", "S3-S4"), ("granite", "S3b-S4b"))]
+assert all(-2 < x["ci95"][0] and x["ci95"][1] < 2 for x in pt_)
+put("c.pt.min", sg(min(x["diff_pp"] for x in pt_)))
+put("c.pt.max", sg(max(x["diff_pp"] for x in pt_)))
 put("c.hard.min", f"{min(hh_):.0f}")
 put("c.hard.max", f"{max(hh_):.0f}")
 # ---- D-116: exploratory analyses (plan: reports/D116_analysis_plan.md)
@@ -732,7 +736,7 @@ for k_, nm_ in (("random", "Random tools for both labels"), ("independent_of_lab
                 ("gold_mined_20", "Gold-mined, 20\\% of slots"), ("gold_mined_all", "Gold-mined, 40\\% of slots")):
     rows.append(f"{nm_} & {RU[k_]['auroc']:.1f} & {i2_(RU[k_]['ci95'])} \\\\")
     put(f"x.rule.{k_}", f1(RU[k_]["auroc"]))
-table("tab_rules.tex", "lrr", "How distractors are chosen & \\multicolumn{2}{c}{List-only AUROC}", rows, "How much different construction rules give away, on the same 4{,}000 requests (50 = nothing; 95\\% CIs; exploratory). \\emph{Gold-mined}: near-misses are neighbours of the correct tool. No router was trained on these variants.", "tab:rules", size="\\footnotesize", sep="3pt")
+table("tab_rules.tex", "lrr", "How distractors are chosen & \\multicolumn{2}{c}{List-only AUROC}", rows, "How much different construction rules give away, on the same 4{,}000 requests (50 = nothing; 95\\% CIs; exploratory). \\emph{Gold-mined}: near-misses are neighbours of the correct tool. \\emph{Stand-in}: a similar wrong tool takes its place in \\nocall{} lists, with its own neighbours. No router was trained on these variants.", "tab:rules", size="\\footnotesize", sep="3pt")
 for n_ in ("100", "400"):
     for k_ in ("gold_mined_all", "gold_mined_10", "random"):
         q = RU[k_]["by_sample_size"][n_]

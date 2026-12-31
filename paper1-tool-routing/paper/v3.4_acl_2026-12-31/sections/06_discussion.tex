@@ -2,7 +2,7 @@
 \label{sec:discussion}
 
 \paragraph{For training data.}
-The shortcut needs no mistake in any single item. It arises when distractors are built from the answer and only one class has an answer. Before training, fit a small classifier on the lists alone, with a few hundred items. If it predicts the label, assign near-misses independently of the label, retrieve them with the request, or leave them out. In our setting the simplest option served best: standard SFT, then a threshold calibrated on data that resemble the deployment.
+The shortcut needs no mistake in any single item. It arises when distractors are built from the answer and only one class has an answer. Before training, fit a small classifier on the lists alone, with a few hundred items. If it predicts the label, assign near-misses independently of the label, leave them out, or retrieve them with the request (which leaks less, but which we did not train on). In our setting the simplest option served as well as any: standard SFT, then a threshold calibrated on data that resemble the deployment.
 
 \paragraph{For evaluation.}
 Report missed and false calls next to joint accuracy, by kind of list, against the base model and the simplest trained alternative. Match call rates within each kind of list before crediting a method with better decisions. Test evaluation lists for the same cue.

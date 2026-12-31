@@ -64,7 +64,8 @@ Date: 2026-12-31. CPU only. No training, model inference, paid service or GPU no
 
 - Full test suite: 367 passed, 6 skipped. Fifteen tests are new.
 - All pages were inspected as images. No undefined references or overfull boxes.
-- Anonymous archive for v3.4 rebuilt locally. Quick clean-room run: all 29 generated files identical. The full run of 94,632 values, 0 differences, was made on the archive built before analyses A11 and A12; the intervention code and data did not change after it.
+- Anonymous archive for v3.4 rebuilt locally (not published). A full clean-room run of the archive with all analyses recomputed 94,632 stored values, 0 differences. After the last text edits it was rebuilt; the quick clean-room run found all generated files identical.
+- A separate AI model instance read the finished PDF without our notes. This is not a human review. It found no wrong references and confirmed the headline numbers. It led to rewording of overstated or unclear sentences, one definition (*stand-in*, Table 3) and one disclosure: with call rates matched per kind of list, balanced training is 1.1 to 1.6 points better than standard SFT, below the 3 points we treat as meaningful.
 
 ## Remaining reviewer risks
 
@@ -92,6 +93,7 @@ Date: 2026-12-31. CPU only. No training, model inference, paid service or GPU no
 - `a504107` D-116 A11: one threshold per detected kind of list repairs our sets, not API-Bank; further precedents (White & Zammarelli, Menon et al.)
 - `b5ab9f1` D-116 plan addition A12, before it was run
 - `e52170c` D-116 literature review, related-work matrix, novelty assessment; A12: a published recipe leaks moderately and not through mined distractors
-- The commit that adds this report follows these.
+- `c831685` D-116 final report, summary for professor review, project docs
+- The commit that adds this line: manuscript fixes after the cold read, report update
 
 Start: `c510ccc`.
