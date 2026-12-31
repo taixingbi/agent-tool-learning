@@ -2297,3 +2297,11 @@ The v2.0 draft, v1.2 and every earlier record are unchanged; ACL-8 is now spent.
 - **Label quality:** a blinded AI reading (not human validation) found a suitable tool in 35 % of near-miss gold-removed lists. Conclusions hold without these items; the false-call reduction is smaller.
 - **Downtime:** 4 h 53 min; restored and verified. ACL-9 is spent.
 - See [final report](reports/D113_final_report.md) and [decision](reports/D113_research_decision.md). *Accepted (pending review).*
+
+**D-114 · 2026-12-31 · Granite, second seed of the D-113 intervention (one gpu-node-1 window; no gpu-node-2, no tuning). REPLICATED.**
+- **Preregistered before training** (`5cd89d2`), with the D-113 data, recipe, tests and thresholds. Same holdout, so it tests another training run, not new data.
+- **S3 − S4, seed 43:** missed calls −10.6 [−13.2, −8.1] (seed 42: −15.7), call flips −75 %, false calls −5.8, forced choice +0.4. Zero gap when call rates are matched per list type.
+- **Contradictory:** on API-Bank, balanced training misses 15.8 points more calls than standard SFT (−0.8 with seed 42). On ACL-9 it misses 6.0 points more.
+- **Not run, by instruction:** the label-cleaned repeat, because it reads the AI labels.
+- **Manuscript:** v3.2; v3.1 unchanged. **Downtime:** 1 h 54 min; restored and verified.
+- See [final report](reports/D114_final_report.md). *Accepted (pending review).*

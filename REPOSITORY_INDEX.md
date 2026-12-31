@@ -329,7 +329,7 @@ bash scripts/d110_run.sh 420        # gpu-node-1 windows; owner authorization re
 | Code | `paper1-post-training/acl/d113_*.py`; window `scripts/d113_run.sh`, `scripts/d113/eval.sh`, `scripts/gpu/d113_train.sh`, `scripts/gpu/plans/d113_w1.plan`; tests `tests/test_acl_d113.py` |
 | Results | `results/D113_analysis.json` (registered), `D113_clean_analysis.json` (A1), `D113_shortcut_audit.json`, `D113_window.json`, `D113_output_hashes.sha256` |
 | Reports | `reports/D113_*.md`; start with `D113_final_report.md` |
-| Current ACL draft | `paper1-tool-routing/paper/v3.1_acl_2026-12-30/` |
+| ACL draft of this decision | `paper1-tool-routing/paper/v3.1_acl_2026-12-30/` |
 | Local anonymized bundle | `scripts/d113/make_bundle.py` writes `data/processed/release/d113_bundle.tar` (gitignored, not published); `python reproduce.py` inside it recomputes the analysis |
 | Label packet for human review | `data/processed/pt/d113/review/packet.md` (local; keep `key.json` closed) |
 | Data status | ACL-9 holdout **spent** (evaluated once) |
@@ -339,3 +339,13 @@ bash scripts/d110_run.sh 420        # gpu-node-1 windows; owner authorization re
 .venv/bin/python -I paper1-post-training/acl/d113_analyze.py               # about 5 min; checks the freeze
 .venv/bin/python -I paper1-post-training/acl/d113_clean.py                 # about 8 min
 ```
+
+## D-114: second Granite seed of the D-113 intervention (gpu-node-1; one window)
+
+| Kind | Location |
+|---|---|
+| Preregistration, amendment, freezes | `reports/D114_preregistration.md`, `D114_preregistration_amendments.md` (A1), `results/D114_freeze.json`, `D114_freeze_A1.json` |
+| Code | `paper1-post-training/acl/d114_analyze.py` (about 2 min); window `scripts/d114_run.sh`, `scripts/d114/eval.sh`, `scripts/gpu/plans/d114_w1.plan`; tests `tests/test_acl_d114.py` |
+| Results | `results/D114_analysis.json`, `D114_window.json`, `D114_output_hashes.sha256` |
+| Report | `reports/D114_final_report.md` |
+| Current ACL draft | `paper1-tool-routing/paper/v3.2_acl_2026-12-31/` |

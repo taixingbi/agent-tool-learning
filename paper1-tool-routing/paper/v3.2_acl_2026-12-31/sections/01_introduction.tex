@@ -1,0 +1,20 @@
+\section{Introduction}
+\label{sec:intro}
+
+Before an LLM agent writes any arguments, it makes a routing decision: call one of the offered tools, or call none. Benchmarks such as BFCL \citep{patil2025bfcl}, MetaTool \citep{huang2024metatool} and When2Call \citep{ross2025when2call} test this decision, and methods are often compared by one aggregate score that counts a correct tool and a correct decline alike. We call it \emph{joint accuracy}.
+
+Joint accuracy can rise for very different reasons. A model may become better at telling tools apart. It may become better at telling which requests can be served. Or it may simply call less often, which helps on requests that no tool can serve and hurts on the rest. The third change needs no training: a threshold on the model's own call score produces it. A practitioner who sees only the aggregate cannot tell a more capable router from a more reluctant one, and will notice the difference when the deployed traffic does not match the benchmark.
+
+Separating sensitivity from response bias is the classical concern of signal detection theory \citep{green1966sdt}, and recent work applies it to LLM abstention \citep{cacioli2026signal,liu2026agentabstain} and to the decision to act \citep{dong2026criterion}. We do not claim the decomposition as new. We use it as a measuring instrument for a question that these studies leave open: \emph{when a common intervention improves a tool router's joint accuracy, which component moved, who pays for it, and does the answer survive a change of model, dataset and candidate list?}
+
+We compare five interventions on matched routing items: decision thresholds, prompt optimization with GEPA \citep{agrawal2026gepa}, standard SFT, SFT with mined hard-negative candidates, and GRPO \citep{shao2024deepseekmath}. The evidence covers three model families, five held-out internal sets and API-Bank \citep{li2023apibank}, with the main contrasts registered before evaluation. Our contributions are:
+
+\begin{itemize}
+\item \textbf{A controlled attribution.} Standard SFT improves tool selection and call-decision discrimination in all three families, on the internal sets and API-Bank. It beats a threshold-calibrated base model by \val{n.sft.min}--\val{n.sft.max} points of balanced accuracy. The thresholds and the GEPA prompt we tested change how often the router calls, not how well it discriminates (\S\ref{sec:attribution}).
+\item \textbf{A replicated hidden regression.} Hard-negative SFT looks as good as or better than the base model on joint accuracy in \val{n.hidden} of \val{n.cells} model--dataset cells while losing \val{n.calldrop.min}--\val{n.calldrop.max} points on requests that need a tool. Relative to standard SFT, it misses more calls in all \val{n.cells} (\S\ref{sec:hidden}).
+\item \textbf{Its dependence on the evaluation.} Which SFT variant wins can flip with the share of unserviceable requests, and on internal sets the missed calls fall almost entirely on lists of unrelated tools, even for the same request and gold tool (\S\ref{sec:distribution}).
+\item \textbf{A cause, tested by intervention.} Mining negatives around the gold tool makes the list itself predict the label. Removing only this association from the training data cuts missed calls by \val{c.miss.min}--\val{c.miss.max} points in two model families with two seeds each, without more false calls. The effect is on the criterion, not on discrimination (\S\ref{sec:causal}).
+\item \textbf{A mirror image under RL.} GRPO started from the hard-negative model raises joint accuracy by trading missed calls for false calls (\S\ref{sec:grpo}).
+\end{itemize}
+
+An aggregate gain in tool routing is thus not evidence of better routing until the two error types are shown separately, at a comparable call rate, on more than one kind of candidate list.
