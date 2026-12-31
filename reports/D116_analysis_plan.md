@@ -19,3 +19,7 @@ Uncertainty: bootstrap over requests; for API-Bank over gold APIs. No correction
 ## Addition after A6, before it was run
 
 A6 showed that one API, `GetUserToken`, carries about half of the API-Bank gap. It is a prerequisite call: the user asks for something else, and logging in must come first. **A10 (new hypothesis):** the balanced, cue-kept and no-near-miss sets contain requests whose tool was removed; standard SFT data do not. This may teach stricter matching between request and tool. *Prediction:* balanced minus standard SFT missed calls concentrate where the gold tool is weakly similar to the request, on I5, I3 and API-Bank, and the same holds for the no-near-miss set. *Weakened if* there is no such gradient.
+
+## Second addition, before it was run
+
+A1 found a step between kinds of list, not a slope; A4 corrected for a slope and recovered only part of the gap. **A11:** decide the kind of list from the list alone (homogeneity above or below a cut found without labels on the Removed-B calibration split, per list size, interpolated in log size), and fit one threshold per detected kind on that split. *Prediction:* for cue-kept and original hard-negative models it beats the linear correction on Paired and Removed-A and comes within 3 points of balanced training with one threshold; standard SFT and balanced models gain at most 1.5 points; nothing on API-Bank. *Weakened if* it does not beat the linear correction. *Known caveat:* near-miss test lists carry a label cue of their own, so standard SFT and balanced models are the control for that.
