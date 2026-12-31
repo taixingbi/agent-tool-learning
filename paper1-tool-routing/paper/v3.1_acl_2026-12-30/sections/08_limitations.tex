@@ -1,0 +1,19 @@
+\section*{Limitations}
+
+\paragraph{Models and seeds.}
+All models have 1.5B--7B parameters. Seed differences reach 14 points in the size of the missed-call cost, though never its sign. OLMo has one seed and differs in family and size at once; it was not part of the intervention, and Granite's intervention has one seed. GRPO covers one model, with a second seed for one of three starts. The full fine-tuning check has one seed and an untuned learning rate. Repeated sets reuse the same adapters, so the number of cells overstates the number of independent trainings.
+
+\paragraph{Data.}
+\call{} requests in the internal sets come largely from one synthetic source. \nocall{} items in I3, I4 and API-Bank are requests with their tool removed, not requests that need no tool, and results may differ for the latter. No labels were checked by human annotators. A blinded AI reading of I5 found a suitable tool in 35\% of hard lists from which the gold had been removed. Part of what we count as false calls on hard lists, in I3--I5 and including those GRPO adds, is therefore probably valid. Without these items every registered conclusion of the intervention stands, but its reduction in false calls shrinks from \val{c.q.S3-S4.core.false_call} to \val{cl.strict.q.S3-S4.false_call} points for Qwen. I4 has few unseen-tool requests (56 of a planned 80, before exclusions). Production traffic, with its own mixture of requests and lists, was not studied.
+
+\paragraph{Exposure.}
+What the base models saw in pretraining is unknown. Some requests of I3, I4 and I5 (127, 147 and 265 before exclusions) also occur in training files of earlier, discontinued models. None occurs in the training data of any model evaluated here. We removed near-duplicates by embedding similarity, which can miss paraphrases. API-Bank was evaluated twice because of the defect in \S\ref{sec:setup}.
+
+\paragraph{Interventions.}
+We tested one prompt optimizer with a 7B reflector that often returned empty proposals, one family of outcome rewards, one step budget and one hard-negative recipe. Compute was not matched across interventions.
+
+\paragraph{Interpretation.}
+The list-type analyses on I2--I4 were designed after we saw the results; the intervention was then registered and tested on new items. Balancing also places near-misses in refusals and leaves a small residual cue (AUROC \val{sh.S3.auroc}). The set without near-misses rules out the first as the reason for the gain. The intervention shows a causal effect of the training data under one recipe, not the models' internal mechanism, and API-Bank shows that the cue is not a complete account. Prevalence curves reweight fixed estimates and assume that nothing but the class mix changes.
+
+\section*{Ethical Considerations}
+We use public datasets under their licences and collect no personal data. A false call can trigger an unintended action, and a missed call can deny a user help they need. Improving one can worsen the other without any change in the aggregate, which is the main reason we ask for both to be reported.

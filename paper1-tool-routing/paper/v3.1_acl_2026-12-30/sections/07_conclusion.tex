@@ -1,0 +1,4 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+Most interventions we tested raised a tool router's joint accuracy, by different routes. Standard SFT made small routers better at choosing tools and at judging when one applies. The thresholds and the prompt we tested changed how often they call. Hard negatives mined around the gold tool raised missed calls in three model families, often behind a higher joint score. In the two families where we tested it, most of that cost on internal sets came from an association between list type and label in the training data, and went away when we removed it. GRPO, in the one model we tested, moved errors from one class to the other. Joint accuracy shows none of this.

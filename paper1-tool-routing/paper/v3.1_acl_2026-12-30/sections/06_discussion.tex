@@ -1,0 +1,13 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Choosing an intervention.}
+In our setting the best value came from the simplest combination: standard SFT, then a threshold calibrated on data that resemble the deployment. If most requests cannot be served, a threshold makes the router more reluctant without retraining. But no single threshold can undo a criterion that depends on the list. That has to be fixed in the training data.
+
+\paragraph{Recommendations.}
+\begin{enumerate}
+\item Report missed calls and false calls next to joint accuracy, with changes against the \emph{base} model and against the \emph{simplest trained} alternative.
+\item Compare methods at a matched call rate and against a calibrated threshold before crediting a method with better decisions.
+\item Report results over a range of \nocall{} shares and by list construction.
+\item Before training on mined negatives, test whether the list alone predicts the label. If it does, assign near-misses independently of the label or leave them out. Test evaluation data too.
+\end{enumerate}

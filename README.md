@@ -16,7 +16,7 @@ The focus is training and evaluation, not a new agent framework.
 
 **Research program (D-112).** The repository was renamed from `grpo-tool-calling` to `agent-tool-learning` on 2026-12-30 (canonical URL: <https://github.com/taixingbi/agent-tool-learning>). It covers two papers:
 
-- **Paper 1 — Offline Tool Routing Optimization:** prompt optimization, threshold calibration, SFT, GRPO, hidden regression and distribution-dependent rankings. Experiments are complete (D-111). ACL draft v3.0 is complete and frozen for external feedback (D-112, CONDITIONAL GO); it is not submitted. See `reports/D112_final_report.md`.
+- **Paper 1 — Offline Tool Routing Optimization:** prompt optimization, threshold calibration, SFT, GRPO, hidden regression and distribution-dependent rankings. Experiments are complete (D-113). ACL draft v3.1 is ready for external human review (D-113, GO); it is not submitted. See `reports/D113_final_report.md`.
 - **Paper 2 — Online Continual Learning for Tool Routing:** continual feedback learning, prompt and skill adaptation, continual post-training, catastrophic forgetting and regression evaluation. Not started.
 
 **Roadmap revision (D-096, 2026-12-26): skill-first tool routing.** Skill optimization (tool descriptions and structured routing skills) is now studied before further model post-training. The completed SFT / GRPO / retrieval / frontier work below is preserved as evidence and baselines. Skill optimization is not assumed to be better.
@@ -109,6 +109,11 @@ The focus is training and evaluation, not a new agent framework.
       - **From standard SFT,** GRPO changes nothing beyond a small abstention shift, and a calibrated threshold does better.
       - **From base,** forced choice rises by +3.2 pp (single seed), about half of SFT's gain at about twice its GPU time.
     - **Decision:** **GO to finalize Paper 1; no further GRPO expansion within this reward family** ([decision](reports/D111_research_decision.md), [final report](reports/D111_final_report.md)).
+  - **D-113: candidate-list shortcut intervention.** One gpu-node-1 window, 4 h 53 min of downtime (restored).
+    - **Question:** hard negatives are mined around the gold tool, so near-miss lists occur only with CALL. Does this cause the missed calls?
+    - **Results (preregistered, fresh holdout ACL-9):** the list alone predicts the label with AUROC 97.6 in the original data. Removing the association cuts missed calls by 8.8 points in Qwen and 15.7 in Granite, without more false calls; seed 43 agrees. The effect is on the call criterion, not on discrimination. Leaving near-misses out works as well as balancing them.
+    - **Limits:** no gain over standard SFT at one matched call rate; Qwen's extra missed calls on API-Bank remain.
+    - **Decision:** **GO: freeze v3.1 for external human review** ([decision](reports/D113_research_decision.md), [final report](reports/D113_final_report.md)).
 - **Paper 2 (working): continual skill learning in non-stationary agent environments.** Literature and datasets only; not started.
 
 **Earlier status (2026-12-25): one preparatory stage and two papers (D-072).** See [REPOSITORY_INDEX.md](REPOSITORY_INDEX.md) and [MIGRATION_MAP.md](reports/MIGRATION_MAP.md). The table below is the D-072 structure; its "Paper 1" row is the completed post-training study (D-073 to D-095), which is now the post-training half of the skill-first comparison.

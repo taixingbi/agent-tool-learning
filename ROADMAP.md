@@ -2,7 +2,7 @@
 
 **Research program (D-112).** The repository was renamed from `grpo-tool-calling` to `agent-tool-learning` on 2026-12-30 (canonical URL: <https://github.com/taixingbi/agent-tool-learning>). It covers two papers:
 
-- **Paper 1 — Offline Tool Routing Optimization:** prompt optimization, threshold calibration, SFT, GRPO, hidden regression and distribution-dependent rankings. Experiments are complete (D-111). ACL draft v3.0 is complete and frozen for external feedback (D-112, CONDITIONAL GO); it is not submitted. See `reports/D112_final_report.md`.
+- **Paper 1 — Offline Tool Routing Optimization:** prompt optimization, threshold calibration, SFT, GRPO, hidden regression and distribution-dependent rankings. Experiments are complete (D-113). ACL draft v3.1 is ready for external human review (D-113, GO); it is not submitted. See `reports/D113_final_report.md`.
 - **Paper 2 — Online Continual Learning for Tool Routing:** continual feedback learning, prompt and skill adaptation, continual post-training, catastrophic forgetting and regression evaluation. Not started.
 
 The working titles below are the D-096 names and are kept for provenance.

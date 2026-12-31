@@ -26,50 +26,49 @@ DROP_ROW = {"raw", "alias", "latency_a", "provisional"}
 SCRUB = [(r"/Volumes/kingston/[^\s\"')]*", "<path>"), (r"/Users/[^\s\"')]*", "<path>"), (r"/home/[^\s\"')]*", "<path>"), (r"gpu-node-[12]", "gpu-node"), (r"grpo-tool-calling", "project"), (r"taixingbi/agent-tool-learning", "anonymous/repo")]
 IDENT = re.compile(r"taixing|bitaihang|kingston|/Users/|/home/|gpu-node-\d|grpo-tool-calling|agent-tool-learning|platform7|github\.com/|hf_[A-Za-z0-9]{20}|AKIA[0-9A-Z]{12}|ssh |@gmail", re.I)
 
-REPRO = '''"""Recompute every D-113 contrast from the stored outputs and compare it with the stored analysis. CPU only, numpy only, a few minutes.
+REPRO = '''"""Recompute every D-113 contrast from the stored outputs and compare it with the stored analysis. CPU only, numpy only, about 5 minutes on 6 cores.
   python reproduce.py            # exit code 0 = every number matches
 """
-import json, sys
-from concurrent.futures import ThreadPoolExecutor
+import json, os, sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 R = Path(__file__).resolve().parent
 sys.path.insert(0, str(R / "paper1-post-training/acl"))
 import acl6_analyze as A6, d110_analyze as D10, d113_analyze as A
 D10.B, D10.SEED = A.B, A.SEED
 PT = R / "data/processed/pt"
+load = lambda f: json.loads((R / "results" / f).read_text())
 def cmp(a, b, p=""):
-    if isinstance(a, dict): return [x for k in set(a) | set(b) for x in (cmp(a[k], b[k], f"{p}/{k}") if k in a and k in b else [f"{p}/{k} missing"])]
+    if isinstance(a, dict): return [x for k in sorted(set(a) | set(b)) for x in (cmp(a[k], b[k], f"{p}/{k}") if k in a and k in b else [f"{p}/{k} missing"])]
     if isinstance(a, list): return [x for i, (u, v) in enumerate(zip(a, b)) for x in cmp(u, v, f"{p}/{i}")] + ([p + " length"] if len(a) != len(b) else [])
     if isinstance(a, (int, float)) and not isinstance(a, bool): return [] if a == b or (a != a and b != b) or abs(a - b) <= 2e-3 else [f"{p}: {a} vs {b}"]
     return [] if a == b else [f"{p}: {a} vs {b}"]
 def count(a): return sum(map(count, a.values())) if isinstance(a, dict) else sum(map(count, a)) if isinstance(a, list) else 1
-cal = {e["id"]: e for e in A6.rows(PT / "acl8/cal.jsonl")}
-ex = set(json.loads((R / "results/D113_contamination.json").read_text())["sets"]["acl9"]["excluded_pids"])
-H = {e["id"]: e for e in A6.rows(PT / "acl9/holdout.jsonl") if e["provenance"]["pid"] not in ex}
-S = json.loads((R / "results/D113_analysis.json").read_text()); C = json.loads((R / "results/D113_clean_analysis.json").read_text())
-drop = json.loads((R / "results/D113_ai_labels.json").read_text())["drop"]
-norm = lambda x: json.loads(json.dumps(x, default=float))
-J = {}
-with ThreadPoolExecutor(4) as T:
-    for f in A.ARMS:
-        o = A.load(f, "acl9")
-        J["acl9", f] = T.submit(A.analyze, f, "acl9", o, H, cal)
-        for s, ids in drop.items():
-            J[s, f] = T.submit(A.analyze, f, "acl9", o, {i: e for i, e in H.items() if i not in set(ids)}, cal)
-        for ds in ("acl7", "apibank"):
-            o = A.load(f, ds)
-            if "S3" in o: J[ds, f] = T.submit(A.analyze, f, ds, o, D10.load_cfg(ds)[1], cal)
-bad, n = [], 0
-for (d, f), j in J.items():
-    want = S["acl9"][f] if d == "acl9" else C[d][f] if d in drop else S["spent"][d][f]
-    n += count(want); bad += cmp(want, norm(j.result()), f"{d}/{f}")
-reg = norm(A.registered({f: J["acl9", f].result() for f in A.ARMS})); n += count(reg); bad += cmp(S["registered"], reg, "registered")
-for t in ("s3", "s4", "s5"):
-    c = {}
-    for e in map(json.loads, open(PT / f"d113/train_{t}.jsonl")): c[e["label"], e["list_type"]] = c.get((e["label"], e["list_type"]), 0) + 1
-    print("training lists", t, dict(sorted(c.items())))
-print(f"{n} stored values compared, {len(bad)} differ; decision: {reg['decision']}"); print("\\n".join(bad[:20]))
-sys.exit(bool(bad))
+def job(d, f):
+    cal = {e["id"]: e for e in A6.rows(PT / "acl8/cal.jsonl")}
+    if d in ("acl7", "apibank"):
+        ds, items = d, D10.load_cfg(d)[1]
+    else:
+        ex = set(load("D113_contamination.json")["sets"]["acl9"]["excluded_pids"]); out = set() if d == "acl9" else set(load("D113_ai_labels.json")["drop"][d])
+        ds, items = "acl9", {e["id"]: e for e in A6.rows(PT / "acl9/holdout.jsonl") if e["provenance"]["pid"] not in ex and e["id"] not in out}
+    return json.loads(json.dumps(A.analyze(f, ds, A.load(f, ds), items, cal), default=float))
+def main():
+    S, C = load("D113_analysis.json"), load("D113_clean_analysis.json")
+    with ProcessPoolExecutor(min(6, os.cpu_count() or 1)) as T:
+        J = {(d, f): T.submit(job, d, f) for f in A.ARMS for d in ("acl9", "strict", "conservative", "acl7", "apibank")}
+        got = {k: v.result() for k, v in J.items()}
+    bad, n = [], 0
+    for (d, f), r in got.items():
+        want = S["acl9"][f] if d == "acl9" else C[d][f] if d in ("strict", "conservative") else S["spent"][d][f]
+        n += count(want); bad += cmp(want, r, f"{d}/{f}")
+    reg = json.loads(json.dumps(A.registered({f: got["acl9", f] for f in A.ARMS}), default=float)); n += count(reg); bad += cmp(S["registered"], reg, "registered")
+    for t in ("s3", "s4", "s5"):
+        c = {}
+        for e in map(json.loads, open(PT / f"d113/train_{t}.jsonl")): c[e["label"], e["list_type"]] = c.get((e["label"], e["list_type"]), 0) + 1
+        print("training lists", t, dict(sorted(c.items())))
+    print(f"{n} stored values compared, {len(bad)} differ; decision: {reg['decision']}"); print("\\n".join(bad[:20]))
+    return bool(bad)
+if __name__ == "__main__": sys.exit(main())
 '''
 README = '''# Reproduction bundle: candidate-list shortcut intervention
 

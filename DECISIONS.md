@@ -2286,3 +2286,14 @@ The v2.0 draft, v1.2 and every earlier record are unchanged; ACL-8 is now spent.
 - **Correction:** hard-negative training lists contain embedding neighbours only when a gold tool exists, so list homogeneity predicts the label (AUROC 75.9 against 45.6). v2.0's "genuine discrimination gain" on near-miss lists is withdrawn.
 - **Conditions before submission:** author approval, an anonymous supplementary archive, the ARR form. Target: Findings. Main would need a symmetric-mining experiment, which needs separate approval.
 - See [final report](reports/D112_final_report.md) and [remaining issues](reports/D112_remaining_issues.md). *Accepted (pending review).*
+
+**D-113 · 2026-12-30 · Candidate-list shortcut: causal intervention (one gpu-node-1 window; no gpu-node-2, cloud, paid API or GRPO). GO: freeze manuscript v3.1 for external human review.**
+- **Audit:** in the original hard-negative data, near-miss lists occur only on CALL. A list-only classifier predicts the label with AUROC 97.6; 60.3 after balancing.
+- **Preregistered before training** (`d21abcc`): S3 balanced, S4 cue kept, S5 no near-misses, on matched data; fresh holdout ACL-9 (370 primary requests, 254 core). Amendment A1 (`2a57492`), label cleaning, was written after training began and before any holdout inference.
+- **Training:** eight complete 250-step LoRA runs (Qwen S3, S4, S5 with seeds 42 and 43; Granite S3, S4 with seed 42).
+- **S3 − S4:** missed calls −8.8 [−11.1, −6.4] in Qwen and −15.7 [−18.2, −13.1] in Granite; call flips −76 % and −82 %; false calls −4.0 and −4.7; forced choice within ±0.5. Seed 43 replicates (−6.2).
+- **Interpretation:** a criterion repair. The gap is zero when call rates are matched per list type.
+- **Negative results:** S3 is not better than S5, nor than standard SFT at one matched call rate; it misses 3–4 points more calls than standard SFT; Qwen's extra missed calls on API-Bank remain.
+- **Label quality:** a blinded AI reading (not human validation) found a suitable tool in 35 % of near-miss gold-removed lists. Conclusions hold without these items; the false-call reduction is smaller.
+- **Downtime:** 4 h 53 min; restored and verified. ACL-9 is spent.
+- See [final report](reports/D113_final_report.md) and [decision](reports/D113_research_decision.md). *Accepted (pending review).*

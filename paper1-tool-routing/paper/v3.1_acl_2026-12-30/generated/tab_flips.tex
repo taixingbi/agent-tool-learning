@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}
+\toprule
+ & Qwen & Granite & OLMo\\
+\midrule
+Base & 10 / 9 & 9 / 12 & 8 / 7 \\
+Standard SFT & 1 / 14 & 1 / 12 & 4 / 16 \\
+\quad seed 43 & 2 / 19 & 0 / 7 & --- \\
+Hard-negative SFT & 141 / 1 & 122 / 2 & 148 / 1 \\
+\quad seed 43 & 132 / 1 & 124 / 1 & --- \\
+\midrule
+\multicolumn{4}{p{0.93\linewidth}}{\footnotesize\raggedright \textbf{Example} (Qwen, hard-negative SFT). \emph{Fetch the real-time stock quotes for Apple, Amazon, and Microsoft.} Gold: \texttt{stock\_quotes}.\\ Random list (\texttt{get\_balance}, \texttt{copyright\_free\_images\_api}, \ldots): answers \nocall.\\ Hard list (\texttt{search\_quotes}, \texttt{get\_latest\_quote}, \ldots): correct.}\\
+\bottomrule
+\end{tabular}
+\caption{Same request, same gold tool, different distractors: counts over 414 list pairs on I3 (post hoc). First number: call missed on the random list but correct on the hard list. Second: the reverse.}
+\label{tab:flips}
+\end{table}

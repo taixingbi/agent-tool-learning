@@ -319,3 +319,23 @@ bash scripts/d110_run.sh 420        # gpu-node-1 windows; owner authorization re
 | Current ACL draft | `paper1-tool-routing/paper/v3.0_acl_2026-12-30/` (build steps in its `README.md`) |
 | Post hoc analyses | `paper1-post-training/acl/d112_posthoc.py`, `d112_intervals.py`, `d112_flips.py` → `results/D112_posthoc.json`, `D112_intervals.json`, `D112_flips.json` |
 | Reports | `reports/D112_final_report.md`, `D112_claim_evidence_matrix.md`, `D112_literature_review.md`, `D112_novelty_assessment.md`, `D112_mock_peer_review.md`, `D112_submission_readiness.md`, `D112_remaining_issues.md` |
+
+## D-113: candidate-list shortcut intervention (gpu-node-1; one window)
+
+| Kind | Location |
+|---|---|
+| Preregistration, amendment, freezes | `reports/D113_preregistration.md`, `D113_preregistration_amendments.md` (A1), `results/D113_freeze.json` (40 files), `results/D113_A1_freeze.sha256` |
+| Data | `data/processed/pt/d113/train_{s3,s4,s5}.jsonl`, `data/processed/pt/acl9/holdout.jsonl` (gitignored); manifests `data/manifests/derived/pt_acl9.json`, `pt_d113_train.json`, `pt_d113_inputs.json` |
+| Code | `paper1-post-training/acl/d113_*.py`; window `scripts/d113_run.sh`, `scripts/d113/eval.sh`, `scripts/gpu/d113_train.sh`, `scripts/gpu/plans/d113_w1.plan`; tests `tests/test_acl_d113.py` |
+| Results | `results/D113_analysis.json` (registered), `D113_clean_analysis.json` (A1), `D113_shortcut_audit.json`, `D113_window.json`, `D113_output_hashes.sha256` |
+| Reports | `reports/D113_*.md`; start with `D113_final_report.md` |
+| Current ACL draft | `paper1-tool-routing/paper/v3.1_acl_2026-12-30/` |
+| Local anonymized bundle | `scripts/d113/make_bundle.py` writes `data/processed/release/d113_bundle.tar` (gitignored, not published); `python reproduce.py` inside it recomputes the analysis |
+| Label packet for human review | `data/processed/pt/d113/review/packet.md` (local; keep `key.json` closed) |
+| Data status | ACL-9 holdout **spent** (evaluated once) |
+
+```bash
+.venv-bfcl/bin/python -I paper1-post-training/acl/d113_shortcut_audit.py   # about 1 min
+.venv/bin/python -I paper1-post-training/acl/d113_analyze.py               # about 5 min; checks the freeze
+.venv/bin/python -I paper1-post-training/acl/d113_clean.py                 # about 8 min
+```
