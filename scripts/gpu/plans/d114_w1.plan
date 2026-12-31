@@ -1,0 +1,8 @@
+# Paper 1 D-114 (reports/D114_preregistration.md): Granite seed 43 of the D-113 intervention. Two training runs, one evaluation.
+# D-107 adapter hash check -> Granite S4, S3 (seed 43) -> serve. The scripts, data and configs are the frozen D-113 ones, unchanged.
+# The shared 7B is restored by the EXIT trap of p2_window.sh.
+# requires: src/training/sft_train.py scripts/gpu/acl5_hashcheck.sh scripts/gpu/d113_train.sh scripts/gpu/serve_lora.sh paper1-post-training/configs/acl1_sft_granite.yaml data/processed/pt/d113/inputs/sft_s3.granite.jsonl.gz data/processed/pt/d113/inputs/sft_s4.granite.jsonl.gz data/processed/pt/acl1/inputs/val_granite/val_dev.granite.jsonl.gz
+d114_hash|120|bash scripts/gpu/acl5_hashcheck.sh
+d114_g_s4_s43|3900|bash scripts/gpu/d113_train.sh granite s4 43
+d114_g_s3_s43|3900|bash scripts/gpu/d113_train.sh granite s3 43
+d114_serve_g|2700|bash scripts/gpu/serve_lora.sh d114_g granite g_m3s43=ckpt/acl/g_m3_s43/adapter g_m4s43=ckpt/acl/g_m4_s43/adapter g_s3s43=ckpt/d113/g_s3_s43/adapter g_s4s43=ckpt/d113/g_s4_s43/adapter g_s4=ckpt/d113/g_s4_s42/adapter

@@ -1,0 +1,15 @@
+{
+ "decision": "D-114",
+ "frozen_utc": "2026-12-31T09:10:05Z",
+ "result_rows_present_at_freeze": [],
+ "d113_frozen_files_verified": 38,
+ "not_opened": "data/processed/pt/d113/review/",
+ "files": {
+  "reports/D114_preregistration.md": "6b797c340208a7f84e832bc628d4bf269e3c4b123c0a3e3f1f969d9196cd1f7d",
+  "paper1-post-training/acl/d114_analyze.py": "f7a29213956353e69978792e442664d09d41cb6ba5639d60a0bbd2bc157dba36",
+  "scripts/d114/eval.sh": "4889a8c8569f9429194afe769693a720b16fefedbe078514edbf9864fad73921",
+  "scripts/d114_run.sh": "b82e6555a011b1504edc3574ac8205e1f6b5de063a8203560f661ac74a7bb2f1",
+  "scripts/gpu/plans/d114_w1.plan": "2ae63b0366d8a41b6b7d3f3098db236cd392bb78ce400b794711bfce0ae023f2",
+  "scripts/gpu/plans/d114_w1_jobs.txt": "e595bd7fca2503e0bb5b88ff4d33ee1d052c8ca1f3b5aabdd53ad5a909603567"
+ }
+}

@@ -1,0 +1,2 @@
+# model|command (workstation): D-114 window d114_w1.
+d114_g|bash scripts/d114/eval.sh
