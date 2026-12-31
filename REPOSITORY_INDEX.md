@@ -348,4 +348,15 @@ bash scripts/d110_run.sh 420        # gpu-node-1 windows; owner authorization re
 | Code | `paper1-post-training/acl/d114_analyze.py` (about 2 min); window `scripts/d114_run.sh`, `scripts/d114/eval.sh`, `scripts/gpu/plans/d114_w1.plan`; tests `tests/test_acl_d114.py` |
 | Results | `results/D114_analysis.json`, `D114_window.json`, `D114_output_hashes.sha256` |
 | Report | `reports/D114_final_report.md` |
-| Current ACL draft | `paper1-tool-routing/paper/v3.2_acl_2026-12-31/` |
+| ACL draft of that stage | `paper1-tool-routing/paper/v3.2_acl_2026-12-31/` |
+
+## D-115: final review and submission readiness (CPU only; no new experiments)
+
+| Kind | Location |
+|---|---|
+| Final report | `reports/D115_final_report.md` |
+| Audit, novelty, simulated reviews, archive | `reports/D115_scientific_audit.md`, `D115_novelty_review.md`, `D115_reviewer_simulation.md`, `D115_artifact_audit.md` |
+| Code | `paper1-post-training/acl/d115_audit.py`, `d115_tool_clusters.py`, `d115_public_audit.py`; `scripts/d115_build_paper.sh`; `scripts/d115/make_bundle.py`; tests `tests/test_acl_d115.py` |
+| Results (post hoc) | `results/D115_audit.json`, `D115_tool_clusters.json`, `D115_public_audit.json` |
+| Current ACL draft | `paper1-tool-routing/paper/v3.3_acl_2026-12-31/` |
+| Anonymous archive (local, not published) | `data/processed/release/d115_bundle.tar.gz` |

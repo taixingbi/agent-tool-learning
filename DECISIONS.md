@@ -2305,3 +2305,12 @@ The v2.0 draft, v1.2 and every earlier record are unchanged; ACL-8 is now spent.
 - **Not run, by instruction:** the label-cleaned repeat, because it reads the AI labels.
 - **Manuscript:** v3.2; v3.1 unchanged. **Downtime:** 1 h 54 min; restored and verified.
 - See [final report](reports/D114_final_report.md). *Accepted (pending review).*
+
+**D-115 · 2026-12-31 · Paper 1: audit, simulated reviews, manuscript v3.3, archive (CPU only; no new experiments). CONDITIONAL GO.**
+- **Audit:** 24,384 generations rescored, 0 differ. No blocker. Five statements in v3.2 were too strong.
+- **Corrected:** the cue explains 30–34 % (Qwen) and 50–80 % (Granite) of the original regression; balanced lists are a repair, not a better method; the criterion account holds on I5, not on API-Bank.
+- **Post hoc:** two of twelve registered API-Bank tests are inconclusive when gold APIs are resampled. Registered verdicts are not changed.
+- **Manuscript:** v3.3 with a new title (author approval pending); earlier versions unchanged.
+- **Archive:** rebuilt with D-114; clean-room run 94,632 values, 0 differences. Local only.
+- **Open, owned by the author:** human check of 100 labels, approval of v3.3, visibility of the public repository, archive hosting, AI-use disclosure.
+- See [final report](reports/D115_final_report.md). *Accepted (pending review).*

@@ -1,6 +1,8 @@
 # D-115 scientific audit: the candidate-list intervention (D-113, D-114) and manuscript v3.2
 
-**Verdict: the central result is sound. No scientific blocker was found. Four statements in v3.2 go further than the evidence and are corrected in v3.3.**
+**Verdict: the central result is sound. No scientific blocker was found. Five statements in v3.2 go further than the evidence and are corrected in v3.3.**
+
+**Updated the same day** after two further checks: resampling by gold tool on every set (`d115_tool_clusters.py`) and the list-only cue in public data (`d115_public_audit.py`). They weaken findings 1 and 2 in part and add finding 5 and §8.
 
 **Method.** `paper1-post-training/acl/d115_audit.py` shares no code with the frozen analyses. It starts from the raw generations, rescores them, and uses its own bootstrap with a different seed. Output: `results/D115_audit.json`. The audit is post hoc and changes no registered result. The review folder (key and AI labels) was not read.
 
@@ -8,10 +10,11 @@
 
 | # | v3.2 says or implies | What the stored results show | Severity |
 |---|---|---|---|
-| **1** | "The hidden regression is absent" after balancing | True on I5 and I3. **On API-Bank, balanced Qwen still meets the definition in both seeds** (joint +21.8 and +21.4; CALL accuracy −7.3 and −10.8 against the base). v3.2 reports the missed calls there but never says this | MAJOR |
-| **2** | "The effect is on the criterion, not on discrimination" | True on I5. **On API-Bank, balancing also improves discrimination over the control in all four runs**: forced choice +2.0 to +4.6, AUROC +3.1 to +5.6, joint +5.1 to +8.1 at a matched rate, all intervals above 0. API-Bank has one list type, so a list-type criterion cannot explain it. On I3 with rates matched per list type, Qwen keeps +1.6 [0.4, 2.7] | MAJOR |
+| **1** | "The hidden regression is absent" after balancing | True on I5 and I3. **On API-Bank, balanced Qwen still meets the definition in both seeds** (joint +21.8 and +21.4; CALL accuracy −7.3 and −10.8 against the base). With APIs resampled instead of dialogues, seed 42 becomes uncertain (CALL [−13.5, +0.5]); seed 43 holds. v3.2 reports the missed calls there but never says this | MAJOR |
+| **2** | "The effect is on the criterion, not on discrimination" | True on I5. **On API-Bank, balancing also improves discrimination over the control in all four runs**: forced choice +2.0 to +4.6, AUROC +3.1 to +5.6, joint +5.1 to +8.1 at a matched rate, all intervals above 0. With APIs resampled, the AUROC and joint gains hold and the **forced-choice gains do not**. API-Bank has one list type, so a list-type criterion cannot explain it. On I3 with rates matched per list type, Qwen keeps +1.6 [0.4, 2.7] | MAJOR |
 | **3** | "The benefit comes from removing the cue, not from harder refusals" (abstract) | The no-near-miss set was trained for **Qwen only** | MAJOR |
 | **4** | At one matched rate the gain over standard SFT is "below one point and not significant" | True on I5. On I3: Qwen +2.8 [1.3, 4.3], Granite +2.2 [0.9, 3.4]. On API-Bank, Granite seed 43: **−2.3 [−4.0, −0.8]**. "No consistent gain" is the accurate wording | MINOR |
+| **5** | The list cue explains the regression of the *original* hard-negative models | Only in part. Balancing removes 59 to 86 % of the matched control's excess missed calls over standard SFT, but **30 to 34 % (Qwen) and 50 to 80 % (Granite)** of the original models' excess. In Qwen about half is already gone in the control, whose NO_CALL requests differ. That mix was not varied by itself | MAJOR |
 
 Finding 2 is favourable to balanced training in part, but it narrows the paper's explanation. It is reported for that reason.
 
@@ -93,7 +96,27 @@ Joint accuracy, balanced − cue kept on I5. Thresholds were refitted in each of
 | Item | Class |
 |---|---|
 | Scientific blocker | none found |
-| Findings 1 to 3 | MAJOR, wording; fixed in v3.3 |
+| Findings 1 to 3 and 5 | MAJOR, wording; fixed in v3.3 |
 | Finding 4; two kinds of uncertainty not shown in numbers | MINOR; fixed in v3.3 |
 | Human label check | **open gate, owned by the author** |
 | Cue strength never varied; near-miss-free arm in one family; two seeds | limits; need training, which is out of scope |
+
+## 8. Checks added after the first version
+
+**Gold tools as the resampling unit.** API-Bank's 212 dialogues use only 49 gold APIs, and one API supplies 21 % of the items.
+
+| Registered test on API-Bank | By dialogue | By API | Class by API |
+|---|---|---|---|
+| Granite, hard-negative − standard SFT, missed calls | +8.9 [5.2, 12.8] | [1.0, 17.3], Holm p = 0.058 | **inconclusive** |
+| OLMo, the same models' joint accuracy at 90 % NO_CALL | +4.8 [2.5, 7.1] | [0.6, 8.2], Holm p = 0.058 | **inconclusive** |
+| The other ten | | wider | unchanged |
+
+All I3 tests keep their class. The registered verdicts are not changed. The paper reports both units.
+
+**I5 has a list cue of its own.** A classifier that sees only the list predicts the label with AUROC 54.0 on random and **80.2 on hard** lists. Removing the gold tool also removes the centre of a hard list. Missed calls and forced choice use CALL items only, so the registered tests are not affected. Hard-list AUROC and false calls may be.
+
+**Does the cue exist in public training data?** At equal list length and with lexical features: xLAM plus its irrelevance set 57.0 [55.8, 58.3]; When2Call preference data 48.5; our hard-negative data 92.1; our standard data 52.0. The strong cue comes from mining around the gold tool, not from public data as distributed. This limits how common the problem is claimed to be.
+
+**Against standard SFT on I5.** One matched rate: −0.2 to +1.1, every interval includes 0. Matched per list type: +1.1 to +1.6. Hard-list AUROC: +4.2 to +5.2, but the cue-kept models share most of it. This is not a matched comparison.
+
+**API-Bank, balanced − standard SFT, missed calls:** Qwen +10.4 and +12.9; Granite −0.8 and +15.8 [6.4, 24.7]. Most of the Granite swing comes from the reference: standard SFT misses 21.8 % with one seed and 9.3 % with the other.
