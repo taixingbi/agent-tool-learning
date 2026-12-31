@@ -358,5 +358,18 @@ bash scripts/d110_run.sh 420        # gpu-node-1 windows; owner authorization re
 | Audit, novelty, simulated reviews, archive | `reports/D115_scientific_audit.md`, `D115_novelty_review.md`, `D115_reviewer_simulation.md`, `D115_artifact_audit.md` |
 | Code | `paper1-post-training/acl/d115_audit.py`, `d115_tool_clusters.py`, `d115_public_audit.py`; `scripts/d115_build_paper.sh`; `scripts/d115/make_bundle.py`; tests `tests/test_acl_d115.py` |
 | Results (post hoc) | `results/D115_audit.json`, `D115_tool_clusters.json`, `D115_public_audit.json` |
-| Current ACL draft | `paper1-tool-routing/paper/v3.3_acl_2026-12-31/` |
+| ACL draft of that stage | `paper1-tool-routing/paper/v3.3_acl_2026-12-31/` |
 | Anonymous archive (local, not published) | `data/processed/release/d115_bundle.tar.gz` |
+
+## D-116: literature review and professor-ready manuscript (CPU only; no new experiments)
+
+| Kind | Location |
+|---|---|
+| Final report, summary for the professor | `reports/D116_final_report.md`, `D116_professor_review_summary.md` |
+| Literature and novelty | `reports/D116_deep_literature_review.md`, `D116_related_work_matrix.md`, `D116_novelty_assessment.md` |
+| Exploratory analyses | plan `reports/D116_analysis_plan.md`; report `reports/D116_additional_analysis.md` |
+| Human label check (not started) | `reports/D116_human_review_protocol.md` |
+| Code | `paper1-post-training/acl/d116_features.py`, `d116_analysis.py`, `d116_kind.py`, `d116_rules.py`, `d116_toolgrad.py`; `scripts/d116_build_paper.sh`; `scripts/d116/make_bundle.py`; tests `tests/test_acl_d116.py` |
+| Results (exploratory) | `results/D116_analysis.json`, `D116_kind.json`, `D116_rules.json`, `D116_toolgrad.json` |
+| Current ACL draft | `paper1-tool-routing/paper/v3.4_acl_2026-12-31/` |
+| Anonymous archive (local, not published) | `data/processed/release/d116_bundle.tar.gz` |

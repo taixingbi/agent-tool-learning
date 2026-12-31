@@ -16,7 +16,7 @@ The focus is training and evaluation, not a new agent framework.
 
 **Research program (D-112).** The repository was renamed from `grpo-tool-calling` to `agent-tool-learning` on 2026-12-30 (canonical URL: <https://github.com/taixingbi/agent-tool-learning>). It covers two papers:
 
-- **Paper 1 — Offline Tool Routing Optimization:** prompt optimization, threshold calibration, SFT, GRPO, hidden regression and distribution-dependent rankings. Experiments are complete (D-114). ACL draft v3.3 passed an internal audit (D-115, CONDITIONAL GO): the human label check and other author decisions are open; it is not submitted. See `reports/D115_final_report.md`.
+- **Paper 1 — Offline Tool Routing Optimization:** prompt optimization, threshold calibration, SFT, GRPO, hidden regression and distribution-dependent rankings. Experiments are complete (D-114). ACL draft v3.4 is ready for professor review (D-116); submission waits for a human label check and other author decisions. See `reports/D116_final_report.md`.
 - **Paper 2 — Online Continual Learning for Tool Routing:** continual feedback learning, prompt and skill adaptation, continual post-training, catastrophic forgetting and regression evaluation. Not started.
 
 **Roadmap revision (D-096, 2026-12-26): skill-first tool routing.** Skill optimization (tool descriptions and structured routing skills) is now studied before further model post-training. The completed SFT / GRPO / retrieval / frontier work below is preserved as evidence and baselines. Skill optimization is not assumed to be better.
@@ -116,6 +116,7 @@ The focus is training and evaluation, not a new agent framework.
     - **Decision:** **GO: freeze v3.1 for external human review** ([decision](reports/D113_research_decision.md), [final report](reports/D113_final_report.md)).
   - **D-114: second Granite seed of the intervention: REPLICATED.** Missed calls −10.6 [−13.2, −8.1], false calls −5.8, tool choice unchanged. The effect is 5 points smaller than with seed 42. On API-Bank, balanced Granite now misses 15.8 points more calls than standard SFT (−0.8 with seed 42). 1 h 54 min of downtime (restored). See the [report](reports/D114_final_report.md).
   - **D-115: final review of Paper 1: CONDITIONAL GO.** Independent rescoring found no difference. v3.3 corrects five statements that were too strong and makes the candidate-list shortcut the central claim. The human label check is open. See the [report](reports/D115_final_report.md).
+  - **D-116: literature review and manuscript v3.4 for professor review.** The novelty claim survives in a narrow form; submission waits for a human label check.
 - **Paper 2 (working): continual skill learning in non-stationary agent environments.** Literature and datasets only; not started.
 
 **Earlier status (2026-12-25): one preparatory stage and two papers (D-072).** See [REPOSITORY_INDEX.md](REPOSITORY_INDEX.md) and [MIGRATION_MAP.md](reports/MIGRATION_MAP.md). The table below is the D-072 structure; its "Paper 1" row is the completed post-training study (D-073 to D-095), which is now the post-training half of the skill-first comparison.

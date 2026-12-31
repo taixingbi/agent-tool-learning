@@ -4,7 +4,8 @@ This folder holds the ACL-format manuscript of Paper 1. Each version is a self-c
 
 | Version | Date | Status | Basis |
 |---|---|---|---|
-| [v3.3_acl_2026-12-31](v3.3_acl_2026-12-31/) | 2026-12-31 | **current ACL draft** (review mode, anonymous); main text 8 pages; author gates open; not submitted | v3.2 after the D-115 audit: new title, shortcut as the central claim, weaker claims; changes in `reports/D115_final_report.md` |
+| [v3.4_acl_2026-12-31](v3.4_acl_2026-12-31/) | 2026-12-31 | **current ACL draft, for professor review** (review mode, anonymous); main text 8 pages; no human-checked labels; not submitted | v3.3 plus the D-116 literature review and exploratory analyses; changes in `reports/D116_final_report.md` |
+| [v3.3_acl_2026-12-31](v3.3_acl_2026-12-31/) | 2026-12-31 | ACL draft (review mode, anonymous); main text 8 pages | v3.2 after the D-115 audit: new title, shortcut as the central claim, weaker claims; changes in `reports/D115_final_report.md` |
 | [v3.2_acl_2026-12-31](v3.2_acl_2026-12-31/) | 2026-12-31 | ACL draft (review mode, anonymous); main text 8 pages | v3.1 plus the second Granite seed (D-114); changes in `reports/D114_final_report.md` |
 | [v3.1_acl_2026-12-30](v3.1_acl_2026-12-30/) | 2026-12-30 | ACL draft (review mode, anonymous); main text 8 pages | v3.0 plus the D-113 list-cue intervention; changes in `reports/D113_manuscript_evidence_update.md` |
 | [v3.0_acl_2026-12-30](v3.0_acl_2026-12-30/) | 2026-12-30 | ACL draft (review mode, anonymous); main text 8 pages | D-107 to D-112; claims from `reports/D112_claim_evidence_matrix.md`. Withdraws v2.0's near-miss discrimination claim |

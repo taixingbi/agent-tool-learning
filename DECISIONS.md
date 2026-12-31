@@ -2314,3 +2314,11 @@ The v2.0 draft, v1.2 and every earlier record are unchanged; ACL-8 is now spent.
 - **Archive:** rebuilt with D-114; clean-room run 94,632 values, 0 differences. Local only.
 - **Open, owned by the author:** human check of 100 labels, approval of v3.3, visibility of the public repository, archive hosting, AI-use disclosure.
 - See [final report](reports/D115_final_report.md). *Accepted (pending review).*
+
+**D-116 · 2026-12-31 · Paper 1: deep literature review, exploratory analyses, manuscript v3.4 for professor review (CPU only). Novelty CONDITIONAL GO; professor review GO; submission NO-GO until labels are checked by humans.**
+- **Novelty:** the general mechanism is known (FEVER, NEI-CAP, SQuAD 2.0; answer sets that reveal the key since 1981). A narrow claim survives: list content alone predicts the call label, and kinds of list are reassigned across both labels with all else fixed. Theory predicts the criterion result.
+- **Exploratory:** balanced models' call score ignores the kind of list; the effect is a step; nine construction rules leak from 49.8 to 98.8; a threshold per kind repairs our sets, not API-Bank; one login call carries half of the API-Bank gap.
+- **Failed predictions:** no graded effect within random lists; unequal shifts between classes; a published recipe with our asymmetry (ToolGrad) leaks moderately and not through mined distractors.
+- **Manuscript:** v3.4 with four research questions and descriptive set names; v3.3 and earlier unchanged.
+- **Label check:** protocol ready. The 100-item packet holds only 12 CALL items; 60 more are recommended and need approval. This qualifies the D-115 condition on CALL labels.
+- See [final report](reports/D116_final_report.md) and [summary for the professor](reports/D116_professor_review_summary.md). *Accepted (pending review).*
