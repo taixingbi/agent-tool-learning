@@ -1,0 +1,57 @@
+{
+ "decision": "D-114",
+ "window": "d114_w1",
+ "service_stopped_et": "2026-12-31 04:10:18",
+ "service_verified_et": "2026-12-31 06:04:02",
+ "downtime_min": 113.7,
+ "gpu": {
+  "peak_temp_c": 76,
+  "peak_mem_mib_sampled": 22275,
+  "samples": 219,
+  "new_xid": 0,
+  "min_disk_free_gb": 297
+ },
+ "restored": {
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "max_model_len": 4096,
+  "dtype": "float16",
+  "gpu_memory_utilization": 0.8,
+  "gpu_mib": 20205,
+  "health": 200,
+  "argv_identical": true,
+  "inference_check": "17+25 -> 42"
+ },
+ "note": "D-107 adapters g_m3_s43, g_m4_s43 reused, hashes verified in the window",
+ "runs": {
+  "g_s3_s43": {
+   "model": "ibm-granite/granite-3.1-2b-instruct",
+   "revision": "bbc2aed595bd38bd770263dc3ab831db9794441d",
+   "train_file": "sft_s3.granite.jsonl.gz",
+   "train_content_sha256": "c7653ee30fc4c98435d35922b370207b0730fb3e172da9e99bb32df5757034a5",
+   "train_rows": 4000,
+   "samples_seen": 4000,
+   "steps": 250,
+   "epochs": 1.0,
+   "train_s": 2897.1,
+   "train_loss_mean": 0.09518363499641419,
+   "gpu_max_reserved_gb": 23.164,
+   "adapter_sha256": "a1f651ac2b1a0d2c0baffecf9b7516d035e64b74334f7fac7b5310a07e3c1d97",
+   "seed": 43
+  },
+  "g_s4_s43": {
+   "model": "ibm-granite/granite-3.1-2b-instruct",
+   "revision": "bbc2aed595bd38bd770263dc3ab831db9794441d",
+   "train_file": "sft_s4.granite.jsonl.gz",
+   "train_content_sha256": "8099f4170d9c0702e7faf7852f0ac6fab39e5f98729a933db77d2ad773160569",
+   "train_rows": 4000,
+   "samples_seen": 4000,
+   "steps": 250,
+   "epochs": 1.0,
+   "train_s": 2903.6,
+   "train_loss_mean": 0.09757484364509582,
+   "gpu_max_reserved_gb": 22.307,
+   "adapter_sha256": "ddda107ac840a4e2683ee81e05f1796376cb012d0189a63ab29aa4499b5246d9",
+   "seed": 43
+  }
+ }
+}

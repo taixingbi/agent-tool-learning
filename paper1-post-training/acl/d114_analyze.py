@@ -116,11 +116,11 @@ def main():
                                                                    "d113_frozen_files_verified": n, "not_opened": NOT_OPENED, "files": {p: sha(p) for p in FILES}}, indent=1) + "\n")
         return
     if not a.selftest:
-        fr = json.loads((ROOT / "results/D114_freeze.json").read_text())["files"]
+        fr = json.loads((ROOT / "results/D114_freeze.json").read_text())["files"] | json.loads((ROOT / "results/D114_freeze_A1.json").read_text())["files"]
         assert all(sha(p) == h for p, h in fr.items()), "frozen D-114 files changed"
     J = [(ds, v, a.selftest) for ds in SETS for v in ("seed43", "both_seeds")]
     res = {"decision": "D-114", "bootstrap": {"B": A.B, "seed": A.SEED, "unit": "request"}, "seed43": {}, "both_seeds": {}}
-    with ProcessPoolExecutor(3) as ex:
+    with ProcessPoolExecutor(6) as ex:
         for ds, v, r in ex.map(job, J):
             res[v][ds] = r
     res["registered"] = registered(res["seed43"]["acl9"])
@@ -133,8 +133,9 @@ def main():
     keep = lambda r: {k: r["levels"][k] for k in ("S0", "S1", "S2", "S3", "S4")} | {k: r["contrasts"][k] for k in ("S3-S4", "S3-S1", "S3-S2")}  # noqa: E731
     now, was = keep(res["both_seeds"]["acl9"]), keep(old["acl9"]["granite"])
     res["seed42_reproduces_D113"] = json.loads(json.dumps(now, default=float)) == was
+    res["serving_drift"] = drift()                               # amendment A1: before A.RD is redirected
     A.RD, A.ARMS = RD, {"granite": NEW}
-    res["neutral"], res["serving_drift"] = {"seed42": old["neutral"]["granite"], "seed43": A.neutral("granite")}, drift()
+    res["neutral"] = {"seed42": old["neutral"]["granite"], "seed43": A.neutral("granite")}
     (ROOT / "results/D114_analysis.json").write_text(json.dumps(res, indent=1, default=float) + "\n")
     print(json.dumps({k: res[k] for k in ("registered", "seed42_reproduces_D113", "serving_drift")}, indent=1, default=float))
 
