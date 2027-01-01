@@ -1,0 +1,258 @@
+{
+ "natural_pooled": {
+  "judge": {
+   "B4": {
+    "n": 75,
+    "k": 24,
+    "pct": 32.0,
+    "ci": [
+     15.3,
+     59.1
+    ],
+    "groups": 24
+   },
+   "B4_right_and_first_was_wrong": {
+    "n": 75,
+    "k": 24,
+    "pct": 32.0,
+    "ci": [
+     15.3,
+     59.1
+    ],
+    "groups": 24
+   },
+   "templates_right": 13,
+   "B3": {
+    "n": 1,
+    "k": 1,
+    "pct": 100.0,
+    "ci": [
+     100.0,
+     100.0
+    ],
+    "groups": 1
+   }
+  },
+  "ground": {
+   "B4": {
+    "n": 96,
+    "k": 17,
+    "pct": 17.7,
+    "ci": [
+     5.9,
+     35.2
+    ],
+    "groups": 29
+   },
+   "B4_right_and_first_was_wrong": {
+    "n": 96,
+    "k": 10,
+    "pct": 10.4,
+    "ci": [
+     1.1,
+     24.1
+    ],
+    "groups": 29
+   },
+   "templates_right": 7,
+   "B3": {
+    "n": 1,
+    "k": 0,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "groups": 1
+   }
+  },
+  "judge+ground": {
+   "B4": {
+    "n": 41,
+    "k": 10,
+    "pct": 24.4,
+    "ci": [
+     2.6,
+     58.1
+    ],
+    "groups": 12
+   },
+   "B4_right_and_first_was_wrong": {
+    "n": 41,
+    "k": 10,
+    "pct": 24.4,
+    "ci": [
+     2.6,
+     58.1
+    ],
+    "groups": 12
+   },
+   "templates_right": 4,
+   "B3": {
+    "n": 0,
+    "k": 0,
+    "pct": null,
+    "ci": null,
+    "groups": 0
+   }
+  },
+  "agree+ground": {
+   "B4": {
+    "n": 14,
+    "k": 10,
+    "pct": 71.4,
+    "ci": [
+     22.2,
+     95.5
+    ],
+    "groups": 7
+   },
+   "B4_right_and_first_was_wrong": {
+    "n": 14,
+    "k": 9,
+    "pct": 64.3,
+    "ci": [
+     11.1,
+     90.9
+    ],
+    "groups": 7
+   },
+   "templates_right": 4,
+   "B3": {
+    "n": 0,
+    "k": 0,
+    "pct": null,
+    "ci": null,
+    "groups": 0
+   }
+  }
+ },
+ "toolenv": {
+  "judge": {
+   "B4": {
+    "n": 75,
+    "k": 24,
+    "pct": 32.0,
+    "ci": [
+     15.3,
+     59.1
+    ],
+    "groups": 24
+   },
+   "B4_right_and_first_was_wrong": {
+    "n": 75,
+    "k": 24,
+    "pct": 32.0,
+    "ci": [
+     15.3,
+     59.1
+    ],
+    "groups": 24
+   },
+   "templates_right": 13,
+   "B3": {
+    "n": 1,
+    "k": 1,
+    "pct": 100.0,
+    "ci": [
+     100.0,
+     100.0
+    ],
+    "groups": 1
+   }
+  },
+  "ground": {
+   "B4": {
+    "n": 96,
+    "k": 17,
+    "pct": 17.7,
+    "ci": [
+     5.9,
+     35.2
+    ],
+    "groups": 29
+   },
+   "B4_right_and_first_was_wrong": {
+    "n": 96,
+    "k": 10,
+    "pct": 10.4,
+    "ci": [
+     1.1,
+     24.1
+    ],
+    "groups": 29
+   },
+   "templates_right": 7,
+   "B3": {
+    "n": 1,
+    "k": 0,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "groups": 1
+   }
+  },
+  "judge+ground": {
+   "B4": {
+    "n": 41,
+    "k": 10,
+    "pct": 24.4,
+    "ci": [
+     2.6,
+     58.1
+    ],
+    "groups": 12
+   },
+   "B4_right_and_first_was_wrong": {
+    "n": 41,
+    "k": 10,
+    "pct": 24.4,
+    "ci": [
+     2.6,
+     58.1
+    ],
+    "groups": 12
+   },
+   "templates_right": 4,
+   "B3": {
+    "n": 0,
+    "k": 0,
+    "pct": null,
+    "ci": null,
+    "groups": 0
+   }
+  },
+  "agree+ground": {
+   "B4": {
+    "n": 14,
+    "k": 10,
+    "pct": 71.4,
+    "ci": [
+     22.2,
+     95.5
+    ],
+    "groups": 7
+   },
+   "B4_right_and_first_was_wrong": {
+    "n": 14,
+    "k": 9,
+    "pct": 64.3,
+    "ci": [
+     11.1,
+     90.9
+    ],
+    "groups": 7
+   },
+   "templates_right": 4,
+   "B3": {
+    "n": 0,
+    "k": 0,
+    "pct": null,
+    "ci": null,
+    "groups": 0
+   }
+  }
+ }
+}

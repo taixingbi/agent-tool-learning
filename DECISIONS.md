@@ -2322,3 +2322,10 @@ The v2.0 draft, v1.2 and every earlier record are unchanged; ACL-8 is now spent.
 - **Manuscript:** v3.4 with four research questions and descriptive set names; v3.3 and earlier unchanged.
 - **Label check:** protocol ready. The 100-item packet holds only 12 CALL items; 60 more are recommended and need approval. This qualifies the D-115 condition on CALL labels.
 - See [final report](reports/D116_final_report.md) and [summary for the professor](reports/D116_professor_review_summary.md). *Accepted (pending review).*
+
+**P2-001 · 2026-12-31 · Paper 2: pilot on collecting training data from verified self-correction (local models only; no GPU node, no paid service, no training). Data collection CONDITIONAL GO; offline training CONDITIONAL GO, do not start; online learning NO-GO.**
+- **Result:** with a 7B check, 52% of a 1.5B agent's accepted corrections were right (65 of 125); 49% in the training source. "Ran without an error": 34%.
+- **Lead:** requiring the check and the 7B model's own matching call gave 15 of 17 right labels for Granite 2B (29 of 31, post hoc reading), but 13 of 25 for Qwen.
+- **Novelty:** NO-GO as a method (CLEANER, STE); conditional as a measurement study.
+- **Unchanged:** Paper 1's manuscript, results and review materials. BFCL and API-Bank stay evaluation-only.
+- See [final report](paper2-continual-learning/reports/P2_001_final_report.md). *Accepted (pending review).*

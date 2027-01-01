@@ -1,6 +1,6 @@
 # P2-001 pilot results: how often are verified self-corrections right?
 
-**Main finding.** For a 1.5B agent, a self-corrected first action that passed the automatic check was right about half the time: 52% over all natural sources (65 of 125) and 49% in the only source meant for training (51 of 104). This is far below the 80% that our plan set as the minimum for training.
+**Main finding.** For a 1.5B agent, a self-corrected first action that passed the automatic check was right about half the time: 52% over all natural sources (65 of 125) and 49% in the only source meant for training (51 of 104). This is far below the 80% that our plan set as the minimum for training. One stricter rule did better for a second agent (88% to 94%), but on at most 31 labels (section 9b).
 
 All numbers come from `results/P2_001_qwen1.5b.json`. Brackets are 95% bootstrap intervals that resample templates, scenarios or dialogues. The rules were fixed in the [analysis plan](P2_001_analysis_plan.md) before scoring.
 
@@ -110,11 +110,31 @@ In 19 of 25 outage requests the first call was right and only the service failed
 
 **A larger agent correcting its own errors (X2).** The 7B model retried its own first calls that had failed with an error. Told what failed, it repaired 16.7% (13 of 78) of the wrong ones. Of its retries that ran without an error, 28.9% were right (13 of 45). So weak self-correction is not only a problem of the 1.5B model.
 
-<!--GRANITE-->
+## 9b. Second agent: Granite 3.1 2B, in-house requests only
+
+Here the checker comes from a different family than the agent. The analysis is in `results/P2_001_granite2b.json`.
+
+**A scoring problem, found after the run.** When told about a failure, Granite usually wrote its corrected call as JSON inside ordinary text (271 of 308 B3n replies). A runtime does not execute that. Scored strictly, these replies count as "no call", and where no tool was needed they were wrongly counted as right. **The strict B3 and B3n repair rates for Granite (about 18%) are therefore not valid.** We added a post hoc "lenient" reading that treats such JSON as the call (`results/P2_001_granite2b-lenient.json`). Qwen is not affected: it did this once, and that call was scored wrong.
+
+| Granite, in-house | Strict (as planned) | Lenient (post hoc) |
+|---|---|---|
+| First attempt right | 45.4% (214/471) | same |
+| Repair by B3 | not valid | 22.6% (58/257) |
+| B4, ran without an error | 21.7% (28/129) | 35.9% (55/153) |
+| B4, 7B check | 32.0% (24/75) | 54.2% (52/96) |
+| B4, 7B model makes an equivalent call | 76.2% (16/21) | 78.9% (30/38) |
+| **B4, both** | **88.2% (15/17)** [63.6, 100.0] | **93.5% (29/31)** [82.3, 100.0] |
+
+- **The 7B check alone is again too weak** (32% or 54%), so prediction (a) held.
+- **Requiring both gives clean labels, but few:** 3 to 6 right labels per 100 requests, from 8 to 14 templates.
+- **The same double rule gave only 52% for Qwen** (13 of 25). Ten of its 12 wrong labels are one email-search family in which both Qwen models made an equivalent mistake. A checker from another family may be what makes the difference. With one agent of each kind, this is a hypothesis.
+- **Limit of the double rule:** an accepted label is, by definition, a call that the 7B model also made. It selects good labels from the larger model; it does not produce knowledge that model lacks.
+- Predictions (b) and (c): strict B3 has too few executed calls to test (b); leniently the check is 11.6 points better than "ran without an error" [4.1, 24.0]. No arm repaired more than 35%.
 
 ## 10. Limits
 
-- One small agent and one checker from the same family.
+- Two small agents and one checker; the main agent and the checker share a family.
+- "No tool call" is scored on the action only, not on the text. Some such replies counted as right contain a false statement, for example "I cannot schedule meetings". They affect repair rates (11 of the 51 B3 repairs), not label precision.
 - In-house requests come from 74 templates, and the right labels from 17, so the intervals are wide.
 - On BFCL and API-Bank the 7B check accepted only 11 and 10 corrections. Those precision values (45% and 90%) are weak evidence.
 - Recovery also ran on unflagged wrong items, as if a user had complained. Those items count in the repair rates only, not in label precision.

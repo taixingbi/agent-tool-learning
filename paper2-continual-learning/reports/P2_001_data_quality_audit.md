@@ -2,6 +2,8 @@
 
 **Result: the data does not justify training.** About half of the labels are wrong, they cover few templates, and they contain no example where the right action is to call no tool.
 
+**One exception worth following up:** with Granite as the agent, labels accepted by both the 7B check and the 7B model's own answer were 88% to 94% right, but there were only 17 to 31 of them ([results, section 9b](P2_001_pilot_results.md)). The tables below are for the main agent, Qwen.
+
 Only the in-house `collect` split can become training data. Numbers are in `results/P2_001_dataset_audit_qwen1.5b.json`. The rule is B4 with the 7B check unless stated.
 
 | Question | Finding | Verdict |
@@ -44,7 +46,7 @@ Paper 1's supervised examples have reference labels and thousands of distinct to
 
 ## What must change before this data can be used
 
-1. A checker that catches wrong argument values: state checks, or a strong model from another family.
+1. A checker that catches wrong argument values: two independent signals with a model from another family (the best lead so far), or state checks.
 2. Explicit handling of "no tool" and "ask the user", which execution cannot check.
 3. Many more tool lists, with the order shuffled.
 4. A cap on rows per template.

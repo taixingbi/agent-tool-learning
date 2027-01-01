@@ -1,0 +1,3788 @@
+{
+ "agent": "granite2b-lenient",
+ "natural_pooled": {
+  "items": 471,
+  "groups": 74,
+  "first_attempt": {
+   "n": 471,
+   "k": 214,
+   "pct": 45.4,
+   "ci": [
+    33.1,
+    58.3
+   ],
+   "groups": 74
+  },
+  "solver_first_attempt": {
+   "n": 471,
+   "k": 321,
+   "pct": 68.2,
+   "ci": [
+    56.1,
+    79.8
+   ],
+   "groups": 74
+  },
+  "failure_types": {
+   "wrong arguments": 89,
+   "wrong tool": 87,
+   "call when none fits": 47,
+   "missed call": 34
+  },
+  "silent_share_of_failures": {
+   "n": 257,
+   "k": 161,
+   "pct": 62.6,
+   "ci": [
+    45.9,
+    76.7
+   ],
+   "groups": 47
+  },
+  "wrong_step_changed_state": {
+   "n": 257,
+   "k": 7,
+   "pct": 2.7,
+   "ci": [
+    0.0,
+    7.1
+   ],
+   "groups": 47
+  },
+  "detection": {
+   "error": {
+    "precision": {
+     "n": 112,
+     "k": 96,
+     "pct": 85.7,
+     "ci": [
+      61.6,
+      100.0
+     ],
+     "groups": 26
+    },
+    "recall": {
+     "n": 257,
+     "k": 96,
+     "pct": 37.4,
+     "ci": [
+      23.3,
+      54.1
+     ],
+     "groups": 47
+    },
+    "false_alarm_rate": {
+     "n": 214,
+     "k": 16,
+     "pct": 7.5,
+     "ci": [
+      0.0,
+      22.9
+     ],
+     "groups": 45
+    }
+   },
+   "self_check": {
+    "precision": {
+     "n": 207,
+     "k": 177,
+     "pct": 85.5,
+     "ci": [
+      68.7,
+      96.8
+     ],
+     "groups": 42
+    },
+    "recall": {
+     "n": 257,
+     "k": 177,
+     "pct": 68.9,
+     "ci": [
+      52.6,
+      84.2
+     ],
+     "groups": 47
+    },
+    "false_alarm_rate": {
+     "n": 214,
+     "k": 30,
+     "pct": 14.0,
+     "ci": [
+      3.0,
+      29.7
+     ],
+     "groups": 45
+    }
+   },
+   "judge": {
+    "precision": {
+     "n": 189,
+     "k": 163,
+     "pct": 86.2,
+     "ci": [
+      69.4,
+      98.2
+     ],
+     "groups": 43
+    },
+    "recall": {
+     "n": 257,
+     "k": 163,
+     "pct": 63.4,
+     "ci": [
+      48.1,
+      78.6
+     ],
+     "groups": 47
+    },
+    "false_alarm_rate": {
+     "n": 214,
+     "k": 26,
+     "pct": 12.1,
+     "ci": [
+      1.8,
+      28.5
+     ],
+     "groups": 45
+    }
+   },
+   "disagree": {
+    "precision": {
+     "n": 304,
+     "k": 228,
+     "pct": 75.0,
+     "ci": [
+      61.3,
+      86.4
+     ],
+     "groups": 56
+    },
+    "recall": {
+     "n": 257,
+     "k": 228,
+     "pct": 88.7,
+     "ci": [
+      75.6,
+      99.6
+     ],
+     "groups": 47
+    },
+    "false_alarm_rate": {
+     "n": 214,
+     "k": 76,
+     "pct": 35.5,
+     "ci": [
+      19.4,
+      54.1
+     ],
+     "groups": 45
+    }
+   }
+  },
+  "recovery": {
+   "B1": {
+    "all_wrong": {
+     "n": 257,
+     "k": 26,
+     "pct": 10.1,
+     "ci": [
+      5.8,
+      15.0
+     ],
+     "groups": 47
+    },
+    "after_error": {
+     "n": 96,
+     "k": 7,
+     "pct": 7.3,
+     "ci": [
+      2.3,
+      14.3
+     ],
+     "groups": 25
+    },
+    "silent": {
+     "n": 161,
+     "k": 19,
+     "pct": 11.8,
+     "ci": [
+      5.7,
+      17.8
+     ],
+     "groups": 29
+    },
+    "false_alarm_kept_right": {
+     "n": 26,
+     "k": 21,
+     "pct": 80.8,
+     "ci": [
+      75.9,
+      100.0
+     ],
+     "groups": 6
+    },
+    "same_call_again": {
+     "n": 283,
+     "k": 156,
+     "pct": 55.1,
+     "ci": [
+      46.1,
+      64.5
+     ],
+     "groups": 51
+    },
+    "believes_success_but_wrong": {
+     "n": 28,
+     "k": 13,
+     "pct": 46.4,
+     "ci": [
+      23.3,
+      71.0
+     ],
+     "groups": 20
+    },
+    "seconds": 1.5,
+    "tokens": 4989
+   },
+   "B2": {
+    "all_wrong": {
+     "n": 223,
+     "k": 22,
+     "pct": 9.9,
+     "ci": [
+      4.1,
+      17.3
+     ],
+     "groups": 44
+    },
+    "after_error": {
+     "n": 96,
+     "k": 12,
+     "pct": 12.5,
+     "ci": [
+      2.8,
+      26.1
+     ],
+     "groups": 25
+    },
+    "silent": {
+     "n": 127,
+     "k": 10,
+     "pct": 7.9,
+     "ci": [
+      2.5,
+      15.7
+     ],
+     "groups": 26
+    },
+    "false_alarm_kept_right": {
+     "n": 24,
+     "k": 9,
+     "pct": 37.5,
+     "ci": [
+      0.0,
+      49.0
+     ],
+     "groups": 4
+    },
+    "same_call_again": {
+     "n": 247,
+     "k": 9,
+     "pct": 3.6,
+     "ci": [
+      0.0,
+      10.7
+     ],
+     "groups": 48
+    },
+    "believes_success_but_wrong": {
+     "n": 76,
+     "k": 58,
+     "pct": 76.3,
+     "ci": [
+      47.8,
+      91.8
+     ],
+     "groups": 17
+    },
+    "seconds": 3.19,
+    "tokens": 4735
+   },
+   "B3n": {
+    "all_wrong": {
+     "n": 257,
+     "k": 39,
+     "pct": 15.2,
+     "ci": [
+      8.5,
+      22.4
+     ],
+     "groups": 47
+    },
+    "after_error": {
+     "n": 96,
+     "k": 18,
+     "pct": 18.8,
+     "ci": [
+      7.3,
+      33.8
+     ],
+     "groups": 25
+    },
+    "silent": {
+     "n": 161,
+     "k": 21,
+     "pct": 13.0,
+     "ci": [
+      5.8,
+      21.1
+     ],
+     "groups": 29
+    },
+    "false_alarm_kept_right": {
+     "n": 26,
+     "k": 18,
+     "pct": 69.2,
+     "ci": [
+      5.6,
+      97.2
+     ],
+     "groups": 6
+    },
+    "same_call_again": {
+     "n": 283,
+     "k": 147,
+     "pct": 51.9,
+     "ci": [
+      37.0,
+      65.4
+     ],
+     "groups": 51
+    },
+    "believes_success_but_wrong": {
+     "n": 20,
+     "k": 13,
+     "pct": 65.0,
+     "ci": [
+      30.4,
+      100.0
+     ],
+     "groups": 9
+    },
+    "seconds": 2.63,
+    "tokens": 5194
+   },
+   "B3": {
+    "all_wrong": {
+     "n": 257,
+     "k": 58,
+     "pct": 22.6,
+     "ci": [
+      11.3,
+      35.7
+     ],
+     "groups": 47
+    },
+    "after_error": {
+     "n": 96,
+     "k": 27,
+     "pct": 28.1,
+     "ci": [
+      12.3,
+      48.1
+     ],
+     "groups": 25
+    },
+    "silent": {
+     "n": 161,
+     "k": 31,
+     "pct": 19.3,
+     "ci": [
+      4.6,
+      37.0
+     ],
+     "groups": 29
+    },
+    "false_alarm_kept_right": {
+     "n": 26,
+     "k": 18,
+     "pct": 69.2,
+     "ci": [
+      14.3,
+      91.7
+     ],
+     "groups": 6
+    },
+    "same_call_again": {
+     "n": 283,
+     "k": 77,
+     "pct": 27.2,
+     "ci": [
+      15.1,
+      40.4
+     ],
+     "groups": 51
+    },
+    "believes_success_but_wrong": {
+     "n": 25,
+     "k": 12,
+     "pct": 48.0,
+     "ci": [
+      17.9,
+      80.0
+     ],
+     "groups": 12
+    },
+    "seconds": 6.2,
+    "tokens": 10238
+   }
+  },
+  "any_arm_repairs": {
+   "n": 257,
+   "k": 89,
+   "pct": 34.6,
+   "ci": [
+    25.0,
+    46.1
+   ],
+   "groups": 47
+  },
+  "labels": {
+   "B1": {
+    "exec": {
+     "n": 67,
+     "k": 15,
+     "pct": 22.4,
+     "ci": [
+      9.3,
+      42.9
+     ],
+     "groups": 24,
+     "pair": {
+      "n": 67,
+      "k": 8,
+      "pct": 11.9,
+      "ci": [
+       4.2,
+       25.5
+      ],
+      "groups": 24
+     },
+     "right_per_100_requests": 3.2,
+     "share_of_right_corrections_kept": {
+      "n": 37,
+      "k": 15,
+      "pct": 40.5,
+      "ci": [
+       16.7,
+       79.3
+      ],
+      "groups": 17
+     }
+    },
+    "self": {
+     "n": 28,
+     "k": 15,
+     "pct": 53.6,
+     "ci": [
+      29.0,
+      76.7
+     ],
+     "groups": 20,
+     "pair": {
+      "n": 28,
+      "k": 8,
+      "pct": 28.6,
+      "ci": [
+       10.7,
+       52.0
+      ],
+      "groups": 20
+     },
+     "right_per_100_requests": 3.2,
+     "share_of_right_corrections_kept": {
+      "n": 37,
+      "k": 15,
+      "pct": 40.5,
+      "ci": [
+       16.7,
+       79.3
+      ],
+      "groups": 17
+     }
+    },
+    "judge": {
+     "n": 22,
+     "k": 8,
+     "pct": 36.4,
+     "ci": [
+      16.0,
+      64.7
+     ],
+     "groups": 14,
+     "pair": {
+      "n": 22,
+      "k": 8,
+      "pct": 36.4,
+      "ci": [
+       16.0,
+       64.7
+      ],
+      "groups": 14
+     },
+     "right_per_100_requests": 1.7,
+     "share_of_right_corrections_kept": {
+      "n": 37,
+      "k": 8,
+      "pct": 21.6,
+      "ci": [
+       7.3,
+       50.0
+      ],
+      "groups": 17
+     }
+    },
+    "agree": {
+     "n": 9,
+     "k": 4,
+     "pct": 44.4,
+     "ci": [
+      11.1,
+      87.5
+     ],
+     "groups": 8,
+     "pair": {
+      "n": 9,
+      "k": 3,
+      "pct": 33.3,
+      "ci": [
+       9.1,
+       75.0
+      ],
+      "groups": 8
+     },
+     "right_per_100_requests": 0.8,
+     "share_of_right_corrections_kept": {
+      "n": 37,
+      "k": 4,
+      "pct": 10.8,
+      "ci": [
+       2.2,
+       30.8
+      ],
+      "groups": 17
+     }
+    },
+    "judge+agree": {
+     "n": 5,
+     "k": 3,
+     "pct": 60.0,
+     "ci": [
+      20.0,
+      100.0
+     ],
+     "groups": 5,
+     "pair": {
+      "n": 5,
+      "k": 3,
+      "pct": 60.0,
+      "ci": [
+       20.0,
+       100.0
+      ],
+      "groups": 5
+     },
+     "right_per_100_requests": 0.6,
+     "share_of_right_corrections_kept": {
+      "n": 37,
+      "k": 3,
+      "pct": 8.1,
+      "ci": [
+       0.0,
+       25.0
+      ],
+      "groups": 17
+     }
+    }
+   },
+   "B2": {
+    "exec": {
+     "n": 100,
+     "k": 18,
+     "pct": 18.0,
+     "ci": [
+      6.5,
+      36.6
+     ],
+     "groups": 26,
+     "pair": {
+      "n": 100,
+      "k": 17,
+      "pct": 17.0,
+      "ci": [
+       5.6,
+       34.3
+      ],
+      "groups": 26
+     },
+     "right_per_100_requests": 3.8,
+     "share_of_right_corrections_kept": {
+      "n": 31,
+      "k": 18,
+      "pct": 58.1,
+      "ci": [
+       25.0,
+       92.9
+      ],
+      "groups": 12
+     }
+    },
+    "self": {
+     "n": 76,
+     "k": 18,
+     "pct": 23.7,
+     "ci": [
+      8.2,
+      52.2
+     ],
+     "groups": 17,
+     "pair": {
+      "n": 76,
+      "k": 17,
+      "pct": 22.4,
+      "ci": [
+       7.3,
+       49.3
+      ],
+      "groups": 17
+     },
+     "right_per_100_requests": 3.8,
+     "share_of_right_corrections_kept": {
+      "n": 31,
+      "k": 18,
+      "pct": 58.1,
+      "ci": [
+       25.0,
+       92.9
+      ],
+      "groups": 12
+     }
+    },
+    "judge": {
+     "n": 63,
+     "k": 17,
+     "pct": 27.0,
+     "ci": [
+      8.8,
+      62.1
+     ],
+     "groups": 15,
+     "pair": {
+      "n": 63,
+      "k": 17,
+      "pct": 27.0,
+      "ci": [
+       8.8,
+       62.1
+      ],
+      "groups": 15
+     },
+     "right_per_100_requests": 3.6,
+     "share_of_right_corrections_kept": {
+      "n": 31,
+      "k": 17,
+      "pct": 54.8,
+      "ci": [
+       21.7,
+       90.0
+      ],
+      "groups": 12
+     }
+    },
+    "agree": {
+     "n": 13,
+     "k": 13,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ],
+     "groups": 6,
+     "pair": {
+      "n": 13,
+      "k": 13,
+      "pct": 100.0,
+      "ci": [
+       100.0,
+       100.0
+      ],
+      "groups": 6
+     },
+     "right_per_100_requests": 2.8,
+     "share_of_right_corrections_kept": {
+      "n": 31,
+      "k": 13,
+      "pct": 41.9,
+      "ci": [
+       13.2,
+       80.0
+      ],
+      "groups": 12
+     }
+    },
+    "judge+agree": {
+     "n": 13,
+     "k": 13,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ],
+     "groups": 6,
+     "pair": {
+      "n": 13,
+      "k": 13,
+      "pct": 100.0,
+      "ci": [
+       100.0,
+       100.0
+      ],
+      "groups": 6
+     },
+     "right_per_100_requests": 2.8,
+     "share_of_right_corrections_kept": {
+      "n": 31,
+      "k": 13,
+      "pct": 41.9,
+      "ci": [
+       13.2,
+       80.0
+      ],
+      "groups": 12
+     }
+    }
+   },
+   "B3n": {
+    "exec": {
+     "n": 91,
+     "k": 25,
+     "pct": 27.5,
+     "ci": [
+      13.6,
+      42.6
+     ],
+     "groups": 26,
+     "pair": {
+      "n": 91,
+      "k": 25,
+      "pct": 27.5,
+      "ci": [
+       13.6,
+       42.6
+      ],
+      "groups": 26
+     },
+     "right_per_100_requests": 5.3,
+     "share_of_right_corrections_kept": {
+      "n": 50,
+      "k": 25,
+      "pct": 50.0,
+      "ci": [
+       20.8,
+       88.1
+      ],
+      "groups": 14
+     }
+    },
+    "self": {
+     "n": 20,
+     "k": 7,
+     "pct": 35.0,
+     "ci": [
+      0.0,
+      69.6
+     ],
+     "groups": 9,
+     "pair": {
+      "n": 20,
+      "k": 7,
+      "pct": 35.0,
+      "ci": [
+       0.0,
+       69.6
+      ],
+      "groups": 9
+     },
+     "right_per_100_requests": 1.5,
+     "share_of_right_corrections_kept": {
+      "n": 50,
+      "k": 7,
+      "pct": 14.0,
+      "ci": [
+       0.0,
+       41.7
+      ],
+      "groups": 14
+     }
+    },
+    "judge": {
+     "n": 48,
+     "k": 25,
+     "pct": 52.1,
+     "ci": [
+      28.6,
+      76.9
+     ],
+     "groups": 16,
+     "pair": {
+      "n": 48,
+      "k": 25,
+      "pct": 52.1,
+      "ci": [
+       28.6,
+       76.9
+      ],
+      "groups": 16
+     },
+     "right_per_100_requests": 5.3,
+     "share_of_right_corrections_kept": {
+      "n": 50,
+      "k": 25,
+      "pct": 50.0,
+      "ci": [
+       20.8,
+       88.1
+      ],
+      "groups": 14
+     }
+    },
+    "agree": {
+     "n": 18,
+     "k": 13,
+     "pct": 72.2,
+     "ci": [
+      31.6,
+      100.0
+     ],
+     "groups": 7,
+     "pair": {
+      "n": 18,
+      "k": 13,
+      "pct": 72.2,
+      "ci": [
+       31.6,
+       100.0
+      ],
+      "groups": 7
+     },
+     "right_per_100_requests": 2.8,
+     "share_of_right_corrections_kept": {
+      "n": 50,
+      "k": 13,
+      "pct": 26.0,
+      "ci": [
+       6.1,
+       60.0
+      ],
+      "groups": 14
+     }
+    },
+    "judge+agree": {
+     "n": 13,
+     "k": 13,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ],
+     "groups": 5,
+     "pair": {
+      "n": 13,
+      "k": 13,
+      "pct": 100.0,
+      "ci": [
+       100.0,
+       100.0
+      ],
+      "groups": 5
+     },
+     "right_per_100_requests": 2.8,
+     "share_of_right_corrections_kept": {
+      "n": 50,
+      "k": 13,
+      "pct": 26.0,
+      "ci": [
+       6.1,
+       60.0
+      ],
+      "groups": 14
+     }
+    }
+   },
+   "B3": {
+    "exec": {
+     "n": 92,
+     "k": 46,
+     "pct": 50.0,
+     "ci": [
+      30.0,
+      69.0
+     ],
+     "groups": 25,
+     "pair": {
+      "n": 92,
+      "k": 45,
+      "pct": 48.9,
+      "ci": [
+       28.3,
+       68.5
+      ],
+      "groups": 25
+     },
+     "right_per_100_requests": 9.8,
+     "share_of_right_corrections_kept": {
+      "n": 76,
+      "k": 46,
+      "pct": 60.5,
+      "ci": [
+       32.3,
+       94.4
+      ],
+      "groups": 18
+     }
+    },
+    "self": {
+     "n": 25,
+     "k": 13,
+     "pct": 52.0,
+     "ci": [
+      20.0,
+      82.1
+     ],
+     "groups": 12,
+     "pair": {
+      "n": 25,
+      "k": 12,
+      "pct": 48.0,
+      "ci": [
+       14.3,
+       77.8
+      ],
+      "groups": 12
+     },
+     "right_per_100_requests": 2.8,
+     "share_of_right_corrections_kept": {
+      "n": 76,
+      "k": 13,
+      "pct": 17.1,
+      "ci": [
+       4.4,
+       38.0
+      ],
+      "groups": 18
+     }
+    },
+    "judge": {
+     "n": 73,
+     "k": 45,
+     "pct": 61.6,
+     "ci": [
+      37.7,
+      85.0
+     ],
+     "groups": 19,
+     "pair": {
+      "n": 73,
+      "k": 45,
+      "pct": 61.6,
+      "ci": [
+       37.7,
+       85.0
+      ],
+      "groups": 19
+     },
+     "right_per_100_requests": 9.6,
+     "share_of_right_corrections_kept": {
+      "n": 76,
+      "k": 45,
+      "pct": 59.2,
+      "ci": [
+       31.3,
+       93.1
+      ],
+      "groups": 18
+     }
+    },
+    "agree": {
+     "n": 24,
+     "k": 24,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ],
+     "groups": 9,
+     "pair": {
+      "n": 24,
+      "k": 24,
+      "pct": 100.0,
+      "ci": [
+       100.0,
+       100.0
+      ],
+      "groups": 9
+     },
+     "right_per_100_requests": 5.1,
+     "share_of_right_corrections_kept": {
+      "n": 76,
+      "k": 24,
+      "pct": 31.6,
+      "ci": [
+       14.6,
+       59.5
+      ],
+      "groups": 18
+     }
+    },
+    "judge+agree": {
+     "n": 24,
+     "k": 24,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ],
+     "groups": 9,
+     "pair": {
+      "n": 24,
+      "k": 24,
+      "pct": 100.0,
+      "ci": [
+       100.0,
+       100.0
+      ],
+      "groups": 9
+     },
+     "right_per_100_requests": 5.1,
+     "share_of_right_corrections_kept": {
+      "n": 76,
+      "k": 24,
+      "pct": 31.6,
+      "ci": [
+       14.6,
+       59.5
+      ],
+      "groups": 18
+     }
+    }
+   }
+  },
+  "b4": {
+   "exec": {
+    "n": 153,
+    "k": 55,
+    "pct": 35.9,
+    "ci": [
+     21.2,
+     52.0
+    ],
+    "groups": 38,
+    "pair": {
+     "n": 153,
+     "k": 50,
+     "pct": 32.7,
+     "ci": [
+      18.4,
+      48.6
+     ],
+     "groups": 38
+    },
+    "repairs_all_wrong": {
+     "n": 257,
+     "k": 50,
+     "pct": 19.5,
+     "ci": [
+      9.8,
+      32.1
+     ],
+     "groups": 47
+    },
+    "unverified": {
+     "n": 189,
+     "k": 36,
+     "pct": 19.0,
+     "ci": [
+      10.0,
+      30.1
+     ],
+     "groups": 43
+    },
+    "attempts": 2.13,
+    "by_type": {
+     "call when none fits": {
+      "n": 30,
+      "k": 0,
+      "pct": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "groups": 8
+     },
+     "missed call": {
+      "n": 1,
+      "k": 1,
+      "pct": 100.0,
+      "ci": [
+       100.0,
+       100.0
+      ],
+      "groups": 1
+     },
+     "wrong arguments": {
+      "n": 28,
+      "k": 6,
+      "pct": 21.4,
+      "ci": [
+       0.0,
+       43.8
+      ],
+      "groups": 10
+     },
+     "wrong tool": {
+      "n": 78,
+      "k": 43,
+      "pct": 55.1,
+      "ci": [
+       30.4,
+       79.4
+      ],
+      "groups": 16
+     }
+    },
+    "rejected_was_right": {
+     "n": 153,
+     "k": 16,
+     "pct": 10.5,
+     "ci": [
+      0.7,
+      23.6
+     ],
+     "groups": 38
+    }
+   },
+   "self": {
+    "n": 99,
+    "k": 31,
+    "pct": 31.3,
+    "ci": [
+     16.7,
+     54.4
+    ],
+    "groups": 31,
+    "pair": {
+     "n": 99,
+     "k": 24,
+     "pct": 24.2,
+     "ci": [
+      12.2,
+      43.2
+     ],
+     "groups": 31
+    },
+    "repairs_all_wrong": {
+     "n": 257,
+     "k": 24,
+     "pct": 9.3,
+     "ci": [
+      4.3,
+      16.2
+     ],
+     "groups": 47
+    },
+    "unverified": {
+     "n": 189,
+     "k": 90,
+     "pct": 47.6,
+     "ci": [
+      33.8,
+      64.1
+     ],
+     "groups": 43
+    },
+    "attempts": 3.24,
+    "by_type": {
+     "call when none fits": {
+      "n": 11,
+      "k": 0,
+      "pct": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "groups": 6
+     },
+     "missed call": {
+      "n": 1,
+      "k": 1,
+      "pct": 100.0,
+      "ci": [
+       100.0,
+       100.0
+      ],
+      "groups": 1
+     },
+     "wrong arguments": {
+      "n": 14,
+      "k": 4,
+      "pct": 28.6,
+      "ci": [
+       4.8,
+       72.7
+      ],
+      "groups": 7
+     },
+     "wrong tool": {
+      "n": 57,
+      "k": 19,
+      "pct": 33.3,
+      "ci": [
+       13.8,
+       77.8
+      ],
+      "groups": 13
+     }
+    },
+    "rejected_was_right": {
+     "n": 99,
+     "k": 16,
+     "pct": 16.2,
+     "ci": [
+      1.1,
+      37.1
+     ],
+     "groups": 31
+    }
+   },
+   "judge": {
+    "n": 96,
+    "k": 52,
+    "pct": 54.2,
+    "ci": [
+     32.0,
+     75.0
+    ],
+    "groups": 29,
+    "pair": {
+     "n": 96,
+     "k": 52,
+     "pct": 54.2,
+     "ci": [
+      32.0,
+      75.0
+     ],
+     "groups": 29
+    },
+    "repairs_all_wrong": {
+     "n": 257,
+     "k": 52,
+     "pct": 20.2,
+     "ci": [
+      10.5,
+      32.6
+     ],
+     "groups": 47
+    },
+    "unverified": {
+     "n": 189,
+     "k": 93,
+     "pct": 49.2,
+     "ci": [
+      32.6,
+      66.7
+     ],
+     "groups": 43
+    },
+    "attempts": 2.71,
+    "by_type": {
+     "call when none fits": {
+      "n": 8,
+      "k": 0,
+      "pct": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "groups": 4
+     },
+     "missed call": {
+      "n": 1,
+      "k": 1,
+      "pct": 100.0,
+      "ci": [
+       100.0,
+       100.0
+      ],
+      "groups": 1
+     },
+     "wrong arguments": {
+      "n": 13,
+      "k": 7,
+      "pct": 53.8,
+      "ci": [
+       16.7,
+       84.6
+      ],
+      "groups": 7
+     },
+     "wrong tool": {
+      "n": 73,
+      "k": 44,
+      "pct": 60.3,
+      "ci": [
+       34.1,
+       88.1
+      ],
+      "groups": 16
+     }
+    },
+    "rejected_was_right": {
+     "n": 96,
+     "k": 1,
+     "pct": 1.0,
+     "ci": [
+      0.0,
+      4.1
+     ],
+     "groups": 29
+    }
+   },
+   "agree": {
+    "n": 38,
+    "k": 30,
+    "pct": 78.9,
+    "ci": [
+     57.5,
+     97.2
+    ],
+    "groups": 18,
+    "pair": {
+     "n": 38,
+     "k": 29,
+     "pct": 76.3,
+     "ci": [
+      55.0,
+      94.7
+     ],
+     "groups": 18
+    },
+    "repairs_all_wrong": {
+     "n": 257,
+     "k": 29,
+     "pct": 11.3,
+     "ci": [
+      5.2,
+      19.3
+     ],
+     "groups": 47
+    },
+    "unverified": {
+     "n": 189,
+     "k": 151,
+     "pct": 79.9,
+     "ci": [
+      68.0,
+      88.8
+     ],
+     "groups": 43
+    },
+    "attempts": 3.51,
+    "by_type": {
+     "call when none fits": {
+      "n": 3,
+      "k": 0,
+      "pct": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "groups": 1
+     },
+     "missed call": {
+      "n": 0,
+      "k": 0,
+      "pct": null,
+      "ci": null,
+      "groups": 0
+     },
+     "wrong arguments": {
+      "n": 7,
+      "k": 3,
+      "pct": 42.9,
+      "ci": [
+       9.1,
+       100.0
+      ],
+      "groups": 5
+     },
+     "wrong tool": {
+      "n": 27,
+      "k": 26,
+      "pct": 96.3,
+      "ci": [
+       88.5,
+       100.0
+      ],
+      "groups": 11
+     }
+    },
+    "rejected_was_right": {
+     "n": 38,
+     "k": 1,
+     "pct": 2.6,
+     "ci": [
+      0.0,
+      10.0
+     ],
+     "groups": 18
+    }
+   },
+   "judge+agree": {
+    "n": 31,
+    "k": 29,
+    "pct": 93.5,
+    "ci": [
+     82.3,
+     100.0
+    ],
+    "groups": 15,
+    "pair": {
+     "n": 31,
+     "k": 29,
+     "pct": 93.5,
+     "ci": [
+      82.3,
+      100.0
+     ],
+     "groups": 15
+    },
+    "repairs_all_wrong": {
+     "n": 257,
+     "k": 29,
+     "pct": 11.3,
+     "ci": [
+      5.2,
+      19.3
+     ],
+     "groups": 47
+    },
+    "unverified": {
+     "n": 189,
+     "k": 158,
+     "pct": 83.6,
+     "ci": [
+      72.9,
+      91.7
+     ],
+     "groups": 43
+    },
+    "attempts": 3.57,
+    "by_type": {
+     "call when none fits": {
+      "n": 0,
+      "k": 0,
+      "pct": null,
+      "ci": null,
+      "groups": 0
+     },
+     "missed call": {
+      "n": 0,
+      "k": 0,
+      "pct": null,
+      "ci": null,
+      "groups": 0
+     },
+     "wrong arguments": {
+      "n": 4,
+      "k": 3,
+      "pct": 75.0,
+      "ci": [
+       25.0,
+       100.0
+      ],
+      "groups": 4
+     },
+     "wrong tool": {
+      "n": 27,
+      "k": 26,
+      "pct": 96.3,
+      "ci": [
+       88.5,
+       100.0
+      ],
+      "groups": 11
+     }
+    },
+    "rejected_was_right": {
+     "n": 31,
+     "k": 0,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "groups": 15
+    }
+   }
+  },
+  "first_attempt_labels": {
+   "exec": {
+    "n": 312,
+    "k": 185,
+    "pct": 59.3,
+    "ci": [
+     43.7,
+     75.3
+    ],
+    "groups": 59
+   },
+   "self": {
+    "n": 225,
+    "k": 177,
+    "pct": 78.7,
+    "ci": [
+     63.4,
+     91.0
+    ],
+    "groups": 50
+   },
+   "judge": {
+    "n": 242,
+    "k": 177,
+    "pct": 73.1,
+    "ci": [
+     57.1,
+     87.7
+    ],
+    "groups": 47
+   },
+   "agree": {
+    "n": 156,
+    "k": 127,
+    "pct": 81.4,
+    "ci": [
+     60.1,
+     99.2
+    ],
+    "groups": 29
+   },
+   "judge+agree": {
+    "n": 149,
+    "k": 126,
+    "pct": 84.6,
+    "ci": [
+     63.6,
+     100.0
+    ],
+    "groups": 28
+   }
+  },
+  "direct_labels_on_flagged": {
+   "n": 119,
+   "k": 76,
+   "pct": 63.9,
+   "ci": [
+    44.0,
+    85.0
+   ],
+   "groups": 31
+  },
+  "direct_labels_on_all": {
+   "n": 340,
+   "k": 250,
+   "pct": 73.5,
+   "ci": [
+    58.1,
+    87.7
+   ],
+   "groups": 56
+  },
+  "nocall_corrections": {
+   "nocall": {
+    "n": 30,
+    "k": 15,
+    "pct": 50.0,
+    "ci": [
+     8.3,
+     79.1
+    ],
+    "groups": 13
+   },
+   "nocall_judge": {
+    "n": 11,
+    "k": 6,
+    "pct": 54.5,
+    "ci": [
+     0.0,
+     87.5
+    ],
+    "groups": 6
+   },
+   "nocall_agree": {
+    "n": 12,
+    "k": 12,
+    "pct": 100.0,
+    "ci": [
+     100.0,
+     100.0
+    ],
+    "groups": 3
+   }
+  },
+  "primary_judge_minus_exec_B3": {
+   "diff": 11.6,
+   "ci": [
+    4.1,
+    24.0
+   ]
+  },
+  "B3_minus_B1_repairs": {
+   "all": {
+    "n": 257,
+    "diff": 12.5,
+    "ci": [
+     -0.4,
+     26.5
+    ]
+   },
+   "after_error": {
+    "n": 96,
+    "diff": 20.8,
+    "ci": [
+     4.7,
+     40.7
+    ]
+   },
+   "silent": {
+    "n": 161,
+    "diff": 7.5,
+    "ci": [
+     -9.7,
+     27.6
+    ]
+   }
+  },
+  "B3_minus_B3n_repairs": {
+   "n": 257,
+   "diff": 7.4,
+   "ci": [
+    -1.0,
+    16.4
+   ]
+  },
+  "B2_minus_B1_repairs": {
+   "n": 223,
+   "diff": 1.8,
+   "ci": [
+    -4.9,
+    9.8
+   ]
+  },
+  "threshold_curve_B4pool": [
+   {
+    "t": 0.01,
+    "n": 256,
+    "k": 102,
+    "pct": 39.8,
+    "ci": [
+     25.7,
+     57.6
+    ]
+   },
+   {
+    "t": 0.1,
+    "n": 231,
+    "k": 98,
+    "pct": 42.4,
+    "ci": [
+     26.5,
+     61.5
+    ]
+   },
+   {
+    "t": 0.3,
+    "n": 220,
+    "k": 96,
+    "pct": 43.6,
+    "ci": [
+     26.7,
+     63.7
+    ]
+   },
+   {
+    "t": 0.5,
+    "n": 206,
+    "k": 95,
+    "pct": 46.1,
+    "ci": [
+     27.4,
+     68.7
+    ]
+   },
+   {
+    "t": 0.7,
+    "n": 201,
+    "k": 95,
+    "pct": 47.3,
+    "ci": [
+     29.1,
+     70.4
+    ]
+   },
+   {
+    "t": 0.9,
+    "n": 196,
+    "k": 95,
+    "pct": 48.5,
+    "ci": [
+     30.5,
+     72.9
+    ]
+   },
+   {
+    "t": 0.95,
+    "n": 194,
+    "k": 95,
+    "pct": 49.0,
+    "ci": [
+     30.7,
+     73.0
+    ]
+   },
+   {
+    "t": 0.99,
+    "n": 185,
+    "k": 95,
+    "pct": 51.4,
+    "ci": [
+     32.2,
+     77.9
+    ]
+   }
+  ]
+ },
+ "toolenv": {
+  "items": 471,
+  "groups": 74,
+  "first_attempt": {
+   "n": 471,
+   "k": 214,
+   "pct": 45.4,
+   "ci": [
+    33.1,
+    58.3
+   ],
+   "groups": 74
+  },
+  "solver_first_attempt": {
+   "n": 471,
+   "k": 321,
+   "pct": 68.2,
+   "ci": [
+    56.1,
+    79.8
+   ],
+   "groups": 74
+  },
+  "failure_types": {
+   "wrong arguments": 89,
+   "wrong tool": 87,
+   "call when none fits": 47,
+   "missed call": 34
+  },
+  "silent_share_of_failures": {
+   "n": 257,
+   "k": 161,
+   "pct": 62.6,
+   "ci": [
+    45.9,
+    76.7
+   ],
+   "groups": 47
+  },
+  "wrong_step_changed_state": {
+   "n": 257,
+   "k": 7,
+   "pct": 2.7,
+   "ci": [
+    0.0,
+    7.1
+   ],
+   "groups": 47
+  },
+  "detection": {
+   "error": {
+    "precision": {
+     "n": 112,
+     "k": 96,
+     "pct": 85.7,
+     "ci": [
+      61.6,
+      100.0
+     ],
+     "groups": 26
+    },
+    "recall": {
+     "n": 257,
+     "k": 96,
+     "pct": 37.4,
+     "ci": [
+      23.3,
+      54.1
+     ],
+     "groups": 47
+    },
+    "false_alarm_rate": {
+     "n": 214,
+     "k": 16,
+     "pct": 7.5,
+     "ci": [
+      0.0,
+      22.9
+     ],
+     "groups": 45
+    }
+   },
+   "self_check": {
+    "precision": {
+     "n": 207,
+     "k": 177,
+     "pct": 85.5,
+     "ci": [
+      68.7,
+      96.8
+     ],
+     "groups": 42
+    },
+    "recall": {
+     "n": 257,
+     "k": 177,
+     "pct": 68.9,
+     "ci": [
+      52.6,
+      84.2
+     ],
+     "groups": 47
+    },
+    "false_alarm_rate": {
+     "n": 214,
+     "k": 30,
+     "pct": 14.0,
+     "ci": [
+      3.0,
+      29.7
+     ],
+     "groups": 45
+    }
+   },
+   "judge": {
+    "precision": {
+     "n": 189,
+     "k": 163,
+     "pct": 86.2,
+     "ci": [
+      69.4,
+      98.2
+     ],
+     "groups": 43
+    },
+    "recall": {
+     "n": 257,
+     "k": 163,
+     "pct": 63.4,
+     "ci": [
+      48.1,
+      78.6
+     ],
+     "groups": 47
+    },
+    "false_alarm_rate": {
+     "n": 214,
+     "k": 26,
+     "pct": 12.1,
+     "ci": [
+      1.8,
+      28.5
+     ],
+     "groups": 45
+    }
+   },
+   "disagree": {
+    "precision": {
+     "n": 304,
+     "k": 228,
+     "pct": 75.0,
+     "ci": [
+      61.3,
+      86.4
+     ],
+     "groups": 56
+    },
+    "recall": {
+     "n": 257,
+     "k": 228,
+     "pct": 88.7,
+     "ci": [
+      75.6,
+      99.6
+     ],
+     "groups": 47
+    },
+    "false_alarm_rate": {
+     "n": 214,
+     "k": 76,
+     "pct": 35.5,
+     "ci": [
+      19.4,
+      54.1
+     ],
+     "groups": 45
+    }
+   }
+  },
+  "recovery": {
+   "B1": {
+    "all_wrong": {
+     "n": 257,
+     "k": 26,
+     "pct": 10.1,
+     "ci": [
+      5.8,
+      15.0
+     ],
+     "groups": 47
+    },
+    "after_error": {
+     "n": 96,
+     "k": 7,
+     "pct": 7.3,
+     "ci": [
+      2.3,
+      14.3
+     ],
+     "groups": 25
+    },
+    "silent": {
+     "n": 161,
+     "k": 19,
+     "pct": 11.8,
+     "ci": [
+      5.7,
+      17.8
+     ],
+     "groups": 29
+    },
+    "false_alarm_kept_right": {
+     "n": 26,
+     "k": 21,
+     "pct": 80.8,
+     "ci": [
+      75.9,
+      100.0
+     ],
+     "groups": 6
+    },
+    "same_call_again": {
+     "n": 283,
+     "k": 156,
+     "pct": 55.1,
+     "ci": [
+      46.1,
+      64.5
+     ],
+     "groups": 51
+    },
+    "believes_success_but_wrong": {
+     "n": 28,
+     "k": 13,
+     "pct": 46.4,
+     "ci": [
+      23.3,
+      71.0
+     ],
+     "groups": 20
+    },
+    "seconds": 1.5,
+    "tokens": 4989
+   },
+   "B2": {
+    "all_wrong": {
+     "n": 223,
+     "k": 22,
+     "pct": 9.9,
+     "ci": [
+      4.1,
+      17.3
+     ],
+     "groups": 44
+    },
+    "after_error": {
+     "n": 96,
+     "k": 12,
+     "pct": 12.5,
+     "ci": [
+      2.8,
+      26.1
+     ],
+     "groups": 25
+    },
+    "silent": {
+     "n": 127,
+     "k": 10,
+     "pct": 7.9,
+     "ci": [
+      2.5,
+      15.7
+     ],
+     "groups": 26
+    },
+    "false_alarm_kept_right": {
+     "n": 24,
+     "k": 9,
+     "pct": 37.5,
+     "ci": [
+      0.0,
+      49.0
+     ],
+     "groups": 4
+    },
+    "same_call_again": {
+     "n": 247,
+     "k": 9,
+     "pct": 3.6,
+     "ci": [
+      0.0,
+      10.7
+     ],
+     "groups": 48
+    },
+    "believes_success_but_wrong": {
+     "n": 76,
+     "k": 58,
+     "pct": 76.3,
+     "ci": [
+      47.8,
+      91.8
+     ],
+     "groups": 17
+    },
+    "seconds": 3.19,
+    "tokens": 4735
+   },
+   "B3n": {
+    "all_wrong": {
+     "n": 257,
+     "k": 39,
+     "pct": 15.2,
+     "ci": [
+      8.5,
+      22.4
+     ],
+     "groups": 47
+    },
+    "after_error": {
+     "n": 96,
+     "k": 18,
+     "pct": 18.8,
+     "ci": [
+      7.3,
+      33.8
+     ],
+     "groups": 25
+    },
+    "silent": {
+     "n": 161,
+     "k": 21,
+     "pct": 13.0,
+     "ci": [
+      5.8,
+      21.1
+     ],
+     "groups": 29
+    },
+    "false_alarm_kept_right": {
+     "n": 26,
+     "k": 18,
+     "pct": 69.2,
+     "ci": [
+      5.6,
+      97.2
+     ],
+     "groups": 6
+    },
+    "same_call_again": {
+     "n": 283,
+     "k": 147,
+     "pct": 51.9,
+     "ci": [
+      37.0,
+      65.4
+     ],
+     "groups": 51
+    },
+    "believes_success_but_wrong": {
+     "n": 20,
+     "k": 13,
+     "pct": 65.0,
+     "ci": [
+      30.4,
+      100.0
+     ],
+     "groups": 9
+    },
+    "seconds": 2.63,
+    "tokens": 5194
+   },
+   "B3": {
+    "all_wrong": {
+     "n": 257,
+     "k": 58,
+     "pct": 22.6,
+     "ci": [
+      11.3,
+      35.7
+     ],
+     "groups": 47
+    },
+    "after_error": {
+     "n": 96,
+     "k": 27,
+     "pct": 28.1,
+     "ci": [
+      12.3,
+      48.1
+     ],
+     "groups": 25
+    },
+    "silent": {
+     "n": 161,
+     "k": 31,
+     "pct": 19.3,
+     "ci": [
+      4.6,
+      37.0
+     ],
+     "groups": 29
+    },
+    "false_alarm_kept_right": {
+     "n": 26,
+     "k": 18,
+     "pct": 69.2,
+     "ci": [
+      14.3,
+      91.7
+     ],
+     "groups": 6
+    },
+    "same_call_again": {
+     "n": 283,
+     "k": 77,
+     "pct": 27.2,
+     "ci": [
+      15.1,
+      40.4
+     ],
+     "groups": 51
+    },
+    "believes_success_but_wrong": {
+     "n": 25,
+     "k": 12,
+     "pct": 48.0,
+     "ci": [
+      17.9,
+      80.0
+     ],
+     "groups": 12
+    },
+    "seconds": 6.2,
+    "tokens": 10238
+   }
+  },
+  "any_arm_repairs": {
+   "n": 257,
+   "k": 89,
+   "pct": 34.6,
+   "ci": [
+    25.0,
+    46.1
+   ],
+   "groups": 47
+  },
+  "labels": {
+   "B1": {
+    "exec": {
+     "n": 67,
+     "k": 15,
+     "pct": 22.4,
+     "ci": [
+      9.3,
+      42.9
+     ],
+     "groups": 24,
+     "pair": {
+      "n": 67,
+      "k": 8,
+      "pct": 11.9,
+      "ci": [
+       4.2,
+       25.5
+      ],
+      "groups": 24
+     },
+     "right_per_100_requests": 3.2,
+     "share_of_right_corrections_kept": {
+      "n": 37,
+      "k": 15,
+      "pct": 40.5,
+      "ci": [
+       16.7,
+       79.3
+      ],
+      "groups": 17
+     }
+    },
+    "self": {
+     "n": 28,
+     "k": 15,
+     "pct": 53.6,
+     "ci": [
+      29.0,
+      76.7
+     ],
+     "groups": 20,
+     "pair": {
+      "n": 28,
+      "k": 8,
+      "pct": 28.6,
+      "ci": [
+       10.7,
+       52.0
+      ],
+      "groups": 20
+     },
+     "right_per_100_requests": 3.2,
+     "share_of_right_corrections_kept": {
+      "n": 37,
+      "k": 15,
+      "pct": 40.5,
+      "ci": [
+       16.7,
+       79.3
+      ],
+      "groups": 17
+     }
+    },
+    "judge": {
+     "n": 22,
+     "k": 8,
+     "pct": 36.4,
+     "ci": [
+      16.0,
+      64.7
+     ],
+     "groups": 14,
+     "pair": {
+      "n": 22,
+      "k": 8,
+      "pct": 36.4,
+      "ci": [
+       16.0,
+       64.7
+      ],
+      "groups": 14
+     },
+     "right_per_100_requests": 1.7,
+     "share_of_right_corrections_kept": {
+      "n": 37,
+      "k": 8,
+      "pct": 21.6,
+      "ci": [
+       7.3,
+       50.0
+      ],
+      "groups": 17
+     }
+    },
+    "agree": {
+     "n": 9,
+     "k": 4,
+     "pct": 44.4,
+     "ci": [
+      11.1,
+      87.5
+     ],
+     "groups": 8,
+     "pair": {
+      "n": 9,
+      "k": 3,
+      "pct": 33.3,
+      "ci": [
+       9.1,
+       75.0
+      ],
+      "groups": 8
+     },
+     "right_per_100_requests": 0.8,
+     "share_of_right_corrections_kept": {
+      "n": 37,
+      "k": 4,
+      "pct": 10.8,
+      "ci": [
+       2.2,
+       30.8
+      ],
+      "groups": 17
+     }
+    },
+    "judge+agree": {
+     "n": 5,
+     "k": 3,
+     "pct": 60.0,
+     "ci": [
+      20.0,
+      100.0
+     ],
+     "groups": 5,
+     "pair": {
+      "n": 5,
+      "k": 3,
+      "pct": 60.0,
+      "ci": [
+       20.0,
+       100.0
+      ],
+      "groups": 5
+     },
+     "right_per_100_requests": 0.6,
+     "share_of_right_corrections_kept": {
+      "n": 37,
+      "k": 3,
+      "pct": 8.1,
+      "ci": [
+       0.0,
+       25.0
+      ],
+      "groups": 17
+     }
+    }
+   },
+   "B2": {
+    "exec": {
+     "n": 100,
+     "k": 18,
+     "pct": 18.0,
+     "ci": [
+      6.5,
+      36.6
+     ],
+     "groups": 26,
+     "pair": {
+      "n": 100,
+      "k": 17,
+      "pct": 17.0,
+      "ci": [
+       5.6,
+       34.3
+      ],
+      "groups": 26
+     },
+     "right_per_100_requests": 3.8,
+     "share_of_right_corrections_kept": {
+      "n": 31,
+      "k": 18,
+      "pct": 58.1,
+      "ci": [
+       25.0,
+       92.9
+      ],
+      "groups": 12
+     }
+    },
+    "self": {
+     "n": 76,
+     "k": 18,
+     "pct": 23.7,
+     "ci": [
+      8.2,
+      52.2
+     ],
+     "groups": 17,
+     "pair": {
+      "n": 76,
+      "k": 17,
+      "pct": 22.4,
+      "ci": [
+       7.3,
+       49.3
+      ],
+      "groups": 17
+     },
+     "right_per_100_requests": 3.8,
+     "share_of_right_corrections_kept": {
+      "n": 31,
+      "k": 18,
+      "pct": 58.1,
+      "ci": [
+       25.0,
+       92.9
+      ],
+      "groups": 12
+     }
+    },
+    "judge": {
+     "n": 63,
+     "k": 17,
+     "pct": 27.0,
+     "ci": [
+      8.8,
+      62.1
+     ],
+     "groups": 15,
+     "pair": {
+      "n": 63,
+      "k": 17,
+      "pct": 27.0,
+      "ci": [
+       8.8,
+       62.1
+      ],
+      "groups": 15
+     },
+     "right_per_100_requests": 3.6,
+     "share_of_right_corrections_kept": {
+      "n": 31,
+      "k": 17,
+      "pct": 54.8,
+      "ci": [
+       21.7,
+       90.0
+      ],
+      "groups": 12
+     }
+    },
+    "agree": {
+     "n": 13,
+     "k": 13,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ],
+     "groups": 6,
+     "pair": {
+      "n": 13,
+      "k": 13,
+      "pct": 100.0,
+      "ci": [
+       100.0,
+       100.0
+      ],
+      "groups": 6
+     },
+     "right_per_100_requests": 2.8,
+     "share_of_right_corrections_kept": {
+      "n": 31,
+      "k": 13,
+      "pct": 41.9,
+      "ci": [
+       13.2,
+       80.0
+      ],
+      "groups": 12
+     }
+    },
+    "judge+agree": {
+     "n": 13,
+     "k": 13,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ],
+     "groups": 6,
+     "pair": {
+      "n": 13,
+      "k": 13,
+      "pct": 100.0,
+      "ci": [
+       100.0,
+       100.0
+      ],
+      "groups": 6
+     },
+     "right_per_100_requests": 2.8,
+     "share_of_right_corrections_kept": {
+      "n": 31,
+      "k": 13,
+      "pct": 41.9,
+      "ci": [
+       13.2,
+       80.0
+      ],
+      "groups": 12
+     }
+    }
+   },
+   "B3n": {
+    "exec": {
+     "n": 91,
+     "k": 25,
+     "pct": 27.5,
+     "ci": [
+      13.6,
+      42.6
+     ],
+     "groups": 26,
+     "pair": {
+      "n": 91,
+      "k": 25,
+      "pct": 27.5,
+      "ci": [
+       13.6,
+       42.6
+      ],
+      "groups": 26
+     },
+     "right_per_100_requests": 5.3,
+     "share_of_right_corrections_kept": {
+      "n": 50,
+      "k": 25,
+      "pct": 50.0,
+      "ci": [
+       20.8,
+       88.1
+      ],
+      "groups": 14
+     }
+    },
+    "self": {
+     "n": 20,
+     "k": 7,
+     "pct": 35.0,
+     "ci": [
+      0.0,
+      69.6
+     ],
+     "groups": 9,
+     "pair": {
+      "n": 20,
+      "k": 7,
+      "pct": 35.0,
+      "ci": [
+       0.0,
+       69.6
+      ],
+      "groups": 9
+     },
+     "right_per_100_requests": 1.5,
+     "share_of_right_corrections_kept": {
+      "n": 50,
+      "k": 7,
+      "pct": 14.0,
+      "ci": [
+       0.0,
+       41.7
+      ],
+      "groups": 14
+     }
+    },
+    "judge": {
+     "n": 48,
+     "k": 25,
+     "pct": 52.1,
+     "ci": [
+      28.6,
+      76.9
+     ],
+     "groups": 16,
+     "pair": {
+      "n": 48,
+      "k": 25,
+      "pct": 52.1,
+      "ci": [
+       28.6,
+       76.9
+      ],
+      "groups": 16
+     },
+     "right_per_100_requests": 5.3,
+     "share_of_right_corrections_kept": {
+      "n": 50,
+      "k": 25,
+      "pct": 50.0,
+      "ci": [
+       20.8,
+       88.1
+      ],
+      "groups": 14
+     }
+    },
+    "agree": {
+     "n": 18,
+     "k": 13,
+     "pct": 72.2,
+     "ci": [
+      31.6,
+      100.0
+     ],
+     "groups": 7,
+     "pair": {
+      "n": 18,
+      "k": 13,
+      "pct": 72.2,
+      "ci": [
+       31.6,
+       100.0
+      ],
+      "groups": 7
+     },
+     "right_per_100_requests": 2.8,
+     "share_of_right_corrections_kept": {
+      "n": 50,
+      "k": 13,
+      "pct": 26.0,
+      "ci": [
+       6.1,
+       60.0
+      ],
+      "groups": 14
+     }
+    },
+    "judge+agree": {
+     "n": 13,
+     "k": 13,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ],
+     "groups": 5,
+     "pair": {
+      "n": 13,
+      "k": 13,
+      "pct": 100.0,
+      "ci": [
+       100.0,
+       100.0
+      ],
+      "groups": 5
+     },
+     "right_per_100_requests": 2.8,
+     "share_of_right_corrections_kept": {
+      "n": 50,
+      "k": 13,
+      "pct": 26.0,
+      "ci": [
+       6.1,
+       60.0
+      ],
+      "groups": 14
+     }
+    }
+   },
+   "B3": {
+    "exec": {
+     "n": 92,
+     "k": 46,
+     "pct": 50.0,
+     "ci": [
+      30.0,
+      69.0
+     ],
+     "groups": 25,
+     "pair": {
+      "n": 92,
+      "k": 45,
+      "pct": 48.9,
+      "ci": [
+       28.3,
+       68.5
+      ],
+      "groups": 25
+     },
+     "right_per_100_requests": 9.8,
+     "share_of_right_corrections_kept": {
+      "n": 76,
+      "k": 46,
+      "pct": 60.5,
+      "ci": [
+       32.3,
+       94.4
+      ],
+      "groups": 18
+     }
+    },
+    "self": {
+     "n": 25,
+     "k": 13,
+     "pct": 52.0,
+     "ci": [
+      20.0,
+      82.1
+     ],
+     "groups": 12,
+     "pair": {
+      "n": 25,
+      "k": 12,
+      "pct": 48.0,
+      "ci": [
+       14.3,
+       77.8
+      ],
+      "groups": 12
+     },
+     "right_per_100_requests": 2.8,
+     "share_of_right_corrections_kept": {
+      "n": 76,
+      "k": 13,
+      "pct": 17.1,
+      "ci": [
+       4.4,
+       38.0
+      ],
+      "groups": 18
+     }
+    },
+    "judge": {
+     "n": 73,
+     "k": 45,
+     "pct": 61.6,
+     "ci": [
+      37.7,
+      85.0
+     ],
+     "groups": 19,
+     "pair": {
+      "n": 73,
+      "k": 45,
+      "pct": 61.6,
+      "ci": [
+       37.7,
+       85.0
+      ],
+      "groups": 19
+     },
+     "right_per_100_requests": 9.6,
+     "share_of_right_corrections_kept": {
+      "n": 76,
+      "k": 45,
+      "pct": 59.2,
+      "ci": [
+       31.3,
+       93.1
+      ],
+      "groups": 18
+     }
+    },
+    "agree": {
+     "n": 24,
+     "k": 24,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ],
+     "groups": 9,
+     "pair": {
+      "n": 24,
+      "k": 24,
+      "pct": 100.0,
+      "ci": [
+       100.0,
+       100.0
+      ],
+      "groups": 9
+     },
+     "right_per_100_requests": 5.1,
+     "share_of_right_corrections_kept": {
+      "n": 76,
+      "k": 24,
+      "pct": 31.6,
+      "ci": [
+       14.6,
+       59.5
+      ],
+      "groups": 18
+     }
+    },
+    "judge+agree": {
+     "n": 24,
+     "k": 24,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ],
+     "groups": 9,
+     "pair": {
+      "n": 24,
+      "k": 24,
+      "pct": 100.0,
+      "ci": [
+       100.0,
+       100.0
+      ],
+      "groups": 9
+     },
+     "right_per_100_requests": 5.1,
+     "share_of_right_corrections_kept": {
+      "n": 76,
+      "k": 24,
+      "pct": 31.6,
+      "ci": [
+       14.6,
+       59.5
+      ],
+      "groups": 18
+     }
+    }
+   }
+  },
+  "b4": {
+   "exec": {
+    "n": 153,
+    "k": 55,
+    "pct": 35.9,
+    "ci": [
+     21.2,
+     52.0
+    ],
+    "groups": 38,
+    "pair": {
+     "n": 153,
+     "k": 50,
+     "pct": 32.7,
+     "ci": [
+      18.4,
+      48.6
+     ],
+     "groups": 38
+    },
+    "repairs_all_wrong": {
+     "n": 257,
+     "k": 50,
+     "pct": 19.5,
+     "ci": [
+      9.8,
+      32.1
+     ],
+     "groups": 47
+    },
+    "unverified": {
+     "n": 189,
+     "k": 36,
+     "pct": 19.0,
+     "ci": [
+      10.0,
+      30.1
+     ],
+     "groups": 43
+    },
+    "attempts": 2.13,
+    "by_type": {
+     "call when none fits": {
+      "n": 30,
+      "k": 0,
+      "pct": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "groups": 8
+     },
+     "missed call": {
+      "n": 1,
+      "k": 1,
+      "pct": 100.0,
+      "ci": [
+       100.0,
+       100.0
+      ],
+      "groups": 1
+     },
+     "wrong arguments": {
+      "n": 28,
+      "k": 6,
+      "pct": 21.4,
+      "ci": [
+       0.0,
+       43.8
+      ],
+      "groups": 10
+     },
+     "wrong tool": {
+      "n": 78,
+      "k": 43,
+      "pct": 55.1,
+      "ci": [
+       30.4,
+       79.4
+      ],
+      "groups": 16
+     }
+    },
+    "rejected_was_right": {
+     "n": 153,
+     "k": 16,
+     "pct": 10.5,
+     "ci": [
+      0.7,
+      23.6
+     ],
+     "groups": 38
+    }
+   },
+   "self": {
+    "n": 99,
+    "k": 31,
+    "pct": 31.3,
+    "ci": [
+     16.7,
+     54.4
+    ],
+    "groups": 31,
+    "pair": {
+     "n": 99,
+     "k": 24,
+     "pct": 24.2,
+     "ci": [
+      12.2,
+      43.2
+     ],
+     "groups": 31
+    },
+    "repairs_all_wrong": {
+     "n": 257,
+     "k": 24,
+     "pct": 9.3,
+     "ci": [
+      4.3,
+      16.2
+     ],
+     "groups": 47
+    },
+    "unverified": {
+     "n": 189,
+     "k": 90,
+     "pct": 47.6,
+     "ci": [
+      33.8,
+      64.1
+     ],
+     "groups": 43
+    },
+    "attempts": 3.24,
+    "by_type": {
+     "call when none fits": {
+      "n": 11,
+      "k": 0,
+      "pct": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "groups": 6
+     },
+     "missed call": {
+      "n": 1,
+      "k": 1,
+      "pct": 100.0,
+      "ci": [
+       100.0,
+       100.0
+      ],
+      "groups": 1
+     },
+     "wrong arguments": {
+      "n": 14,
+      "k": 4,
+      "pct": 28.6,
+      "ci": [
+       4.8,
+       72.7
+      ],
+      "groups": 7
+     },
+     "wrong tool": {
+      "n": 57,
+      "k": 19,
+      "pct": 33.3,
+      "ci": [
+       13.8,
+       77.8
+      ],
+      "groups": 13
+     }
+    },
+    "rejected_was_right": {
+     "n": 99,
+     "k": 16,
+     "pct": 16.2,
+     "ci": [
+      1.1,
+      37.1
+     ],
+     "groups": 31
+    }
+   },
+   "judge": {
+    "n": 96,
+    "k": 52,
+    "pct": 54.2,
+    "ci": [
+     32.0,
+     75.0
+    ],
+    "groups": 29,
+    "pair": {
+     "n": 96,
+     "k": 52,
+     "pct": 54.2,
+     "ci": [
+      32.0,
+      75.0
+     ],
+     "groups": 29
+    },
+    "repairs_all_wrong": {
+     "n": 257,
+     "k": 52,
+     "pct": 20.2,
+     "ci": [
+      10.5,
+      32.6
+     ],
+     "groups": 47
+    },
+    "unverified": {
+     "n": 189,
+     "k": 93,
+     "pct": 49.2,
+     "ci": [
+      32.6,
+      66.7
+     ],
+     "groups": 43
+    },
+    "attempts": 2.71,
+    "by_type": {
+     "call when none fits": {
+      "n": 8,
+      "k": 0,
+      "pct": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "groups": 4
+     },
+     "missed call": {
+      "n": 1,
+      "k": 1,
+      "pct": 100.0,
+      "ci": [
+       100.0,
+       100.0
+      ],
+      "groups": 1
+     },
+     "wrong arguments": {
+      "n": 13,
+      "k": 7,
+      "pct": 53.8,
+      "ci": [
+       16.7,
+       84.6
+      ],
+      "groups": 7
+     },
+     "wrong tool": {
+      "n": 73,
+      "k": 44,
+      "pct": 60.3,
+      "ci": [
+       34.1,
+       88.1
+      ],
+      "groups": 16
+     }
+    },
+    "rejected_was_right": {
+     "n": 96,
+     "k": 1,
+     "pct": 1.0,
+     "ci": [
+      0.0,
+      4.1
+     ],
+     "groups": 29
+    }
+   },
+   "agree": {
+    "n": 38,
+    "k": 30,
+    "pct": 78.9,
+    "ci": [
+     57.5,
+     97.2
+    ],
+    "groups": 18,
+    "pair": {
+     "n": 38,
+     "k": 29,
+     "pct": 76.3,
+     "ci": [
+      55.0,
+      94.7
+     ],
+     "groups": 18
+    },
+    "repairs_all_wrong": {
+     "n": 257,
+     "k": 29,
+     "pct": 11.3,
+     "ci": [
+      5.2,
+      19.3
+     ],
+     "groups": 47
+    },
+    "unverified": {
+     "n": 189,
+     "k": 151,
+     "pct": 79.9,
+     "ci": [
+      68.0,
+      88.8
+     ],
+     "groups": 43
+    },
+    "attempts": 3.51,
+    "by_type": {
+     "call when none fits": {
+      "n": 3,
+      "k": 0,
+      "pct": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "groups": 1
+     },
+     "missed call": {
+      "n": 0,
+      "k": 0,
+      "pct": null,
+      "ci": null,
+      "groups": 0
+     },
+     "wrong arguments": {
+      "n": 7,
+      "k": 3,
+      "pct": 42.9,
+      "ci": [
+       9.1,
+       100.0
+      ],
+      "groups": 5
+     },
+     "wrong tool": {
+      "n": 27,
+      "k": 26,
+      "pct": 96.3,
+      "ci": [
+       88.5,
+       100.0
+      ],
+      "groups": 11
+     }
+    },
+    "rejected_was_right": {
+     "n": 38,
+     "k": 1,
+     "pct": 2.6,
+     "ci": [
+      0.0,
+      10.0
+     ],
+     "groups": 18
+    }
+   },
+   "judge+agree": {
+    "n": 31,
+    "k": 29,
+    "pct": 93.5,
+    "ci": [
+     82.3,
+     100.0
+    ],
+    "groups": 15,
+    "pair": {
+     "n": 31,
+     "k": 29,
+     "pct": 93.5,
+     "ci": [
+      82.3,
+      100.0
+     ],
+     "groups": 15
+    },
+    "repairs_all_wrong": {
+     "n": 257,
+     "k": 29,
+     "pct": 11.3,
+     "ci": [
+      5.2,
+      19.3
+     ],
+     "groups": 47
+    },
+    "unverified": {
+     "n": 189,
+     "k": 158,
+     "pct": 83.6,
+     "ci": [
+      72.9,
+      91.7
+     ],
+     "groups": 43
+    },
+    "attempts": 3.57,
+    "by_type": {
+     "call when none fits": {
+      "n": 0,
+      "k": 0,
+      "pct": null,
+      "ci": null,
+      "groups": 0
+     },
+     "missed call": {
+      "n": 0,
+      "k": 0,
+      "pct": null,
+      "ci": null,
+      "groups": 0
+     },
+     "wrong arguments": {
+      "n": 4,
+      "k": 3,
+      "pct": 75.0,
+      "ci": [
+       25.0,
+       100.0
+      ],
+      "groups": 4
+     },
+     "wrong tool": {
+      "n": 27,
+      "k": 26,
+      "pct": 96.3,
+      "ci": [
+       88.5,
+       100.0
+      ],
+      "groups": 11
+     }
+    },
+    "rejected_was_right": {
+     "n": 31,
+     "k": 0,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "groups": 15
+    }
+   }
+  },
+  "first_attempt_labels": {
+   "exec": {
+    "n": 312,
+    "k": 185,
+    "pct": 59.3,
+    "ci": [
+     43.7,
+     75.3
+    ],
+    "groups": 59
+   },
+   "self": {
+    "n": 225,
+    "k": 177,
+    "pct": 78.7,
+    "ci": [
+     63.4,
+     91.0
+    ],
+    "groups": 50
+   },
+   "judge": {
+    "n": 242,
+    "k": 177,
+    "pct": 73.1,
+    "ci": [
+     57.1,
+     87.7
+    ],
+    "groups": 47
+   },
+   "agree": {
+    "n": 156,
+    "k": 127,
+    "pct": 81.4,
+    "ci": [
+     60.1,
+     99.2
+    ],
+    "groups": 29
+   },
+   "judge+agree": {
+    "n": 149,
+    "k": 126,
+    "pct": 84.6,
+    "ci": [
+     63.6,
+     100.0
+    ],
+    "groups": 28
+   }
+  },
+  "direct_labels_on_flagged": {
+   "n": 119,
+   "k": 76,
+   "pct": 63.9,
+   "ci": [
+    44.0,
+    85.0
+   ],
+   "groups": 31
+  },
+  "direct_labels_on_all": {
+   "n": 340,
+   "k": 250,
+   "pct": 73.5,
+   "ci": [
+    58.1,
+    87.7
+   ],
+   "groups": 56
+  },
+  "nocall_corrections": {
+   "nocall": {
+    "n": 30,
+    "k": 15,
+    "pct": 50.0,
+    "ci": [
+     8.3,
+     79.1
+    ],
+    "groups": 13
+   },
+   "nocall_judge": {
+    "n": 11,
+    "k": 6,
+    "pct": 54.5,
+    "ci": [
+     0.0,
+     87.5
+    ],
+    "groups": 6
+   },
+   "nocall_agree": {
+    "n": 12,
+    "k": 12,
+    "pct": 100.0,
+    "ci": [
+     100.0,
+     100.0
+    ],
+    "groups": 3
+   }
+  },
+  "primary_judge_minus_exec_B3": {
+   "diff": 11.6,
+   "ci": [
+    4.1,
+    24.0
+   ]
+  },
+  "B3_minus_B1_repairs": {
+   "all": {
+    "n": 257,
+    "diff": 12.5,
+    "ci": [
+     -0.4,
+     26.5
+    ]
+   },
+   "after_error": {
+    "n": 96,
+    "diff": 20.8,
+    "ci": [
+     4.7,
+     40.7
+    ]
+   },
+   "silent": {
+    "n": 161,
+    "diff": 7.5,
+    "ci": [
+     -9.7,
+     27.6
+    ]
+   }
+  },
+  "B3_minus_B3n_repairs": {
+   "n": 257,
+   "diff": 7.4,
+   "ci": [
+    -1.0,
+    16.4
+   ]
+  },
+  "B2_minus_B1_repairs": {
+   "n": 223,
+   "diff": 1.8,
+   "ci": [
+    -4.9,
+    9.8
+   ]
+  },
+  "threshold_curve_B4pool": [
+   {
+    "t": 0.01,
+    "n": 256,
+    "k": 102,
+    "pct": 39.8,
+    "ci": [
+     25.7,
+     57.6
+    ]
+   },
+   {
+    "t": 0.1,
+    "n": 231,
+    "k": 98,
+    "pct": 42.4,
+    "ci": [
+     26.5,
+     61.5
+    ]
+   },
+   {
+    "t": 0.3,
+    "n": 220,
+    "k": 96,
+    "pct": 43.6,
+    "ci": [
+     26.7,
+     63.7
+    ]
+   },
+   {
+    "t": 0.5,
+    "n": 206,
+    "k": 95,
+    "pct": 46.1,
+    "ci": [
+     27.4,
+     68.7
+    ]
+   },
+   {
+    "t": 0.7,
+    "n": 201,
+    "k": 95,
+    "pct": 47.3,
+    "ci": [
+     29.1,
+     70.4
+    ]
+   },
+   {
+    "t": 0.9,
+    "n": 196,
+    "k": 95,
+    "pct": 48.5,
+    "ci": [
+     30.5,
+     72.9
+    ]
+   },
+   {
+    "t": 0.95,
+    "n": 194,
+    "k": 95,
+    "pct": 49.0,
+    "ci": [
+     30.7,
+     73.0
+    ]
+   },
+   {
+    "t": 0.99,
+    "n": 185,
+    "k": 95,
+    "pct": 51.4,
+    "ci": [
+     32.2,
+     77.9
+    ]
+   }
+  ]
+ },
+ "without_free_text_tools": {
+  "items": 471,
+  "first_attempt": {
+   "n": 471,
+   "k": 214,
+   "pct": 45.4,
+   "ci": [
+    33.1,
+    58.3
+   ],
+   "groups": 74
+  },
+  "labels_B3": {
+   "exec": {
+    "n": 92,
+    "k": 46,
+    "pct": 50.0,
+    "ci": [
+     30.0,
+     69.0
+    ],
+    "groups": 25,
+    "pair": {
+     "n": 92,
+     "k": 45,
+     "pct": 48.9,
+     "ci": [
+      28.3,
+      68.5
+     ],
+     "groups": 25
+    },
+    "right_per_100_requests": 9.8,
+    "share_of_right_corrections_kept": {
+     "n": 76,
+     "k": 46,
+     "pct": 60.5,
+     "ci": [
+      32.3,
+      94.4
+     ],
+     "groups": 18
+    }
+   },
+   "self": {
+    "n": 25,
+    "k": 13,
+    "pct": 52.0,
+    "ci": [
+     20.0,
+     82.1
+    ],
+    "groups": 12,
+    "pair": {
+     "n": 25,
+     "k": 12,
+     "pct": 48.0,
+     "ci": [
+      14.3,
+      77.8
+     ],
+     "groups": 12
+    },
+    "right_per_100_requests": 2.8,
+    "share_of_right_corrections_kept": {
+     "n": 76,
+     "k": 13,
+     "pct": 17.1,
+     "ci": [
+      4.4,
+      38.0
+     ],
+     "groups": 18
+    }
+   },
+   "judge": {
+    "n": 73,
+    "k": 45,
+    "pct": 61.6,
+    "ci": [
+     37.7,
+     85.0
+    ],
+    "groups": 19,
+    "pair": {
+     "n": 73,
+     "k": 45,
+     "pct": 61.6,
+     "ci": [
+      37.7,
+      85.0
+     ],
+     "groups": 19
+    },
+    "right_per_100_requests": 9.6,
+    "share_of_right_corrections_kept": {
+     "n": 76,
+     "k": 45,
+     "pct": 59.2,
+     "ci": [
+      31.3,
+      93.1
+     ],
+     "groups": 18
+    }
+   },
+   "agree": {
+    "n": 24,
+    "k": 24,
+    "pct": 100.0,
+    "ci": [
+     100.0,
+     100.0
+    ],
+    "groups": 9,
+    "pair": {
+     "n": 24,
+     "k": 24,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ],
+     "groups": 9
+    },
+    "right_per_100_requests": 5.1,
+    "share_of_right_corrections_kept": {
+     "n": 76,
+     "k": 24,
+     "pct": 31.6,
+     "ci": [
+      14.6,
+      59.5
+     ],
+     "groups": 18
+    }
+   },
+   "judge+agree": {
+    "n": 24,
+    "k": 24,
+    "pct": 100.0,
+    "ci": [
+     100.0,
+     100.0
+    ],
+    "groups": 9,
+    "pair": {
+     "n": 24,
+     "k": 24,
+     "pct": 100.0,
+     "ci": [
+      100.0,
+      100.0
+     ],
+     "groups": 9
+    },
+    "right_per_100_requests": 5.1,
+    "share_of_right_corrections_kept": {
+     "n": 76,
+     "k": 24,
+     "pct": 31.6,
+     "ci": [
+      14.6,
+      59.5
+     ],
+     "groups": 18
+    }
+   }
+  },
+  "b4": {
+   "exec": {
+    "n": 153,
+    "k": 55,
+    "pct": 35.9,
+    "ci": [
+     21.2,
+     52.0
+    ]
+   },
+   "self": {
+    "n": 99,
+    "k": 31,
+    "pct": 31.3,
+    "ci": [
+     16.7,
+     54.4
+    ]
+   },
+   "judge": {
+    "n": 96,
+    "k": 52,
+    "pct": 54.2,
+    "ci": [
+     32.0,
+     75.0
+    ]
+   },
+   "agree": {
+    "n": 38,
+    "k": 30,
+    "pct": 78.9,
+    "ci": [
+     57.5,
+     97.2
+    ]
+   },
+   "judge+agree": {
+    "n": 31,
+    "k": 29,
+    "pct": 93.5,
+    "ci": [
+     82.3,
+     100.0
+    ]
+   }
+  },
+  "primary": {
+   "diff": 11.6,
+   "ci": [
+    4.1,
+    24.0
+   ]
+  }
+ },
+ "injected_outages": {
+  "items": 25,
+  "first_right": 19,
+  "first_right_but_error": 19,
+  "right_call_that_would_be_rejected_in_a_pair": {
+   "exec": 16,
+   "self": 12,
+   "judge": 12,
+   "agree": 0,
+   "judge+agree": 0
+  },
+  "right_call_rejected_for_a_different_call": {
+   "exec": 9,
+   "self": 5,
+   "judge": 2,
+   "agree": 0,
+   "judge+agree": 0
+  }
+ }
+}

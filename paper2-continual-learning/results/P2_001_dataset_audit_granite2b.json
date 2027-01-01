@@ -1,0 +1,475 @@
+{
+ "exec": {
+  "sft_rows": 129,
+  "sft_right": 28,
+  "pref_rows": 116,
+  "pref_right": 22,
+  "pref_rejected_was_right": 9,
+  "duplicate_requests": 0,
+  "exact_overlap_with_evaluation_requests": 0,
+  "word_overlap_with_nearest_evaluation_request": {
+   "median": 0.22,
+   "max": 0.55,
+   "share_over_0.8": 0.0
+  },
+  "templates": {
+   "collected": 35,
+   "collected_right": 14,
+   "all_collect": 74,
+   "with_a_wrong_first_step": 47
+  },
+  "tools": {
+   "collected": {
+    "get_expense": 38,
+    "create_calendar_event": 32,
+    "search_email": 22,
+    "search_calendar": 12,
+    "get_service_status": 8,
+    "search_notes": 4,
+    "expense_totals": 3,
+    "book_review_call": 3,
+    "list_expenses": 2,
+    "convert_timezone": 2,
+    "query_metrics": 2,
+    "calculate": 1
+   },
+   "needed_in_all_collect": {
+    "get_incident": 64,
+    "(no tool)": 60,
+    "create_calendar_event": 58,
+    "search_email": 46,
+    "get_expense": 32,
+    "book_review_call": 32,
+    "update_incident": 32,
+    "expense_totals": 31,
+    "calculate": 27,
+    "list_expenses": 24,
+    "query_metrics": 23,
+    "query_logs": 19,
+    "get_service_status": 18,
+    "search_calendar": 5
+   },
+   "needed_in_wrong": {
+    "create_calendar_event": 53,
+    "(no tool)": 47,
+    "search_email": 42,
+    "book_review_call": 28,
+    "expense_totals": 25,
+    "calculate": 18,
+    "update_incident": 16,
+    "query_metrics": 11,
+    "get_expense": 8,
+    "list_expenses": 6,
+    "get_incident": 2,
+    "get_service_status": 1
+   }
+  },
+  "largest_templates_share": 0.32,
+  "failure_types": {
+   "wrong arguments": {
+    "wrong_first_steps": 89,
+    "collected": 27,
+    "collected_right": 2
+   },
+   "wrong tool": {
+    "wrong_first_steps": 87,
+    "collected": 62,
+    "collected_right": 19
+   },
+   "call when none fits": {
+    "wrong_first_steps": 47,
+    "collected": 24,
+    "collected_right": 0
+   },
+   "missed call": {
+    "wrong_first_steps": 34,
+    "collected": 1,
+    "collected_right": 1
+   }
+  },
+  "false_alarms_collected": 15,
+  "candidate_lists": {
+   "distinct_in_collected": 2,
+   "gold_position_varies": false
+  },
+  "share_needing_no_tool": {
+   "all_collect_requests": 0.127,
+   "collected_rows": 0.0
+  }
+ },
+ "self": {
+  "sft_rows": 96,
+  "sft_right": 31,
+  "pref_rows": 87,
+  "pref_right": 25,
+  "pref_rejected_was_right": 9,
+  "duplicate_requests": 0,
+  "exact_overlap_with_evaluation_requests": 0,
+  "word_overlap_with_nearest_evaluation_request": {
+   "median": 0.23,
+   "max": 0.55,
+   "share_over_0.8": 0.0
+  },
+  "templates": {
+   "collected": 31,
+   "collected_right": 16,
+   "all_collect": 74,
+   "with_a_wrong_first_step": 47
+  },
+  "tools": {
+   "collected": {
+    "create_calendar_event": 40,
+    "get_expense": 27,
+    "get_service_status": 8,
+    "book_review_call": 6,
+    "expense_totals": 3,
+    "query_metrics": 3,
+    "search_email": 3,
+    "list_expenses": 2,
+    "convert_timezone": 2,
+    "calculate": 1,
+    "search_notes": 1
+   },
+   "needed_in_all_collect": {
+    "get_incident": 64,
+    "(no tool)": 60,
+    "create_calendar_event": 58,
+    "search_email": 46,
+    "get_expense": 32,
+    "book_review_call": 32,
+    "update_incident": 32,
+    "expense_totals": 31,
+    "calculate": 27,
+    "list_expenses": 24,
+    "query_metrics": 23,
+    "query_logs": 19,
+    "get_service_status": 18,
+    "search_calendar": 5
+   },
+   "needed_in_wrong": {
+    "create_calendar_event": 53,
+    "(no tool)": 47,
+    "search_email": 42,
+    "book_review_call": 28,
+    "expense_totals": 25,
+    "calculate": 18,
+    "update_incident": 16,
+    "query_metrics": 11,
+    "get_expense": 8,
+    "list_expenses": 6,
+    "get_incident": 2,
+    "get_service_status": 1
+   }
+  },
+  "largest_templates_share": 0.42,
+  "failure_types": {
+   "wrong arguments": {
+    "wrong_first_steps": 89,
+    "collected": 12,
+    "collected_right": 5
+   },
+   "wrong tool": {
+    "wrong_first_steps": 87,
+    "collected": 57,
+    "collected_right": 19
+   },
+   "call when none fits": {
+    "wrong_first_steps": 47,
+    "collected": 11,
+    "collected_right": 0
+   },
+   "missed call": {
+    "wrong_first_steps": 34,
+    "collected": 1,
+    "collected_right": 1
+   }
+  },
+  "false_alarms_collected": 15,
+  "candidate_lists": {
+   "distinct_in_collected": 2,
+   "gold_position_varies": false
+  },
+  "share_needing_no_tool": {
+   "all_collect_requests": 0.127,
+   "collected_rows": 0.0
+  }
+ },
+ "judge": {
+  "sft_rows": 75,
+  "sft_right": 24,
+  "pref_rows": 75,
+  "pref_right": 24,
+  "pref_rejected_was_right": 0,
+  "duplicate_requests": 0,
+  "exact_overlap_with_evaluation_requests": 0,
+  "word_overlap_with_nearest_evaluation_request": {
+   "median": 0.23,
+   "max": 0.47,
+   "share_over_0.8": 0.0
+  },
+  "templates": {
+   "collected": 24,
+   "collected_right": 13,
+   "all_collect": 74,
+   "with_a_wrong_first_step": 47
+  },
+  "tools": {
+   "collected": {
+    "create_calendar_event": 40,
+    "get_expense": 17,
+    "book_review_call": 5,
+    "search_email": 4,
+    "expense_totals": 3,
+    "list_expenses": 2,
+    "convert_timezone": 2,
+    "calculate": 1,
+    "query_metrics": 1
+   },
+   "needed_in_all_collect": {
+    "get_incident": 64,
+    "(no tool)": 60,
+    "create_calendar_event": 58,
+    "search_email": 46,
+    "get_expense": 32,
+    "book_review_call": 32,
+    "update_incident": 32,
+    "expense_totals": 31,
+    "calculate": 27,
+    "list_expenses": 24,
+    "query_metrics": 23,
+    "query_logs": 19,
+    "get_service_status": 18,
+    "search_calendar": 5
+   },
+   "needed_in_wrong": {
+    "create_calendar_event": 53,
+    "(no tool)": 47,
+    "search_email": 42,
+    "book_review_call": 28,
+    "expense_totals": 25,
+    "calculate": 18,
+    "update_incident": 16,
+    "query_metrics": 11,
+    "get_expense": 8,
+    "list_expenses": 6,
+    "get_incident": 2,
+    "get_service_status": 1
+   }
+  },
+  "largest_templates_share": 0.53,
+  "failure_types": {
+   "wrong arguments": {
+    "wrong_first_steps": 89,
+    "collected": 12,
+    "collected_right": 4
+   },
+   "wrong tool": {
+    "wrong_first_steps": 87,
+    "collected": 56,
+    "collected_right": 19
+   },
+   "call when none fits": {
+    "wrong_first_steps": 47,
+    "collected": 6,
+    "collected_right": 0
+   },
+   "missed call": {
+    "wrong_first_steps": 34,
+    "collected": 1,
+    "collected_right": 1
+   }
+  },
+  "false_alarms_collected": 0,
+  "candidate_lists": {
+   "distinct_in_collected": 2,
+   "gold_position_varies": false
+  },
+  "share_needing_no_tool": {
+   "all_collect_requests": 0.127,
+   "collected_rows": 0.0
+  }
+ },
+ "agree": {
+  "sft_rows": 21,
+  "sft_right": 16,
+  "pref_rows": 18,
+  "pref_right": 15,
+  "pref_rejected_was_right": 0,
+  "duplicate_requests": 0,
+  "exact_overlap_with_evaluation_requests": 0,
+  "word_overlap_with_nearest_evaluation_request": {
+   "median": 0.15,
+   "max": 0.36,
+   "share_over_0.8": 0.0
+  },
+  "templates": {
+   "collected": 13,
+   "collected_right": 9,
+   "all_collect": 74,
+   "with_a_wrong_first_step": 47
+  },
+  "tools": {
+   "collected": {
+    "get_expense": 8,
+    "book_review_call": 4,
+    "search_email": 4,
+    "expense_totals": 2,
+    "list_expenses": 2,
+    "query_logs": 1
+   },
+   "needed_in_all_collect": {
+    "get_incident": 64,
+    "(no tool)": 60,
+    "create_calendar_event": 58,
+    "search_email": 46,
+    "get_expense": 32,
+    "book_review_call": 32,
+    "update_incident": 32,
+    "expense_totals": 31,
+    "calculate": 27,
+    "list_expenses": 24,
+    "query_metrics": 23,
+    "query_logs": 19,
+    "get_service_status": 18,
+    "search_calendar": 5
+   },
+   "needed_in_wrong": {
+    "create_calendar_event": 53,
+    "(no tool)": 47,
+    "search_email": 42,
+    "book_review_call": 28,
+    "expense_totals": 25,
+    "calculate": 18,
+    "update_incident": 16,
+    "query_metrics": 11,
+    "get_expense": 8,
+    "list_expenses": 6,
+    "get_incident": 2,
+    "get_service_status": 1
+   }
+  },
+  "largest_templates_share": 0.48,
+  "failure_types": {
+   "wrong arguments": {
+    "wrong_first_steps": 89,
+    "collected": 5,
+    "collected_right": 2
+   },
+   "wrong tool": {
+    "wrong_first_steps": 87,
+    "collected": 14,
+    "collected_right": 13
+   },
+   "call when none fits": {
+    "wrong_first_steps": 47,
+    "collected": 1,
+    "collected_right": 0
+   },
+   "missed call": {
+    "wrong_first_steps": 34,
+    "collected": 0,
+    "collected_right": 0
+   }
+  },
+  "false_alarms_collected": 1,
+  "candidate_lists": {
+   "distinct_in_collected": 2,
+   "gold_position_varies": false
+  },
+  "share_needing_no_tool": {
+   "all_collect_requests": 0.127,
+   "collected_rows": 0.0
+  }
+ },
+ "judge+agree": {
+  "sft_rows": 17,
+  "sft_right": 15,
+  "pref_rows": 17,
+  "pref_right": 15,
+  "pref_rejected_was_right": 0,
+  "duplicate_requests": 0,
+  "exact_overlap_with_evaluation_requests": 0,
+  "word_overlap_with_nearest_evaluation_request": {
+   "median": 0.15,
+   "max": 0.24,
+   "share_over_0.8": 0.0
+  },
+  "templates": {
+   "collected": 10,
+   "collected_right": 8,
+   "all_collect": 74,
+   "with_a_wrong_first_step": 47
+  },
+  "tools": {
+   "collected": {
+    "get_expense": 8,
+    "book_review_call": 4,
+    "expense_totals": 2,
+    "list_expenses": 2,
+    "search_email": 1
+   },
+   "needed_in_all_collect": {
+    "get_incident": 64,
+    "(no tool)": 60,
+    "create_calendar_event": 58,
+    "search_email": 46,
+    "get_expense": 32,
+    "book_review_call": 32,
+    "update_incident": 32,
+    "expense_totals": 31,
+    "calculate": 27,
+    "list_expenses": 24,
+    "query_metrics": 23,
+    "query_logs": 19,
+    "get_service_status": 18,
+    "search_calendar": 5
+   },
+   "needed_in_wrong": {
+    "create_calendar_event": 53,
+    "(no tool)": 47,
+    "search_email": 42,
+    "book_review_call": 28,
+    "expense_totals": 25,
+    "calculate": 18,
+    "update_incident": 16,
+    "query_metrics": 11,
+    "get_expense": 8,
+    "list_expenses": 6,
+    "get_incident": 2,
+    "get_service_status": 1
+   }
+  },
+  "largest_templates_share": 0.59,
+  "failure_types": {
+   "wrong arguments": {
+    "wrong_first_steps": 89,
+    "collected": 3,
+    "collected_right": 2
+   },
+   "wrong tool": {
+    "wrong_first_steps": 87,
+    "collected": 14,
+    "collected_right": 13
+   },
+   "call when none fits": {
+    "wrong_first_steps": 47,
+    "collected": 0,
+    "collected_right": 0
+   },
+   "missed call": {
+    "wrong_first_steps": 34,
+    "collected": 0,
+    "collected_right": 0
+   }
+  },
+  "false_alarms_collected": 0,
+  "candidate_lists": {
+   "distinct_in_collected": 2,
+   "gold_position_varies": false
+  },
+  "share_needing_no_tool": {
+   "all_collect_requests": 0.127,
+   "collected_rows": 0.0
+  }
+ }
+}

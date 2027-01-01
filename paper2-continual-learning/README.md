@@ -2,7 +2,7 @@
 
 Can a tool-using agent collect its own training data? It makes a wrong tool call, corrects it, a checker accepts the correction, and the pair (request, corrected first call) is stored for training, so that the next first call is right.
 
-**Status (P2-001, pilot):** the pipeline works, but the data is not good enough to train on. About half of the accepted corrections are wrong. **Offline training is NO-GO for now.** Start with the [final report](reports/P2_001_final_report.md).
+**Status (P2-001, pilot):** the pipeline works, but the data is not good enough to train on. About half of the accepted corrections are wrong. A stricter double check gave 88% to 94% right labels for a second agent, but only 17 to 31 of them. **Do not start offline training yet.** Start with the [final report](reports/P2_001_final_report.md).
 
 No model was trained in this pilot. Paper 1 is unchanged.
 
@@ -50,7 +50,7 @@ It needs an Apple-silicon Mac with about 10 GB of free memory and the model weig
 PYTHONHASHSEED=0 .venv-bfcl/bin/python paper2-continual-learning/selfcorrect/build_items.py
 sh paper2-continual-learning/selfcorrect/pipeline.sh qwen1.5b
 sh paper2-continual-learning/selfcorrect/explore.sh
-sh paper2-continual-learning/selfcorrect/second_agent.sh granite2b
+sh paper2-continual-learning/selfcorrect/second_agent.sh granite2b   # then lenient.py for the post hoc reading
 .venv-p2/bin/python paper2-continual-learning/selfcorrect/analyze.py qwen1.5b
 .venv-p2/bin/python paper2-continual-learning/selfcorrect/dataset.py qwen1.5b judge
 ```
