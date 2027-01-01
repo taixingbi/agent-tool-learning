@@ -1,0 +1,33 @@
+{
+ "seed": 20001,
+ "dropped_toolenv_prompts": {
+  "seen before": 422,
+  "duplicate": 69
+ },
+ "dropped_apibank_references_that_fail_their_own_check": {
+  "CancelTimedSwitch": 5,
+  "DeleteMeeting": 1,
+  "QueryScene": 5,
+  "QueryRegistration": 1,
+  "TimedSwitch": 3
+ },
+ "counts": {
+  "toolenv/collect": 471,
+  "toolenv/collect_injected": 25,
+  "toolenv/dev": 66,
+  "toolenv/heldout": 88,
+  "toolenv/heldout_unseen_tool": 48,
+  "toolenv/heldout_unseen_family": 23,
+  "bfcl/eval_only": 474,
+  "apibank/eval_only": 364
+ },
+ "sha256": {
+  "items_public.jsonl": "0a3aca77ebf52bba9b8bf212971c5dee31605065fd1aa96f6094eb233efe286d",
+  "items_hidden.jsonl": "b6ee8b368a7bf322fff777487d4db1c6758d1dfe6b84449cd568bc33cbe7e40e"
+ },
+ "groups": {
+  "toolenv": 110,
+  "bfcl": 179,
+  "apibank": 190
+ }
+}
