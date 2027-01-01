@@ -1,0 +1,31 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Recovery trajectory (P2-001)",
+ "description": "One request with its first step, evidence of failure and every recovery attempt. `audit` comes from hidden labels and must never reach an agent, a verifier or a training example.",
+ "type": "object",
+ "required": ["id", "provenance", "request", "candidate_tools", "first", "failure", "attempts", "outcome", "cost", "audit"],
+ "additionalProperties": false,
+ "properties": {
+  "id": {"type": "string"},
+  "provenance": {"type": "object", "required": ["source", "split", "group", "family", "agent", "verifier", "failure_origin", "trainable"],
+   "properties": {"source": {"enum": ["toolenv", "bfcl", "apibank"]}, "split": {"type": "string"}, "group": {"type": "string"}, "family": {"type": "string"},
+    "agent": {"type": "string"}, "verifier": {"type": "string"}, "failure_origin": {"enum": ["natural", "injected"]}, "trainable": {"type": "boolean"}}},
+  "request": {"type": "array", "description": "system text and messages exactly as shown", "items": {"type": "object"}},
+  "candidate_tools": {"type": "array", "items": {"type": "object"}},
+  "first": {"$ref": "#/$defs/step"},
+  "failure": {"type": "object", "required": ["flagged", "evidence"],
+   "properties": {"flagged": {"type": "boolean"}, "evidence": {"enum": ["execution_error", "verifier_rejected", "none"]}, "message": {"type": ["string", "null"]}}},
+  "attempts": {"type": "array", "items": {"allOf": [{"$ref": "#/$defs/step"}, {"type": "object", "required": ["strategy"], "properties": {"strategy": {"enum": ["B1", "B2", "B3n", "B3"]}}}]}},
+  "outcome": {"type": "object", "required": ["status", "accepted_strategy"],
+   "properties": {"status": {"enum": ["first_step_accepted", "verified_recovery", "unverified_recovery"]}, "accepted_strategy": {"type": ["string", "null"]}}},
+  "cost": {"type": "object", "required": ["attempts", "seconds", "tokens"], "properties": {"attempts": {"type": "integer"}, "seconds": {"type": "number"}, "tokens": {"type": "integer"}}},
+  "audit": {"type": "object", "required": ["first_correct", "accepted_correct", "failure_type", "reference_tool"],
+   "properties": {"first_correct": {"type": "boolean"}, "accepted_correct": {"type": ["boolean", "null"]},
+    "failure_type": {"enum": [null, "wrong tool", "wrong arguments", "missing arguments", "missed call", "call when none fits", "unreadable or unknown tool"]}, "reference_tool": {"type": ["string", "null"]}}}
+ },
+ "$defs": {"step": {"type": "object", "required": ["call", "status", "checks", "seconds", "tokens"],
+  "properties": {"call": {"type": ["object", "null"]}, "text": {"type": "string"}, "status": {"enum": ["ok", "error", "no_call"]}, "result": {"type": ["string", "null"]},
+   "error": {"type": ["string", "null"]}, "state_changed": {"type": "boolean"}, "diagnosis": {"type": ["string", "null"]}, "excluded_tool": {"type": ["string", "null"]},
+   "checks": {"type": "object", "properties": {"verifier_p_yes": {"type": ["number", "null"]}, "self_p_yes": {"type": ["number", "null"]}, "solver_agrees": {"type": "boolean"}}},
+   "seconds": {"type": "number"}, "tokens": {"type": "integer"}}}}
+}

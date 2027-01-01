@@ -1,0 +1,14 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Training examples from verified recovery (P2-001)",
+ "description": "SFT rows have `target`; preference rows have `chosen` and `rejected`. No label, error text or recovery history is included: the input is the original request.",
+ "type": "object",
+ "required": ["id", "messages", "tools", "meta"],
+ "oneOf": [{"required": ["target"]}, {"required": ["chosen", "rejected"]}],
+ "properties": {
+  "id": {"type": "string"}, "messages": {"type": "array", "minItems": 1}, "tools": {"type": "array", "minItems": 1},
+  "target": {"$ref": "#/$defs/call"}, "chosen": {"$ref": "#/$defs/call"}, "rejected": {"type": ["object", "string"], "description": "a failed call, or the text reply when a call was missed"},
+  "meta": {"type": "object", "required": ["rule", "agent", "verifier", "group", "strategy"]}
+ },
+ "$defs": {"call": {"type": "object", "required": ["name", "arguments"], "additionalProperties": false, "properties": {"name": {"type": "string"}, "arguments": {"type": "object"}}}}
+}

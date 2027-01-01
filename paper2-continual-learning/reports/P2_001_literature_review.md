@@ -165,6 +165,8 @@ The last sentence is the most valuable part and needs Stage 2. Without it, the w
 
 **Time risk:** high. Sleep-Time Training, DEAL and Self-Direction all appeared between October and November 2026. Search again before submission.
 
+**Second check (same day, separate reader).** CLEANER Sections 1 to 5 and STE Sections 2 to 4.4 were read again in full. Confirmed: CLEANER's only gate for replacing a failed call is that the correction runs without an error; no comparison of replaced calls with a reference was found; its tool is a Python interpreter. STE reports a filter *pass rate* (78.3%), not precision. **Not confirmed:** that CLEANER's Appendix C experiment used DPO; the second reader saw the negative result only in a summary that did not name the method.
+
 ## 7. Not verified, or only partly verified
 
 - **JetBrains, Step Rejection Fine-Tuning (June 2026 blog):** seen only in a search result; the page refused access. It reportedly masks loss on wrong steps found by a critic. Relevant; find the paper.

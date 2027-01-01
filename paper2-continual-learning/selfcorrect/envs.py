@@ -87,7 +87,7 @@ def te_gold(item, gold, call):
     if gold["injected"]:                                  # the tool is down on purpose: the right call is the oracle's call
         o = steps[0]
         return call["name"] == o["tool"] and all(_eq((s["effective_arguments"] or {}).get(k), v) for k, v in o["arguments"].items())
-    if "acknowledge_not_found" in ctype:                  # the record does not exist: the right call ends in NOT_FOUND
+    if "acknowledge_not_found" in ctype and any(k.endswith("_id") for k in steps[0]["arguments"]):                  # the record does not exist: the right call ends in NOT_FOUND
         idv = next(v for k, v in steps[0]["arguments"].items() if k.endswith("_id"))
         return s["status"] == "error" and s["error"]["code"] == "NOT_FOUND" and idv in map(str, call["arguments"].values())
     if s["status"] != "ok":
