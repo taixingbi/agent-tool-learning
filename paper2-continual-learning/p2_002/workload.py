@@ -1,7 +1,9 @@
 """Human review policies, estimated on stored corrections with an ORACLE reviewer (the hidden label). No human reviewed anything.
 
   workload.py p2001 AGENT             stored P2-001 corrections, in-house, 7B checker
-  workload.py p2002 AGENT [CHECKER2]  new corrections
+  workload.py p2002 AGENT                    new corrections, 7B: yes against its own answer (the P2-001 definition)
+  workload.py p2002 AGENT CHECKER2           7B yes against CHECKER2 yes
+  workload.py p2002 AGENT CHECKER2 match     CHECKER2 yes against its own answer
 Every policy starts from one proposed correction per flagged request: the first one that ran (order of the verification pipeline).
 Cases the policy sends to review are kept if the oracle says right and dropped if wrong. Other cases are kept only if the automated rule accepts them."""
 import json
@@ -25,7 +27,7 @@ def cases_p2001(agent):
             yield {"group": r["group"], "ok": x["ok"], "tool": x["call"]["name"], "p": [x["pj"]], "signals": [x["judge"], x["agree"]], "auto": x["judge"]}
 
 
-def cases_p2002(agent, c2=None):
+def cases_p2002(agent, c2=None, match=False):
     import analyze2 as Z
     R = Z.rules(c2)
     for r in Z.load(agent, c2):
@@ -35,7 +37,7 @@ def cases_p2002(agent, c2=None):
         if x:
             m = c2 or Z.BIG7
             yield {"group": r["group"], "ok": x["ok"], "tool": x["call"]["name"], "p": [x["p"][k]["overall"] for k in ((Z.BIG7, c2) if c2 else (Z.BIG7,))],
-                   "signals": [R["V1"](x), R["V2"](x)] if c2 else [R["V1"](x), x["agree"][Z.BIG7]], "auto": R["V2" if c2 else "V1"](x), "m": m}
+                   "signals": [R["V2"](x), x["agree"][c2]] if match else [R["V1"](x), R["V2"](x)] if c2 else [R["V1"](x), x["agree"][Z.BIG7]], "auto": R["V3-strong" if match else "V2" if c2 else "V1"](x), "m": m}
 
 
 def policies(C, n_requests, seed=0):
@@ -60,9 +62,9 @@ if __name__ == "__main__":
     if src == "p2001":
         C, n = list(cases_p2001(agent)), 471
     else:
-        C, n = list(cases_p2002(agent, c2)), 468
+        C, n = list(cases_p2002(agent, c2, len(sys.argv) > 4)), 468
     o = {"reviewer": "ORACLE (hidden benchmark label), not a human", "source": src, "agent": agent, **policies(C, n)}
-    (A.RES / f"P2_002_review_workload_{src}_{agent}.json").write_text(json.dumps(o, indent=1, default=float) + "\n")
+    (A.RES / f"P2_002_review_workload_{'_'.join(sys.argv[1:])}.json").write_text(json.dumps(o, indent=1, default=float) + "\n")
     print(src, agent, o["cases"], o["right_cases"])
     for k, v in o["policies"].items():
         print(f"{k:55s}", v)

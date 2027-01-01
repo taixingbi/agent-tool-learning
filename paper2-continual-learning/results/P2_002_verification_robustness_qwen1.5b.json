@@ -1,0 +1,193 @@
+{
+ "auc_overall": {
+  "qwen7b-4bit": 0.636,
+  "mistral24b-4bit": 0.818
+ },
+ "precision_difference": {
+  "V2 - V1": {
+   "diff": 13.0,
+   "ci": [
+    -5.0,
+    31.8
+   ]
+  },
+  "V3-strong - V1": {
+   "diff": 48.8,
+   "ci": [
+    27.0,
+    68.1
+   ]
+  },
+  "V3-strong - V2": {
+   "diff": 35.8,
+   "ci": [
+    17.2,
+    56.6
+   ]
+  },
+  "V3-strong - V3-7B": {
+   "diff": 23.2,
+   "ci": [
+    -4.0,
+    51.9
+   ]
+  },
+  "agree-strong only - V2": {
+   "diff": 29.8,
+   "ci": [
+    10.0,
+    50.4
+   ]
+  },
+  "V4-strong - V2": {
+   "diff": 7.6,
+   "ci": [
+    -5.1,
+    20.8
+   ]
+  },
+  "V4-7B - V1": {
+   "diff": -2.3,
+   "ci": [
+    -13.8,
+    7.0
+   ]
+  }
+ },
+ "thresholds": {
+  "qwen7b-4bit >= 0.5": {
+   "n": 67,
+   "k": 32,
+   "pct": 47.8,
+   "ci": [
+    30.4,
+    69.0
+   ],
+   "groups": 28,
+   "right_per_100": 6.8
+  },
+  "qwen7b-4bit >= 0.7": {
+   "n": 67,
+   "k": 33,
+   "pct": 49.3,
+   "ci": [
+    31.5,
+    70.4
+   ],
+   "groups": 28,
+   "right_per_100": 7.1
+  },
+  "qwen7b-4bit >= 0.9": {
+   "n": 66,
+   "k": 32,
+   "pct": 48.5,
+   "ci": [
+    30.3,
+    69.5
+   ],
+   "groups": 27,
+   "right_per_100": 6.8
+  },
+  "qwen7b-4bit >= 0.95": {
+   "n": 63,
+   "k": 29,
+   "pct": 46.0,
+   "ci": [
+    28.3,
+    67.4
+   ],
+   "groups": 27,
+   "right_per_100": 6.2
+  },
+  "qwen7b-4bit >= 0.99": {
+   "n": 61,
+   "k": 29,
+   "pct": 47.5,
+   "ci": [
+    28.6,
+    69.6
+   ],
+   "groups": 27,
+   "right_per_100": 6.2
+  },
+  "mistral24b-4bit >= 0.5": {
+   "n": 56,
+   "k": 34,
+   "pct": 60.7,
+   "ci": [
+    38.2,
+    79.6
+   ],
+   "groups": 26,
+   "right_per_100": 7.3
+  },
+  "mistral24b-4bit >= 0.7": {
+   "n": 49,
+   "k": 32,
+   "pct": 65.3,
+   "ci": [
+    42.6,
+    86.2
+   ],
+   "groups": 23,
+   "right_per_100": 6.8
+  },
+  "mistral24b-4bit >= 0.9": {
+   "n": 37,
+   "k": 25,
+   "pct": 67.6,
+   "ci": [
+    45.9,
+    90.5
+   ],
+   "groups": 20,
+   "right_per_100": 5.3
+  },
+  "mistral24b-4bit >= 0.95": {
+   "n": 35,
+   "k": 24,
+   "pct": 68.6,
+   "ci": [
+    45.8,
+    90.9
+   ],
+   "groups": 20,
+   "right_per_100": 5.1
+  },
+  "mistral24b-4bit >= 0.99": {
+   "n": 19,
+   "k": 16,
+   "pct": 84.2,
+   "ci": [
+    64.3,
+    100.0
+   ],
+   "groups": 11,
+   "right_per_100": 3.4
+  }
+ },
+ "own_answers": {
+  "both_models_agree": {
+   "n": 63,
+   "k": 57,
+   "pct": 90.5,
+   "ci": [
+    79.2,
+    97.9
+   ],
+   "groups": 30,
+   "right_per_100": 12.2
+  },
+  "seconds": {
+   "qwen7b-4bit": 3.6,
+   "mistral24b-4bit": 15.3
+  }
+ },
+ "check_seconds": {
+  "overall": 1.6,
+  "need": 7.3,
+  "tool": 0.5,
+  "args": 1.0,
+  "result": 0.5
+ }
+}

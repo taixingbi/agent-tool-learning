@@ -1,0 +1,113 @@
+{
+ "reviewer": "ORACLE (hidden benchmark label), not a human",
+ "source": "p2002",
+ "agent": "qwen1.5b",
+ "cases": 107,
+ "right_cases": 42,
+ "policies": {
+  "no review (automated rule only)": {
+   "reviewed": 0,
+   "reviews_per_100_requests": 0.0,
+   "kept": 27,
+   "right": 26,
+   "precision": 96.3,
+   "ci": [
+    85.0,
+    100.0
+   ],
+   "right_labels_gained_over_no_review": 0,
+   "reviews_per_right_label": 0.0
+  },
+  "review all recovered cases": {
+   "reviewed": 107,
+   "reviews_per_100_requests": 22.9,
+   "kept": 42,
+   "right": 42,
+   "precision": 100.0,
+   "ci": [
+    100.0,
+    100.0
+   ],
+   "right_labels_gained_over_no_review": 16,
+   "reviews_per_right_label": 2.55
+  },
+  "review checker disagreements": {
+   "reviewed": 33,
+   "reviews_per_100_requests": 7.1,
+   "kept": 38,
+   "right": 37,
+   "precision": 97.4,
+   "ci": [
+    90.0,
+    100.0
+   ],
+   "right_labels_gained_over_no_review": 11,
+   "reviews_per_right_label": 0.89
+  },
+  "review low-confidence cases (0.05 to 0.95)": {
+   "reviewed": 44,
+   "reviews_per_100_requests": 9.4,
+   "kept": 35,
+   "right": 35,
+   "precision": 100.0,
+   "ci": [
+    100.0,
+    100.0
+   ],
+   "right_labels_gained_over_no_review": 9,
+   "reviews_per_right_label": 1.26
+  },
+  "review high-risk cases (calls that change something)": {
+   "reviewed": 48,
+   "reviews_per_100_requests": 10.3,
+   "kept": 29,
+   "right": 28,
+   "precision": 96.6,
+   "ci": [
+    86.2,
+    100.0
+   ],
+   "right_labels_gained_over_no_review": 2,
+   "reviews_per_right_label": 1.71
+  },
+  "audit 20% of accepted cases": {
+   "reviewed": 3,
+   "reviews_per_100_requests": 0.6,
+   "kept": 27,
+   "right": 26,
+   "precision": 96.3,
+   "ci": [
+    85.0,
+    100.0
+   ],
+   "right_labels_gained_over_no_review": 0,
+   "reviews_per_right_label": 0.12
+  },
+  "review every accepted case": {
+   "reviewed": 27,
+   "reviews_per_100_requests": 5.8,
+   "kept": 26,
+   "right": 26,
+   "precision": 100.0,
+   "ci": [
+    100.0,
+    100.0
+   ],
+   "right_labels_gained_over_no_review": 0,
+   "reviews_per_right_label": 1.04
+  },
+  "review every rejected case": {
+   "reviewed": 80,
+   "reviews_per_100_requests": 17.1,
+   "kept": 43,
+   "right": 42,
+   "precision": 97.7,
+   "ci": [
+    91.4,
+    100.0
+   ],
+   "right_labels_gained_over_no_review": 16,
+   "reviews_per_right_label": 1.9
+  }
+ }
+}

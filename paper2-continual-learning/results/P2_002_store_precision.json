@@ -1,0 +1,46 @@
+{
+ "P2-001, checked by the 7B": {
+  "auto_verified": {
+   "n": 56,
+   "k": 42,
+   "pct": 75.0,
+   "ci": [
+    52.2,
+    96.3
+   ],
+   "groups": 23
+  },
+  "unverified": {
+   "n": 270,
+   "k": 68,
+   "pct": 25.2,
+   "ci": [
+    12.8,
+    39.2
+   ],
+   "groups": 43
+  }
+ },
+ "P2-002, checked by Mistral": {
+  "auto_verified": {
+   "n": 29,
+   "k": 28,
+   "pct": 96.6,
+   "ci": [
+    87.0,
+    100.0
+   ],
+   "groups": 16
+  },
+  "unverified": {
+   "n": 78,
+   "k": 17,
+   "pct": 21.8,
+   "ci": [
+    9.8,
+    34.7
+   ],
+   "groups": 34
+  }
+ }
+}
