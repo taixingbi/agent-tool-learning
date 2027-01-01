@@ -102,6 +102,10 @@ In 19 of 25 outage requests the first call was right and only the service failed
 | 6 | Over 60% of failures are silent | Not supported: 53.8% [41.5, 65.6] |
 | 7 | Direct 7B labels give more right labels | Held: 131 against 65 |
 
+## 9. Attempts to do better (exploratory)
+
+**Checking that argument values appear in the request (post hoc, no new inference).** Many accepted errors used invented values, so we added a rule check. B4 precision stayed about the same: 53.2% (33 of 62) against 52.0%. On B3 alone it reached 82.4%, but on only 17 labels [60.0, 100.0], from a rule written after the errors had been read. It is a lead to test on new data, not a result.
+
 <!--EXPLORE-->
 
 ## 10. Limits
