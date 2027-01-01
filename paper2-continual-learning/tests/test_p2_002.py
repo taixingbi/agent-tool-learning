@@ -56,6 +56,6 @@ def test_checker_questions_share_their_beginning():
 def test_mistral_calls():
     L = __import__("local")
     w = {"name": "f", "arguments": {"a": 1}}
-    for s in ('[TOOL_CALLS]f{"a": 1}', '[TOOL_CALLS]f[ARGS]{"a": 1}', '[TOOL_CALLS][{"name": "f", "arguments": {"a": 1}}]', '[TOOL_CALLS]f[CALL_ID]abc123[ARGS]{"a": 1}'):
+    for s in ('[TOOL_CALLS]f{"a": 1}', '[TOOL_CALLS]f[ARGS]{"a": 1}', '[TOOL_CALLS][{"name": "f", "arguments": {"a": 1}}]', '[TOOL_CALLS]f[CALL_ID]abc123[ARGS]{"a": 1}', '[TOOL_CALLS]f<SPECIAL_32>{"a": 1}'):
         assert L.parse_mistral(s) == w
     assert L.parse_mistral("When?") is None

@@ -1,0 +1,28 @@
+#!/bin/sh
+# All model stages of P2-002 in order of value. Every step resumes; no step starts after the clock time in $1 (HHMM). Usage: run_gpu.sh 1500
+set -e
+cd "$(dirname "$0")/../.."
+S=paper2-continual-learning/p2_002; M=".venv-p2/bin/python $S/stages.py"; B7=qwen7b-4bit; BIG=mistral24b-4bit
+go() { [ "$(date +%H%M)" -lt "$STOP" ] || { echo "TIME LIMIT before: $*"; exit 0; }; echo "== $(date +%H:%M:%S) $*"; "$@"; }
+STOP=${1:-2359}
+go $M check --by $B7 --steps qwen1.5b_first --q all
+go $M retry --agent qwen1.5b --arms H0,H1,H2,H3,H4
+go $M retry --agent qwen1.5b --arms H4o,H4c,H5
+go sh $S/observe2.sh qwen1.5b_retry
+go $M check --by $B7 --steps qwen1.5b_retry --q all
+go $M first --agent $B7
+go sh $S/observe2.sh ${B7}_first
+go $M check --by $BIG --steps qwen1.5b_first,qwen1.5b_retry --q all
+go $M solve --by $BIG --only qwen1.5b
+go sh $S/observe2.sh ${BIG}_first
+echo PART 1 DONE
+go $M first --agent granite2b
+go sh $S/observe2.sh granite2b_first
+go $M check --by $B7 --steps granite2b_first --q all
+go $M retry --agent granite2b --arms H2,H3,H4
+go sh $S/observe2.sh granite2b_retry
+go $M check --by $B7 --steps granite2b_retry --q all
+go $M check --by $BIG --steps granite2b_first,granite2b_retry --q overall
+go $M solve --by $BIG --only granite2b
+go sh $S/observe2.sh ${BIG}_first
+echo PART 2 DONE

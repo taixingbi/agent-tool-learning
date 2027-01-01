@@ -29,7 +29,7 @@ class Seq:
         self.key = key
         if key == "mistral24b-4bit":
             mx.set_memory_limit(19 << 30)
-            self.model, self.tok = load(str(MISTRAL))
+            self.model, self.tok = load(str(MISTRAL), tokenizer_config={"fix_mistral_regex": True})       # without the flag this conversion splits text wrongly
         else:
             from huggingface_hub import snapshot_download
             repo, rev = E.MODELS[key]
@@ -92,6 +92,7 @@ class Seq:
 
 def parse_mistral(text):
     """[TOOL_CALLS]name{json} , name[ARGS]{json}, or [TOOL_CALLS][{...}]  -> call or None."""
+    text = text.replace("<SPECIAL_32>", "[ARGS]").replace("<SPECIAL_31>", "[CALL_ID]")
     if "[TOOL_CALLS]" not in text:
         return None
     body = text.split("[TOOL_CALLS]", 1)[1].strip()

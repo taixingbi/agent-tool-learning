@@ -1,0 +1,19 @@
+{
+ "queries": 66,
+ "auto_verified": {
+  "experiences": 56,
+  "tool stored at all": 19,
+  "top result has the right tool": 3,
+  "needs no tool": 6,
+  "top result has the same family": 2,
+  "most common stored tool is right": 0
+ },
+ "auto_verified+unverified": {
+  "experiences": 326,
+  "tool stored at all": 52,
+  "top result has the right tool": 25,
+  "needs no tool": 6,
+  "top result has the same family": 12,
+  "most common stored tool is right": 8
+ }
+}
