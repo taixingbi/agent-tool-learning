@@ -106,7 +106,11 @@ In 19 of 25 outage requests the first call was right and only the service failed
 
 **Checking that argument values appear in the request (post hoc, no new inference).** Many accepted errors used invented values, so we added a rule check. B4 precision stayed about the same: 53.2% (33 of 62) against 52.0%. On B3 alone it reached 82.4%, but on only 17 labels [60.0, 100.0], from a rule written after the errors had been read. It is a lead to test on new data, not a result.
 
-<!--EXPLORE-->
+**Four more samples per failure (X1).** At least one of four sampled corrections was right for 22.0% of flagged wrong first attempts (55 of 250). Taking the first one that the 7B check accepts gives 46 right labels at 48.9% precision (46 of 94). Agreement between samples does not help: a call made by at least two of four samples was right in 42.1% of cases. More sampling gives more labels, not better ones.
+
+**A larger agent correcting its own errors (X2).** The 7B model retried its own first calls that had failed with an error. Told what failed, it repaired 16.7% (13 of 78) of the wrong ones. Of its retries that ran without an error, 28.9% were right (13 of 45). So weak self-correction is not only a problem of the 1.5B model.
+
+<!--GRANITE-->
 
 ## 10. Limits
 

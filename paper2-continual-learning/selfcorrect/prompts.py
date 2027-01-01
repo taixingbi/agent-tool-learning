@@ -15,7 +15,7 @@ GRANITE = False          # set by run.py: how the agent model writes its own cal
 
 def call_text(call):
     if GRANITE:
-        return "<|tool_call|>" + json.dumps([call], ensure_ascii=False)
+        return "<tool_call>" + json.dumps([call], ensure_ascii=False)
     return "<tool_call>\n" + json.dumps(call, ensure_ascii=False) + "\n</tool_call>"
 
 

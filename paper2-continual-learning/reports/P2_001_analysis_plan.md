@@ -104,3 +104,5 @@ Raw repair rates of the main run are very low: the 1.5B agent repeated the ident
 ## Amendment A4 (second agent; written after the Qwen results, before any Granite output)
 
 Granite 3.1 2B now runs as the agent on the in-house requests only (471 natural, 25 with an outage). BFCL and API-Bank are left out because their stored history uses Qwen's call format. Prompts, arms, checker, rules and thresholds stay the same. The checker is now from a **different family** than the agent. Predictions: (a) B4 label precision with the 7B check is again below 80%; (b) the check is more precise than "ran without an error" on B3; (c) no arm repairs more than 35%.
+
+After 300 first attempts, and before any recovery attempt or score, one formatting point was corrected: Granite 3.1 writes its calls as `<tool_call>[...]`, so the diagnosis prompt now shows its failed call in that form.
