@@ -248,8 +248,9 @@ def main():
     P.GRANITE = bool(a.agent and a.agent.startswith("granite"))
     if a.stage == "first":
         from engine import Engine
+        keep = set(json.loads(Path(a.only).read_text())) if a.only else None
         e = Engine(a.agent)
-        js = sorted(({"key": k, "messages": P.base(i), "tools": i["tools"], "l": i["list_id"]} for k, i in items().items()), key=lambda j: j["l"])
+        js = sorted(({"key": k, "messages": P.base(i), "tools": i["tools"], "l": i["list_id"]} for k, i in items().items() if not a.only or k in keep), key=lambda j: j["l"])
         R.stage(D / f"{a.agent}_first.jsonl", js, lambda x: R.act(e, x))
     elif a.stage == "retry":
         retry(a.agent, a.arms.split(","))

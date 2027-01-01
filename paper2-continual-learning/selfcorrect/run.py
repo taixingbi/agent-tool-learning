@@ -19,7 +19,7 @@ from src.evaluation.parser import parse_tool_calls  # noqa: E402
 
 import os; D = Path(os.environ.get("P2_DATA", str((E.ROOT if "E" in globals() else ROOT) / "data/processed/p2")))
 N = {"bfcl": 240, "apibank": 200}
-CHUNK = 60
+CHUNK = int(os.environ.get("P2_CHUNK", 60))
 GRANITE = "<|tool_call|>"
 
 

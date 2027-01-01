@@ -22,7 +22,7 @@ MODELS = {"qwen1.5b": ("Qwen/Qwen2.5-1.5B-Instruct", "989aa7980e4cf806f80c7fef2b
 PREFILL = 5000         # unshared prompt tokens processed together; larger batches pushed a 32 GB machine into swap
 LIGHT = bool(os.environ.get("P2_LIGHT"))          # P2-003: stay near 5 GB beside another job (same outputs are not guaranteed bit for bit, as batches differ)
 if LIGHT:
-    PREFILL = 2500
+    PREFILL = 4000
 mx.set_cache_limit((1 << 28) if LIGHT else (2 << 30))
 mx.set_memory_limit((5 << 30) if LIGHT else (14 << 30))
 
