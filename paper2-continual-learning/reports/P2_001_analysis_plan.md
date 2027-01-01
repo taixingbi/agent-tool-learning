@@ -78,3 +78,12 @@ Primary: label precision of `judge` minus `exec` on B3 corrections at the run-ti
 - "Right" means the same outcome as the reference. A harmless first look (for example listing a folder) counts as wrong, which lowers measured precision.
 - Restoring the state after a failed write is an assumption that real systems often cannot meet. We report how often it was needed.
 - The agent and verifier share a model family.
+
+## Amendment A1 (before any recovery attempt of the full run was made or scored)
+
+A smoke test on 18 items (12 with a recovery attempt; they remain in the sample) showed a fault in our B3 prompt. It continued the failed dialogue and told the model not to call a tool while diagnosing; the model then explained itself in text in 11 of 12 cases. Two changes:
+
+- **B3**: the diagnosis is made in a separate reply; then the original request is asked again with a note giving the failed step, what it returned and the diagnosed cause.
+- **B3n (new arm)**: the same note without a diagnosis. It separates the value of the failure evidence from the value of the diagnosis.
+
+B4 tries B3, B3n, B2, B1 in that order. The five acceptance rules apply to corrections that are tool calls; corrections that end in "no tool call" cannot be checked by execution and are reported separately.

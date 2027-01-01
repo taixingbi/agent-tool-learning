@@ -19,6 +19,11 @@ MODELS = {"qwen1.5b": ("Qwen/Qwen2.5-1.5B-Instruct", "989aa7980e4cf806f80c7fef2b
           "qwen7b-4bit": ("mlx-community/Qwen2.5-7B-Instruct-4bit", "c26a38f6a37d0a51b4e9a1eb3026530fa35d9fed")}
 
 
+PREFILL = 5000         # unshared prompt tokens processed together; larger batches pushed a 32 GB machine into swap
+mx.set_cache_limit(2 << 30)
+mx.set_memory_limit(14 << 30)
+
+
 class Engine:
     def __init__(self, key, batch=12):
         from huggingface_hub import snapshot_download
@@ -60,12 +65,15 @@ class Engine:
         yes = no = None
         if score:
             yes, no = (self.tok.encode(x, add_special_tokens=False)[0] for x in score)
-        for g in groups:
+        for g in split(groups, enc):
             t0 = time.time()
             pre = os.path.commonprefix([enc[i] for i in g])
             k = min(len(pre), min(len(enc[i]) for i in g) - 1)
             caches = None
-            if k >= 200 and len(g) > 1:
+            if last[0] and all(enc[i][:len(last[0])] == last[0] and len(enc[i]) > len(last[0]) for i in g) and len(last[0]) >= 0.5 * k:
+                k = len(last[0])                                  # the previous cache still fits
+                caches = [last[1] for _ in g]
+            elif k >= 200 and len(g) > 1:
                 if last[0] != pre[:k]:
                     last = (pre[:k], self._prefix(pre[:k]))
                 caches = [last[1] for _ in g]
@@ -83,6 +91,7 @@ class Engine:
                     elif r.finish_reason != "stop":
                         acc[r.uid].append(r.token)
             gen.close()
+            mx.clear_cache()
             dt = (time.time() - t0) / len(g)
             for u, i in zip(uids, g):
                 out[i] = {"n_prompt": len(enc[i]), "s": round(dt, 3)}
@@ -90,6 +99,22 @@ class Engine:
             if time.time() - t00 > budget_s:
                 break
         return out
+
+
+def split(groups, enc):
+    """Cut a group so that its unshared part stays under PREFILL tokens."""
+    for g in groups:
+        pre = len(os.path.commonprefix([enc[i] for i in g]))
+        pre = pre if pre >= 200 and len(g) > 1 else 0
+        cur, n = [], 0
+        for i in sorted(g, key=lambda i: len(enc[i])):
+            m = len(enc[i]) - pre
+            if cur and max(n, m) * (len(cur) + 1) > PREFILL:
+                yield cur
+                cur, n = [], 0
+            cur.append(i)
+            n = max(n, m)
+        yield cur
 
 
 def g_min(g, enc):
