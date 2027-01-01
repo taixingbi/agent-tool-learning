@@ -185,18 +185,21 @@ def sequential(path, jobs, fn, model):
                     sys.exit("STOPPED: swap grew too much")
 
 
-def check(by, stems, qs, base=None):
-    """base: another folder of stage files and items (stored P2-001 corrections)."""
+def check(by, stems, qs, base=None, arms=None, only=None):
+    """base: another folder of stage files and items (stored P2-001 corrections). arms: only these retry arms. only: requests this agent's trigger flagged."""
     import local as L
     global D
     out = D / f"check_{by}{'_p2001' if base else ''}.jsonl"
+    keep = {k for k, v in flags(only).items() if v} if only else None
     if base:
         D = Path(base)
     it = items()
     want = {}
     for st in stems:
         for r in rd(f"{st}_obs.jsonl"):
-            k = r["key"].split("|")[0]
+            k, _, arm = r["key"].partition("|")
+            if (keep is not None and k not in keep) or (arms and arm and arm.split(".")[0] not in arms):
+                continue
             if k not in it or it[k]["source"] != "toolenv" or (r["obs"]["status"] == "error" and "first" not in st):
                 continue
             for q in qs if r["call"] else ("overall",):
@@ -247,7 +250,7 @@ def main():
     elif a.stage == "retry":
         retry(a.agent, a.arms.split(","))
     elif a.stage == "check":
-        check(a.by, a.steps.split(","), list(QS) if a.q == "all" else [a.q], a.base)
+        check(a.by, a.steps.split(","), list(QS) if a.q == "all" else [a.q], a.base, None if a.arms == ap.get_default("arms") else a.arms.split(","), a.only)
     else:
         solve(a.by, a.only, a.base)
 
