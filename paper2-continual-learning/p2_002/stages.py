@@ -9,6 +9,7 @@ which first attempts were wrong (to simulate a user complaint) and, for the orac
 import argparse
 import hashlib
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -19,8 +20,9 @@ import analyze as A  # noqa: E402
 import prompts as P  # noqa: E402
 import run as R  # noqa: E402
 
-D = P2.parent / "data/processed/p2_002"
+D = Path(os.environ.get("P2_STAGE", str(P2.parent / "data/processed/p2_002")))
 K, TEMP = 2, .7
+CALL_ONLY = bool(os.environ.get("P2_CALL_ONLY"))          # P2-003: do not write out Mistral's replies without a call
 QS = {"overall": None,
       "need": "Does the user's request need a tool call now, rather than a direct answer or a question about missing details?",
       "tool": "Looking only at the choice of tool: is this the best tool in the list for the request?",
@@ -226,7 +228,7 @@ def solve(by, only, base=None):
                   key=lambda j: (j["o"] if only and only.endswith(".json") else "", j["prompt"]))          # lists in random order, so a run that is cut short still covers a random part
 
     def go(j):
-        r = m.greedy(j["prompt"])
+        r = m.greedy(j["prompt"], call_only=CALL_ONLY)
         c = L.parse_mistral(r["text"]) if by.startswith("mistral") else R.parse(r["text"])[0]
         return {**r, "call": c, "n_calls": int(c is not None)}
     sequential(out, jobs, go, m)

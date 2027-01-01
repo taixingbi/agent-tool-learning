@@ -22,6 +22,7 @@ import envs as E  # noqa: E402
 OUT = E.ROOT / "data/processed/p2_002"
 SEED = 30001
 N_LISTS, PER_CORE, PER_EXP, PER_ORD = 40, 11, 5, 8
+TAG, MIN_IN, MANIFEST, EARLIER = "p2_002", 8, "P2_002_items_manifest.json", ()      # p2_003/build.py sets other values
 
 
 def tasks():
@@ -30,7 +31,7 @@ def tasks():
     for f in B.ONE + B.NONE:
         for t in (0, 1):
             for i in range(PER_CORE):
-                x = mk(f, t, "p2_002", i, SEED)
+                x = mk(f, t, TAG, i, SEED)
                 s = x["hidden"]["oracle"]["steps"]
                 if f == "G2_invalid_arg_recovery":
                     x["hidden"]["oracle"]["steps"] = s[-1:]
@@ -50,7 +51,7 @@ def lists(names, must, rng):
     """N_LISTS candidate lists of 6 to 14 tools in random order; every needed tool is in at least 8 of them."""
     out = [rng.sample(names, rng.randint(6, 14)) for _ in range(N_LISTS)]
     for m in must:
-        while sum(m in x for x in out) < 8:
+        while sum(m in x for x in out) < MIN_IN:
             x = rng.choice([x for x in out if m not in x])
             x.insert(rng.randrange(len(x) + 1), m)
     return out
@@ -61,6 +62,8 @@ def main():
     from src.environment.env import TaskStore, ToolEnv
     from src.environment.rollout import SYSTEM_PROMPT
     old = B.old_prompts() | {json.loads(x)["messages"][-1]["content"].strip().lower() for x in open(B.OUT / "items_public.jsonl") if '"source": "toolenv"' in x}
+    for f in EARLIER:
+        old |= {json.loads(x)["messages"][-1]["content"].strip().lower() for x in open(f)}
     seen, drop, T = set(), collections.Counter(), []
     for x, role in tasks():
         k = x["prompt"].strip().lower()
@@ -98,7 +101,7 @@ def main():
     bad = [p["item_id"] for p, h in zip(pub, hid) if h["task"]["hidden"]["oracle"]["steps"]
            and not E.judge_gold(p, h, {"name": (o := h["task"]["hidden"]["oracle"]["steps"][0])["tool"], "arguments": o["arguments"]})]
     man["reference_calls_that_fail"] = bad
-    (P2 / "results/P2_002_items_manifest.json").write_text(json.dumps(man, indent=1) + "\n")
+    (P2 / "results" / MANIFEST).write_text(json.dumps(man, indent=1) + "\n")
     print(json.dumps(man, indent=1))
 
 

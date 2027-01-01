@@ -76,7 +76,8 @@ class Seq:
         y, no = (self.tok.encode(x, add_special_tokens=False)[0] for x in ("Yes", "No"))
         return {"p_yes": float(mx.sigmoid(lg[y] - lg[no]).item()), "n_prompt": n, "n_new": new, "s": round(time.time() - t, 3)}
 
-    def greedy(self, prompt, max_tokens=200):
+    def greedy(self, prompt, max_tokens=200, call_only=False):
+        """call_only: stop after 12 tokens if no tool call has started (Mistral starts a call with [TOOL_CALLS])."""
         t = time.time()
         lg, n, _ = self._feed(prompt)
         out = []
@@ -85,6 +86,8 @@ class Seq:
             if x in self.tok.eos_token_ids:
                 break
             out.append(x)
+            if call_only and len(out) == 12 and "[TOOL_CALLS]" not in self.tok.decode(out):
+                break
             lg = self.model(mx.array([[x]]), cache=self.cache)[0, -1]
             self.ids.append(x)
         return {"text": self.tok.decode(out), "n_prompt": n, "n_out": len(out), "s": round(time.time() - t, 3)}
