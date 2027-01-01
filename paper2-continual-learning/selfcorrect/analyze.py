@@ -88,6 +88,8 @@ def pdiff(rows, A, B, ok):
     f = lambda s: 100 * (s[..., 0] / np.maximum(s[..., 1], 1) - s[..., 2] / np.maximum(s[..., 3], 1))  # noqa: E731
     s = a[rng.integers(0, len(a), (NB, len(a)))].sum(1)
     s = s[(s[:, 1] > 0) & (s[:, 3] > 0)]
+    if not len(s):
+        return None
     return {"diff": round(float(f(a.sum(0))), 1), "ci": [round(float(x), 1) for x in np.percentile(f(s), [2.5, 97.5])]}
 
 
@@ -191,8 +193,7 @@ def block(R):
     o["nocall_corrections"] = {u: ratio([{**s, "group": r["group"]} for r in R if r["flag"] for a in ("B3",) for s in [r["arms"].get(a)] if s], lambda s: s["ok"], lambda s, u=u: s[u])
                                for u in ("nocall", "nocall_judge", "nocall_agree")}
     o["primary_judge_minus_exec_B3"] = pdiff(R, lambda r: r["flag"] and bool(r["arms"]) and r["arms"]["B3"]["judge"], lambda r: r["flag"] and bool(r["arms"]) and r["arms"]["B3"]["exec"], lambda r: r["arms"]["B3"]["ok"])
-    o["B3_minus_B1_repairs"] = {t: pdiff([r for r in R if not r["first"]["ok"] and f(r)], lambda r: True, lambda r: False, lambda r: 0) if False else paired(
-        [r for r in R if not r["first"]["ok"] and f(r)], "B3", "B1") for t, f in (("all", lambda r: True), ("after_error", lambda r: r["err"]), ("silent", lambda r: not r["err"]))}
+    o["B3_minus_B1_repairs"] = {t: paired([r for r in R if not r["first"]["ok"] and f(r)], "B3", "B1") for t, f in (("all", lambda r: True), ("after_error", lambda r: r["err"]), ("silent", lambda r: not r["err"]))}
     o["B3_minus_B3n_repairs"] = paired([r for r in R if not r["first"]["ok"]], "B3", "B3n")
     o["B2_minus_B1_repairs"] = paired([r for r in R if not r["first"]["ok"] and r["arms"].get("B2")], "B2", "B1")
     o["threshold_curve_B4pool"] = [{"t": t, **{k: v for k, v in ratio([{**s, "group": r["group"]} for r in R if r["flag"] for s in r["arms"].values() if s and s["exec"] and s["pj"] is not None],
