@@ -1,8 +1,8 @@
 {
  "agent": "qwen1.5b",
  "pooled": {
-  "requests": 134,
-  "templates": 33,
+  "requests": 214,
+  "templates": 35,
   "arms": {
    "R0": {
     "recovery": {
@@ -84,336 +84,338 @@
    },
    "R1": {
     "recovery": {
-     "n": 268,
-     "k": 21,
-     "pct": 7.8,
+     "n": 428,
+     "k": 36,
+     "pct": 8.4,
      "ci": [
-      3.9,
-      13.1
+      4.2,
+      13.9
      ],
-     "groups": 33
+     "groups": 35
     },
     "after_error": {
-     "n": 138,
-     "k": 17,
-     "pct": 12.3,
+     "n": 232,
+     "k": 32,
+     "pct": 13.8,
      "ci": [
-      4.8,
-      22.7
+      6.5,
+      23.0
      ],
-     "groups": 18
+     "groups": 22
     },
     "silent": {
-     "n": 130,
+     "n": 196,
      "k": 4,
-     "pct": 3.1,
+     "pct": 2.0,
      "ci": [
       0.0,
-      6.8
+      4.7
      ],
      "groups": 24
     },
     "drop": {
-     "n": 46,
-     "k": 4,
-     "pct": 8.7,
+     "n": 78,
+     "k": 8,
+     "pct": 10.3,
      "ci": [
       0.0,
-      33.3
+      36.0
      ],
-     "groups": 9
+     "groups": 11
     },
     "change or add": {
-     "n": 222,
-     "k": 17,
-     "pct": 7.7,
+     "n": 350,
+     "k": 28,
+     "pct": 8.0,
      "ci": [
       3.3,
-      13.8
+      13.9
      ],
-     "groups": 28
+     "groups": 29
     },
     "silent change or add": {
-     "n": 116,
+     "n": 168,
      "k": 4,
-     "pct": 3.4,
+     "pct": 2.4,
      "ci": [
       0.0,
-      8.0
+      5.6
      ],
-     "groups": 21
+     "groups": 22
     },
     "changes": {
-     "identical": 166,
-     "parameters changed": 102
+     "identical": 271,
+     "parameters changed": 157
     },
-    "ran": 142,
-    "ran_but_wrong": 121,
+    "ran": 228,
+    "ran_but_wrong": 196,
     "parameter_changes": {
-     "n": 102,
-     "right": 21,
-     "touched_a_wrong_one": 70,
-     "also_changed_a_right_one": 42,
-     "changed_only_right_ones": 32
+     "n": 157,
+     "right": 36,
+     "touched_a_wrong_one": 120,
+     "also_changed_a_right_one": 51,
+     "changed_only_right_ones": 37
     },
-    "tokens": 2580
+    "tokens": 2634
    },
    "R3": {
     "recovery": {
-     "n": 268,
-     "k": 25,
-     "pct": 9.3,
+     "n": 428,
+     "k": 46,
+     "pct": 10.7,
      "ci": [
-      5.4,
-      14.0
+      7.0,
+      15.1
      ],
-     "groups": 33
+     "groups": 35
     },
     "after_error": {
-     "n": 138,
-     "k": 19,
-     "pct": 13.8,
+     "n": 232,
+     "k": 33,
+     "pct": 14.2,
      "ci": [
-      7.9,
-      21.0
+      8.8,
+      20.0
      ],
-     "groups": 18
+     "groups": 22
     },
     "silent": {
-     "n": 130,
-     "k": 6,
-     "pct": 4.6,
+     "n": 196,
+     "k": 13,
+     "pct": 6.6,
      "ci": [
-      1.2,
-      10.2
+      2.7,
+      12.8
      ],
      "groups": 24
     },
     "drop": {
-     "n": 46,
-     "k": 13,
-     "pct": 28.3,
+     "n": 78,
+     "k": 23,
+     "pct": 29.5,
      "ci": [
-      16.7,
-      53.8
+      19.2,
+      52.5
      ],
-     "groups": 9
+     "groups": 11
     },
     "change or add": {
-     "n": 222,
-     "k": 12,
-     "pct": 5.4,
+     "n": 350,
+     "k": 23,
+     "pct": 6.6,
      "ci": [
-      2.3,
-      9.4
+      3.0,
+      10.7
      ],
-     "groups": 28
+     "groups": 29
     },
     "silent change or add": {
-     "n": 116,
-     "k": 2,
-     "pct": 1.7,
+     "n": 168,
+     "k": 3,
+     "pct": 1.8,
      "ci": [
       0.0,
-      4.5
+      4.1
      ],
-     "groups": 21
+     "groups": 22
     },
     "changes": {
-     "identical": 146,
-     "parameters changed": 122
+     "identical": 215,
+     "parameters changed": 210,
+     "no call": 2,
+     "tool switched": 1
     },
-    "ran": 156,
-    "ran_but_wrong": 131,
+    "ran": 243,
+    "ran_but_wrong": 200,
     "parameter_changes": {
-     "n": 122,
-     "right": 25,
-     "touched_a_wrong_one": 105,
-     "also_changed_a_right_one": 30,
-     "changed_only_right_ones": 16
+     "n": 210,
+     "right": 46,
+     "touched_a_wrong_one": 182,
+     "also_changed_a_right_one": 52,
+     "changed_only_right_ones": 27
     },
-    "tokens": 2622
+    "tokens": 2676
    },
    "R4": {
     "recovery": {
-     "n": 268,
-     "k": 34,
-     "pct": 12.7,
+     "n": 428,
+     "k": 54,
+     "pct": 12.6,
      "ci": [
       7.6,
       18.9
      ],
-     "groups": 33
+     "groups": 35
     },
     "after_error": {
-     "n": 138,
-     "k": 19,
-     "pct": 13.8,
+     "n": 232,
+     "k": 34,
+     "pct": 14.7,
      "ci": [
-      5.8,
-      23.9
+      7.4,
+      23.8
      ],
-     "groups": 18
+     "groups": 22
     },
     "silent": {
-     "n": 130,
-     "k": 15,
-     "pct": 11.5,
+     "n": 196,
+     "k": 20,
+     "pct": 10.2,
      "ci": [
-      5.4,
-      18.2
+      4.7,
+      16.5
      ],
      "groups": 24
     },
     "drop": {
-     "n": 46,
-     "k": 7,
-     "pct": 15.2,
+     "n": 78,
+     "k": 10,
+     "pct": 12.8,
      "ci": [
-      2.4,
-      45.5
+      3.7,
+      35.7
      ],
-     "groups": 9
+     "groups": 11
     },
     "change or add": {
-     "n": 222,
-     "k": 27,
-     "pct": 12.2,
+     "n": 350,
+     "k": 44,
+     "pct": 12.6,
      "ci": [
-      6.4,
-      19.3
+      7.0,
+      19.5
      ],
-     "groups": 28
+     "groups": 29
     },
     "silent change or add": {
-     "n": 116,
-     "k": 13,
-     "pct": 11.2,
+     "n": 168,
+     "k": 17,
+     "pct": 10.1,
      "ci": [
-      4.3,
-      18.9
+      4.0,
+      17.5
      ],
-     "groups": 21
+     "groups": 22
     },
     "changes": {
-     "parameters changed": 129,
-     "identical": 132,
-     "no call": 6,
+     "parameters changed": 209,
+     "identical": 206,
+     "no call": 12,
      "tool switched": 1
     },
-    "ran": 160,
-    "ran_but_wrong": 126,
+    "ran": 245,
+    "ran_but_wrong": 193,
     "parameter_changes": {
-     "n": 129,
-     "right": 34,
-     "touched_a_wrong_one": 103,
-     "also_changed_a_right_one": 41,
-     "changed_only_right_ones": 25
+     "n": 209,
+     "right": 54,
+     "touched_a_wrong_one": 170,
+     "also_changed_a_right_one": 61,
+     "changed_only_right_ones": 38
     },
-    "tokens": 2720
+    "tokens": 2777
    }
   },
   "contrasts": {
    "R3-R1": {
     "all": {
-     "n": 134,
-     "templates": 33,
-     "diff": 1.5,
+     "n": 214,
+     "templates": 35,
+     "diff": 2.3,
      "ci": [
-      -3.8,
-      6.7
+      -1.7,
+      6.6
      ],
      "level": 95
     },
     "after_error": {
-     "n": 69,
-     "templates": 18,
-     "diff": 1.4,
+     "n": 116,
+     "templates": 22,
+     "diff": 0.4,
      "ci": [
-      -7.0,
-      9.2
+      -6.0,
+      6.6
      ],
      "level": 95
     },
     "silent": {
-     "n": 65,
+     "n": 98,
      "templates": 24,
-     "diff": 1.5,
+     "diff": 4.6,
      "ci": [
-      -4.1,
-      7.7
+      0.0,
+      10.9
      ],
      "level": 95
     },
     "drop": {
-     "n": 23,
-     "templates": 9,
-     "diff": 19.6,
+     "n": 39,
+     "templates": 11,
+     "diff": 19.2,
      "ci": [
-      7.1,
-      36.7
+      8.8,
+      34.5
      ],
      "level": 95
     },
     "change or add": {
-     "n": 111,
-     "templates": 28,
-     "diff": -2.3,
+     "n": 175,
+     "templates": 29,
+     "diff": -1.4,
      "ci": [
-      -6.7,
-      1.9
+      -4.8,
+      1.4
      ],
      "level": 95
     }
    },
    "R4-R1": {
     "all": {
-     "n": 134,
-     "templates": 33,
-     "diff": 4.9,
+     "n": 214,
+     "templates": 35,
+     "diff": 4.2,
      "ci": [
-      0.4,
-      9.7
+      0.3,
+      8.4
      ],
      "level": 95
     },
     "after_error": {
-     "n": 69,
-     "templates": 18,
-     "diff": 1.4,
+     "n": 116,
+     "templates": 22,
+     "diff": 0.9,
      "ci": [
-      -4.7,
-      7.7
+      -4.4,
+      5.5
      ],
      "level": 95
     },
     "silent": {
-     "n": 65,
+     "n": 98,
      "templates": 24,
-     "diff": 8.5,
+     "diff": 8.2,
      "ci": [
-      2.6,
-      15.3
+      2.8,
+      14.7
      ],
      "level": 95
     },
     "drop": {
-     "n": 23,
-     "templates": 9,
-     "diff": 6.5,
+     "n": 39,
+     "templates": 11,
+     "diff": 2.6,
      "ci": [
-      0.0,
-      17.9
+      -6.7,
+      11.7
      ],
      "level": 95
     },
     "change or add": {
-     "n": 111,
-     "templates": 28,
-     "diff": 4.5,
+     "n": 175,
+     "templates": 29,
+     "diff": 4.6,
      "ci": [
-      -0.6,
-      10.3
+      0.3,
+      9.7
      ],
      "level": 95
     }
@@ -441,52 +443,52 @@
    },
    "R4-R3": {
     "all": {
-     "n": 134,
-     "templates": 33,
-     "diff": 3.4,
+     "n": 214,
+     "templates": 35,
+     "diff": 1.9,
      "ci": [
-      -2.6,
-      9.8
+      -3.0,
+      6.9
      ],
      "level": 95
     },
     "after_error": {
-     "n": 69,
-     "templates": 18,
-     "diff": 0.0,
+     "n": 116,
+     "templates": 22,
+     "diff": 0.4,
      "ci": [
-      -8.6,
-      9.8
+      -6.0,
+      6.7
      ],
      "level": 95
     },
     "silent": {
-     "n": 65,
+     "n": 98,
      "templates": 24,
-     "diff": 6.9,
+     "diff": 3.6,
      "ci": [
-      0.0,
-      14.4
+      -3.4,
+      11.1
      ],
      "level": 95
     },
     "drop": {
-     "n": 23,
-     "templates": 9,
-     "diff": -13.0,
+     "n": 39,
+     "templates": 11,
+     "diff": -16.7,
      "ci": [
-      -25.0,
-      3.8
+      -27.8,
+      -7.7
      ],
      "level": 95
     },
     "change or add": {
-     "n": 111,
-     "templates": 28,
-     "diff": 6.8,
+     "n": 175,
+     "templates": 29,
+     "diff": 6.0,
      "ci": [
-      1.3,
-      12.8
+      2.1,
+      11.0
      ],
      "level": 95
     }
@@ -574,54 +576,54 @@
   }
  },
  "localisation": {
-  "requests": 134,
-  "named_something": 122,
+  "requests": 214,
+  "named_something": 196,
   "diagnosis": {
-   "WRONG_ARGUMENTS": 122,
-   "WRONG_TOOL": 5,
-   "NO_TOOL_NEEDED": 7
+   "WRONG_ARGUMENTS": 196,
+   "WRONG_TOOL": 8,
+   "NO_TOOL_NEEDED": 10
   },
   "named_every_wrong_parameter": {
-   "n": 134,
-   "k": 109,
-   "pct": 81.3,
+   "n": 214,
+   "k": 177,
+   "pct": 82.7,
    "ci": [
-    73.0,
-    89.1
+    75.9,
+    89.2
    ],
-   "groups": 33
+   "groups": 35
   },
   "named_at_least_one": {
-   "n": 134,
-   "k": 121,
-   "pct": 90.3,
+   "n": 214,
+   "k": 195,
+   "pct": 91.1,
    "ci": [
-    83.2,
-    95.7
+    85.5,
+    96.0
    ],
-   "groups": 33
+   "groups": 35
   },
   "exact": {
-   "n": 134,
-   "k": 82,
-   "pct": 61.2,
+   "n": 214,
+   "k": 129,
+   "pct": 60.3,
    "ci": [
-    45.6,
-    75.8
+    43.8,
+    75.1
    ],
-   "groups": 33
+   "groups": 35
   },
-  "parameter_precision": 80.7,
-  "parameter_recall": 85.9,
+  "parameter_precision": 79.7,
+  "parameter_recall": 87.0,
   "error_message_alone_named_one": {
-   "n": 134,
-   "k": 69,
-   "pct": 51.5,
+   "n": 214,
+   "k": 116,
+   "pct": 54.2,
    "ci": [
-    34.2,
-    66.4
+    37.6,
+    69.5
    ],
-   "groups": 33
+   "groups": 35
   }
  },
  "old": {
@@ -1197,28 +1199,479 @@
    }
   }
  },
+ "new": {
+  "requests": 80,
+  "templates": 29,
+  "arms": {
+   "R1": {
+    "recovery": {
+     "n": 160,
+     "k": 15,
+     "pct": 9.4,
+     "ci": [
+      2.2,
+      18.1
+     ],
+     "groups": 29
+    },
+    "after_error": {
+     "n": 94,
+     "k": 15,
+     "pct": 16.0,
+     "ci": [
+      4.5,
+      28.9
+     ],
+     "groups": 18
+    },
+    "silent": {
+     "n": 66,
+     "k": 0,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "groups": 13
+    },
+    "drop": {
+     "n": 32,
+     "k": 4,
+     "pct": 12.5,
+     "ci": [
+      0.0,
+      46.2
+     ],
+     "groups": 8
+    },
+    "change or add": {
+     "n": 128,
+     "k": 11,
+     "pct": 8.6,
+     "ci": [
+      1.6,
+      17.2
+     ],
+     "groups": 22
+    },
+    "silent change or add": {
+     "n": 52,
+     "k": 0,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "groups": 9
+    },
+    "changes": {
+     "parameters changed": 55,
+     "identical": 105
+    },
+    "ran": 86,
+    "ran_but_wrong": 75,
+    "parameter_changes": {
+     "n": 55,
+     "right": 15,
+     "touched_a_wrong_one": 50,
+     "also_changed_a_right_one": 9,
+     "changed_only_right_ones": 5
+    },
+    "tokens": 2724
+   },
+   "R3": {
+    "recovery": {
+     "n": 160,
+     "k": 21,
+     "pct": 13.1,
+     "ci": [
+      6.3,
+      21.2
+     ],
+     "groups": 29
+    },
+    "after_error": {
+     "n": 94,
+     "k": 14,
+     "pct": 14.9,
+     "ci": [
+      5.6,
+      24.0
+     ],
+     "groups": 18
+    },
+    "silent": {
+     "n": 66,
+     "k": 7,
+     "pct": 10.6,
+     "ci": [
+      2.9,
+      25.0
+     ],
+     "groups": 13
+    },
+    "drop": {
+     "n": 32,
+     "k": 10,
+     "pct": 31.2,
+     "ci": [
+      13.2,
+      68.2
+     ],
+     "groups": 8
+    },
+    "change or add": {
+     "n": 128,
+     "k": 11,
+     "pct": 8.6,
+     "ci": [
+      2.3,
+      15.9
+     ],
+     "groups": 22
+    },
+    "silent change or add": {
+     "n": 52,
+     "k": 1,
+     "pct": 1.9,
+     "ci": [
+      0.0,
+      6.7
+     ],
+     "groups": 9
+    },
+    "changes": {
+     "parameters changed": 88,
+     "identical": 69,
+     "no call": 2,
+     "tool switched": 1
+    },
+    "ran": 87,
+    "ran_but_wrong": 69,
+    "parameter_changes": {
+     "n": 88,
+     "right": 21,
+     "touched_a_wrong_one": 77,
+     "also_changed_a_right_one": 22,
+     "changed_only_right_ones": 11
+    },
+    "tokens": 2768
+   },
+   "R4": {
+    "recovery": {
+     "n": 160,
+     "k": 20,
+     "pct": 12.5,
+     "ci": [
+      5.8,
+      20.4
+     ],
+     "groups": 29
+    },
+    "after_error": {
+     "n": 94,
+     "k": 15,
+     "pct": 16.0,
+     "ci": [
+      6.0,
+      26.1
+     ],
+     "groups": 18
+    },
+    "silent": {
+     "n": 66,
+     "k": 5,
+     "pct": 7.6,
+     "ci": [
+      1.5,
+      16.7
+     ],
+     "groups": 13
+    },
+    "drop": {
+     "n": 32,
+     "k": 3,
+     "pct": 9.4,
+     "ci": [
+      0.0,
+      28.6
+     ],
+     "groups": 8
+    },
+    "change or add": {
+     "n": 128,
+     "k": 17,
+     "pct": 13.3,
+     "ci": [
+      6.0,
+      21.7
+     ],
+     "groups": 22
+    },
+    "silent change or add": {
+     "n": 52,
+     "k": 4,
+     "pct": 7.7,
+     "ci": [
+      0.0,
+      19.6
+     ],
+     "groups": 9
+    },
+    "changes": {
+     "identical": 74,
+     "parameters changed": 80,
+     "no call": 6
+    },
+    "ran": 85,
+    "ran_but_wrong": 67,
+    "parameter_changes": {
+     "n": 80,
+     "right": 20,
+     "touched_a_wrong_one": 67,
+     "also_changed_a_right_one": 20,
+     "changed_only_right_ones": 13
+    },
+    "tokens": 2872
+   }
+  },
+  "contrasts": {
+   "R3-R1": {
+    "all": {
+     "n": 80,
+     "templates": 29,
+     "diff": 3.8,
+     "ci": [
+      -2.2,
+      10.7
+     ],
+     "level": 95
+    },
+    "after_error": {
+     "n": 47,
+     "templates": 18,
+     "diff": -1.1,
+     "ci": [
+      -9.2,
+      7.3
+     ],
+     "level": 95
+    },
+    "silent": {
+     "n": 33,
+     "templates": 13,
+     "diff": 10.6,
+     "ci": [
+      3.0,
+      25.0
+     ],
+     "level": 95
+    },
+    "drop": {
+     "n": 16,
+     "templates": 8,
+     "diff": 18.8,
+     "ci": [
+      2.0,
+      50.0
+     ],
+     "level": 95
+    },
+    "change or add": {
+     "n": 64,
+     "templates": 22,
+     "diff": 0.0,
+     "ci": [
+      -5.7,
+      6.1
+     ],
+     "level": 95
+    }
+   },
+   "R4-R1": {
+    "all": {
+     "n": 80,
+     "templates": 29,
+     "diff": 3.1,
+     "ci": [
+      -2.4,
+      8.6
+     ],
+     "level": 95
+    },
+    "after_error": {
+     "n": 47,
+     "templates": 18,
+     "diff": 0.0,
+     "ci": [
+      -8.0,
+      7.1
+     ],
+     "level": 95
+    },
+    "silent": {
+     "n": 33,
+     "templates": 13,
+     "diff": 7.6,
+     "ci": [
+      1.5,
+      16.7
+     ],
+     "level": 95
+    },
+    "drop": {
+     "n": 16,
+     "templates": 8,
+     "diff": -3.1,
+     "ci": [
+      -20.0,
+      11.5
+     ],
+     "level": 95
+    },
+    "change or add": {
+     "n": 64,
+     "templates": 22,
+     "diff": 4.7,
+     "ci": [
+      -0.8,
+      10.7
+     ],
+     "level": 95
+    }
+   },
+   "R2-R1": {
+    "all": null,
+    "after_error": null,
+    "silent": null,
+    "drop": null,
+    "change or add": null
+   },
+   "R3-R2": {
+    "all": null,
+    "after_error": null,
+    "silent": null,
+    "drop": null,
+    "change or add": null
+   },
+   "R4-R2": {
+    "all": null,
+    "after_error": null,
+    "silent": null,
+    "drop": null,
+    "change or add": null
+   },
+   "R4-R3": {
+    "all": {
+     "n": 80,
+     "templates": 29,
+     "diff": -0.6,
+     "ci": [
+      -6.9,
+      5.0
+     ],
+     "level": 95
+    },
+    "after_error": {
+     "n": 47,
+     "templates": 18,
+     "diff": 1.1,
+     "ci": [
+      -4.4,
+      6.8
+     ],
+     "level": 95
+    },
+    "silent": {
+     "n": 33,
+     "templates": 13,
+     "diff": -3.0,
+     "ci": [
+      -16.1,
+      8.1
+     ],
+     "level": 95
+    },
+    "drop": {
+     "n": 16,
+     "templates": 8,
+     "diff": -21.9,
+     "ci": [
+      -45.0,
+      -10.7
+     ],
+     "level": 95
+    },
+    "change or add": {
+     "n": 64,
+     "templates": 22,
+     "diff": 4.7,
+     "ci": [
+      0.0,
+      10.2
+     ],
+     "level": 95
+    }
+   },
+   "R3o-R3": {
+    "all": null,
+    "after_error": null,
+    "silent": null,
+    "drop": null,
+    "change or add": null
+   },
+   "R4o-R4": {
+    "all": null,
+    "after_error": null,
+    "silent": null,
+    "drop": null,
+    "change or add": null
+   },
+   "R4o-R1": {
+    "all": null,
+    "after_error": null,
+    "silent": null,
+    "drop": null,
+    "change or add": null
+   },
+   "R5-R4": {
+    "all": null,
+    "after_error": null,
+    "silent": null,
+    "drop": null,
+    "change or add": null
+   },
+   "R1-R0": {
+    "all": null,
+    "after_error": null,
+    "silent": null,
+    "drop": null,
+    "change or add": null
+   }
+  }
+ },
  "primary": {
   "R3-R1": {
-   "n": 134,
-   "templates": 33,
-   "diff": 1.5,
+   "n": 214,
+   "templates": 35,
+   "diff": 2.3,
    "ci": [
-    -4.5,
-    7.6
+    -2.3,
+    7.3
    ],
    "level": 97.5,
    "decision": "NO-GO"
   },
   "R4-R1": {
-   "n": 134,
-   "templates": 33,
-   "diff": 4.9,
+   "n": 214,
+   "templates": 35,
+   "diff": 4.2,
    "ci": [
-    -0.4,
-    10.5
+    -0.3,
+    9.3
    ],
    "level": 97.5,
-   "decision": "INCONCLUSIVE"
+   "decision": "NO-GO"
   }
  },
  "leaks": 0

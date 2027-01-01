@@ -23,6 +23,8 @@ PREFILL = 5000         # unshared prompt tokens processed together; larger batch
 LIGHT = bool(os.environ.get("P2_LIGHT"))          # P2-003: stay near 5 GB beside another job (same outputs are not guaranteed bit for bit, as batches differ)
 if LIGHT:
     PREFILL = 4000
+if os.environ.get("P2_CPU"):
+    mx.set_default_device(mx.cpu)
 mx.set_cache_limit((1 << 28) if LIGHT else (2 << 30))
 mx.set_memory_limit((5 << 30) if LIGHT else (14 << 30))
 

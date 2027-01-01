@@ -1,0 +1,634 @@
+{
+ "agent": "qwen7b-4bit",
+ "pooled": {
+  "requests": 67,
+  "templates": 13,
+  "arms": {
+   "R1": {
+    "recovery": {
+     "n": 67,
+     "k": 1,
+     "pct": 1.5,
+     "ci": [
+      0.0,
+      5.4
+     ],
+     "groups": 13
+    },
+    "after_error": {
+     "n": 11,
+     "k": 0,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "groups": 5
+    },
+    "silent": {
+     "n": 56,
+     "k": 1,
+     "pct": 1.8,
+     "ci": [
+      0.0,
+      7.7
+     ],
+     "groups": 10
+    },
+    "drop": {
+     "n": 11,
+     "k": 0,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "groups": 4
+    },
+    "change or add": {
+     "n": 56,
+     "k": 1,
+     "pct": 1.8,
+     "ci": [
+      0.0,
+      6.1
+     ],
+     "groups": 11
+    },
+    "silent change or add": {
+     "n": 46,
+     "k": 1,
+     "pct": 2.2,
+     "ci": [
+      0.0,
+      9.4
+     ],
+     "groups": 9
+    },
+    "changes": {
+     "parameters changed": 32,
+     "identical": 35
+    },
+    "ran": 53,
+    "ran_but_wrong": 52,
+    "parameter_changes": {
+     "n": 32,
+     "right": 1,
+     "touched_a_wrong_one": 23,
+     "also_changed_a_right_one": 11,
+     "changed_only_right_ones": 9
+    },
+    "tokens": 2508
+   },
+   "R4": {
+    "recovery": {
+     "n": 48,
+     "k": 7,
+     "pct": 14.6,
+     "ci": [
+      2.5,
+      33.4
+     ],
+     "groups": 10
+    },
+    "after_error": {
+     "n": 9,
+     "k": 1,
+     "pct": 11.1,
+     "ci": [
+      0.0,
+      23.1
+     ],
+     "groups": 4
+    },
+    "silent": {
+     "n": 39,
+     "k": 6,
+     "pct": 15.4,
+     "ci": [
+      1.9,
+      37.5
+     ],
+     "groups": 8
+    },
+    "drop": {
+     "n": 6,
+     "k": 0,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "groups": 3
+    },
+    "change or add": {
+     "n": 42,
+     "k": 7,
+     "pct": 16.7,
+     "ci": [
+      3.8,
+      37.2
+     ],
+     "groups": 9
+    },
+    "silent change or add": {
+     "n": 34,
+     "k": 6,
+     "pct": 17.6,
+     "ci": [
+      2.0,
+      41.2
+     ],
+     "groups": 8
+    },
+    "changes": {
+     "parameters changed": 28,
+     "identical": 17,
+     "no call": 3
+    },
+    "ran": 36,
+    "ran_but_wrong": 29,
+    "parameter_changes": {
+     "n": 28,
+     "right": 7,
+     "touched_a_wrong_one": 23,
+     "also_changed_a_right_one": 14,
+     "changed_only_right_ones": 5
+    },
+    "tokens": 2688
+   }
+  },
+  "contrasts": {
+   "R3-R1": {
+    "all": null,
+    "after_error": null,
+    "silent": null,
+    "drop": null,
+    "change or add": null
+   },
+   "R4-R1": {
+    "all": {
+     "n": 48,
+     "templates": 10,
+     "diff": 12.5,
+     "ci": [
+      0.0,
+      31.2
+     ],
+     "level": 95
+    },
+    "after_error": {
+     "n": 9,
+     "templates": 4,
+     "diff": 11.1,
+     "ci": [
+      0.0,
+      23.1
+     ],
+     "level": 95
+    },
+    "silent": {
+     "n": 39,
+     "templates": 8,
+     "diff": 12.8,
+     "ci": [
+      -3.6,
+      34.2
+     ],
+     "level": 95
+    },
+    "drop": {
+     "n": 6,
+     "templates": 3,
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "level": 95
+    },
+    "change or add": {
+     "n": 42,
+     "templates": 9,
+     "diff": 14.3,
+     "ci": [
+      1.7,
+      34.4
+     ],
+     "level": 95
+    }
+   },
+   "R2-R1": {
+    "all": null,
+    "after_error": null,
+    "silent": null,
+    "drop": null,
+    "change or add": null
+   },
+   "R3-R2": {
+    "all": null,
+    "after_error": null,
+    "silent": null,
+    "drop": null,
+    "change or add": null
+   },
+   "R4-R2": {
+    "all": null,
+    "after_error": null,
+    "silent": null,
+    "drop": null,
+    "change or add": null
+   },
+   "R4-R3": {
+    "all": null,
+    "after_error": null,
+    "silent": null,
+    "drop": null,
+    "change or add": null
+   },
+   "R3o-R3": {
+    "all": null,
+    "after_error": null,
+    "silent": null,
+    "drop": null,
+    "change or add": null
+   },
+   "R4o-R4": {
+    "all": null,
+    "after_error": null,
+    "silent": null,
+    "drop": null,
+    "change or add": null
+   },
+   "R4o-R1": {
+    "all": null,
+    "after_error": null,
+    "silent": null,
+    "drop": null,
+    "change or add": null
+   },
+   "R5-R4": {
+    "all": null,
+    "after_error": null,
+    "silent": null,
+    "drop": null,
+    "change or add": null
+   },
+   "R1-R0": {
+    "all": null,
+    "after_error": null,
+    "silent": null,
+    "drop": null,
+    "change or add": null
+   }
+  }
+ },
+ "localisation": {
+  "requests": 67,
+  "named_something": 56,
+  "diagnosis": {
+   "WRONG_ARGUMENTS": 57,
+   "NO_TOOL_NEEDED": 4,
+   "WRONG_TOOL": 6
+  },
+  "named_every_wrong_parameter": {
+   "n": 67,
+   "k": 50,
+   "pct": 74.6,
+   "ci": [
+    64.1,
+    86.8
+   ],
+   "groups": 13
+  },
+  "named_at_least_one": {
+   "n": 67,
+   "k": 56,
+   "pct": 83.6,
+   "ci": [
+    73.3,
+    92.3
+   ],
+   "groups": 13
+  },
+  "exact": {
+   "n": 67,
+   "k": 26,
+   "pct": 38.8,
+   "ci": [
+    18.7,
+    68.0
+   ],
+   "groups": 13
+  },
+  "parameter_precision": 62.7,
+  "parameter_recall": 78.7,
+  "error_message_alone_named_one": {
+   "n": 67,
+   "k": 11,
+   "pct": 16.4,
+   "ci": [
+    4.1,
+    34.7
+   ],
+   "groups": 13
+  }
+ },
+ "old": {
+  "requests": 67,
+  "templates": 13,
+  "arms": {
+   "R1": {
+    "recovery": {
+     "n": 67,
+     "k": 1,
+     "pct": 1.5,
+     "ci": [
+      0.0,
+      5.4
+     ],
+     "groups": 13
+    },
+    "after_error": {
+     "n": 11,
+     "k": 0,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "groups": 5
+    },
+    "silent": {
+     "n": 56,
+     "k": 1,
+     "pct": 1.8,
+     "ci": [
+      0.0,
+      7.7
+     ],
+     "groups": 10
+    },
+    "drop": {
+     "n": 11,
+     "k": 0,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "groups": 4
+    },
+    "change or add": {
+     "n": 56,
+     "k": 1,
+     "pct": 1.8,
+     "ci": [
+      0.0,
+      6.1
+     ],
+     "groups": 11
+    },
+    "silent change or add": {
+     "n": 46,
+     "k": 1,
+     "pct": 2.2,
+     "ci": [
+      0.0,
+      9.4
+     ],
+     "groups": 9
+    },
+    "changes": {
+     "parameters changed": 32,
+     "identical": 35
+    },
+    "ran": 53,
+    "ran_but_wrong": 52,
+    "parameter_changes": {
+     "n": 32,
+     "right": 1,
+     "touched_a_wrong_one": 23,
+     "also_changed_a_right_one": 11,
+     "changed_only_right_ones": 9
+    },
+    "tokens": 2508
+   },
+   "R4": {
+    "recovery": {
+     "n": 48,
+     "k": 7,
+     "pct": 14.6,
+     "ci": [
+      2.5,
+      33.4
+     ],
+     "groups": 10
+    },
+    "after_error": {
+     "n": 9,
+     "k": 1,
+     "pct": 11.1,
+     "ci": [
+      0.0,
+      23.1
+     ],
+     "groups": 4
+    },
+    "silent": {
+     "n": 39,
+     "k": 6,
+     "pct": 15.4,
+     "ci": [
+      1.9,
+      37.5
+     ],
+     "groups": 8
+    },
+    "drop": {
+     "n": 6,
+     "k": 0,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "groups": 3
+    },
+    "change or add": {
+     "n": 42,
+     "k": 7,
+     "pct": 16.7,
+     "ci": [
+      3.8,
+      37.2
+     ],
+     "groups": 9
+    },
+    "silent change or add": {
+     "n": 34,
+     "k": 6,
+     "pct": 17.6,
+     "ci": [
+      2.0,
+      41.2
+     ],
+     "groups": 8
+    },
+    "changes": {
+     "parameters changed": 28,
+     "identical": 17,
+     "no call": 3
+    },
+    "ran": 36,
+    "ran_but_wrong": 29,
+    "parameter_changes": {
+     "n": 28,
+     "right": 7,
+     "touched_a_wrong_one": 23,
+     "also_changed_a_right_one": 14,
+     "changed_only_right_ones": 5
+    },
+    "tokens": 2688
+   }
+  },
+  "contrasts": {
+   "R3-R1": {
+    "all": null,
+    "after_error": null,
+    "silent": null,
+    "drop": null,
+    "change or add": null
+   },
+   "R4-R1": {
+    "all": {
+     "n": 48,
+     "templates": 10,
+     "diff": 12.5,
+     "ci": [
+      0.0,
+      31.2
+     ],
+     "level": 95
+    },
+    "after_error": {
+     "n": 9,
+     "templates": 4,
+     "diff": 11.1,
+     "ci": [
+      0.0,
+      23.1
+     ],
+     "level": 95
+    },
+    "silent": {
+     "n": 39,
+     "templates": 8,
+     "diff": 12.8,
+     "ci": [
+      -3.6,
+      34.2
+     ],
+     "level": 95
+    },
+    "drop": {
+     "n": 6,
+     "templates": 3,
+     "diff": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "level": 95
+    },
+    "change or add": {
+     "n": 42,
+     "templates": 9,
+     "diff": 14.3,
+     "ci": [
+      1.7,
+      34.4
+     ],
+     "level": 95
+    }
+   },
+   "R2-R1": {
+    "all": null,
+    "after_error": null,
+    "silent": null,
+    "drop": null,
+    "change or add": null
+   },
+   "R3-R2": {
+    "all": null,
+    "after_error": null,
+    "silent": null,
+    "drop": null,
+    "change or add": null
+   },
+   "R4-R2": {
+    "all": null,
+    "after_error": null,
+    "silent": null,
+    "drop": null,
+    "change or add": null
+   },
+   "R4-R3": {
+    "all": null,
+    "after_error": null,
+    "silent": null,
+    "drop": null,
+    "change or add": null
+   },
+   "R3o-R3": {
+    "all": null,
+    "after_error": null,
+    "silent": null,
+    "drop": null,
+    "change or add": null
+   },
+   "R4o-R4": {
+    "all": null,
+    "after_error": null,
+    "silent": null,
+    "drop": null,
+    "change or add": null
+   },
+   "R4o-R1": {
+    "all": null,
+    "after_error": null,
+    "silent": null,
+    "drop": null,
+    "change or add": null
+   },
+   "R5-R4": {
+    "all": null,
+    "after_error": null,
+    "silent": null,
+    "drop": null,
+    "change or add": null
+   },
+   "R1-R0": {
+    "all": null,
+    "after_error": null,
+    "silent": null,
+    "drop": null,
+    "change or add": null
+   }
+  }
+ },
+ "primary": {
+  "R4-R1": {
+   "n": 48,
+   "templates": 10,
+   "diff": 12.5,
+   "ci": [
+    0.0,
+    35.3
+   ],
+   "level": 97.5,
+   "decision": "INCONCLUSIVE"
+  }
+ },
+ "leaks": 0
+}

@@ -1,0 +1,18 @@
+{
+ "cases": 79,
+ "strata": {
+  "accepted": 16,
+  "checker and own answer disagree": 16,
+  "error, parameters suspected": 16,
+  "other rejected": 15,
+  "silent, parameters suspected": 16
+ },
+ "available": {
+  "error, parameters suspected": 57,
+  "other rejected": 15,
+  "accepted": 34,
+  "checker and own answer disagree": 17,
+  "silent, parameters suspected": 45
+ },
+ "human_reviews": 0
+}

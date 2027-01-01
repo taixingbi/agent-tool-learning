@@ -56,6 +56,7 @@ def main():
     ap.add_argument("agent")
     ap.add_argument("--arms", required=True)
     ap.add_argument("--scope", choices=["param", "alarm"], required=True)
+    ap.add_argument("--samples", default="0,1", help="which of the two samples to run")
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args()
     P.GRANITE = a.agent.startswith("granite")
@@ -66,7 +67,7 @@ def main():
     print(a.agent, a.scope, len(ids), "requests", flush=True)
     e = None if a.dry else __import__("engine").Engine(a.agent)
     for arm in a.arms.split(","):
-        for s in range(K):
+        for s in map(int, a.samples.split(",")):
             jobs = []
             for k in ids:
                 h = hid.get(k, {}) if arm in ("R3o", "R4o", "R5") else {}

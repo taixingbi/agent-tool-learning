@@ -1,5 +1,6 @@
 """Direction D, exploratory (.venv-p2): store verified repairs from S1, derive rules, and try both on first attempts of S2.
-  learn.py store                -> data/processed/p2_003/experience.sqlite, data/processed/p2_003/rules.json (no hidden label is read)
+  learn.py store                -> data/processed/p2_003/experience.sqlite, data/processed/p2_003/rules.json (the rules read no label, but S1's R3 and R4 retries
+                                   exist only for failures chosen with the hidden label, so this bank is cleaner than a deployed one would be)
   learn.py run [E1,E2]          -> new/qwen1.5b_exp.jsonl   (then observe2.sh qwen1.5b_exp)
   learn.py analyse              -> results/P2_003_experience.json"""
 import collections

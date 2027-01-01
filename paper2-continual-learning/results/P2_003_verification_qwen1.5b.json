@@ -1,551 +1,311 @@
 {
  "agent": "qwen1.5b",
- "old": {
-  "requests": 468,
+ "new": {
+  "requests": 271,
   "first_attempt_right": {
-   "n": 468,
-   "k": 225,
-   "pct": 48.1,
+   "n": 271,
+   "k": 120,
+   "pct": 44.3,
    "ci": [
-    39.2,
-    56.9
+    35.0,
+    53.7
    ],
    "groups": 71
   },
   "mistral_right": {
-   "n": 468,
-   "k": 379,
-   "pct": 81.0,
+   "n": 271,
+   "k": 222,
+   "pct": 81.9,
    "ci": [
-    74.5,
-    87.0
+    75.5,
+    88.1
    ],
    "groups": 71
   },
   "detection": {
    "error only": {
-    "alarms": 145,
+    "alarms": 92,
     "precision": {
-     "n": 145,
-     "k": 123,
-     "pct": 84.8,
+     "n": 92,
+     "k": 82,
+     "pct": 89.1,
      "ci": [
-      66.9,
+      75.0,
       100.0
      ],
      "groups": 41
     },
     "recall": {
-     "n": 243,
-     "k": 123,
-     "pct": 50.6,
+     "n": 151,
+     "k": 82,
+     "pct": 54.3,
      "ci": [
-      39.5,
-      61.8
+      41.5,
+      66.7
      ],
-     "groups": 59
+     "groups": 56
     },
     "silent_recall": {
-     "n": 120,
+     "n": 69,
      "k": 0,
      "pct": 0.0,
      "ci": [
       0.0,
       0.0
      ],
-     "groups": 43
+     "groups": 32
     },
     "false_alarm_rate": {
-     "n": 225,
-     "k": 22,
-     "pct": 9.8,
+     "n": 120,
+     "k": 10,
+     "pct": 8.3,
      "ci": [
       0.0,
-      23.8
+      21.0
      ],
-     "groups": 57
+     "groups": 46
     }
    },
    "error or Mistral answers differently": {
-    "alarms": 301,
+    "alarms": 182,
     "precision": {
-     "n": 301,
-     "k": 228,
-     "pct": 75.7,
+     "n": 182,
+     "k": 145,
+     "pct": 79.7,
      "ci": [
-      64.8,
-      85.6
-     ],
-     "groups": 66
-    },
-    "recall": {
-     "n": 243,
-     "k": 228,
-     "pct": 93.8,
-     "ci": [
-      88.4,
-      98.3
+      70.1,
+      88.7
      ],
      "groups": 59
     },
-    "silent_recall": {
-     "n": 120,
-     "k": 105,
-     "pct": 87.5,
+    "recall": {
+     "n": 151,
+     "k": 145,
+     "pct": 96.0,
      "ci": [
-      77.9,
-      96.3
+      92.1,
+      99.3
      ],
-     "groups": 43
+     "groups": 56
+    },
+    "silent_recall": {
+     "n": 69,
+     "k": 63,
+     "pct": 91.3,
+     "ci": [
+      83.1,
+      98.4
+     ],
+     "groups": 32
     },
     "false_alarm_rate": {
-     "n": 225,
-     "k": 73,
-     "pct": 32.4,
+     "n": 120,
+     "k": 37,
+     "pct": 30.8,
      "ci": [
-      20.0,
-      46.7
+      17.9,
+      45.0
      ],
-     "groups": 57
+     "groups": 46
     }
    }
   },
   "corrections": {
    "R1": {
-    "alarmed_and_retried": 255,
+    "alarmed_and_retried": 80,
     "rules": {
      "ran": {
-      "accepted": 146,
+      "accepted": 51,
       "precision": {
-       "n": 146,
-       "k": 29,
-       "pct": 19.9,
+       "n": 51,
+       "k": 9,
+       "pct": 17.6,
        "ci": [
-        12.2,
-        29.0
-       ],
-       "groups": 54
-      },
-      "precision_changed_calls": {
-       "n": 62,
-       "k": 26,
-       "pct": 41.9,
-       "ci": [
-        27.4,
-        59.1
-       ],
-       "groups": 32
-      },
-      "recall": {
-       "n": 46,
-       "k": 46,
-       "pct": 100.0,
-       "ci": [
-        100.0,
-        100.0
+        3.8,
+        35.0
        ],
        "groups": 22
       },
-      "false_acceptance": {
-       "n": 198,
-       "k": 198,
+      "precision_changed_calls": {
+       "n": 23,
+       "k": 9,
+       "pct": 39.1,
+       "ci": [
+        10.0,
+        65.0
+       ],
+       "groups": 13
+      },
+      "recall": {
+       "n": 11,
+       "k": 11,
        "pct": 100.0,
        "ci": [
         100.0,
         100.0
        ],
-       "groups": 47
+       "groups": 5
       },
-      "genuine_repairs": 26,
-      "genuine_parameter_repairs": 13,
-      "repair_templates": 18,
-      "genuine_repairs_per_100": 5.6
+      "false_acceptance": {
+       "n": 75,
+       "k": 75,
+       "pct": 100.0,
+       "ci": [
+        100.0,
+        100.0
+       ],
+       "groups": 18
+      },
+      "genuine_repairs": 9,
+      "genuine_parameter_repairs": 9,
+      "repair_templates": 5,
+      "genuine_repairs_per_100": 3.3
      },
      "match": {
-      "accepted": 24,
+      "accepted": 4,
       "precision": {
-       "n": 24,
-       "k": 24,
+       "n": 4,
+       "k": 4,
        "pct": 100.0,
        "ci": [
         100.0,
         100.0
        ],
-       "groups": 16
+       "groups": 3
       },
       "precision_changed_calls": {
-       "n": 24,
-       "k": 24,
+       "n": 4,
+       "k": 4,
        "pct": 100.0,
        "ci": [
         100.0,
         100.0
        ],
-       "groups": 16
+       "groups": 3
       },
       "recall": {
-       "n": 46,
-       "k": 32,
-       "pct": 69.6,
+       "n": 11,
+       "k": 4,
+       "pct": 36.4,
        "ci": [
-        52.2,
-        84.8
+        6.6,
+        100.0
        ],
-       "groups": 22
+       "groups": 5
       },
       "false_acceptance": {
-       "n": 198,
+       "n": 75,
        "k": 0,
        "pct": 0.0,
        "ci": [
         0.0,
         0.0
        ],
-       "groups": 47
+       "groups": 18
       },
-      "genuine_repairs": 24,
-      "genuine_parameter_repairs": 12,
-      "repair_templates": 16,
-      "genuine_repairs_per_100": 5.1
-     },
-     "V3 (approval and match)": {
-      "accepted": 16,
-      "precision": {
-       "n": 16,
-       "k": 16,
-       "pct": 100.0,
-       "ci": [
-        100.0,
-        100.0
-       ],
-       "groups": 12
-      },
-      "precision_changed_calls": {
-       "n": 16,
-       "k": 16,
-       "pct": 100.0,
-       "ci": [
-        100.0,
-        100.0
-       ],
-       "groups": 12
-      },
-      "recall": {
-       "n": 46,
-       "k": 21,
-       "pct": 45.7,
-       "ci": [
-        25.9,
-        67.5
-       ],
-       "groups": 22
-      },
-      "false_acceptance": {
-       "n": 198,
-       "k": 0,
-       "pct": 0.0,
-       "ci": [
-        0.0,
-        0.0
-       ],
-       "groups": 47
-      },
-      "genuine_repairs": 16,
-      "genuine_parameter_repairs": 12,
-      "repair_templates": 12,
-      "genuine_repairs_per_100": 3.4
-     }
-    }
-   },
-   "R3": {
-    "alarmed_and_retried": 133,
-    "rules": {
-     "ran": {
-      "accepted": 96,
-      "precision": {
-       "n": 96,
-       "k": 18,
-       "pct": 18.8,
-       "ci": [
-        9.3,
-        30.0
-       ],
-       "groups": 30
-      },
-      "precision_changed_calls": {
-       "n": 55,
-       "k": 18,
-       "pct": 32.7,
-       "ci": [
-        17.4,
-        56.3
-       ],
-       "groups": 20
-      },
-      "recall": {
-       "n": 25,
-       "k": 25,
-       "pct": 100.0,
-       "ci": [
-        100.0,
-        100.0
-       ],
-       "groups": 15
-      },
-      "false_acceptance": {
-       "n": 129,
-       "k": 129,
-       "pct": 100.0,
-       "ci": [
-        100.0,
-        100.0
-       ],
-       "groups": 25
-      },
-      "genuine_repairs": 18,
-      "genuine_parameter_repairs": 18,
-      "repair_templates": 12,
-      "genuine_repairs_per_100": 3.8
-     },
-     "match": {
-      "accepted": 17,
-      "precision": {
-       "n": 17,
-       "k": 17,
-       "pct": 100.0,
-       "ci": [
-        100.0,
-        100.0
-       ],
-       "groups": 11
-      },
-      "precision_changed_calls": {
-       "n": 17,
-       "k": 17,
-       "pct": 100.0,
-       "ci": [
-        100.0,
-        100.0
-       ],
-       "groups": 11
-      },
-      "recall": {
-       "n": 25,
-       "k": 20,
-       "pct": 80.0,
-       "ci": [
-        56.5,
-        96.3
-       ],
-       "groups": 15
-      },
-      "false_acceptance": {
-       "n": 129,
-       "k": 0,
-       "pct": 0.0,
-       "ci": [
-        0.0,
-        0.0
-       ],
-       "groups": 25
-      },
-      "genuine_repairs": 17,
-      "genuine_parameter_repairs": 17,
-      "repair_templates": 11,
-      "genuine_repairs_per_100": 3.6
-     },
-     "V3 (approval and match)": {
-      "accepted": 17,
-      "precision": {
-       "n": 17,
-       "k": 17,
-       "pct": 100.0,
-       "ci": [
-        100.0,
-        100.0
-       ],
-       "groups": 11
-      },
-      "precision_changed_calls": {
-       "n": 17,
-       "k": 17,
-       "pct": 100.0,
-       "ci": [
-        100.0,
-        100.0
-       ],
-       "groups": 11
-      },
-      "recall": {
-       "n": 25,
-       "k": 20,
-       "pct": 80.0,
-       "ci": [
-        56.5,
-        96.3
-       ],
-       "groups": 15
-      },
-      "false_acceptance": {
-       "n": 129,
-       "k": 0,
-       "pct": 0.0,
-       "ci": [
-        0.0,
-        0.0
-       ],
-       "groups": 25
-      },
-      "genuine_repairs": 17,
-      "genuine_parameter_repairs": 17,
-      "repair_templates": 11,
-      "genuine_repairs_per_100": 3.6
+      "genuine_repairs": 4,
+      "genuine_parameter_repairs": 4,
+      "repair_templates": 3,
+      "genuine_repairs_per_100": 1.5
      }
     }
    },
    "R4": {
-    "alarmed_and_retried": 133,
+    "alarmed_and_retried": 80,
     "rules": {
      "ran": {
-      "accepted": 97,
+      "accepted": 54,
       "precision": {
-       "n": 97,
-       "k": 21,
-       "pct": 21.6,
+       "n": 54,
+       "k": 15,
+       "pct": 27.8,
        "ci": [
-        12.1,
-        32.1
+        12.2,
+        47.9
        ],
-       "groups": 32
+       "groups": 25
       },
       "precision_changed_calls": {
-       "n": 59,
-       "k": 21,
-       "pct": 35.6,
+       "n": 35,
+       "k": 15,
+       "pct": 42.9,
        "ci": [
-        21.4,
-        53.4
+        20.0,
+        65.2
        ],
-       "groups": 24
+       "groups": 21
       },
       "recall": {
-       "n": 34,
-       "k": 34,
+       "n": 18,
+       "k": 18,
        "pct": 100.0,
        "ci": [
         100.0,
         100.0
        ],
-       "groups": 17
+       "groups": 11
       },
       "false_acceptance": {
-       "n": 124,
-       "k": 124,
+       "n": 67,
+       "k": 67,
        "pct": 100.0,
        "ci": [
         100.0,
         100.0
        ],
-       "groups": 27
+       "groups": 20
       },
-      "genuine_repairs": 21,
-      "genuine_parameter_repairs": 21,
-      "repair_templates": 14,
-      "genuine_repairs_per_100": 4.5
+      "genuine_repairs": 15,
+      "genuine_parameter_repairs": 15,
+      "repair_templates": 10,
+      "genuine_repairs_per_100": 5.5
      },
      "match": {
-      "accepted": 22,
+      "accepted": 11,
       "precision": {
-       "n": 22,
-       "k": 22,
+       "n": 11,
+       "k": 11,
        "pct": 100.0,
        "ci": [
         100.0,
         100.0
        ],
-       "groups": 16
+       "groups": 9
       },
       "precision_changed_calls": {
-       "n": 22,
-       "k": 22,
+       "n": 11,
+       "k": 11,
        "pct": 100.0,
        "ci": [
         100.0,
         100.0
        ],
-       "groups": 16
+       "groups": 9
       },
       "recall": {
-       "n": 34,
-       "k": 27,
-       "pct": 79.4,
+       "n": 18,
+       "k": 11,
+       "pct": 61.1,
        "ci": [
-        53.7,
+        28.6,
         100.0
        ],
-       "groups": 17
+       "groups": 11
       },
       "false_acceptance": {
-       "n": 124,
+       "n": 67,
        "k": 0,
        "pct": 0.0,
        "ci": [
         0.0,
         0.0
        ],
-       "groups": 27
+       "groups": 20
       },
-      "genuine_repairs": 22,
-      "genuine_parameter_repairs": 22,
-      "repair_templates": 16,
-      "genuine_repairs_per_100": 4.7
-     },
-     "V3 (approval and match)": {
-      "accepted": 22,
-      "precision": {
-       "n": 22,
-       "k": 22,
-       "pct": 100.0,
-       "ci": [
-        100.0,
-        100.0
-       ],
-       "groups": 16
-      },
-      "precision_changed_calls": {
-       "n": 22,
-       "k": 22,
-       "pct": 100.0,
-       "ci": [
-        100.0,
-        100.0
-       ],
-       "groups": 16
-      },
-      "recall": {
-       "n": 34,
-       "k": 27,
-       "pct": 79.4,
-       "ci": [
-        53.7,
-        100.0
-       ],
-       "groups": 17
-      },
-      "false_acceptance": {
-       "n": 124,
-       "k": 0,
-       "pct": 0.0,
-       "ci": [
-        0.0,
-        0.0
-       ],
-       "groups": 27
-      },
-      "genuine_repairs": 22,
-      "genuine_parameter_repairs": 22,
-      "repair_templates": 16,
-      "genuine_repairs_per_100": 4.7
+      "genuine_repairs": 11,
+      "genuine_parameter_repairs": 11,
+      "repair_templates": 9,
+      "genuine_repairs_per_100": 4.1
      }
     }
    }

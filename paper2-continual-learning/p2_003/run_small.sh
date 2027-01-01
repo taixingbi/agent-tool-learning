@@ -19,9 +19,11 @@ for t in "$@"; do
     new-main)    rec $NEW $Q --scope param --arms R1,R4; obs $NEW ${Q}_retry ;;
     new-r3)      rec $NEW $Q --scope param --arms R3; obs $NEW ${Q}_retry ;;
     new-r0r2)    rec $NEW $Q --scope param --arms R2,R0; obs $NEW ${Q}_retry ;;
-    new-alarm)   rec $NEW $Q --scope alarm --arms R4,R1; obs $NEW ${Q}_retry ;;
+    new-alarm)   rec $NEW $Q --scope alarm --arms R4; obs $NEW ${Q}_retry ;;
     new-oracle)  rec $NEW $Q --scope param --arms R4o,R5; obs $NEW ${Q}_retry ;;
-    7b-main)     rec $OLD $B --scope param --arms R1,R4; obs $OLD ${B}_retry ;;
+    7b-main)     rec $OLD $B --scope param --arms R1,R4 --samples 0; obs $OLD ${B}_retry; rec $OLD $B --scope param --arms R1,R4 --samples 1; obs $OLD ${B}_retry ;;
+    7b-sample0)  rec $OLD $B --scope param --arms R1,R4 --samples 0; obs $OLD ${B}_retry ;;
+    old-oracle0) rec $OLD $Q --scope param --arms R4o,R5 --samples 0; obs $OLD ${Q}_retry ;;
     7b-r3)       rec $OLD $B --scope param --arms R3,R5; obs $OLD ${B}_retry ;;
     granite)     go env P2_STAGE=$OLD $PY $T/p2_002/stages.py first --agent $G; $PY $T/p2_003/lenient.py $OLD ${G}_first; obs $OLD ${G}_first
                  P2_DATA=$OLD .venv-bfcl/bin/python $T/p2_003/wrongparams.py $G; rec $OLD $G --scope param --arms R1,R4; $PY $T/p2_003/lenient.py $OLD ${G}_retry; obs $OLD ${G}_retry ;;
