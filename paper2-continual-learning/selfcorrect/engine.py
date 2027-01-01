@@ -20,15 +20,18 @@ MODELS = {"qwen1.5b": ("Qwen/Qwen2.5-1.5B-Instruct", "989aa7980e4cf806f80c7fef2b
 
 
 PREFILL = 5000         # unshared prompt tokens processed together; larger batches pushed a 32 GB machine into swap
-mx.set_cache_limit(2 << 30)
-mx.set_memory_limit(14 << 30)
+LIGHT = bool(os.environ.get("P2_LIGHT"))          # P2-003: stay near 5 GB beside another job (same outputs are not guaranteed bit for bit, as batches differ)
+if LIGHT:
+    PREFILL = 2500
+mx.set_cache_limit((1 << 28) if LIGHT else (2 << 30))
+mx.set_memory_limit((5 << 30) if LIGHT else (14 << 30))
 
 
 class Engine:
     def __init__(self, key, batch=12):
         from huggingface_hub import snapshot_download
         repo, rev = MODELS[key]
-        self.key, self.batch = key, batch
+        self.key, self.batch, self.peak = key, batch, 0
         self.model, self.tok = load(snapshot_download(repo, revision=rev, local_files_only=True))
 
     def render(self, messages, tools=None):
@@ -96,6 +99,9 @@ class Engine:
             for u, i in zip(uids, g):
                 out[i] = {"n_prompt": len(enc[i]), "s": round(dt, 3)}
                 out[i].update({"p_yes": pr[u]} if score else {"text": self.tok.decode(acc[u]), "n_out": len(acc[u])})
+            if LIGHT and mx.get_peak_memory() > self.peak + (1 << 28):
+                self.peak = mx.get_peak_memory()
+                print(f"peak memory {self.peak / (1 << 30):.1f} GB", flush=True)
             if time.time() - t00 > budget_s:
                 break
         return out
