@@ -93,3 +93,10 @@ B4 tries B3, B3n, B2, B1 in that order. The five acceptance rules apply to corre
 Reading 26 first attempts labelled wrong showed one label fault: in the expense tasks a call with different arguments but the **identical result** (for example "March so far" ending on 31 instead of 11 March) was wrong. The plan defines right as "same outcome", so such calls now count as right. Three of 496 labels changed.
 
 Added check: BFCL tools that write free text (`post_tweet`, `send_message`, `comment`, `create_ticket`, `resolve_ticket`, and similar) are judged by exact text, which is stricter than a user would be. Results are also given without them.
+
+## Amendment A3 (exploratory; written after raw repair rates were seen, before the runs below and before any verifier score of a recovery attempt)
+
+Raw repair rates of the main run are very low: the 1.5B agent repeated the identical failing call in 177 of 219 greedy retries with the error shown. Two exploratory checks ask why. They do not change the primary comparison or the decision rule, and are reported as exploratory.
+
+- **X1, more samples (arm B5):** for items flagged at run time in the three natural sources, four samples at temperature 0.9 with the B3n prompt. Accepted: the first sample that passes `judge`, `agree` or `judge+agree`, in sample order; also the call that at least two samples share (`vote`).
+- **X2, larger agent:** the 7B model's own first attempts that ended in an error are retried once with the B3n prompt (greedy) and once with B1. It has no independent verifier here, so only the `exec` rule is scored.
