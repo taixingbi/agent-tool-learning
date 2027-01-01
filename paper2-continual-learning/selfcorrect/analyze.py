@@ -67,7 +67,7 @@ def ratio(rows, num, den, groups=None):
     a = np.array(list(g.values()), float).reshape(-1, 2)
     n = int(a[:, 1].sum())
     if not n:
-        return {"n": 0, "pct": None, "ci": None, "groups": 0}
+        return {"n": 0, "k": 0, "pct": None, "ci": None, "groups": 0}
     rng = np.random.default_rng(1)
     s = a[rng.integers(0, len(a), (NB, len(a)))].sum(1)
     b = 100 * s[:, 0] / np.maximum(s[:, 1], 1)

@@ -79,7 +79,7 @@ def audit(T, sft, pref, items):
     evq = {q(i["messages"]) for i in ev if i["source"] == "toolenv"}
     o["exact_overlap_with_evaluation_requests"] = sum(q(x["messages"]) in evq for x in sft)
     W = [words(q(i["messages"])) for i in ev if i["source"] == "toolenv"]
-    near = [max(len(words(q(x["messages"])) & w) / max(1, len(words(q(x["messages"])) | w)) for w in W) for x in sft]
+    near = [max(len(words(q(x["messages"])) & w) / max(1, len(words(q(x["messages"])) | w)) for w in W) for x in sft if W]
     o["word_overlap_with_nearest_evaluation_request"] = {"median": round(float(np.median(near)), 2), "max": round(max(near), 2), "share_over_0.8": round(float(np.mean(np.array(near) > .8)), 3)} if near else None
     o["templates"] = {"collected": len({x["meta"]["group"] for x in sft}), "collected_right": len({x["meta"]["group"] for x in sft if ok[x["id"]]}), "all_collect": len({t["provenance"]["group"] for t in col}),
                       "with_a_wrong_first_step": len({t["provenance"]["group"] for t in wrong})}
