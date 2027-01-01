@@ -17,6 +17,7 @@ from mlx_lm import load  # noqa: E402
 from mlx_lm.models.cache import make_prompt_cache, trim_prompt_cache  # noqa: E402
 
 MISTRAL = ROOT / "data/raw/p2_models/mistral-small-3.2-24b-4bit"          # mlx-community conversion, revision 2a1d5eab...; Apache-2.0
+HOLD = ROOT / "data/processed/p2_002/HOLD"                                # create this file to keep the 24B model from loading
 SWAP_LIMIT_MB = 6000
 
 
@@ -28,6 +29,9 @@ class Seq:
     def __init__(self, key):
         self.key = key
         if key == "mistral24b-4bit":
+            while HOLD.exists():                                                # another job is using the GPU memory
+                print("waiting for", HOLD, flush=True)
+                time.sleep(20)
             mx.set_memory_limit(19 << 30)
             self.model, self.tok = load(str(MISTRAL), tokenizer_config={"fix_mistral_regex": True})       # without the flag this conversion splits text wrongly
         else:

@@ -1,0 +1,690 @@
+{
+ "retried": 285,
+ "retried_needing_a_tool": 202,
+ "constant_no_call": {
+  "wrong_first_attempts": {
+   "n": 243,
+   "k": 76,
+   "pct": 31.3,
+   "ci": [
+    17.1,
+    45.9
+   ],
+   "groups": 59
+  },
+  "flagged": {
+   "n": 191,
+   "k": 52,
+   "pct": 27.2,
+   "ci": [
+    13.3,
+    41.5
+   ],
+   "groups": 50
+  }
+ },
+ "keep_first_attempt_flagged": {
+  "n": 191,
+  "k": 42,
+  "pct": 22.0,
+  "ci": [
+   7.5,
+   37.4
+  ],
+  "groups": 50
+ },
+ "arms": {
+  "H0": {
+   "no_call_when_none_needed": {
+    "n": 166,
+    "k": 20,
+    "pct": 12.0,
+    "ci": [
+     5.5,
+     19.7
+    ],
+    "groups": 15
+   },
+   "no_call_when_tool_needed": {
+    "n": 404,
+    "k": 5,
+    "pct": 1.2,
+    "ci": [
+     0.2,
+     2.8
+    ],
+    "groups": 47
+   },
+   "recovery_tool_needed": {
+    "n": 334,
+    "k": 32,
+    "pct": 9.6,
+    "ci": [
+     5.9,
+     13.5
+    ],
+    "groups": 44
+   },
+   "recovery_tool_needed_vs_H2": {
+    "n": 167,
+    "diff": -3.0,
+    "ci": [
+     -9.7,
+     2.7
+    ]
+   },
+   "recovery_tool_needed_after_error": {
+    "n": 182,
+    "k": 20,
+    "pct": 11.0,
+    "ci": [
+     6.1,
+     17.9
+    ],
+    "groups": 28
+   },
+   "recovery_tool_needed_silent": {
+    "n": 152,
+    "k": 12,
+    "pct": 7.9,
+    "ci": [
+     3.7,
+     12.7
+    ],
+    "groups": 31
+   },
+   "right_after_retrying_flagged": {
+    "n": 382,
+    "k": 96,
+    "pct": 25.1,
+    "ci": [
+     13.8,
+     37.4
+    ],
+    "groups": 50
+   }
+  },
+  "H1": {
+   "no_call_when_none_needed": {
+    "n": 166,
+    "k": 0,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "groups": 15
+   },
+   "no_call_when_tool_needed": {
+    "n": 404,
+    "k": 0,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "groups": 47
+   },
+   "recovery_tool_needed": {
+    "n": 334,
+    "k": 26,
+    "pct": 7.8,
+    "ci": [
+     3.7,
+     12.7
+    ],
+    "groups": 44
+   },
+   "recovery_tool_needed_vs_H2": {
+    "n": 167,
+    "diff": -4.8,
+    "ci": [
+     -9.4,
+     -0.8
+    ]
+   },
+   "recovery_tool_needed_after_error": {
+    "n": 182,
+    "k": 20,
+    "pct": 11.0,
+    "ci": [
+     4.6,
+     19.7
+    ],
+    "groups": 28
+   },
+   "recovery_tool_needed_silent": {
+    "n": 152,
+    "k": 6,
+    "pct": 3.9,
+    "ci": [
+     1.0,
+     8.2
+    ],
+    "groups": 31
+   },
+   "right_after_retrying_flagged": {
+    "n": 382,
+    "k": 92,
+    "pct": 24.1,
+    "ci": [
+     10.5,
+     39.0
+    ],
+    "groups": 50
+   }
+  },
+  "H2": {
+   "no_call_when_none_needed": {
+    "n": 166,
+    "k": 3,
+    "pct": 1.8,
+    "ci": [
+     0.0,
+     5.4
+    ],
+    "groups": 15
+   },
+   "no_call_when_tool_needed": {
+    "n": 404,
+    "k": 0,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "groups": 47
+   },
+   "recovery_tool_needed": {
+    "n": 334,
+    "k": 42,
+    "pct": 12.6,
+    "ci": [
+     7.6,
+     19.2
+    ],
+    "groups": 44
+   },
+   "recovery_tool_needed_vs_H2": {
+    "n": 167,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "recovery_tool_needed_after_error": {
+    "n": 182,
+    "k": 30,
+    "pct": 16.5,
+    "ci": [
+     8.9,
+     26.0
+    ],
+    "groups": 28
+   },
+   "recovery_tool_needed_silent": {
+    "n": 152,
+    "k": 12,
+    "pct": 7.9,
+    "ci": [
+     2.8,
+     15.3
+    ],
+    "groups": 31
+   },
+   "right_after_retrying_flagged": {
+    "n": 382,
+    "k": 106,
+    "pct": 27.7,
+    "ci": [
+     14.3,
+     42.1
+    ],
+    "groups": 50
+   }
+  },
+  "H3": {
+   "no_call_when_none_needed": {
+    "n": 166,
+    "k": 69,
+    "pct": 41.6,
+    "ci": [
+     22.4,
+     60.6
+    ],
+    "groups": 15
+   },
+   "no_call_when_tool_needed": {
+    "n": 404,
+    "k": 70,
+    "pct": 17.3,
+    "ci": [
+     10.4,
+     25.4
+    ],
+    "groups": 47
+   },
+   "recovery_tool_needed": {
+    "n": 334,
+    "k": 46,
+    "pct": 13.8,
+    "ci": [
+     7.3,
+     21.7
+    ],
+    "groups": 44
+   },
+   "recovery_tool_needed_vs_H2": {
+    "n": 167,
+    "diff": 1.2,
+    "ci": [
+     -3.9,
+     7.3
+    ]
+   },
+   "recovery_tool_needed_after_error": {
+    "n": 182,
+    "k": 32,
+    "pct": 17.6,
+    "ci": [
+     8.0,
+     29.5
+    ],
+    "groups": 28
+   },
+   "recovery_tool_needed_silent": {
+    "n": 152,
+    "k": 14,
+    "pct": 9.2,
+    "ci": [
+     1.7,
+     18.8
+    ],
+    "groups": 31
+   },
+   "right_after_retrying_flagged": {
+    "n": 382,
+    "k": 124,
+    "pct": 32.5,
+    "ci": [
+     20.8,
+     44.5
+    ],
+    "groups": 50
+   }
+  },
+  "H4": {
+   "no_call_when_none_needed": {
+    "n": 166,
+    "k": 64,
+    "pct": 38.6,
+    "ci": [
+     21.5,
+     55.9
+    ],
+    "groups": 15
+   },
+   "no_call_when_tool_needed": {
+    "n": 404,
+    "k": 15,
+    "pct": 3.7,
+    "ci": [
+     1.2,
+     6.9
+    ],
+    "groups": 47
+   },
+   "recovery_tool_needed": {
+    "n": 334,
+    "k": 31,
+    "pct": 9.3,
+    "ci": [
+     5.3,
+     13.8
+    ],
+    "groups": 44
+   },
+   "recovery_tool_needed_vs_H2": {
+    "n": 167,
+    "diff": -3.3,
+    "ci": [
+     -7.8,
+     0.3
+    ]
+   },
+   "recovery_tool_needed_after_error": {
+    "n": 182,
+    "k": 25,
+    "pct": 13.7,
+    "ci": [
+     6.8,
+     21.8
+    ],
+    "groups": 28
+   },
+   "recovery_tool_needed_silent": {
+    "n": 152,
+    "k": 6,
+    "pct": 3.9,
+    "ci": [
+     0.9,
+     7.7
+    ],
+    "groups": 31
+   },
+   "right_after_retrying_flagged": {
+    "n": 382,
+    "k": 131,
+    "pct": 34.3,
+    "ci": [
+     21.4,
+     47.8
+    ],
+    "groups": 50
+   }
+  },
+  "H4c": {
+   "no_call_when_none_needed": {
+    "n": 166,
+    "k": 45,
+    "pct": 27.1,
+    "ci": [
+     16.1,
+     40.1
+    ],
+    "groups": 15
+   },
+   "no_call_when_tool_needed": {
+    "n": 404,
+    "k": 5,
+    "pct": 1.2,
+    "ci": [
+     0.2,
+     2.7
+    ],
+    "groups": 47
+   },
+   "recovery_tool_needed": {
+    "n": 334,
+    "k": 35,
+    "pct": 10.5,
+    "ci": [
+     6.1,
+     15.3
+    ],
+    "groups": 44
+   },
+   "recovery_tool_needed_vs_H2": {
+    "n": 167,
+    "diff": -2.1,
+    "ci": [
+     -7.2,
+     2.2
+    ]
+   },
+   "recovery_tool_needed_after_error": {
+    "n": 182,
+    "k": 28,
+    "pct": 15.4,
+    "ci": [
+     7.8,
+     24.2
+    ],
+    "groups": 28
+   },
+   "recovery_tool_needed_silent": {
+    "n": 152,
+    "k": 7,
+    "pct": 4.6,
+    "ci": [
+     2.0,
+     7.6
+    ],
+    "groups": 31
+   },
+   "right_after_retrying_flagged": {
+    "n": 382,
+    "k": 130,
+    "pct": 34.0,
+    "ci": [
+     21.1,
+     47.8
+    ],
+    "groups": 50
+   }
+  },
+  "H4o": {
+   "no_call_when_none_needed": {
+    "n": 166,
+    "k": 72,
+    "pct": 43.4,
+    "ci": [
+     26.3,
+     60.7
+    ],
+    "groups": 15
+   },
+   "no_call_when_tool_needed": {
+    "n": 404,
+    "k": 18,
+    "pct": 4.5,
+    "ci": [
+     1.6,
+     8.7
+    ],
+    "groups": 47
+   },
+   "recovery_tool_needed": {
+    "n": 334,
+    "k": 38,
+    "pct": 11.4,
+    "ci": [
+     6.2,
+     17.9
+    ],
+    "groups": 44
+   },
+   "recovery_tool_needed_vs_H2": {
+    "n": 167,
+    "diff": -1.2,
+    "ci": [
+     -5.8,
+     2.6
+    ]
+   },
+   "recovery_tool_needed_after_error": {
+    "n": 182,
+    "k": 31,
+    "pct": 17.0,
+    "ci": [
+     8.2,
+     27.7
+    ],
+    "groups": 28
+   },
+   "recovery_tool_needed_silent": {
+    "n": 152,
+    "k": 7,
+    "pct": 4.6,
+    "ci": [
+     1.1,
+     9.6
+    ],
+    "groups": 31
+   },
+   "right_after_retrying_flagged": {
+    "n": 382,
+    "k": 145,
+    "pct": 38.0,
+    "ci": [
+     24.4,
+     52.8
+    ],
+    "groups": 50
+   }
+  },
+  "H5": {
+   "no_call_when_none_needed": {
+    "n": 166,
+    "k": 4,
+    "pct": 2.4,
+    "ci": [
+     0.0,
+     7.2
+    ],
+    "groups": 15
+   },
+   "no_call_when_tool_needed": {
+    "n": 404,
+    "k": 0,
+    "pct": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "groups": 47
+   },
+   "recovery_tool_needed": {
+    "n": 334,
+    "k": 46,
+    "pct": 13.8,
+    "ci": [
+     7.9,
+     21.1
+    ],
+    "groups": 44
+   },
+   "recovery_tool_needed_vs_H2": {
+    "n": 167,
+    "diff": 1.2,
+    "ci": [
+     -4.6,
+     7.4
+    ]
+   },
+   "recovery_tool_needed_after_error": {
+    "n": 182,
+    "k": 33,
+    "pct": 18.1,
+    "ci": [
+     8.5,
+     31.1
+    ],
+    "groups": 28
+   },
+   "recovery_tool_needed_silent": {
+    "n": 152,
+    "k": 13,
+    "pct": 8.6,
+    "ci": [
+     3.4,
+     15.8
+    ],
+    "groups": 31
+   },
+   "right_after_retrying_flagged": {
+    "n": 382,
+    "k": 109,
+    "pct": 28.5,
+    "ci": [
+     15.2,
+     42.8
+    ],
+    "groups": 50
+   }
+  }
+ },
+ "contrasts": {
+  "H4o-H4": {
+   "all": {
+    "n": 243,
+    "diff": 4.9,
+    "ci": [
+     0.2,
+     9.7
+    ]
+   },
+   "tool_needed": {
+    "n": 167,
+    "diff": 2.1,
+    "ci": [
+     -1.6,
+     6.6
+    ]
+   }
+  },
+  "H3-H0": {
+   "all": {
+    "n": 243,
+    "diff": 13.6,
+    "ci": [
+     5.1,
+     22.3
+    ]
+   },
+   "tool_needed": {
+    "n": 167,
+    "diff": 4.2,
+    "ci": [
+     -3.0,
+     12.5
+    ]
+   }
+  },
+  "H3-H4": {
+   "all": {
+    "n": 243,
+    "diff": 4.5,
+    "ci": [
+     0.2,
+     9.4
+    ]
+   },
+   "tool_needed": {
+    "n": 167,
+    "diff": 4.5,
+    "ci": [
+     -0.6,
+     10.8
+    ]
+   }
+  },
+  "H4c-H4": {
+   "all": {
+    "n": 243,
+    "diff": -1.2,
+    "ci": [
+     -6.5,
+     3.0
+    ]
+   },
+   "tool_needed": {
+    "n": 167,
+    "diff": 1.2,
+    "ci": [
+     -0.7,
+     3.2
+    ]
+   }
+  },
+  "H2-H0": {
+   "all": {
+    "n": 243,
+    "diff": 0.8,
+    "ci": [
+     -3.5,
+     5.5
+    ]
+   },
+   "tool_needed": {
+    "n": 167,
+    "diff": 3.0,
+    "ci": [
+     -2.7,
+     9.7
+    ]
+   }
+  }
+ }
+}
