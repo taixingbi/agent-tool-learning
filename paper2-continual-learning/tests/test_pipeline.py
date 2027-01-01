@@ -69,3 +69,12 @@ def test_exported_trajectories_match_the_schema():
     for x in open(f):
         e = list(v.iter_errors(json.loads(x)))
         assert not e, e[0].message
+
+
+def test_granite_call_format():
+    import run as R
+    want = ({"name": "f", "arguments": {"a": 1}}, 1)
+    assert R.parse('<|tool_call|>[{"name": "f", "arguments": {"a": 1}}]') == want
+    assert R.parse('<|tool_call|>[{"name": "f", "arguments": {"a": 1}}]<|end_of_text|>') == want
+    assert R.parse('<tool_call>\n{"name": "f", "arguments": {"a": 1}}\n</tool_call>') == want
+    assert R.parse("Which day do you mean?") == (None, 0)

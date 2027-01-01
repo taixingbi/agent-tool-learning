@@ -20,6 +20,7 @@ from src.evaluation.parser import parse_tool_calls  # noqa: E402
 import os; D = Path(os.environ.get("P2_DATA", str((E.ROOT if "E" in globals() else ROOT) / "data/processed/p2")))
 N = {"bfcl": 240, "apibank": 200}
 CHUNK = 60
+GRANITE = "<|tool_call|>"
 
 
 def rd(p):
@@ -46,6 +47,8 @@ def sample(items):
 
 
 def parse(text):
+    if GRANITE in text:                                          # Granite writes <|tool_call|>[{...}] up to the end of the turn
+        text = text.replace(GRANITE, "<tool_call>", 1).split("<|end_of_text|>")[0] + "</tool_call>"
     r = parse_tool_calls(text)
     if r.calls:
         return r.calls[0], len(r.calls)
@@ -84,6 +87,7 @@ def main():
     ap.add_argument("--stage", dest="what", default="first")
     ap.add_argument("--sources", default="toolenv,bfcl,apibank")
     a = ap.parse_args()
+    P.GRANITE = a.agent.startswith("granite")
     from engine import Engine
     items = [i for i in sample(rd(D / "items_public.jsonl")) if i["source"] in a.sources.split(",")]
     by = {i["item_id"]: i for i in items}

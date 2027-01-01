@@ -100,3 +100,7 @@ Raw repair rates of the main run are very low: the 1.5B agent repeated the ident
 
 - **X1, more samples (arm B5):** for items flagged at run time in the three natural sources, four samples at temperature 0.9 with the B3n prompt. Accepted: the first sample that passes `judge`, `agree` or `judge+agree`, in sample order; also the call that at least two samples share (`vote`).
 - **X2, larger agent:** the 7B model's own first attempts that ended in an error are retried once with the B3n prompt (greedy) and once with B1. It has no independent verifier here, so only the `exec` rule is scored.
+
+## Amendment A4 (second agent; written after the Qwen results, before any Granite output)
+
+Granite 3.1 2B now runs as the agent on the in-house requests only (471 natural, 25 with an outage). BFCL and API-Bank are left out because their stored history uses Qwen's call format. Prompts, arms, checker, rules and thresholds stay the same. The checker is now from a **different family** than the agent. Predictions: (a) B4 label precision with the 7B check is again below 80%; (b) the check is more precise than "ran without an error" on B3; (c) no arm repairs more than 35%.
