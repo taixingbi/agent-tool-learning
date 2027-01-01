@@ -2329,3 +2329,12 @@ The v2.0 draft, v1.2 and every earlier record are unchanged; ACL-8 is now spent.
 - **Novelty:** NO-GO as a method (CLEANER, STE); conditional as a measurement study.
 - **Unchanged:** Paper 1's manuscript, results and review materials. BFCL and API-Bank stay evaluation-only.
 - See [final report](paper2-continual-learning/reports/P2_001_final_report.md). *Accepted (pending review).*
+
+**P2-002 · 2027-01-01 · Paper 2: history-aware retry and stronger verification (one local machine; no training, no paid service, no human feedback). Cross-family verification GO; offline training NO-GO now.**
+- **Retry:** self-diagnosis raises recovery from 9.1% to 21.8% (+12.8 [4.5, 21.2]), almost only by giving up calls. No gain on requests that need a tool. CONDITIONAL GO.
+- **Tool removal:** NO-GO; no gain even with the true failure type. **Parameter repair by prompts:** NO-GO.
+- **Verification:** Mistral 24B's approval plus its own matching answer: 28 of 29 right on new requests, 17 of 18 on P2-001's. Approval alone: 60.7% and 40.9%.
+- **Yield:** 6.0 right labels per 100 requests, against 20.5 from Mistral's own answers.
+- **Built:** experience store, offline review page, protocol. No person has reviewed anything; workload numbers use an oracle.
+- **Not run:** the second agent (Granite), for lack of GPU time.
+- See [final report](paper2-continual-learning/reports/P2_002_final_report.md). *Accepted (pending review).*

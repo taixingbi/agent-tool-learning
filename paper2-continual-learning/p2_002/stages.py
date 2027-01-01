@@ -7,6 +7,7 @@ which first attempts were wrong (to simulate a user complaint) and, for the orac
   stages.py retry --agent qwen1.5b --arms H0,H1,...
 """
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -216,12 +217,13 @@ def solve(by, only, base=None):
     out = D / f"{by}_{'p2001' if base else 'first'}.jsonl"
     keep = None
     if only:
-        keep = {k for a in only.split(",") for k, v in flags(a).items() if v} if not base else set(json.loads(Path(only).read_text()))
+        keep = set(json.loads(Path(only).read_text())) if only.endswith(".json") else {k for a in only.split(",") for k, v in flags(a).items() if v}
     if base:
         D = Path(base)
     it = items()
     m = L.Seq(by)
-    jobs = sorted(({"key": k, "prompt": m.render(P.base(i), i["tools"])} for k, i in it.items() if i["source"] == "toolenv" and (keep is None or k in keep)), key=lambda j: j["prompt"])
+    jobs = sorted(({"key": k, "prompt": m.render(P.base(i), i["tools"]), "o": hashlib.sha256(i["list_id"].encode()).hexdigest() if "list_id" in i else ""} for k, i in it.items() if i["source"] == "toolenv" and (keep is None or k in keep)),
+                  key=lambda j: (j["o"] if only and only.endswith(".json") else "", j["prompt"]))          # lists in random order, so a run that is cut short still covers a random part
 
     def go(j):
         r = m.greedy(j["prompt"])

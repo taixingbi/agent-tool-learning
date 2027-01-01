@@ -22,7 +22,9 @@ go $M solve --by $BIG --base $P1 --only $ID
 W=data/processed/p2_002/p2001; mkdir -p $W; for f in public hidden; do ln -sf ../../p2/items_$f.jsonl $W/items_$f.jsonl; done   # these calls run against P2-001's items
 cp data/processed/p2_002/${BIG}_p2001.jsonl $W/
 go env P2_DATA=$W sh $S/observe2.sh ${BIG}_p2001
-go $M check --by $BIG --steps qwen1.5b_first --q overall
+go .venv-p2/bin/python $S/detect.py ids qwen1.5b
+go $M solve --by $BIG --only data/processed/p2_002/unflagged_ids.json
+go sh $S/observe2.sh ${BIG}_first
 echo PART 1 DONE
 go $M first --agent granite2b
 go sh $S/observe2.sh granite2b_first

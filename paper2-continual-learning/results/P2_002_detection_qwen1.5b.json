@@ -1,0 +1,491 @@
+{
+ "agent": "qwen1.5b",
+ "all requests": {
+  "n": 468,
+  "detectors": {
+   "error only": {
+    "alarms": 145,
+    "precision": {
+     "n": 145,
+     "k": 123,
+     "pct": 84.8,
+     "ci": [
+      66.9,
+      100.0
+     ],
+     "groups": 41
+    },
+    "recall": {
+     "n": 243,
+     "k": 123,
+     "pct": 50.6,
+     "ci": [
+      39.5,
+      61.8
+     ],
+     "groups": 59
+    },
+    "silent_recall": {
+     "n": 120,
+     "k": 0,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "groups": 43
+    },
+    "false_alarm_rate": {
+     "n": 225,
+     "k": 22,
+     "pct": 9.8,
+     "ci": [
+      0.0,
+      23.8
+     ],
+     "groups": 57
+    },
+    "right_when_no_alarm": {
+     "n": 323,
+     "k": 203,
+     "pct": 62.8,
+     "ci": [
+      52.9,
+      72.5
+     ],
+     "groups": 65
+    }
+   },
+   "error or 7B says no (the trigger)": {
+    "alarms": 191,
+    "precision": {
+     "n": 191,
+     "k": 149,
+     "pct": 78.0,
+     "ci": [
+      62.6,
+      92.5
+     ],
+     "groups": 50
+    },
+    "recall": {
+     "n": 243,
+     "k": 149,
+     "pct": 61.3,
+     "ci": [
+      50.8,
+      71.4
+     ],
+     "groups": 59
+    },
+    "silent_recall": {
+     "n": 120,
+     "k": 26,
+     "pct": 21.7,
+     "ci": [
+      13.6,
+      31.5
+     ],
+     "groups": 43
+    },
+    "false_alarm_rate": {
+     "n": 225,
+     "k": 42,
+     "pct": 18.7,
+     "ci": [
+      6.6,
+      32.6
+     ],
+     "groups": 57
+    },
+    "right_when_no_alarm": {
+     "n": 277,
+     "k": 183,
+     "pct": 66.1,
+     "ci": [
+      55.8,
+      75.6
+     ],
+     "groups": 63
+    }
+   },
+   "error or 7B answers differently": {
+    "alarms": 283,
+    "precision": {
+     "n": 283,
+     "k": 211,
+     "pct": 74.6,
+     "ci": [
+      63.7,
+      85.2
+     ],
+     "groups": 64
+    },
+    "recall": {
+     "n": 243,
+     "k": 211,
+     "pct": 86.8,
+     "ci": [
+      78.8,
+      94.2
+     ],
+     "groups": 59
+    },
+    "silent_recall": {
+     "n": 120,
+     "k": 88,
+     "pct": 73.3,
+     "ci": [
+      58.3,
+      87.6
+     ],
+     "groups": 43
+    },
+    "false_alarm_rate": {
+     "n": 225,
+     "k": 72,
+     "pct": 32.0,
+     "ci": [
+      18.9,
+      46.8
+     ],
+     "groups": 57
+    },
+    "right_when_no_alarm": {
+     "n": 185,
+     "k": 153,
+     "pct": 82.7,
+     "ci": [
+      70.6,
+      92.4
+     ],
+     "groups": 49
+    }
+   }
+  }
+ },
+ "lists fully answered by mistral24b-4bit": {
+  "n": 468,
+  "detectors": {
+   "error only": {
+    "alarms": 145,
+    "precision": {
+     "n": 145,
+     "k": 123,
+     "pct": 84.8,
+     "ci": [
+      66.9,
+      100.0
+     ],
+     "groups": 41
+    },
+    "recall": {
+     "n": 243,
+     "k": 123,
+     "pct": 50.6,
+     "ci": [
+      39.5,
+      61.8
+     ],
+     "groups": 59
+    },
+    "silent_recall": {
+     "n": 120,
+     "k": 0,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "groups": 43
+    },
+    "false_alarm_rate": {
+     "n": 225,
+     "k": 22,
+     "pct": 9.8,
+     "ci": [
+      0.0,
+      23.8
+     ],
+     "groups": 57
+    },
+    "right_when_no_alarm": {
+     "n": 323,
+     "k": 203,
+     "pct": 62.8,
+     "ci": [
+      52.9,
+      72.5
+     ],
+     "groups": 65
+    }
+   },
+   "error or 7B says no (the trigger)": {
+    "alarms": 191,
+    "precision": {
+     "n": 191,
+     "k": 149,
+     "pct": 78.0,
+     "ci": [
+      62.6,
+      92.5
+     ],
+     "groups": 50
+    },
+    "recall": {
+     "n": 243,
+     "k": 149,
+     "pct": 61.3,
+     "ci": [
+      50.8,
+      71.4
+     ],
+     "groups": 59
+    },
+    "silent_recall": {
+     "n": 120,
+     "k": 26,
+     "pct": 21.7,
+     "ci": [
+      13.6,
+      31.5
+     ],
+     "groups": 43
+    },
+    "false_alarm_rate": {
+     "n": 225,
+     "k": 42,
+     "pct": 18.7,
+     "ci": [
+      6.6,
+      32.6
+     ],
+     "groups": 57
+    },
+    "right_when_no_alarm": {
+     "n": 277,
+     "k": 183,
+     "pct": 66.1,
+     "ci": [
+      55.8,
+      75.6
+     ],
+     "groups": 63
+    }
+   },
+   "error or 7B answers differently": {
+    "alarms": 283,
+    "precision": {
+     "n": 283,
+     "k": 211,
+     "pct": 74.6,
+     "ci": [
+      63.7,
+      85.2
+     ],
+     "groups": 64
+    },
+    "recall": {
+     "n": 243,
+     "k": 211,
+     "pct": 86.8,
+     "ci": [
+      78.8,
+      94.2
+     ],
+     "groups": 59
+    },
+    "silent_recall": {
+     "n": 120,
+     "k": 88,
+     "pct": 73.3,
+     "ci": [
+      58.3,
+      87.6
+     ],
+     "groups": 43
+    },
+    "false_alarm_rate": {
+     "n": 225,
+     "k": 72,
+     "pct": 32.0,
+     "ci": [
+      18.9,
+      46.8
+     ],
+     "groups": 57
+    },
+    "right_when_no_alarm": {
+     "n": 185,
+     "k": 153,
+     "pct": 82.7,
+     "ci": [
+      70.6,
+      92.4
+     ],
+     "groups": 49
+    }
+   },
+   "error or Mistral answers differently": {
+    "alarms": 301,
+    "precision": {
+     "n": 301,
+     "k": 228,
+     "pct": 75.7,
+     "ci": [
+      64.8,
+      85.6
+     ],
+     "groups": 66
+    },
+    "recall": {
+     "n": 243,
+     "k": 228,
+     "pct": 93.8,
+     "ci": [
+      88.4,
+      98.3
+     ],
+     "groups": 59
+    },
+    "silent_recall": {
+     "n": 120,
+     "k": 105,
+     "pct": 87.5,
+     "ci": [
+      77.9,
+      96.3
+     ],
+     "groups": 43
+    },
+    "false_alarm_rate": {
+     "n": 225,
+     "k": 73,
+     "pct": 32.4,
+     "ci": [
+      20.0,
+      46.7
+     ],
+     "groups": 57
+    },
+    "right_when_no_alarm": {
+     "n": 167,
+     "k": 152,
+     "pct": 91.0,
+     "ci": [
+      83.1,
+      97.5
+     ],
+     "groups": 43
+    }
+   },
+   "error, or both answer differently": {
+    "alarms": 261,
+    "precision": {
+     "n": 261,
+     "k": 205,
+     "pct": 78.5,
+     "ci": [
+      66.8,
+      89.2
+     ],
+     "groups": 63
+    },
+    "recall": {
+     "n": 243,
+     "k": 205,
+     "pct": 84.4,
+     "ci": [
+      75.6,
+      92.7
+     ],
+     "groups": 59
+    },
+    "silent_recall": {
+     "n": 120,
+     "k": 82,
+     "pct": 68.3,
+     "ci": [
+      53.7,
+      83.9
+     ],
+     "groups": 43
+    },
+    "false_alarm_rate": {
+     "n": 225,
+     "k": 56,
+     "pct": 24.9,
+     "ci": [
+      11.8,
+      39.7
+     ],
+     "groups": 57
+    },
+    "right_when_no_alarm": {
+     "n": 207,
+     "k": 169,
+     "pct": 81.6,
+     "ci": [
+      71.3,
+      90.8
+     ],
+     "groups": 49
+    }
+   }
+  },
+  "own_answer_right": {
+   "qwen7b-4bit": {
+    "n": 468,
+    "k": 326,
+    "pct": 69.7,
+    "ci": [
+     59.9,
+     78.9
+    ],
+    "groups": 71
+   },
+   "mistral24b-4bit": {
+    "n": 468,
+    "k": 379,
+    "pct": 81.0,
+    "ci": [
+     74.5,
+     87.0
+    ],
+    "groups": 71
+   },
+   "qwen1.5b": {
+    "n": 468,
+    "k": 225,
+    "pct": 48.1,
+    "ci": [
+     39.2,
+     56.9
+    ],
+    "groups": 71
+   }
+  },
+  "labels": {
+   "Mistral's call ran": {
+    "n": 335,
+    "k": 287,
+    "pct": 85.7,
+    "ci": [
+     78.1,
+     91.3
+    ],
+    "groups": 62
+   },
+   "Mistral and 7B make the same call": {
+    "n": 200,
+    "k": 189,
+    "pct": 94.5,
+    "ci": [
+     88.5,
+     98.5
+    ],
+    "groups": 49
+   }
+  }
+ }
+}

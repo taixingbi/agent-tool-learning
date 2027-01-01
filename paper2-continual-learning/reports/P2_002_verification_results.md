@@ -48,7 +48,22 @@ Differences in precision, in points, resampling templates:
 
 ## The same rules on the stored P2-001 corrections
 
-<!--STORED-->
+221 of 471 in-house P2-001 requests were flagged; 173 have a correction that ran. These are different requests, but most new requests reuse P2-001's task templates with new values. So this is a second test, not a fully independent one. The `orders` part of the new set has its own templates and tools: V3-Mistral accepted 9 corrections there, all right, from 3 templates.
+
+| Rule | Precision (pipeline) | 95% CI | Right labels per 100 requests |
+|---|---|---|---|
+| V0 ran without error | 43/173 = 24.9% | 12.6 to 41.6 | 9.1 |
+| V1 7B says yes | 51/104 = 49.0% | 30.9 to 67.4 | 10.8 |
+| V2 Mistral says yes | 36/88 = 40.9% | 25.2 to 63.3 | 7.6 |
+| V3-7B | 13/25 = 52.0% | 20.0 to 94.1 | 2.8 |
+| V3-mixed | 13/21 = 61.9% | 27.6 to 100 | 2.8 |
+| Match with Mistral's own answer only | 19/24 = 79.2% | 50.0 to 100 | 4.0 |
+| **V3-Mistral** | **17/18 = 94.4%** | 77.8 to 100 | 3.6 |
+| Mistral's own answer, call ran | 101/129 = 78.3% | 59.5 to 90.5 | 21.4 |
+
+- **V3-Mistral replicates:** 94.4% here, 96.6% on new requests, together 45 of 47.
+- **Mistral's yes alone does not:** here it is no better than the 7B's yes. The gain of V2 over V1 on new requests should not be relied on.
+- Matching alone is weaker here than on new requests, so the yes/no check still adds something on top of a match.
 
 ## Against simply asking the stronger model
 
@@ -63,7 +78,22 @@ Same 191 flagged requests. "Call ran" counts only answers that could be used as 
 
 Including answers without a call, Mistral is right on 153 of 191 (80.1%) and the 7B on 125 (65.4%).
 
+**All 468 new requests, flagged or not.** Mistral's own answer is right on 81.0% (379), the 7B's on 69.7% (326), the agent's on 48.1% (225). Where Mistral and the 7B make the same call and it runs, it is right in **189 of 200 (94.5%, 88.5 to 98.5)**, which is 40 right labels per 100 requests.
+
 V3-Mistral already needs Mistral's own answer, so the self-correction step adds cost and loses labels. Two models agreeing on their own answers gives about twice as many right labels at similar precision, with no retry at all.
+
+## An independent answer also detects failures better (exploratory)
+
+Found after seeing the results. An alarm is raised when the call fails or the condition holds.
+
+| Alarm | Failures caught (243) | Silent failures caught (120) | Right attempts wrongly flagged (225) | Right when no alarm |
+|---|---|---|---|---|
+| Error only | 50.6% | 0% | 9.8% | 62.8% |
+| 7B says no (the trigger used) | 61.3% | 21.7% | 18.7% | 66.1% |
+| 7B answers differently | 86.8% | 73.3% | 32.0% | 82.7% |
+| Mistral answers differently | **93.8%** | **87.5%** | 32.4% | **91.0%** |
+
+Source: `results/P2_002_detection_qwen1.5b.json`.
 
 ## Which wrong corrections still get through
 
