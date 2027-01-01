@@ -97,7 +97,14 @@ def te_gold(item, gold, call):
         v = env.validate_task()
         return all(c["passed"] for c in v["checks"] if c["name"] in WRITE | {"no_unintended_changes"})
     if h.get("semantic"):
-        return any(call_matches(sp, call["name"], call["arguments"]) for sp in h["semantic"])
+        if any(call_matches(sp, call["name"], call["arguments"]) for sp in h["semantic"]):
+            return True
+        o = steps[0]                                      # A2: different arguments, same answer (e.g. "March so far" ending on the 31st)
+        if call["name"] != o["tool"]:
+            return False
+        ro = _env(gold).execute_tool(o["tool"], o["arguments"])
+        cut = lambda x: {k: v for k, v in x.items() if k not in s["effective_arguments"]}  # noqa: E731
+        return "error" not in ro and bool(cut(r)) and cut(r) == cut(ro)
     for alt in [h["oracle"]["steps"]] + [a["steps"] for a in h["alternatives"]]:
         if len(alt) != 1:
             continue

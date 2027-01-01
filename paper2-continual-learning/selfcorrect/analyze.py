@@ -14,6 +14,7 @@ ARMS = ("B1", "B2", "B3n", "B3")
 ORDER = ("B3", "B3n", "B2", "B1")
 RULES = ("exec", "self", "judge", "agree", "judge+agree")
 NB = 2000
+TEXT = {"post_tweet", "send_message", "comment", "create_ticket", "resolve_ticket", "edit_ticket", "echo", "add_contact", "contact_customer_support"}
 
 
 def rd(n):
@@ -216,6 +217,10 @@ def main(agent):
     rows = load(agent)
     nat = [r for r in rows if not r["injected"]]
     out = {"agent": agent, "natural_pooled": block(nat), **{s: block([r for r in nat if r["source"] == s]) for s in ("toolenv", "bfcl", "apibank") if any(r["source"] == s for r in nat)}}
+    hard = [r for r in nat if not (r["source"] == "bfcl" and r["gt"] in TEXT)]
+    b = block(hard)
+    out["without_free_text_tools"] = {"items": len(hard), "first_attempt": b["first_attempt"], "labels_B3": b["labels"]["B3"], "b4": {u: {k: b["b4"][u][k] for k in ("n", "k", "pct", "ci")} for u in RULES},
+                                      "primary": b["primary_judge_minus_exec_B3"]}
     inj = [r for r in rows if r["injected"]]
     if inj:
         out["injected_outages"] = {"items": len(inj), "first_right": sum(r["first"]["ok"] for r in inj), "first_right_but_error": sum(r["first"]["ok"] and r["err"] for r in inj),

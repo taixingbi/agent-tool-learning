@@ -87,3 +87,9 @@ A smoke test on 18 items (12 with a recovery attempt; they remain in the sample)
 - **B3n (new arm)**: the same note without a diagnosis. It separates the value of the failure evidence from the value of the diagnosis.
 
 B4 tries B3, B3n, B2, B1 in that order. The five acceptance rules apply to corrections that are tool calls; corrections that end in "no tool call" cannot be checked by execution and are reported separately.
+
+## Amendment A2 (after first attempts were scored, before any recovery attempt)
+
+Reading 26 first attempts labelled wrong showed one label fault: in the expense tasks a call with different arguments but the **identical result** (for example "March so far" ending on 31 instead of 11 March) was wrong. The plan defines right as "same outcome", so such calls now count as right. Three of 496 labels changed.
+
+Added check: BFCL tools that write free text (`post_tweet`, `send_message`, `comment`, `create_ticket`, `resolve_ticket`, and similar) are judged by exact text, which is stricter than a user would be. Results are also given without them.
