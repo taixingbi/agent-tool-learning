@@ -190,7 +190,7 @@ def check(by, stems, qs, base=None, arms=None, only=None):
     import local as L
     global D
     out = D / f"check_{by}{'_p2001' if base else ''}.jsonl"
-    keep = {k for k, v in flags(only).items() if v} if only else None
+    keep = None if not only else set(json.loads(Path(only).read_text())) if only.endswith(".json") else {k for k, v in flags(only).items() if v}
     if base:
         D = Path(base)
     it = items()
