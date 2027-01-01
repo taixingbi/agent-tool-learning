@@ -274,6 +274,8 @@ def execute(item, gold, call, prior=()):
         return obs("no_call")
     if not isinstance(call.get("arguments"), dict) or not isinstance(call.get("name"), str):
         return obs("error", None, "malformed tool call: expected a name and a JSON object of arguments")
+    if item["source"] == "toolenv" and call["name"] not in {t["function"]["name"] for t in item["tools"]}:      # P2-002: shorter candidate lists
+        return obs("error", None, f"unknown tool '{call['name']}'")
     o = EXEC[item["source"]](item, gold, call, prior)
     s = o["result"] if isinstance(o["result"], str) else json.dumps(o["result"], ensure_ascii=False, default=str)
     o["result"] = None if o["result"] is None else s[:MAXLEN] + (" ...[truncated]" if len(s) > MAXLEN else "")
@@ -282,6 +284,8 @@ def execute(item, gold, call, prior=()):
 
 def judge_gold(item, gold, call):
     if call is not None and (not isinstance(call.get("arguments"), dict) or not isinstance(call.get("name"), str)):
+        return False
+    if call is not None and item["source"] == "toolenv" and call["name"] not in {t["function"]["name"] for t in item["tools"]}:
         return False
     return bool(GOLD[item["source"]](item, gold, call))
 
