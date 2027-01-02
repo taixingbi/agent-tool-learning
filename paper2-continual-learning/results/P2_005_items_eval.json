@@ -1,0 +1,24 @@
+{
+ "seed": 70001,
+ "dropped": {
+  "seen before": 10
+ },
+ "counts": {
+  "fresh": 331,
+  "orders": 78
+ },
+ "no_tool": {
+  "fresh": 60,
+  "orders": 24
+ },
+ "templates": {
+  "fresh": 65,
+  "orders": 12
+ },
+ "candidate_lists": 22,
+ "sha256": {
+  "items_public.jsonl": "9ec07fa045e37affb63ea5143551cd17cdf3075a75f76496c2929847b44f79e9",
+  "items_hidden.jsonl": "e953a8e0e3f1dd8d6b70edc9574efb145984d264ff0ceae9cffde825371fc482"
+ },
+ "reference_calls_that_fail": []
+}
