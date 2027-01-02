@@ -47,3 +47,14 @@ The old name remains on purpose in:
 
 - **Scripts that use the gpu-node-1 folder** (`Makefile` `REMOTE`, `scripts/`, `paper1-post-training/`). Several are pinned by sha256 in freeze files, and the node's virtual environment and checkpoints live under that path.
 - **Historical records:** decisions, reports, run logs and result files, including the `items_file` paths in `results/ACL2_analysis.json` and `results/ACL4_secondary_seed43_registered.json`.
+
+## Repository rename (2027-01-01)
+
+| Item | Old | New |
+|---|---|---|
+| GitHub repository | `taixingbi/agent-tool-learning` | `taixingbi/agent-tool-lab` |
+| Workstation folder | `platform7-RL/agent-tool-learning` | `platform7-RL/agent-tool-lab` |
+| Python project name, Docker image tag | `agent-tool-learning` | `agent-tool-lab` |
+| Folder on gpu-node-1 | `~/grpo-tool-calling` | **unchanged** |
+
+The anonymization filters in `scripts/d113/make_bundle.py` and `scripts/d115/make_bundle.py` now match both names. Historical records (decisions, reports, logs, results) keep the old name.

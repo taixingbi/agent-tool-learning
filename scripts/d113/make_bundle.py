@@ -23,8 +23,8 @@ P = "data/processed/pt/"
 ITEMS = [P + f for f in ("acl8/cal.jsonl", "acl9/holdout.jsonl", "acl7/holdout.jsonl", "acl7/cal.jsonl", "d110/apibank_test.jsonl", "d110/apibank_cal.jsonl")]
 TRAIN = [P + f"d113/train_{s}.jsonl" for s in ("s3", "s4", "s5")]
 DROP_ROW = {"raw", "alias", "latency_a", "provisional"}
-SCRUB = [(r"/Volumes/kingston/[^\s\"')]*", "<path>"), (r"/Users/[^\s\"')]*", "<path>"), (r"/home/[^\s\"')]*", "<path>"), (r"gpu-node-[12]", "gpu-node"), (r"grpo-tool-calling", "project"), (r"taixingbi/agent-tool-learning", "anonymous/repo")]
-IDENT = re.compile(r"taixing|bitaihang|kingston|/Users/|/home/|gpu-node-\d|grpo-tool-calling|agent-tool-learning|platform7|github\.com/|hf_[A-Za-z0-9]{20}|AKIA[0-9A-Z]{12}|ssh |@gmail", re.I)
+SCRUB = [(r"/Volumes/kingston/[^\s\"')]*", "<path>"), (r"/Users/[^\s\"')]*", "<path>"), (r"/home/[^\s\"')]*", "<path>"), (r"gpu-node-[12]", "gpu-node"), (r"grpo-tool-calling", "project"), (r"taixingbi/agent-tool-(?:learning|lab)", "anonymous/repo")]
+IDENT = re.compile(r"taixing|bitaihang|kingston|/Users/|/home/|gpu-node-\d|grpo-tool-calling|agent-tool-(?:learning|lab)|platform7|github\.com/|hf_[A-Za-z0-9]{20}|AKIA[0-9A-Z]{12}|ssh |@gmail", re.I)
 
 REPRO = '''"""Recompute every D-113 contrast from the stored outputs and compare it with the stored analysis. CPU only, numpy only, about 5 minutes on 6 cores.
   python reproduce.py            # exit code 0 = every number matches

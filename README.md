@@ -1,4 +1,4 @@
-# agent-tool-learning
+# agent-tool-lab
 
 **Agent Tool Calling Post-Training with Supervised Fine-Tuning and Group Relative Policy Optimization**
 
@@ -14,7 +14,7 @@ The focus is training and evaluation, not a new agent framework.
 - Base model: `Qwen/Qwen2.5-1.5B-Instruct`, with 7B as a scaling check.
 - Compute: one RTX 3090 (`gpu-node-1`).
 
-**Research program (D-112).** The repository was renamed from `grpo-tool-calling` to `agent-tool-learning` on 2026-12-30 (canonical URL: <https://github.com/taixingbi/agent-tool-learning>). It covers two papers:
+**Research program (D-112).** The repository was renamed from `grpo-tool-calling` to `agent-tool-learning` on 2026-12-30, and to `agent-tool-lab` on 2027-01-01 (canonical URL: <https://github.com/taixingbi/agent-tool-lab>). It covers two papers:
 
 - **Paper 1 — Offline Tool Routing Optimization:** prompt optimization, threshold calibration, SFT, GRPO, hidden regression and distribution-dependent rankings. Experiments are complete (D-114). ACL draft v3.4 is ready for professor review (D-116); submission waits for a human label check and other author decisions. See `reports/D116_final_report.md`.
 - **Paper 2 — Online Continual Learning for Tool Routing:** continual feedback learning, prompt and skill adaptation, continual post-training, catastrophic forgetting and regression evaluation. Not started.

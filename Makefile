@@ -1,4 +1,4 @@
-# agent-tool-learning. CPU targets by default. GPU targets run on gpu-node-1 only inside an
+# agent-tool-lab. CPU targets by default. GPU targets run on gpu-node-1 only inside an
 # explicitly opened window (gpu-window-open stops the shared vLLM service and needs approval).
 # No target uses a paid API.
 PY ?= .venv/bin/python
@@ -34,10 +34,10 @@ dataset-audit:      ## writes results/P0_dataset_audit_stats.json
 	$(PYI) scripts/dataset_audit.py
 
 docker-cpu:
-	docker build --target cpu -t agent-tool-learning:cpu .
+	docker build --target cpu -t agent-tool-lab:cpu .
 
 docker-test: docker-cpu
-	docker run --rm -v "$(CURDIR)/data:/work/data" agent-tool-learning:cpu
+	docker run --rm -v "$(CURDIR)/data:/work/data" agent-tool-lab:cpu
 
 # ---- Phase 1 (CPU) ------------------------------------------------------------------------
 setup-bfcl:         ## official BFCL scorer in its own venv (bfcl_eval pins numpy 1.26)

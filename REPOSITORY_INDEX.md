@@ -1,6 +1,6 @@
 # Repository index
 
-Repository: `agent-tool-learning` (formerly `grpo-tool-calling`; renamed 2026-12-30, D-112). Paper 1 is Offline Tool Routing Optimization; Paper 2 is Online Continual Learning for Tool Routing. Old-name paths that remain on purpose are listed in [reports/MIGRATION_MAP.md](reports/MIGRATION_MAP.md#repository-rename-d-112-2026-12-30).
+Repository: `agent-tool-lab` (formerly `grpo-tool-calling`, renamed `agent-tool-learning` on 2026-12-30, D-112; renamed `agent-tool-lab` on 2027-01-01). Paper 1 is Offline Tool Routing Optimization; Paper 2 is Online Continual Learning for Tool Routing. Old-name paths that remain on purpose are listed in [reports/MIGRATION_MAP.md](reports/MIGRATION_MAP.md#repository-rename-d-112-2026-12-30).
 
 | Research unit | Status | Index | Code | Reports | Results | Decisions |
 |---|---|---|---|---|---|---|

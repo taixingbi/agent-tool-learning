@@ -54,7 +54,7 @@ def test_archive_sources_hold_no_review_material(builder):
 
 
 def test_scrub_removes_identifying_strings(builder):
-    t = builder.scrub("/Volumes/kingston/a/b /Users/x/y gpu-node-1 taixingbi/agent-tool-learning")
+    t = builder.scrub("/Volumes/kingston/a/b /Users/x/y gpu-node-1 taixingbi/agent-tool-learning taixingbi/agent-tool-lab")
     assert not builder.IDENT.search(t)
 
 
@@ -73,7 +73,7 @@ def test_numbers_and_tables_regenerate_byte_for_byte(tmp_path):
 
 def test_manuscript_is_anonymous_and_every_citation_exists():
     tex = "\n".join(p.read_text() for p in sorted(PAPER.rglob("*.tex")))
-    assert not re.search(r"taixing|taihang|kingston|gpu-node|platform7|agent-tool-learning", tex, re.I)
+    assert not re.search(r"taixing|taihang|kingston|gpu-node|platform7|agent-tool-(?:learning|lab)", tex, re.I)
     bib = (PAPER / "references.bib").read_text()
     keys = set(re.findall(r"@\w+\{([^,\s]+),", bib))
     cited = {k.strip() for g in re.findall(r"\\cite\w*\*?(?:\[[^\]]*\])*\{([^}]+)\}", tex) for k in g.split(",")}

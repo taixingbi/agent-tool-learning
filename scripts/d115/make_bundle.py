@@ -33,8 +33,8 @@ ITEMS = [P + f for f in ("acl8/cal.jsonl", "acl9/holdout.jsonl", "acl7/holdout.j
 TRAIN = [P + f"d113/train_{s}.jsonl" for s in ("s3", "s4", "s5")] + [P + "acl1/train_std.jsonl", P + "acl1/train_hn.jsonl"]
 DROP_ROW = {"raw", "alias", "latency_a", "provisional"}
 FORBIDDEN = re.compile(r"(^|/)(key\.json|ai_[^/]*|packet[^/]*|D113_ai_[^/]*)$")
-SCRUB = [(r"/Volumes/kingston/[^\s\"')]*", "<path>"), (r"/Users/[^\s\"')]*", "<path>"), (r"/home/[^\s\"')]*", "<path>"), (r"gpu-node-?[12]?", "gpu-host"), (r"grpo-tool-calling", "project"), (r"taixingbi/agent-tool-learning", "anonymous/repo")]
-IDENT = re.compile(r"taixing|taihang|kingston|/Users/|/home/|gpu-node|grpo-tool-calling|agent-tool-learning|platform7|github\.com/(?!ShishirPatil|AlibabaResearch|HowieHwong|huggingface|vllm)|hf_[A-Za-z0-9]{20}|AKIA[0-9A-Z]{12}|751605536513|\bssh [^-]|@gmail|(?<![=\d.])(?:\d{1,3}\.){3}\d{1,3}\b(?<!127\.0\.0\.1)(?<!0\.0\.0\.0)", re.I)
+SCRUB = [(r"/Volumes/kingston/[^\s\"')]*", "<path>"), (r"/Users/[^\s\"')]*", "<path>"), (r"/home/[^\s\"')]*", "<path>"), (r"gpu-node-?[12]?", "gpu-host"), (r"grpo-tool-calling", "project"), (r"taixingbi/agent-tool-(?:learning|lab)", "anonymous/repo")]
+IDENT = re.compile(r"taixing|taihang|kingston|/Users/|/home/|gpu-node|grpo-tool-calling|agent-tool-(?:learning|lab)|platform7|github\.com/(?!ShishirPatil|AlibabaResearch|HowieHwong|huggingface|vllm)|hf_[A-Za-z0-9]{20}|AKIA[0-9A-Z]{12}|751605536513|\bssh [^-]|@gmail|(?<![=\d.])(?:\d{1,3}\.){3}\d{1,3}\b(?<!127\.0\.0\.1)(?<!0\.0\.0\.0)", re.I)
 DIRS = ["", "scripts", "paper1-tool-routing", "paper1-tool-routing/scripts", "paper1-post-training/data", "paper1-post-training/benchmark", "paper1-post-training/acl", "paper1-post-training/eval", "paper1-post-training/train"]
 
 REPRO = r'''"""Recompute the paper's intervention results from stored model outputs, and regenerate every number and table. CPU only.

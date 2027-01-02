@@ -63,7 +63,7 @@ def test_no_internal_names_in_the_manuscript():
 
 def test_anonymous_and_every_citation_exists():
     t = tex()
-    assert not re.search(r"taixing|taihang|kingston|gpu-node|platform7|agent-tool-learning", t, re.I)
+    assert not re.search(r"taixing|taihang|kingston|gpu-node|platform7|agent-tool-(?:learning|lab)", t, re.I)
     keys = set(re.findall(r"@\w+\{([^,\s]+),", (PAPER / "references.bib").read_text()))
     cited = {k.strip() for g in re.findall(r"\\cite\w*\*?(?:\[[^\]]*\])*\{([^}]+)\}", t) for k in g.split(",")}
     assert cited and cited <= keys
