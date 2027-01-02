@@ -44,6 +44,7 @@ Both are kept as they are.
 - **final confirmation done (D-095):** C1 confirmed; C2 reversed; C3 small call-shift gain; C4 / C5 no difference ([PT_final_confirmation_results.md](reports/PT_final_confirmation_results.md));
 - **next:** manuscript drafting from evidence v0.4, after review (no further experiments planned) |
 | Paper 2 — Online Continual Learning for Tool Routing (formerly Paper 3) | feedback, online updates, new tools, drift, forgetting, regression prevention | Planned, **not started**: [PAPER2_roadmap.md](reports/PAPER2_roadmap.md) |
+| Paper 2, first stage — Learning from verified self-correction | can an agent repair its own tool calls and learn from the repairs | P2-001 to P2-004 done; P2-005 proposed: [roadmap](paper2-continual-learning/ROADMAP.md) |
 
 Naming map: [reports/MIGRATION_MAP.md](reports/MIGRATION_MAP.md). Repository index: [REPOSITORY_INDEX.md](REPOSITORY_INDEX.md).
 

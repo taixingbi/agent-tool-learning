@@ -2,9 +2,9 @@
 
 Can a tool-using agent collect its own training data? It makes a wrong tool call, corrects it, a checker accepts the correction, and the pair (request, corrected first call) is stored for training, so that the next first call is right.
 
-**Status (P2-003):** wrong calls can be found, but a small agent rarely repairs them. Comparing with a larger model's own answer catches 96% of failures on new requests. Telling the 1.5B agent which parameter is wrong, with evidence, raises its repairs only from 8.4% to 12.6%. A 7B agent gained more, on too few cases to conclude. Reuse of stored repairs was not tested. **Do not start offline training.** Start with the [P2-003 final report](reports/P2_003_final_report.md).
+**Status (P2-004):** evidence about which parameter is wrong helps a 7B agent repair its calls: 3.9% to 25.0%, a gain of 21.1 points [7.1, 44.7]. But the evidence comes from a stronger model whose own answer was right for 84% of the same requests, so using that answer directly works better. Comparing the two models' answers finds 92% of failures. The full check of corrections and the reuse of repairs are not tested yet. **Do not start offline training.** Start with the [P2-004 final report](reports/P2_004_final_report.md).
 
-No model was trained in P2-001, P2-002 or P2-003. Paper 1 is unchanged.
+No model was trained in P2-001 to P2-004. Paper 1 is unchanged.
 
 ## Pipeline
 
@@ -19,6 +19,17 @@ request -> first call -> execution -> error, or checker says no?
 The hidden reference is used only to score the results. It never reaches the agent or the checker.
 
 ## Reports
+
+**P2-004**
+
+| Report | Content |
+|---|---|
+| [Final report](reports/P2_004_final_report.md) | Eleven decisions, limits, next step |
+| [Model capability](reports/P2_004_model_capability.md) | 7B and 24B on the same requests and failures |
+| [Parameter repair](reports/P2_004_parameter_recovery.md) | Registered results, oracle arms, baselines |
+| [Verification](reports/P2_004_verification.md) | Finding failures; which corrections to accept |
+| [Experience reuse](reports/P2_004_experience_reuse.md) | Not run; what is ready |
+| [Analysis plan](reports/P2_004_analysis_plan.md) | Rules, predictions and one amendment |
 
 **P2-003**
 
@@ -68,6 +79,7 @@ The hidden reference is used only to score the results. It never reaches the age
 
 | `p2_002/` | P2-002: requests, model stages, analyses; `run_gpu.sh` runs every model stage |
 | `p2_003/` | P2-003: new requests, evidence hints, retries, analyses, review packet |
+| `p2_004/` | P2-004: new requests, eight retry arms, guarded model runner, analyses, empty-field rule, reuse experiment (not run) |
 | `experience/` | Experience store, review page, loading and checks |
 
 ## Run it
@@ -86,6 +98,10 @@ sh paper2-continual-learning/p2_002/run_gpu.sh 2359
 # P2-003, analyses from stored outputs (the order of the model stages is in p2_003/run_small.sh and p2_003/big.py)
 .venv-p2/bin/python paper2-continual-learning/p2_003/recovery.py qwen1.5b
 .venv-p2/bin/python paper2-continual-learning/p2_003/verify.py qwen1.5b
+# P2-004: window2.sh runs the model stages (STOP and MID are clock times; it refuses to start beside another GPU job); then the analyses
+sh paper2-continual-learning/p2_004/window2.sh 2342 2315
+.venv-p2/bin/python paper2-continual-learning/p2_004/scores.py recovery
+.venv-p2/bin/python paper2-continual-learning/p2_004/scores.py verification
 ```
 
 `.venv-p2` is Python 3.12 with `mlx-lm` 0.32.2, `numpy`, `jsonschema` and `pytest`. `.venv-bfcl` holds the BFCL package. Model outputs and training rows go to `data/processed/p2/` and are not committed. API-Bank's code must be downloaded to `data/raw/p2_apibank/`; see the benchmark report.

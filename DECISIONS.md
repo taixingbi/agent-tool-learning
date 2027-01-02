@@ -2348,3 +2348,13 @@ The v2.0 draft, v1.2 and every earlier record are unchanged; ACL-8 is now spent.
 - **Yield:** 4.8 genuine repairs per 100 requests.
 - **Not run:** Granite, oracle arms, advice-only arm, reuse of stored repairs. The computer restarted after a kernel panic and about 75 minutes were lost.
 - See [final report](paper2-continual-learning/reports/P2_003_final_report.md). *Accepted (pending review).*
+
+**P2-004 · 2027-01-01 · Paper 2: stronger agents, evidence and experience (one local machine; no training, no distillation, no paid service, no GPU node, no human feedback). Evidence-guided repair GO for the 7B agent; detection GO; verification and reuse INCONCLUSIVE (not run); offline training NO-GO now.**
+- **Repair (registered, 98.3% intervals):** evidence adds 21.1 points [7.1, 44.7] for Qwen 7B (5 to 32 of 128 failures). With the truly wrong parameters named: +29.8 [13.2, 58.0] for Qwen 7B, +29.3 [2.3, 53.8] for Mistral 24B on 41 of the same failures.
+- **Strong baseline:** Mistral's own answer, which the evidence is built from, was right for 107 of those 128 requests. Repair costs more and fixes less.
+- **Limits of repair:** perfect naming adds only 4.7 points [0.0, 11.1]. Date failures: 0 of 38 repaired.
+- **Detection:** a different answer from Mistral catches 73 of 79 failures of the 7B agent, with 28.1% false alarms.
+- **Exploratory:** removing empty optional fields, without a model, fixed 21 of 168 failures and broke none of 543 first attempts.
+- **Not run:** the registered check V3, experience reuse, R0, R2, R3, R5, second samples, Mistral's own failures. The GPU was shared with another project; P2-004 had 85 minutes.
+- **Also:** the repository was renamed from `agent-tool-learning` to `agent-tool-lab`.
+- See [final report](paper2-continual-learning/reports/P2_004_final_report.md). *Accepted (pending review).*
