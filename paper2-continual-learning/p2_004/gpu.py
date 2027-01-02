@@ -149,7 +149,10 @@ def select(d, source, scope):
 
 
 def retry_jobs(d, it, source, arm, s, scope, diag=None):
-    ids, first, big, wp = select(d, source, scope)
+    ids, first, big, wp = select(d, source, "param" if scope.endswith(".json") else scope)
+    if scope.endswith(".json"):                                                              # a fixed sample of the failures
+        keep = set(json.loads((DATA / d / scope).read_text()))
+        ids = [k for k in ids if k in keep]
     jobs = []
     for k in ids:
         if arm in ("R3", "R4") and k not in big:
@@ -177,6 +180,11 @@ def run(e, g, model, task):
         source, arms, samples, scope = a
         for s in map(int, samples.split(",")):
             for arm in arms.split(","):
+                if "+" in arm:                                                               # R1+R6: all arms of a request run together, so an early stop leaves complete pairs
+                    js = [j for x in arm.split("+") for j in retry_jobs(d, it, source, x, s, scope)]
+                    if not stage(D / f"{name(model, source)}.jsonl", sorted(js, key=lambda j: (j["l"], j["key"])), lambda x, s=s: act(e, x, TEMP, 101 + s), g, c):
+                        return False
+                    continue
                 diag = None
                 if arm == "R2":
                     first = by(d, f"{source}_first_obs")

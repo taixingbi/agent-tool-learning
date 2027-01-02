@@ -107,3 +107,15 @@ Another project uses the same Mac. After the crash at 18:16 both projects agreed
 Arms that do not run are reported as not run. Paired analyses use requests that have both arms.
 
 **Safety limits:** stop if free memory is below 12%, memory pressure is critical, swap grows by 2.5 GB, the processor is throttled below 70%, or another GPU job appears. One model at a time. No training, paid service, remote node or human feedback.
+
+## Amendment 1 (22:42 on 1 January, before any retry was scored)
+
+Known at this point: Qwen 7B's first attempts (168 parameter failures, 41 on S2 and 127 on S3) and the speed of both models. No retry had been generated when the change was decided.
+
+Mistral needs 8 to 12 seconds per request, about twice the plan. In the planned order it would have finished R1 but not R6, so no pair would exist. Changes:
+
+- All arms of one request now run together, so an early stop leaves complete pairs.
+- Mistral repairs the 41 S2 failures first. It then answers the S3 failures (needed for Qwen 7B's R4). Then it repairs a fixed sample of 40 S3 failures: 18 of 18 templates, chosen by a hash of the request id.
+- The Mistral phase ends at 23:15 instead of 23:05.
+
+Hypotheses, arms, outcomes, intervals and decision rules are unchanged. P3 will have fewer requests than P1 and P2.
