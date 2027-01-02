@@ -4,6 +4,7 @@ c    collection: every in-house request of P2-001 to P2-004 that Qwen 7B has ans
 dev  a part of P2-004's S4 (never answered by any model): known families and templates only. Used to choose the memory format; never in the final results.
 ev   final evaluation: new requests, seed 70001. Settings: seen template, unseen template, unseen family, unseen tools, control families."""
 import collections
+import importlib.util
 import json
 import os
 import re
@@ -16,12 +17,14 @@ if os.environ.get("PYTHONHASHSEED") != "0":
 P2 = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(P2 / "p2_002"))
 import build as B  # noqa: E402
+_s = importlib.util.spec_from_file_location("p2_005_settings", P2 / "p2_005/settings.py")
+T5 = importlib.util.module_from_spec(_s)
+_s.loader.exec_module(T5)
+HELD, CONTROL, words, setting = T5.HELD, T5.CONTROL, T5.words, T5.setting
 
 DATA = P2.parent / "data/processed"
 OUT, Q, M = DATA / "p2_005", "qwen7b-4bit", "mistral24b-4bit"
 EX, OR, SEED = "p4h_train", "p4h_dev", 70001
-HELD = ("B4_metric_entity_resolution", "H08_unit_write", "X1_timezone_answer", "D3_calendar_read_vs_write")          # never in the bank
-CONTROL = ("A1_service_status", "A2_incident_lookup", "B2_arithmetic", "D2_metrics_vs_logs", "F2_required_missing", "F3_optional_missing", "G3_missing_record", "H01_id_lookup", "H07_tz_write")          # at most 3 failures each before P2-005
 SOURCES = (("p2", ("collect",)), ("p2_002", ("fresh",)), ("p2_004/s2", ("fresh",)), ("p2_004/s3", ("fresh",)))          # in the order Qwen 7B saw them
 PLAN = [("B3_relative_date_event", (0, 1), 10), ("B5_email_filter_extraction", (0, 1), 10), ("H2_redundant_avoidance", (1,), 8), ("E2_no_suitable_tool", (0, 1), 4), ("G2_invalid_arg_recovery", (0,), 5), ("H1_cheap_vs_expensive", (0, 1), 5),
         ("H03_date_count", (0, 1, 2, 3), 8, EX), ("H04_aggregate_period", (0, 1, 2, 3), 6, EX), *[(f, (0, 1, 2, 3), 5, EX) for f in ("H09_clarify_missing", "H12_read_not_write", "H13_no_tool_context")],
@@ -32,18 +35,6 @@ PLAN = [("B3_relative_date_event", (0, 1), 10), ("B5_email_filter_extraction", (
         ("H01_id_lookup", (0, 1, 2, 3), 2, EX), ("H07_tz_write", (0, 1, 2, 3), 3, EX)]
 rd = lambda p: [json.loads(x) for x in open(p)] if Path(p).exists() else []  # noqa: E731
 wr = lambda p, R: Path(p).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in R))  # noqa: E731
-words = lambda s: set(re.findall(r"[a-z0-9@.:-]+", s.lower()))  # noqa: E731
-
-
-def setting(family, group, split):
-    """Which question a request answers. Decided by its origin only."""
-    if split == "orders":
-        return "unseen tools"
-    if family in HELD:
-        return "unseen family"
-    if family in CONTROL:
-        return "control"
-    return "unseen template" if group.endswith(".t3") and group.count(".") == 1 else "seen template"
 
 
 def ref(h):
