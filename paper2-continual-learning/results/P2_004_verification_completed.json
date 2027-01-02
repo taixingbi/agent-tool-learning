@@ -1,0 +1,671 @@
+{
+ "qwen7b-4bit:s2": {
+  "pool": "all requests",
+  "requests": 271,
+  "right": {
+   "n": 271,
+   "k": 192,
+   "pct": 70.8,
+   "ci": [
+    60.9,
+    80.6
+   ],
+   "groups": 71
+  },
+  "other_right": {
+   "n": 271,
+   "k": 222,
+   "pct": 81.9,
+   "ci": [
+    75.5,
+    88.1
+   ],
+   "groups": 71
+  },
+  "detection": {
+   "error": {
+    "alarms": 35,
+    "precision": {
+     "n": 35,
+     "k": 23,
+     "pct": 65.7,
+     "ci": [
+      33.3,
+      100.0
+     ],
+     "groups": 12
+    },
+    "recall": {
+     "n": 79,
+     "k": 23,
+     "pct": 29.1,
+     "ci": [
+      13.0,
+      44.6
+     ],
+     "groups": 31
+    },
+    "silent_recall": {
+     "n": 56,
+     "k": 0,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "groups": 27
+    },
+    "false_alarm_rate": {
+     "n": 192,
+     "k": 12,
+     "pct": 6.2,
+     "ci": [
+      0.0,
+      15.5
+     ],
+     "groups": 61
+    },
+    "missed_rate": {
+     "n": 79,
+     "k": 56,
+     "pct": 70.9,
+     "ci": [
+      55.4,
+      87.0
+     ],
+     "groups": 31
+    }
+   },
+   "different answer": {
+    "alarms": 127,
+    "precision": {
+     "n": 127,
+     "k": 73,
+     "pct": 57.5,
+     "ci": [
+      40.9,
+      73.2
+     ],
+     "groups": 43
+    },
+    "recall": {
+     "n": 79,
+     "k": 73,
+     "pct": 92.4,
+     "ci": [
+      82.6,
+      98.9
+     ],
+     "groups": 31
+    },
+    "silent_recall": {
+     "n": 56,
+     "k": 50,
+     "pct": 89.3,
+     "ci": [
+      76.8,
+      98.3
+     ],
+     "groups": 27
+    },
+    "false_alarm_rate": {
+     "n": 192,
+     "k": 54,
+     "pct": 28.1,
+     "ci": [
+      17.0,
+      39.6
+     ],
+     "groups": 61
+    },
+    "missed_rate": {
+     "n": 79,
+     "k": 6,
+     "pct": 7.6,
+     "ci": [
+      1.1,
+      17.4
+     ],
+     "groups": 31
+    }
+   },
+   "error or different answer": {
+    "alarms": 127,
+    "precision": {
+     "n": 127,
+     "k": 73,
+     "pct": 57.5,
+     "ci": [
+      40.9,
+      73.2
+     ],
+     "groups": 43
+    },
+    "recall": {
+     "n": 79,
+     "k": 73,
+     "pct": 92.4,
+     "ci": [
+      82.6,
+      98.9
+     ],
+     "groups": 31
+    },
+    "silent_recall": {
+     "n": 56,
+     "k": 50,
+     "pct": 89.3,
+     "ci": [
+      76.8,
+      98.3
+     ],
+     "groups": 27
+    },
+    "false_alarm_rate": {
+     "n": 192,
+     "k": 54,
+     "pct": 28.1,
+     "ci": [
+      17.0,
+      39.6
+     ],
+     "groups": 61
+    },
+    "missed_rate": {
+     "n": 79,
+     "k": 6,
+     "pct": 7.6,
+     "ci": [
+      1.1,
+      17.4
+     ],
+     "groups": 31
+    }
+   }
+  },
+  "corrections": {
+   "R1": {
+    "alarmed": 127,
+    "retried": 41,
+    "chosen_by_detector": false,
+    "rules": {
+     "runs": {
+      "accepted": 23,
+      "right": 2,
+      "precision": 8.7,
+      "exact_ci": [
+       1.1,
+       28.0
+      ],
+      "coverage_pct": 56.1,
+      "genuine_repairs": 2,
+      "parameter_repairs": 2,
+      "templates": 2,
+      "per_100_requests": null
+     },
+     "runs, values found in the request": {
+      "accepted": 7,
+      "right": 1,
+      "precision": 14.3,
+      "exact_ci": [
+       0.4,
+       57.9
+      ],
+      "coverage_pct": 17.1,
+      "genuine_repairs": 1,
+      "parameter_repairs": 1,
+      "templates": 1,
+      "per_100_requests": null
+     },
+     "match": {
+      "accepted": 1,
+      "right": 1,
+      "precision": 100.0,
+      "exact_ci": [
+       2.5,
+       100.0
+      ],
+      "coverage_pct": 2.4,
+      "genuine_repairs": 1,
+      "parameter_repairs": 1,
+      "templates": 1,
+      "per_100_requests": null
+     },
+     "no call, and the other model makes none either": {
+      "accepted": 0,
+      "right": 0,
+      "precision": null,
+      "exact_ci": null,
+      "coverage_pct": 0.0,
+      "genuine_repairs": 0,
+      "parameter_repairs": 0,
+      "templates": 0,
+      "per_100_requests": null
+     }
+    }
+   },
+   "R4": {
+    "alarmed": 127,
+    "retried": 105,
+    "chosen_by_detector": false,
+    "rules": {
+     "runs": {
+      "accepted": 61,
+      "right": 30,
+      "precision": 49.2,
+      "exact_ci": [
+       36.1,
+       62.3
+      ],
+      "coverage_pct": 58.1,
+      "genuine_repairs": 13,
+      "parameter_repairs": 10,
+      "templates": 10,
+      "per_100_requests": null
+     },
+     "runs, values found in the request": {
+      "accepted": 18,
+      "right": 7,
+      "precision": 38.9,
+      "exact_ci": [
+       17.3,
+       64.3
+      ],
+      "coverage_pct": 17.1,
+      "genuine_repairs": 6,
+      "parameter_repairs": 4,
+      "templates": 5,
+      "per_100_requests": null
+     },
+     "match": {
+      "accepted": 6,
+      "right": 6,
+      "precision": 100.0,
+      "exact_ci": [
+       54.1,
+       100.0
+      ],
+      "coverage_pct": 5.7,
+      "genuine_repairs": 6,
+      "parameter_repairs": 6,
+      "templates": 4,
+      "per_100_requests": null
+     },
+     "no call, and the other model makes none either": {
+      "accepted": 18,
+      "right": 8,
+      "precision": 44.4,
+      "exact_ci": [
+       21.5,
+       69.2
+      ],
+      "coverage_pct": 17.1,
+      "genuine_repairs": 8,
+      "parameter_repairs": 0,
+      "templates": 5,
+      "per_100_requests": null
+     }
+    }
+   }
+  }
+ },
+ "qwen7b-4bit:s3": {
+  "pool": "known failures",
+  "requests": 104,
+  "right": {
+   "n": 104,
+   "k": 0,
+   "pct": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "groups": 15
+  },
+  "other_right": {
+   "n": 104,
+   "k": 90,
+   "pct": 86.5,
+   "ci": [
+    76.6,
+    95.9
+   ],
+   "groups": 15
+  },
+  "detection": {},
+  "corrections": {
+   "R1": {
+    "alarmed": 103,
+    "retried": 103,
+    "chosen_by_detector": false,
+    "rules": {
+     "runs": {
+      "accepted": 58,
+      "right": 4,
+      "precision": 6.9,
+      "exact_ci": [
+       1.9,
+       16.7
+      ],
+      "coverage_pct": 56.3,
+      "genuine_repairs": 4,
+      "parameter_repairs": 4,
+      "templates": 3,
+      "per_100_requests": null
+     },
+     "runs, values found in the request": {
+      "accepted": 12,
+      "right": 3,
+      "precision": 25.0,
+      "exact_ci": [
+       5.5,
+       57.2
+      ],
+      "coverage_pct": 11.7,
+      "genuine_repairs": 3,
+      "parameter_repairs": 3,
+      "templates": 2,
+      "per_100_requests": null
+     },
+     "match": {
+      "accepted": 4,
+      "right": 4,
+      "precision": 100.0,
+      "exact_ci": [
+       39.8,
+       100.0
+      ],
+      "coverage_pct": 3.9,
+      "genuine_repairs": 4,
+      "parameter_repairs": 4,
+      "templates": 3,
+      "per_100_requests": null
+     },
+     "no call, and the other model makes none either": {
+      "accepted": 0,
+      "right": 0,
+      "precision": null,
+      "exact_ci": null,
+      "coverage_pct": 0.0,
+      "genuine_repairs": 0,
+      "parameter_repairs": 0,
+      "templates": 0,
+      "per_100_requests": null
+     }
+    }
+   },
+   "R4": {
+    "alarmed": 103,
+    "retried": 103,
+    "chosen_by_detector": false,
+    "rules": {
+     "runs": {
+      "accepted": 67,
+      "right": 27,
+      "precision": 40.3,
+      "exact_ci": [
+       28.5,
+       53.0
+      ],
+      "coverage_pct": 65.0,
+      "genuine_repairs": 27,
+      "parameter_repairs": 27,
+      "templates": 10,
+      "per_100_requests": null
+     },
+     "runs, values found in the request": {
+      "accepted": 25,
+      "right": 9,
+      "precision": 36.0,
+      "exact_ci": [
+       18.0,
+       57.5
+      ],
+      "coverage_pct": 24.3,
+      "genuine_repairs": 9,
+      "parameter_repairs": 9,
+      "templates": 3,
+      "per_100_requests": null
+     },
+     "match": {
+      "accepted": 22,
+      "right": 22,
+      "precision": 100.0,
+      "exact_ci": [
+       84.6,
+       100.0
+      ],
+      "coverage_pct": 21.4,
+      "genuine_repairs": 22,
+      "parameter_repairs": 22,
+      "templates": 7,
+      "per_100_requests": null
+     },
+     "no call, and the other model makes none either": {
+      "accepted": 0,
+      "right": 0,
+      "precision": null,
+      "exact_ci": null,
+      "coverage_pct": 0.0,
+      "genuine_repairs": 0,
+      "parameter_repairs": 0,
+      "templates": 0,
+      "per_100_requests": null
+     }
+    }
+   }
+  }
+ },
+ "mistral24b-4bit:s2": {
+  "pool": "all requests",
+  "requests": 271,
+  "right": {
+   "n": 271,
+   "k": 222,
+   "pct": 81.9,
+   "ci": [
+    75.8,
+    88.1
+   ],
+   "groups": 71
+  },
+  "other_right": {
+   "n": 271,
+   "k": 192,
+   "pct": 70.8,
+   "ci": [
+    60.8,
+    80.8
+   ],
+   "groups": 71
+  },
+  "detection": {
+   "error": {
+    "alarms": 18,
+    "precision": {
+     "n": 18,
+     "k": 6,
+     "pct": 33.3,
+     "ci": [
+      7.7,
+      100.0
+     ],
+     "groups": 6
+    },
+    "recall": {
+     "n": 49,
+     "k": 6,
+     "pct": 12.2,
+     "ci": [
+      2.0,
+      26.5
+     ],
+     "groups": 27
+    },
+    "silent_recall": {
+     "n": 43,
+     "k": 0,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "groups": 25
+    },
+    "false_alarm_rate": {
+     "n": 222,
+     "k": 12,
+     "pct": 5.4,
+     "ci": [
+      0.0,
+      13.5
+     ],
+     "groups": 65
+    },
+    "missed_rate": {
+     "n": 49,
+     "k": 43,
+     "pct": 87.8,
+     "ci": [
+      73.5,
+      98.0
+     ],
+     "groups": 27
+    }
+   },
+   "different answer": {
+    "alarms": 127,
+    "precision": {
+     "n": 127,
+     "k": 43,
+     "pct": 33.9,
+     "ci": [
+      22.9,
+      45.9
+     ],
+     "groups": 43
+    },
+    "recall": {
+     "n": 49,
+     "k": 43,
+     "pct": 87.8,
+     "ci": [
+      73.7,
+      98.1
+     ],
+     "groups": 27
+    },
+    "silent_recall": {
+     "n": 43,
+     "k": 37,
+     "pct": 86.0,
+     "ci": [
+      69.0,
+      97.9
+     ],
+     "groups": 25
+    },
+    "false_alarm_rate": {
+     "n": 222,
+     "k": 84,
+     "pct": 37.8,
+     "ci": [
+      27.0,
+      49.6
+     ],
+     "groups": 65
+    },
+    "missed_rate": {
+     "n": 49,
+     "k": 6,
+     "pct": 12.2,
+     "ci": [
+      1.9,
+      26.3
+     ],
+     "groups": 27
+    }
+   },
+   "error or different answer": {
+    "alarms": 127,
+    "precision": {
+     "n": 127,
+     "k": 43,
+     "pct": 33.9,
+     "ci": [
+      22.9,
+      45.9
+     ],
+     "groups": 43
+    },
+    "recall": {
+     "n": 49,
+     "k": 43,
+     "pct": 87.8,
+     "ci": [
+      73.7,
+      98.1
+     ],
+     "groups": 27
+    },
+    "silent_recall": {
+     "n": 43,
+     "k": 37,
+     "pct": 86.0,
+     "ci": [
+      69.0,
+      97.9
+     ],
+     "groups": 25
+    },
+    "false_alarm_rate": {
+     "n": 222,
+     "k": 84,
+     "pct": 37.8,
+     "ci": [
+      27.0,
+      49.6
+     ],
+     "groups": 65
+    },
+    "missed_rate": {
+     "n": 49,
+     "k": 6,
+     "pct": 12.2,
+     "ci": [
+      1.9,
+      26.3
+     ],
+     "groups": 27
+    }
+   }
+  },
+  "corrections": {}
+ },
+ "mistral24b-4bit:s3": {
+  "pool": "known failures",
+  "requests": 104,
+  "right": {
+   "n": 104,
+   "k": 90,
+   "pct": 86.5,
+   "ci": [
+    76.6,
+    95.9
+   ],
+   "groups": 15
+  },
+  "other_right": {
+   "n": 104,
+   "k": 0,
+   "pct": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "groups": 15
+  },
+  "detection": {},
+  "corrections": {}
+ }
+}

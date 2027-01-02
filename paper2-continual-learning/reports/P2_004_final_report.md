@@ -101,3 +101,18 @@ No incident. Lowest free memory 31%, swap at most 171 MB, no thermal slowdown. P
 
 - **Tests:** Paper 2: 39 passed, 1 skipped. Repository: 367 passed, 6 skipped.
 - **Commits:** `59d183b` plan, requests and code before any output; `f0ac978` script fix before any output; `cc36600` amendment 1, before any retry was scored; `16cc8e7` first results; the commit that adds this report.
+
+## 11. Completion check, 2 January
+
+The GPU became free at 04:33, and 7 minutes of it were used (amendment 2). Qwen 7B's missing S2 retries were added. The first results were already known, so **sections 1 to 5 stay the registered results**. Numbers: [`P2_004_recovery_completed.json`](../results/P2_004_recovery_completed.json), [`P2_004_verification_completed.json`](../results/P2_004_verification_completed.json).
+
+| | First results | Completed |
+|---|---|---|
+| P1: evidence − failed call only, Qwen 7B | +21.1 [7.1, 44.7], 128 failures | +21.4 [6.5, 45.8], 145 |
+| P2: true parameters + evidence, Qwen 7B | +29.8 [13.2, 58.0], 151 | +29.2 [12.1, 57.6], 168 |
+| Difference in gain, Mistral − Qwen 7B (95%) | +29.2 [−18.8, 59.4], 24 | +12.2 [−28.1, 41.2], 41 |
+| Right: Qwen 7B's repair against Mistral's own answer | 32 against 107 of 128 | 37 against 119 of 145 |
+| Date failures repaired with evidence | 0 of 38 | 0 of 43 |
+
+- No decision changes. The capability contrast is smaller and still unclear.
+- **Alarmed requests:** 105 of the 127 were retried before time ran out, including false alarms. Corrections equal to Mistral's answer: 6 of 6 right (exact 95% CI 54.1 to 100), all genuine repairs. Any correction that ran: 30 of 61 right. Six cases are too few for a decision, and the yield per 100 requests still cannot be stated.

@@ -119,3 +119,7 @@ Mistral needs 8 to 12 seconds per request, about twice the plan. In the planned 
 - The Mistral phase ends at 23:15 instead of 23:05.
 
 Hypotheses, arms, outcomes, intervals and decision rules are unchanged. P3 will have fewer requests than P1 and P2.
+
+## Amendment 2 (04:38 on 2 January, after the first results were seen)
+
+The GPU became free 13 minutes before the end of the session. Qwen 7B's missing S2 retries are run (R1, R4, R6, R7 on its other 17 failures; R4 on every alarmed request). The results of 1 January stay the registered ones. The completed numbers are reported beside them as a check, because the first results were known when this was decided. V3 still cannot run: there is no time to load Mistral.
