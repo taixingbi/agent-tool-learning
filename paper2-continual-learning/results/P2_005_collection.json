@@ -1,0 +1,259 @@
+{
+ "requests": 1120,
+ "rejected_first_answers": 422,
+ "attempted": 422,
+ "attempts": 946,
+ "repaired": 127,
+ "experiences": 127,
+ "repairs_per_100_requests": 11.3,
+ "experiences_per_100_requests": 11.3,
+ "repaired_at_attempt": {
+  "1": 62,
+  "2": 54,
+  "3": 11
+ },
+ "by_arm": {
+  "R4s.0": 32,
+  "R4s.1": 8,
+  "R4.0": 66,
+  "R4.1": 13,
+  "R1.0": 8
+ },
+ "reused_from_before": null,
+ "templates": 30,
+ "families": 13,
+ "mistake_kinds": 40,
+ "by_source": {
+  "p2": {
+   "requests": 435,
+   "rejected": 136,
+   "repaired": 31
+  },
+  "p2_002": {
+   "requests": 318,
+   "rejected": 101,
+   "repaired": 31
+  },
+  "p2_004/s2": {
+   "requests": 188,
+   "rejected": 62,
+   "repaired": 23
+  },
+  "p2_004/s3": {
+   "requests": 179,
+   "rejected": 123,
+   "repaired": 42
+  }
+ },
+ "by_family": {
+  "A1_service_status": {
+   "requests": 8,
+   "rejected": 0,
+   "repaired": 0,
+   "experiences": 0
+  },
+  "A2_incident_lookup": {
+   "requests": 63,
+   "rejected": 0,
+   "repaired": 0,
+   "experiences": 0
+  },
+  "B2_arithmetic": {
+   "requests": 51,
+   "rejected": 0,
+   "repaired": 0,
+   "experiences": 0
+  },
+  "B3_relative_date_event": {
+   "requests": 118,
+   "rejected": 86,
+   "repaired": 6,
+   "experiences": 6
+  },
+  "B5_email_filter_extraction": {
+   "requests": 107,
+   "rejected": 94,
+   "repaired": 20,
+   "experiences": 20
+  },
+  "D2_metrics_vs_logs": {
+   "requests": 26,
+   "rejected": 0,
+   "repaired": 0,
+   "experiences": 0
+  },
+  "E1_direct_answer": {
+   "requests": 7,
+   "rejected": 0,
+   "repaired": 0,
+   "experiences": 0
+  },
+  "E2_no_suitable_tool": {
+   "requests": 37,
+   "rejected": 12,
+   "repaired": 2,
+   "experiences": 2
+  },
+  "F1_default_params": {
+   "requests": 23,
+   "rejected": 2,
+   "repaired": 2,
+   "experiences": 2
+  },
+  "F2_required_missing": {
+   "requests": 25,
+   "rejected": 0,
+   "repaired": 0,
+   "experiences": 0
+  },
+  "F3_optional_missing": {
+   "requests": 67,
+   "rejected": 1,
+   "repaired": 0,
+   "experiences": 0
+  },
+  "G2_invalid_arg_recovery": {
+   "requests": 39,
+   "rejected": 14,
+   "repaired": 11,
+   "experiences": 11
+  },
+  "G3_missing_record": {
+   "requests": 66,
+   "rejected": 0,
+   "repaired": 0,
+   "experiences": 0
+  },
+  "H01_id_lookup": {
+   "requests": 52,
+   "rejected": 2,
+   "repaired": 2,
+   "experiences": 2
+  },
+  "H03_date_count": {
+   "requests": 91,
+   "rejected": 43,
+   "repaired": 30,
+   "experiences": 30
+  },
+  "H04_aggregate_period": {
+   "requests": 70,
+   "rejected": 44,
+   "repaired": 22,
+   "experiences": 22
+  },
+  "H05_top_k": {
+   "requests": 8,
+   "rejected": 0,
+   "repaired": 0,
+   "experiences": 0
+  },
+  "H06_pagination": {
+   "requests": 4,
+   "rejected": 2,
+   "repaired": 2,
+   "experiences": 2
+  },
+  "H07_tz_write": {
+   "requests": 45,
+   "rejected": 0,
+   "repaired": 0,
+   "experiences": 0
+  },
+  "H09_clarify_missing": {
+   "requests": 47,
+   "rejected": 30,
+   "repaired": 10,
+   "experiences": 10
+  },
+  "H11_optional_omit": {
+   "requests": 12,
+   "rejected": 1,
+   "repaired": 0,
+   "experiences": 0
+  },
+  "H12_read_not_write": {
+   "requests": 51,
+   "rejected": 32,
+   "repaired": 6,
+   "experiences": 6
+  },
+  "H13_no_tool_context": {
+   "requests": 48,
+   "rejected": 16,
+   "repaired": 13,
+   "experiences": 13
+  },
+  "H1_cheap_vs_expensive": {
+   "requests": 11,
+   "rejected": 6,
+   "repaired": 0,
+   "experiences": 0
+  },
+  "H2_redundant_avoidance": {
+   "requests": 44,
+   "rejected": 37,
+   "repaired": 1,
+   "experiences": 1
+  }
+ },
+ "by_failure": {
+  "wrong arguments": {
+   "rejected": 283,
+   "repaired": 74
+  },
+  "missed call": {
+   "rejected": 41,
+   "repaired": 23
+  },
+  "wrong tool": {
+   "rejected": 40,
+   "repaired": 5
+  },
+  "call when none fits": {
+   "rejected": 58,
+   "repaired": 25
+  }
+ },
+ "by_tool": {
+  "expense_totals": 51,
+  "no call": 25,
+  "search_email": 21,
+  "get_incident": 11,
+  "get_expense": 8,
+  "create_calendar_event": 7,
+  "list_expenses": 3,
+  "query_logs": 1
+ },
+ "signatures": {
+  "[[\"expense_totals\", \"aggregation\", \"choice\"]]": 29,
+  "[[\"get_incident\", \"\", \"missed call\"]]": 11,
+  "[[\"expense_totals\", \"category\", \"drop\"]]": 10,
+  "[[\"list_expenses\", \"\", \"no call needed\"]]": 9,
+  "[[\"expense_totals\", \"\", \"missed call\"]]": 7,
+  "[[\"book_review_call\", \"\", \"no call needed\"]]": 7,
+  "[[\"search_email\", \"query\", \"drop\"], [\"search_email\", \"sender\", \"add\"]]": 5,
+  "[[\"get_expense\", \"\", \"missed call\"]]": 5,
+  "[[\"get_expense\", \"\", \"no call needed\"]]": 5,
+  "[[\"create_calendar_event\", \"start\", \"value\"]]": 3,
+  "[[\"book_review_call\", \"\", \"wrong tool\"]]": 3,
+  "[[\"create_calendar_event\", \"attendees\", \"drop\"], [\"create_calendar_event\", \"location\", \"drop\"], [\"create_calendar_event\", \"start\", \"value\"]]": 2,
+  "[[\"search_email\", \"sender\", \"value\"]]": 2,
+  "[[\"search_email\", \"query\", \"drop\"]]": 2,
+  "[[\"create_calendar_event\", \"\", \"no call needed\"]]": 2,
+  "[[\"list_expenses\", \"order\", \"choice\"], [\"list_expenses\", \"spent_after\", \"drop\"], [\"list_expenses\", \"spent_before\", \"drop\"]]": 1,
+  "[[\"list_expenses\", \"order\", \"choice\"]]": 1,
+  "[[\"search_email\", \"after\", \"drop\"], [\"search_email\", \"before\", \"add\"], [\"search_email\", \"sender\", \"value\"]]": 1,
+  "[[\"search_email\", \"after\", \"drop\"], [\"search_email\", \"before\", \"add\"]]": 1,
+  "[[\"query_logs\", \"limit\", \"add\"], [\"query_logs\", \"metric\", \"drop\"]]": 1,
+  "[[\"search_email\", \"after\", \"drop\"], [\"search_email\", \"limit\", \"drop\"], [\"search_email\", \"sender\", \"value\"]]": 1,
+  "[[\"lookup_reference_data\", \"\", \"no call needed\"]]": 1,
+  "[[\"search_email\", \"\", \"no call needed\"]]": 1,
+  "[[\"expense_totals\", \"end_date\", \"value\"], [\"expense_totals\", \"start_date\", \"value\"]]": 1,
+  "[[\"expense_totals\", \"\", \"wrong tool\"]]": 1
+ },
+ "tokens_per_attempt": 3076,
+ "tokens_per_experience": 22915,
+ "seconds_per_attempt": 4.56,
+ "seconds_per_experience": 33.9
+}

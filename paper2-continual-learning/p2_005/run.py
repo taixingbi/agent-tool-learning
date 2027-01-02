@@ -116,7 +116,7 @@ if __name__ == "__main__":
     if g.ok():
         e = G.engine(Q)
         for t in sys.argv[2:]:
-            n, *a = t.split(":")
+            n, *a = t.split(":", 2)
             print("==", time.strftime("%H:%M:%S"), t, flush=True)
             if not {"repair": repair, "first": first, "online": online}[n](e, g, *a):
                 break
