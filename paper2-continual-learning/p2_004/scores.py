@@ -134,6 +134,36 @@ def localisation(P):
     return {"failures": len(Q), "diagnosis": dict(collections.Counter(k for _, k, _ in Q)), "named_a_wrong_one_pct": round(100 * sum(bool(w & p) for w, p in named) / n, 1), "named_all_pct": round(100 * sum(w <= p for w, p in named) / n, 1), "exact_pct": round(100 * sum(w == p for w, p in named) / n, 1)}
 
 
+def cluster(pairs, by="family", level=95):
+    """Mean of a 0/1 or -1/0/1 value in percent, resampling `by`. pairs: [(row, value)]. Also the smallest mean after leaving one cluster out."""
+    g = collections.defaultdict(list)
+    for r, v in pairs:
+        g[r[by]].append(float(v))
+    if len(g) < 2:
+        return None
+    z = np.array([[sum(v), len(v)] for v in g.values()])
+    s = z.sum(0)
+    return {"n": int(s[1]), "clusters": len(z), "diff": round(float(100 * s[0] / s[1]), 1), "ci": boot(z, lambda s: 100 * s[0] / s[1], level), "leave_one_out_min": round(float(min(100 * (s[0] - a) / (s[1] - n) for a, n in z)), 1), "clusters_above_zero": int((z[:, 0] > 0).sum())}
+
+
+def checks(own, big):
+    """Exploratory, added after the primary results were seen: robustness of the gains, and whether repair beats simply asking the stronger model."""
+    y = lambda r, a: np.mean([v["ok"] for v in r["arms"][a]])  # noqa: E731
+    both = lambda P, a, b: [r for r in P if a in r["arms"] and b in r["arms"]]  # noqa: E731
+    bi, o = {r["id"]: r for r in own}, {"by_family": {}, "use_the_other_answer": {}}
+    for n, P, a, b in (("7B R4-R1", own, "R4", "R1"), ("7B R6-R1", own, "R6", "R1"), ("Mistral R6-R1", big, "R6", "R1")):
+        o["by_family"][n] = cluster([(r, y(r, a) - y(r, b)) for r in both(P, a, b)])
+    for n, P, a in (("7B R4", own, "R4"), ("Mistral R1", big, "R1"), ("Mistral R6", big, "R6")):
+        R = [r for r in P if a in r["arms"] and r["other"]]
+        if R:
+            o["use_the_other_answer"][n] = {"n": len(R), "repaired": float(sum(y(r, a) for r in R)), "mistral_first_answer_right": sum(bool(r["other_ok"]) for r in R), "answer_minus_repair": cluster([(r, bool(r["other_ok"]) - y(r, a)) for r in R], "group")}
+    for a in ("R1", "R6"):
+        R = [r for r in big if a in r["arms"] and a in bi[r["id"]]["arms"]]
+        if R:
+            o[f"same requests, {a}: Mistral minus 7B"] = {"7b": float(sum(y(bi[r["id"]], a) for r in R)), "mistral": float(sum(y(r, a) for r in R)), **(cluster([(r, y(r, a) - y(bi[r["id"]], a)) for r in R], "group") or {})}
+    return o
+
+
 def rows(source, agent=None, sets=("s2", "s3")):
     out = [r for d in sets if G.rd(d, f"{source}_first_gold") for r in load(d, source, agent)]
     assert len({r["id"] for r in out}) == len(out)          # the generator repeats item ids across sets, so ids carry the set name
@@ -146,7 +176,8 @@ def recovery():
     o = {"first_attempts": {}, "own_7b": summary(own), "mistral_on_7b": summary(big), "small_on_7b": summary(small), "localisation_7b": localisation(own)}
     for a in (Q, B, L):
         R = rows(a)
-        for n, X in (("all", R), *((d, [r for r in R if r["set"] == d]) for d in ("s2", "s3"))):
+        X = {d: [r for r in R if r["set"] == d] for d in ("s2", "s3")}
+        for n, X in ({"all": R, **X} if a == Q else {"s2": X["s2"]}).items():               # the others answered only 7B's failures in S3: no accuracy from those
             if X:
                 o["first_attempts"][f"{a}:{n}"] = {"right": A.ratio(X, lambda r: r["ok"], T), "types": dict(collections.Counter(r["type"] for r in X if r["type"])), "parameter_failures": sum(r["param"] for r in X), "parameter_failure_templates": len({r["group"] for r in X if r["param"]})}
     pb = [r for r in rows(B) if r["param"]]
@@ -159,6 +190,7 @@ def recovery():
         c = r["other"] and r["other"]["call"]
         if c and c.get("name") == r["att"]["call"]["name"]:
             assert not any(V.leaks(r["item"], r["att"], y["r"]["hint"], c["arguments"]) for a in ("R3", "R4") for y in r["arms"].get(a, [])), r["id"]
+    o["exploratory_checks"] = checks(own, big)
     save("recovery", o)
     for n in ("own_7b", "mistral_on_7b", "small_on_7b", "own_mistral"):
         s = o[n]
@@ -166,7 +198,7 @@ def recovery():
         for a, v in s["arms"].items():
             print("  ", a, {k: (x["pct"], x["ci"], x["n"]) for k, x in v.items() if isinstance(x, dict) and x and "pct" in x}, v["changes"], "wrong/right param changed", v["changed_a_wrong_parameter"], v["changed_a_right_parameter"], "of", v["retries"], "tok", v["tokens"])
         print("  ", {k: (x["diff"], x["ci"], x["n"]) for k, x in s.get("contrasts", {}).items()})
-    print(json.dumps({k: o[k] for k in ("primary", "capability", "localisation_7b")}, indent=0))
+    print(json.dumps({k: o[k] for k in ("primary", "capability", "localisation_7b", "exploratory_checks")}, indent=0))
     for k, v in o["first_attempts"].items():
         print(k, v["right"]["k"], "/", v["right"]["n"], v["types"], v["parameter_failures"], v["parameter_failure_templates"])
 
@@ -208,17 +240,18 @@ def verification():
             X = [r for r in X if r["other"]]
             if not X:
                 continue
-            bad, u = (lambda r: not r["ok"]), {"requests": len(X), "right": A.ratio(X, lambda r: r["ok"], T), "other_right": A.ratio(X, lambda r: r["other_ok"], T), "detection": {}, "corrections": {}}
+            chosen = len(X) < len(G.rd(d, f"{src}_first_gold")) or len(X) < len(G.rd(d, f"{G.localiser(src)}_first_gold"))       # the other model answered only known failures: no detection numbers
+            bad, u = (lambda r: not r["ok"]), {"pool": "known failures" if chosen else "all requests", "requests": len(X), "right": A.ratio(X, lambda r: r["ok"], T), "other_right": A.ratio(X, lambda r: r["other_ok"], T), "detection": {}, "corrections": {}}
             D = {"error": lambda r: r["err"], "different answer": lambda r: not A.same(r["att"], r["other"]), "error or different answer": lambda r: r["alarm"]}
             if all(r["p"] is not None for r in X):
                 D |= {"verifier says no": lambda r: r["p"] < .5, "error or verifier says no": lambda r: r["err"] or r["p"] < .5}
-            for n, f in D.items():
+            for n, f in ({} if chosen else D).items():
                 u["detection"][n] = {"alarms": sum(map(f, X)), "precision": A.ratio(X, bad, f), "recall": A.ratio(X, f, bad), "silent_recall": A.ratio(X, f, lambda r: bad(r) and not r["err"]), "false_alarm_rate": A.ratio(X, f, lambda r: r["ok"]), "missed_rate": A.ratio(X, lambda r, f=f: not f(r), bad)}
             for a in ("R1", "R4"):
                 Y = [r for r in X if r["alarm"] and a in r["arms"]]
                 if not Y:
                     continue
-                full = len(Y) == sum(bool(r["alarm"]) for r in X)
+                full = not chosen and len(Y) == sum(bool(r["alarm"]) for r in X)
                 u["corrections"][a] = {"alarmed": sum(bool(r["alarm"]) for r in X), "retried": len(Y), "chosen_by_detector": full, "rules": {}}
                 for n, f in RULES.items():
                     if n in ("approval", "match and approval (V3)") and any(y["p"] is None and y["run"] and (y["match"] or n == "approval") for r in Y for y in r["arms"][a]):

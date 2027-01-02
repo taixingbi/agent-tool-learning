@@ -138,3 +138,30 @@ def test_pipeline_with_a_scripted_model(tmp_path, monkeypatch):
     obs(("s4", f"{q.key}_exp"))
     E.analyse()
     assert json.loads((tmp_path / "P2_004_experience.json").read_text())["arms"]["E2"]["difference"]["diff"] > 0
+
+
+def test_arms_joined_with_plus_keep_pairs_together(tmp_path, monkeypatch):
+    import gpu as G
+    monkeypatch.setattr(G, "DATA", tmp_path)
+    (tmp_path / "s2").mkdir()
+    (tmp_path / "s2" / "items_public.jsonl").write_text('{"item_id": "a"}\n{"item_id": "b"}\n')
+    monkeypatch.setattr(G, "retry_jobs", lambda d, it, source, arm, s, scope, diag=None: [{"key": f"{k}|{arm}.{s}", "l": "x"} for k in it])
+    seen = []
+    monkeypatch.setattr(G, "stage", lambda path, jobs, fn, g, c: seen.extend(j["key"] for j in jobs) or True)
+    assert G.run(None, None, "qwen7b-4bit", "retry:s2:qwen7b-4bit:R1+R6:0:param")
+    assert seen == ["a|R1.0", "a|R6.0", "b|R1.0", "b|R6.0"]
+
+
+def test_clean_drops_only_empty_optional_parameters():
+    from clean import clean
+    tools = [{"type": "function", "function": {"name": "f", "parameters": {"properties": {}, "required": ["q"]}}}]
+    call = {"name": "f", "arguments": {"q": "", "a": None, "b": [], "c": "", "d": 0, "e": False, "g": "x"}}
+    assert clean(call, tools)["arguments"] == {"q": "", "d": 0, "e": False, "g": "x"}
+    assert clean(None, tools) is None and call["arguments"]["a"] is None
+
+
+def test_cluster_mean_and_leave_one_out():
+    import scores as X
+    c = X.cluster([({"family": "a"}, 1), ({"family": "a"}, 1), ({"family": "b"}, 0), ({"family": "b"}, 0)])
+    assert c["diff"] == 50 and c["leave_one_out_min"] == 0 and c["clusters_above_zero"] == 1
+    assert X.cluster([({"family": "a"}, 1)]) is None
