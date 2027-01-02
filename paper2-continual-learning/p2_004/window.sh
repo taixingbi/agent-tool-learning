@@ -16,7 +16,7 @@ for p in "$@"; do
   case $p in
     first)    $PY $T/gpu.py $Q $STOP first:s3:hard first:s2; both ${Q}_first; fails ;;
     mistral)  $PY $T/gpu.py $M $MID first:s3:param.json retry:s3:$Q:R1,R6:0:param retry:s2:$Q:R1,R6:0:param retry:s3:$Q:R7:0:param retry:s2:$Q:R7:0:param ;;
-    main)     $PY $T/gpu.py $Q $STOP retry:s3:$Q:R1,R4,R6,R7:0:param retry:s2:$Q:R1,R4,R6,R7:0:param retry:s2:$Q:R4:0:alarm retry:s3:$Q:R1,R4,R6:1:param retry:s2:$Q:R1,R4,R6:1:param ;;
+    main)     obs s3 ${M}_first; $PY $T/gpu.py $Q $STOP retry:s3:$Q:R1,R4,R6,R7:0:param retry:s2:$Q:R1,R4,R6,R7:0:param retry:s2:$Q:R4:0:alarm retry:s3:$Q:R1,R4,R6:1:param retry:s2:$Q:R1,R4,R6:1:param ;;
     approve)  obs s2 ${Q}_retry; $PY $T/gpu.py $M $STOP approve:s2:$Q:$Q retry:s3:$Q:R7:0:param retry:s2:$Q:R7:0:param ;;
     rest)     $PY $T/gpu.py $Q $STOP first:s3:rest; obs s3 ${Q}_first; $PY $T/gpu.py $M $STOP first:s3; obs s3 ${M}_first ;;
     alarm)    $PY $T/gpu.py $Q $STOP retry:s2:$Q:R4:0,1:alarm retry:s3:$Q:R4:0,1:alarm; both ${Q}_retry; $PY $T/gpu.py $M $STOP approve:s2:$Q:$Q approve:s3:$Q:$Q ;;
