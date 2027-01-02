@@ -2338,3 +2338,13 @@ The v2.0 draft, v1.2 and every earlier record are unchanged; ACL-8 is now spent.
 - **Built:** experience store, offline review page, protocol. No person has reviewed anything; workload numbers use an oracle.
 - **Not run:** the second agent (Granite), for lack of GPU time.
 - See [final report](paper2-continual-learning/reports/P2_002_final_report.md). *Accepted (pending review).*
+
+**P2-003 · 2027-01-01 · Paper 2: evidence-guided parameter repair (one local machine; no training, no paid service, no GPU node, no human feedback). NO-GO for the 1.5B agent; 7B INCONCLUSIVE; detection GO; offline training NO-GO now.**
+- **Repair (registered):** naming the suspected parameters adds 2.3 points [−2.3, 7.3], evidence adds 4.2 [−0.3, 9.3], to 8.4%. The target was 10. 214 failures.
+- **By type:** names help the agent leave a parameter out; evidence helps it find a value and repairs silent errors. Half of the retries repeat the same call.
+- **7B agent:** +12.5 [0.0, 35.3] on 48 failures. The mechanism is not rejected.
+- **Detection, prospective:** error or a different answer from Mistral catches 145 of 151 failures, with 31% false alarms.
+- **Verification:** CONDITIONAL GO. Matching Mistral's answer: 15 of 15 right (at least 78%). The registered rule with approval was not run on the new requests.
+- **Yield:** 4.8 genuine repairs per 100 requests.
+- **Not run:** Granite, oracle arms, advice-only arm, reuse of stored repairs. The computer restarted after a kernel panic and about 75 minutes were lost.
+- See [final report](paper2-continual-learning/reports/P2_003_final_report.md). *Accepted (pending review).*
